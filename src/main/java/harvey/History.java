@@ -54,7 +54,10 @@ class History {
 		switch (kind) {
 			case "tip":
 			case "rain":
+			case "drop":
 				return kind + (isReceived ? getSender(txid) : "") + getTime(parts);
+			case "dropback":
+				return "rest of your drop" + getTime(parts);
 			case "welc":
 				return "welcome tip" + getTime(parts);
 			case "give":

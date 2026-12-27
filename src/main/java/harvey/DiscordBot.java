@@ -15,6 +15,8 @@ import java.util.Map;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.Set;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import javax.annotation.Nonnull;
@@ -39,6 +41,11 @@ import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.ReadyEvent;
 import net.dv8tion.jda.api.events.guild.member.GuildMemberJoinEvent;
+import net.dv8tion.jda.api.entities.MessageEmbed;
+import net.dv8tion.jda.api.entities.TextChannel;
+import net.dv8tion.jda.api.events.interaction.ButtonClickEvent;
+import net.dv8tion.jda.api.interactions.components.Button;
+import net.dv8tion.jda.api.requests.restaction.MessageAction;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.dv8tion.jda.api.requests.GatewayIntent;
@@ -59,6 +66,10 @@ public class DiscordBot extends ListenerAdapter {
 	Properties conf = new Properties();
 
 	private Logger log = LoggerFactory.getLogger(DiscordBot.class);
+
+	private static final String DROP_BUTTON = "drop:";
+	private static final int MAX_DROP_SHARES = 50;
+	private static final long DROP_MILLIS = 60 * 60_000;
 
 	JDA jda;
 
@@ -167,6 +178,9 @@ public class DiscordBot extends ListenerAdapter {
 		signumChains.remove(tsignum);
 		HealthChecks.addTo(monitor, conf, db, jda, signum, signumChains);
 		monitor.start();
+
+		// also returns the rest of drops that expired while the bot was down
+		Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(this::closeExpiredDrops, 1, 1, TimeUnit.MINUTES);
 		monitor.reportStart(db);
 	}
 
@@ -242,6 +256,8 @@ public class DiscordBot extends ListenerAdapter {
 						"tips each mentioned user with the given amount", false);
 				builder.addField("!rain AMOUNT TICKER [MESSAGES]",
 						"distribute the given amount among active users of a channel in the past 100 messages or the given number of messages", false);
+				builder.addField("!drop AMOUNT TICKER USERS",
+						"shares the given amount among the first users that click a button, the rest comes back after an hour", false);
 				//builder.addField("!soak AMOUNT [TICKER]",
 				//		"distribute the given amount among online users in the server", true);
 				//builder.addField("!lotto AMOUNT [TICKER]",
@@ -448,7 +464,7 @@ public class DiscordBot extends ListenerAdapter {
 				for(Chain chain : chains.values()) {
 					builder.addField(chain.getTickerDisplay(), chain.getFeeText(), false);
 				}
-				builder.setFooter("Above fees apply on withdraws; swaps fee is 0.25 %, all other operations are feeless.");
+				builder.setFooter("Above fees apply on withdraws, all other operations are feeless.");
 
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
@@ -576,19 +592,8 @@ public class DiscordBot extends ListenerAdapter {
 
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
-			else if(content.startsWith("!history")) {
-				if(!isAdmin(event))
-					return;
-
-				int nMessages = 100;
-
-				event.getChannel().sendMessage(author.getAsMention() + " checking past " + nMessages + " messages...").queue();
-			    event.getChannel().sendTyping().queue();
-
-				List<Message> messageList = event.getChannel().getIterableHistory().stream().limit(nMessages).collect(Collectors.toList());
-				for(Message message : messageList) {
-			    	log.info("Message {} from {}", message.getId(), message.getAuthor().getAsTag());
-				}
+			else if(content.startsWith("!drop")) {
+				startDrop(event, author, content.split("\\s+"));
 			}
 			else if(content.startsWith("!rain")) {
 				if(event.isFromType(ChannelType.PRIVATE)) {
@@ -1101,6 +1106,152 @@ public class DiscordBot extends ListenerAdapter {
 		return amount;
 	}
 
+
+	private void startDrop(MessageReceivedEvent event, User author, String[] args) throws Exception {
+		String mention = author.getAsMention();
+		if(event.isFromType(ChannelType.PRIVATE)) {
+			event.getChannel().sendMessage("You cannot drop with a DM, use an open channel").queue();
+			return;
+		}
+		int shares = 0;
+		try {
+			shares = Integer.parseInt(args[3]);
+		}
+		catch (RuntimeException e) {
+			// explained below
+		}
+		if(args.length != 4 || shares < 1 || shares > MAX_DROP_SHARES) {
+			event.getChannel().sendMessage(mention + " invalid drop command, for 5 users try something like\n"
+					+ "`!drop 100 TRT 5`\nThe maximum is " + MAX_DROP_SHARES + " users.").queue();
+			return;
+		}
+		Chain chain = parseChain(args[2], event);
+		if(chain == null)
+			return;
+		long amount = parseAmount(args[1], chain, event);
+		if(amount <= 0)
+			return;
+		if(amount > chain.getMaxTip()) {
+			event.getChannel().sendMessage(mention + " you are trying to drop too much " + chain.getTickerDisplay()).queue();
+			return;
+		}
+		// what cannot be divided stays with the sender
+		long amountEach = amount / shares;
+		if(amountEach == 0) {
+			event.getChannel().sendMessage(mention + " this is not enough for " + shares + " users").queue();
+			return;
+		}
+
+		String id = event.getMessageId();
+		if(!db.startDrop(id, event.getChannel().getId(), author.getId(), chain.getTicker(), amountEach, shares,
+				System.currentTimeMillis() + DROP_MILLIS)) {
+			event.getChannel().sendMessage(mention + " you don't have enough balance").queue();
+			return;
+		}
+		try {
+			event.getChannel().sendMessageEmbeds(describeDrop(db.getDrop(id)))
+					.setActionRow(Button.success(DROP_BUTTON + id, "Get some!"))
+					.queue(message -> {
+						try {
+							db.setDropMessage(id, message.getId());
+						}
+						catch (Exception e) {
+							log.error("could not store the message of drop {}", id, e);
+						}
+					}, error -> cancelDrop(id, error));
+		}
+		catch (RuntimeException e) {
+			// for example if we may not write in this channel
+			cancelDrop(id, e);
+		}
+	}
+
+	private void cancelDrop(String id, Throwable reason) {
+		log.warn("drop {} could not be shown: {}", id, reason.toString());
+		try {
+			db.closeDrop(id);
+		}
+		catch (Exception e) {
+			// closed later when it expires
+			log.error("could not return drop {}", id, e);
+		}
+	}
+
+	private MessageEmbed describeDrop(Drop drop) {
+		EmbedBuilder builder = new EmbedBuilder();
+		builder.setTitle("Drop!");
+		builder.setDescription(drop.describe(this::formatAmount));
+		builder.setFooter("Check your !balance or call for !help.");
+		return builder.build();
+	}
+
+	/** Updates the message, and removes the button if the drop is over. */
+	private void showDrop(Drop drop) {
+		TextChannel channel = drop.message() == null ? null : jda.getTextChannelById(drop.channel());
+		if(channel == null)
+			return;
+		try {
+			MessageAction edit = channel.editMessageEmbedsById(drop.message(), describeDrop(drop));
+			(drop.isOpen() ? edit : edit.setActionRows()).queue(null,
+					error -> log.warn("could not update drop {}: {}", drop.id(), error.toString()));
+		}
+		catch (RuntimeException e) {
+			log.warn("could not update drop {}: {}", drop.id(), e.toString());
+		}
+	}
+
+	@Override
+	public void onButtonClick(@Nonnull ButtonClickEvent event) {
+		if(!event.getComponentId().startsWith(DROP_BUTTON) || event.getUser().isBot())
+			return;
+		// Discord wants an answer within 3 seconds
+		event.deferEdit().queue(null, error -> log.warn("could not confirm a click: {}", error.toString()));
+
+		String id = event.getComponentId().substring(DROP_BUTTON.length());
+		String answer;
+		try {
+			Drop.Claim claim = db.claimDrop(id, event.getUser().getId(), System.currentTimeMillis());
+			Drop drop = db.getDrop(id);
+			if(drop != null && drop.message() == null) {
+				// clicked before we knew the message
+				db.setDropMessage(id, event.getMessageId());
+				drop = db.getDrop(id);
+			}
+			if(drop != null && claim != Drop.Claim.OWN_DROP && claim != Drop.Claim.ALREADY_RECEIVED)
+				showDrop(drop);
+			switch (claim) {
+				case RECEIVED:
+					answer = "You got **" + formatAmount(drop.ticker(), drop.amountEach()) + "**! Check it with !bal, or tip someone.";
+					break;
+				case ALREADY_RECEIVED:
+					answer = "You already got your share of this drop.";
+					break;
+				case OWN_DROP:
+					answer = "This is your own drop, leave it for the others.";
+					break;
+				default:
+					answer = "Too late, this drop is over.";
+			}
+		}
+		catch (Exception e) {
+			log.error("could not handle a click for drop {}", id, e);
+			answer = "Something went wrong, please try again.";
+		}
+		event.getHook().sendMessage(answer).setEphemeral(true).queue(null,
+				error -> log.warn("could not answer a click: {}", error.toString()));
+	}
+
+	private void closeExpiredDrops() {
+		try {
+			for (String id : db.getExpiredDrops(System.currentTimeMillis())) {
+				if(db.closeDrop(id))
+					showDrop(db.getDrop(id));
+			}
+		}
+		catch (Exception e) {
+			log.error("could not close expired drops, trying again in a minute", e);
+		}
+	}
 
 	private String formatAmount(String ticker, long amount) {
 		Chain chain = chains.get(ticker);

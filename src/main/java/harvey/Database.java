@@ -7,6 +7,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -215,6 +217,43 @@ public class Database {
 				booking.user, booking.ticker, txid, booking.amount);
 	}
 
+	/** Must run inside {@link #atomically}, so that a balance that is too low undoes everything. */
+	private void bookAll(String txid, List<Booking> bookings) throws Exception {
+		for (Booking booking : bookings) {
+			book(booking, txid);
+			if(booking.amount < 0 && getBalance(booking.user, booking.ticker) < 0)
+				throw new Exception("not enough balance");
+		}
+	}
+
+	/** Changes balances and records why. If anything fails, nothing is changed. */
+	public synchronized void book(String txid, Booking... bookings) throws Exception {
+		atomically(() -> bookAll(txid, Arrays.asList(bookings)));
+		for (Booking booking : bookings)
+			log.info("{} {} balance changed by {}, {}", booking.user, booking.ticker, booking.amount, txid);
+	}
+
+	/**
+	 * Moves coins from one user to others. If anything fails, nothing is changed.
+	 *
+	 * @return false if the sender does not have enough balance
+	 */
+	public synchronized boolean transfer(String sender, String ticker, String txid, long amountEach,
+			Collection<String> receivers) throws Exception {
+		if(amountEach <= 0)
+			throw new IllegalArgumentException("invalid amount " + amountEach);
+		long total = Math.multiplyExact(amountEach, (long) receivers.size());
+		if(getBalance(sender, ticker) < total)
+			return false;
+
+		List<Booking> bookings = new ArrayList<>();
+		bookings.add(new Booking(sender, ticker, -total));
+		for (String receiver : receivers)
+			bookings.add(new Booking(receiver, ticker, amountEach));
+		book(txid, bookings.toArray(new Booking[0]));
+		return true;
+	}
+
 	/**
 	 * Books a signed transaction before it is broadcast. Either everything is
 	 * stored or, if a balance is too low, nothing.
@@ -226,11 +265,7 @@ public class Database {
 		atomically(() -> {
 			update("INSERT INTO withdrawals (txid, chain, user, signedtx, expires, status) VALUES(?, ?, ?, ?, ?, ?)",
 					txid, chain, user, signedTx, expires, PENDING);
-			for (Booking booking : bookings) {
-				book(booking, txid);
-				if(booking.amount < 0 && getBalance(booking.user, booking.ticker) < 0)
-					throw new Exception("not enough balance");
-			}
+			bookAll(txid, bookings);
 		});
 		// must survive a power loss, because the coins are sent next
 		update("CHECKPOINT SYNC");

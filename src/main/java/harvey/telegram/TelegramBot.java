@@ -566,29 +566,19 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 				return;
 			}
 
-			long requiredAmount = amount*mentions.size();
-			long balance = db.getBalance(sponsor, ticker);
-			if(requiredAmount > balance) {
+			List<String> receivers = new ArrayList<>();
+			for (String mention : mentions)
+				receivers.add(USER_PREFIX + db.getMisc(USER_PREFIX + mention));
+
+			String txid = "t:" + chatId + ":" + message.getDate() + ":tip";
+			if(!db.transfer(sponsor, ticker, txid, amount, receivers)) {
 				sendMessage(chatId, getAsMention(user) + " you don't have enough balance");
 				return;
 			}
 
-			String txid = "t:" + chatId + ":" + message.getDate() + ":tip";
-
-			// remove balance from user
-			db.changeBalance(sponsor, ticker, -requiredAmount);
-			db.recordTransaction(sponsor, ticker, txid, -requiredAmount);
-
 			String desc = getAsMention(user) + " has tipped *" + chain.format(amount) + " " + ticker + "*";
-			// add balance to receivers
-			for (int i = 0; i < mentions.size(); i++) {
-				String memberID = db.getMisc(USER_PREFIX + mentions.get(i));
-
-				db.changeBalance(USER_PREFIX + memberID, ticker, amount);
-				db.recordTransaction(USER_PREFIX + memberID, ticker, txid, amount);
-
-				desc += " " + mentions.get(i);
-			}
+			for (String mention : mentions)
+				desc += " " + mention;
 
 			String title = "New tip!";
 			String footer = "Check your balance with the /bal command.";

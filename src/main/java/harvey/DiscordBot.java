@@ -7,9 +7,11 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.Set;
@@ -685,28 +687,16 @@ public class DiscordBot extends ListenerAdapter {
 					return;
 				}
 
-				long requiredAmount = amount*mentionedMembers.size();
-				long balance = db.getBalance(sponsor, chain.getTicker());
-				if(requiredAmount > balance) {
+				String txid = "discord:" + event.getChannel().getId() + ":" + event.getMessageId() + ":tip";
+				List<String> receivers = mentionedMembers.stream().map(Member::getId).collect(Collectors.toList());
+				if(!db.transfer(sponsor, chain.getTicker(), txid, amount, receivers)) {
 					event.getChannel().sendMessage(author.getAsMention() + " you don't have enough balance").queue();
 					return;
 				}
 
-				String txid = "discord:" + event.getChannel().getId() + ":" + event.getMessageId() + ":tip";
-
-				// remove balance from user
-				db.changeBalance(sponsor, chain.getTicker(), -requiredAmount);
-				db.recordTransaction(sponsor, chain.getTicker(), txid, -requiredAmount);
-
 				String desc = author.getAsMention() + " has tipped **" + chain.format(amount) + " " + ticker + "**";
-				// add balance to receivers
-				for (int i = 0; i < mentionedMembers.size(); i++) {
-					Member member = mentionedMembers.get(i);
-					db.changeBalance(member.getId(), chain.getTicker(), amount);
-					db.recordTransaction(member.getId(), chain.getTicker(), txid, amount);
-
+				for (Member member : mentionedMembers)
 					desc += " " + member.getAsMention();
-				}
 
 				EmbedBuilder builder = new EmbedBuilder();
 				builder.setTitle("New tip!");
@@ -830,16 +820,35 @@ public class DiscordBot extends ListenerAdapter {
 				// sponsor do not get it
 				winners.remove(sponsor);
 
-				if(winners.size()==0) {
+				// only users that still exist can receive something
+				Map<String, String> receivers = new LinkedHashMap<>();
+				for (String w : winners) {
+					try {
+						receivers.put(w, jda.retrieveUserById(w).complete().getAsMention());
+					}
+					catch (Exception e) {
+						log.error("Cannot get user by id {}", w, e);
+					}
+				}
+
+				if(receivers.isEmpty()) {
 					event.getChannel().sendMessage(event.getAuthor().getAsMention() +
 							" no one qualified.").queue();
 					return;
 				}
-				amount = requiredAmount/winners.size();
+				amount = requiredAmount/receivers.size();
+				if(amount == 0) {
+					event.getChannel().sendMessage(author.getAsMention() + " this is not enough for "
+							+ receivers.size() + " users").queue();
+					return;
+				}
+				// what cannot be divided stays with the sponsor
+				requiredAmount = amount*receivers.size();
 
-				// remove balance from user
-				db.changeBalance(sponsor, chain.getTicker(), -requiredAmount);
-				db.recordTransaction(sponsor, chain.getTicker(), txid, -requiredAmount);
+				if(!db.transfer(sponsor, chain.getTicker(), txid, amount, receivers.keySet())) {
+					event.getChannel().sendMessage(author.getAsMention() + " you don't have enough balance").queue();
+					return;
+				}
 
 				String desc = event.getAuthor().getAsMention() + " made rain **" + chain.format(requiredAmount) + " " + chain.getTickerDisplay() + "** "
 						+ "distributed among the members listed below (active in the past " + nMessages + " messages) ";
@@ -850,25 +859,12 @@ public class DiscordBot extends ListenerAdapter {
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			    event.getChannel().sendTyping().queue();
 
-				// add balance to receivers
 				String winnerList = "";
-				for (String w : winners) {
-					User user = null;
-					try {
-						user = jda.retrieveUserById(w).complete();
-					}
-					catch (Exception e) {
-						log.error("Cannot get user by id {}", w);
-						e.printStackTrace();
-					}
-					if(user!=null) {
-						db.changeBalance(w, chain.getTicker(), amount);
-						db.recordTransaction(w, chain.getTicker(), txid, amount);
-						winnerList += user.getAsMention() + " ";
-						if(winnerList.length() > 1800) {
-							event.getChannel().sendMessage(winnerList).queue();
-							winnerList = "";
-						}
+				for (String mention : receivers.values()) {
+					winnerList += mention + " ";
+					if(winnerList.length() > 1800) {
+						event.getChannel().sendMessage(winnerList).queue();
+						winnerList = "";
 					}
 				}
 				if(winnerList.length() > 0)
@@ -1217,25 +1213,21 @@ public class DiscordBot extends ListenerAdapter {
 			}
 
 			if(!db.hasRecord(event.getMember().getId(), signum.getTicker())) {
+				String txid = "discord:" + guild.getDefaultChannel().getId() + ":0:welc";
+				if(!db.transfer(sponsor, signum.getTicker(), txid, welcomeTip, Arrays.asList(event.getMember().getId())))
+					return;
+
 				String msg = "Welcome " + event.getMember().getAsMention() + ", you just got **" +
 						signum.format(welcomeTip) + " " + SignumChain.TICKER_SIGNA + "**! Check your balance with the `!bal` command.";
 				guild.getDefaultChannel().sendMessage(msg).queue();
-
-				String txid = "discord:" + guild.getDefaultChannel().getId() + ":0:welc";
-
-				// remove balance from sponsor and give to user
-				db.changeBalance(sponsor, signum.getTicker(), -welcomeTip);
-				db.recordTransaction(sponsor, signum.getTicker(), txid, -welcomeTip);
-
-				db.changeBalance(event.getMember().getId(), signum.getTicker(), welcomeTip);
-				db.recordTransaction(event.getMember().getId(), signum.getTicker(), txid, welcomeTip);
 			}
 			else {
 				String msg = "Welcome " + event.getMember().getAsMention() + "! We met once, didn't we?";
 				guild.getDefaultChannel().sendMessage(msg).queue();
 			}
-		} catch (SQLException e) {
-			e.printStackTrace();
+		} catch (Exception e) {
+			log.error("could not send the welcome tip", e);
+			monitor.reportError("welcome tip", e);
 		}
 	}
 

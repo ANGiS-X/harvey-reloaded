@@ -104,6 +104,8 @@ public class DiscordBot extends ListenerAdapter {
 
 	StakingInfo stakingInfo;
 
+	Faq faq;
+
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
 		Locale.setDefault(Locale.ENGLISH);
@@ -136,6 +138,14 @@ public class DiscordBot extends ListenerAdapter {
 
 		swapInfo = new SwapInfo(conf);
 		stakingInfo = new StakingInfo(conf);
+		int confirmations = Integer.parseInt(SignumChain.getSetting(conf, "nconfs", "1"));
+		faq = Faq.load(conf.getProperty("faq.file"), Map.of(
+				"mindeposit", SignumChain.getSetting(conf, "mindeposit", "5"),
+				"confirmations", String.valueOf(confirmations),
+				// there is a block every 4 minutes
+				"minutes", String.valueOf(4 * confirmations),
+				"withdrawfee", String.valueOf(withdrawFee / 10f),
+				"admin", "<@" + admin + ">"));
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -267,6 +277,7 @@ public class DiscordBot extends ListenerAdapter {
 								+ " if the amount is zero your entire"
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
+				builder.addField("!faq [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false);
 				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
 				builder.addField("!swap", "token prices, and where to swap", true);
 				builder.addField("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true);
@@ -472,6 +483,15 @@ public class DiscordBot extends ListenerAdapter {
 				EmbedBuilder builder = new EmbedBuilder();
 				builder.setTitle("Token prices");
 				builder.setDescription(swapInfo.answer(content.split("\\s+")));
+				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+			}
+			else if(content.equals("!faq") || content.startsWith("!faq ")) {
+				String question = content.substring("!faq".length()).trim();
+				if(!question.isEmpty() && faq.findTopic(question) == null)
+					log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
+				EmbedBuilder builder = new EmbedBuilder();
+				builder.setTitle("Questions and answers");
+				builder.setDescription(faq.answer(question));
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
 			else if(content.startsWith("!staking")) {

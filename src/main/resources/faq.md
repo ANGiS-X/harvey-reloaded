@@ -1,0 +1,190 @@
+Questions and answers for !faq. Copy this file and set faq.file in the config to use your own.
+
+    # Group               starts a group in the overview
+    ## topic: Question    starts an entry, "!faq topic" shows it directly
+    ? other questions     separated by commas, in any language. They are not shown, more of them make the search better
+    + topic, topic        related entries
+    {name}                is replaced with the current setting
+
+# Start
+
+## new: New here?
+? what is this, who are you, what can harvey do, how does this bot work, i am new here, how to begin, getting started, first steps, beginner, newbie, explain harvey
+? neu hier, ich bin neu, was ist das, was kann harvey, was macht der bot, wie funktioniert harvey, wie fange ich an, erste schritte, anleitung, erklärung, harvey erklären, anfänger, was kann ich hier tun
+Welcome! **Signum** is a green blockchain that has been running since 2014, and SIGNA is its coin. **I'm Harvey**, I keep a small balance for you so that you can tip others right here on Discord.
+1. Get a wallet for your own coins: `!faq wallets`
+2. Get some SIGNA: `!faq exchanges`, or be nice and wait for a tip
+3. Send me a little with `!deposit` and tip someone: `!tip 10 SIGNA @user`
++ special, wallets, tip, safe
+
+# Signum
+
+## special: What makes Signum special?
+? what is signum, why signum, tell me about signa, advantages, difference to bitcoin or ethereum, green sustainable blockchain, history, burst burstcoin, technology, instead of other coins, since when does it exist
+? was ist signum, warum signum, was macht signum besonders, vorteile, unterschied zu bitcoin oder ethereum, nachhaltig, umweltfreundlich, geschichte, technologie, speziell, seit wann, statt anderer coins
+- **Green mining:** hard disks instead of power-hungry machines (Proof of Commitment, PoC+)
+- **Cheap:** a payment costs from 0.01 SIGNA
+- **A lot is built in:** tokens, encrypted messages, aliases, automatic payments and smart contracts
+- **Long history:** running since 2014, first as Burstcoin
+- **Community:** nobody owns it, and there is no company with deep pockets behind it
+More: <https://docs.signum.network/signum>
++ mining, build, wallets
+
+## wallets: Which wallets are there?
+? which wallet should i use, wallet download, mobile app for android or iphone ios, browser extension, desktop wallet, create an account, where to store signa, phoenix, xt wallet, classic wallet, wallet for beginners
+? welche wallet, wallet herunterladen, app für handy android iphone, browser erweiterung, wallet erstellen, konto anlegen, wo bewahre ich signa auf, geldbörse, brieftasche
+- **XT Wallet**, browser extension: [Chrome](https://chromewebstore.google.com/detail/signum-xt-wallet/kdgponmicjmjiejhifbjgembdcaclcib), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/signum-xt-wallet/)
+- **Signum Mobile Wallet V2:** [iPhone](https://apps.apple.com/us/app/signum-mobile-wallet-v2/id6761561116), [Android](https://play.google.com/store/apps/details?id=com.signum.mobile.wallet)
+- **[Phoenix](https://phoenix-wallet.rocks/)**, desktop: end of life. It only gets support and maintenance, so better start with one of the others
+- **Neo Classic Wallet** by deleterium: an alternative that comes with the Signum node software
+Overview: <https://signum.network/wallet>
+**Write down your passphrase and never share it.** Nobody can restore it, and nobody from Signum will ask for it.
++ exchanges, deposit, safe
+
+## exchanges: Where can I buy or trade SIGNA?
+? buy signa, sell signa, which exchanges, where to trade, trading, listed on, market, azbit, superex, poloniex, bittrex, bitmart, why were we delisted
+? signa kaufen, signa verkaufen, wo kann ich traden, welche börsen, börse, handeln, wo gelistet, warum delisted
+- [Azbit](https://azbit.com) and [SuperEx](https://www.superex.com), current list: <https://signum.network/exchanges>
+**We have been on bigger ones, and it hurt:** Poloniex delisted us, Bittrex went bankrupt (Chapter 11), and BitMart is shutting down. That cost the community several ten thousand dollars, and we are deeply disappointed.
+So don't leave your coins on an exchange, withdraw them to your own wallet. This is no recommendation to buy anything.
++ binance, swap, wallets
+
+## binance: When Binance?
+? when binance, wen binance, binance listing, get listed on binance, when coinbase, when kraken, big exchange listing, why not on binance
+? wann binance, wann kommt binance, binance listung, wann coinbase, große börse, warum nicht auf binance
+Right after they accept tips as a listing fee. 😄
+Big exchanges cost big money, and we are a community coin with a very small budget: no VC, no marketing department, just us and a bot called Harvey. We have already burned enough money on listings, see `!faq exchanges`.
+What really gets us there are **killer apps** that people want to use. Got an idea? Try `!faq build`. You build it, and Binance can ask us "when Signum?"
++ build, exchanges
+
+## swap: How do I swap tokens?
+? swap tokens, exchange signa for trt, buy trt, sell tokens, convert, liquidity pool, token price, signumswap, trade tokens
+? token tauschen, umtauschen, signa gegen trt, trt kaufen, token verkaufen, kurs, preis, liquiditätspool, swappen
+On [SignumSwap](https://www.signumswap.com), with your own wallet.
+Here, `!swap` shows the prices, and `!swap 10 SIGNA for TRT` what you would get. I don't swap for you.
++ staking, wallets, exchanges
+
+## staking: How does staking work?
+? stake my tokens, staking rewards, interest, passive income, yield, earn, apy apr
+? staken, staking belohnung, zinsen, rendite, passives einkommen, damit verdienen, lohnt sich staking
+You lock tokens like TRT in a contract and get a share of what it pays, mostly in SIGNA. SIGNA itself is not staked, but miners can commit it: `!faq mining`.
+`!staking` shows what the pools pay, and `!staking 5000 TRT` your share. You stake with your own wallet on [SignumSwap](https://www.signumswap.com). Payouts are not guaranteed.
++ swap, mining
+
+## mining: How can I mine?
+? start mining signa, miner, hard disk hdd, plotting plots, mining pool, commitment, hardware, energy, gpu, is mining profitable, block reward, disk space, join a pool to mine, how does plotting work, hard drives
+? minen, wie kann ich minen, mining anfangen, festplatte, plotten, mining pool, welche hardware, stromverbrauch, lohnt sich mining
+With free space on your hard disks, no special hardware needed.
+1. Get a wallet: `!faq wallets`
+2. Fill disk space with plot files. That happens only once
+3. Join a pool: [list of pools](https://docs.signum.network/signum/signum-pools-list)
+4. Start the miner. It reads the plots for a moment with every block
+Committing SIGNA increases your chances. Guide with a calculator: <https://www.signum.network/hdd-mining>
+[BTDEX](https://github.com/btdex/btdex) can plot, mine and trade in a single program.
++ special, wallets
+
+## nft: What about NFTs?
+? nfts, nft marketplace, digital art, collectibles, mint an nft, sell my art, signumart
+? nft kaufen, nft erstellen, kunst verkaufen, sammeln, bilder, künstler
+There are NFTs on Signum, and the place for them is [SignumArt](https://www.signumart.io): create, buy, sell and auction them. Each one is a smart contract on the blockchain.
++ wallets, build
+
+## build: How do I start building apps?
+? i have an idea for an app, killer app, build on signum, develop, developer tools, programming, sdk, api, library, javascript typescript java, smart contracts, write a contract, testnet, documentation, create a dapp, how to code, hackathon, tools for writing dapps, test my contract, create a game, connect a website
+? ich habe eine idee, idee für eine app, app bauen, apps entwickeln, entwickler, programmieren, werkzeuge, bibliothek, schnittstelle, smart contract schreiben, vertrag programmieren, dokumentation, testnetz, womit soll ich entwickeln, webseite verbinden, projekt umsetzen, spiel bauen
+**Great, we need killer apps!** This is your toolbox:
+**Try things out for free**
+- [Signum Sandbox](https://github.com/signum-network/signum-sandbox): your own local blockchain with a UI, the easiest start
+- [Testnet API](https://europe3.testnet.signum.network/api-doc) and [mainnet API](https://europe.signum.network/api-doc)
+**Web and mobile apps**
+- [SignumJS](https://github.com/signum-network/signumjs) for JavaScript and TypeScript ([docs](https://docs.signum.network/signum/signumjs)), also connects to the XT Wallet
+- [XT Wallet demo app](https://github.com/signum-network/signum-xt-wallet-web-demo)
+**Java**
+- [SignumJ](https://github.com/signum-network/signumj). I'm built with it!
+**Smart contracts**
+- [SmartC Studio](https://smartc-studio.signum-network.dev): write and test contracts in the browser
+- [SmartC](https://github.com/deleterium/SmartC): the compiler, for a language like C
+- [SmartC Testbed](https://github.com/ohager/signum-smartc-testbed): automated tests
+- [SmartC skill](https://github.com/ohager/signum-smartc-skill) for AI assistants
+**Know-how:** [guides](https://docs.signum.network/signum), [standards (SIPs)](https://github.com/signum-network/SIPs)
+Many ideas don't need a contract at all: tokens, messages and automatic payments are built in. Tell us about your idea here, someone will help.
++ special, nft, swap
+
+# Harvey
+
+## deposit: How do I deposit?
+? add funds, put coins into my harvey account, send signa to harvey, top up my balance, deposit address, load my balance, get coins into harvey
+? wie zahle ich ein, einzahlen, einzahlung machen, guthaben aufladen, signa an harvey senden, adresse zum einzahlen, guthaben auf harvey bekommen
+Use `!deposit`, or for example `!deposit TRT` for a token. I send you my address and your personal memo as a DM.
+**Always add the memo**, it tells me that the coins are yours. The minimum is {mindeposit} SIGNA, tokens have none.
++ waiting, memo
+
+## waiting: Where is my deposit?
+? deposit not showing, deposit has not arrived, deposit still pending, how long does a deposit take, how many confirmations, balance not updated, sent an hour ago, still nothing
+? wo ist meine einzahlung, einzahlung fehlt, einzahlung nicht angekommen, wie lange dauert die einzahlung, warum so lange, bestätigungen, noch nicht da
+A deposit needs {confirmations} confirmations, which is about {minutes} minutes. `!bal` shows what is still pending.
+If it takes much longer, check that you added the memo from `!deposit`.
++ memo, help
+
+## memo: I forgot the memo, what now?
+? forgot the memo, wrong memo, missing message, sent without memo, lost my deposit, refund, get my coins back
+? memo vergessen, ohne memo geschickt, falsches memo, nachricht vergessen, geld zurück, rückerstattung
+SIGNA with a missing or wrong memo are sent back after about 40 minutes, minus 0.1 SIGNA. The same happens to deposits below {mindeposit} SIGNA.
+Tokens are not sent back automatically, please contact {admin}.
+**Never deposit from an exchange without the memo.** The refund goes to the address it came from, and the exchange may not credit it to you.
++ waiting, help
+
+## withdraw: How do I withdraw?
+? withdraw my coins, cash out, send coins from harvey to my wallet, transfer out, get my money out, payout, move everything to my wallet
+? auszahlen, wie zahle ich aus, auszahlung, abheben, an meine wallet senden, geld abziehen, geld raus bekommen, auszahlen auf meine wallet
+Use `!withdraw ADDRESS AMOUNT TICKER`, for example `!withdraw S-... 100 SIGNA`. With the amount 0 you withdraw everything.
+Check the address twice, a withdrawal cannot be undone.
++ fees, wallets
+
+## fees: What does it cost?
+? how much are the fees, withdrawal fee, commission, is it free, charges, costs, cost of a withdrawal
+? gebühren, was kostet das, kosten, wie hoch sind die gebühren, ist das kostenlos, was kostet eine auszahlung
+Tipping and depositing are free. Withdrawals cost {withdrawfee} % plus the network fee, see `!fees`.
++ withdraw
+
+## tip: How do I tip someone?
+? send a tip, tip a friend, give coins to someone, pay another user, reward somebody, reward a nice person
+? trinkgeld geben, jemandem coins schicken, wie tippe ich, freund etwas senden, nutzer belohnen, jemandem etwas spendieren
+Use `!tip AMOUNT TICKER @user`, for example `!tip 10 SIGNA @user`. You can mention several users, everyone gets the full amount.
+They don't need an account, the coins wait for them.
++ rain, balance
+
+## rain: What are rain and drop?
+? share coins with everyone, make it rain, giveaway, airdrop, drop button, what does drop do, give coins to the whole channel
+? regen, regnen lassen, an alle verteilen, verlosen, verschenken, was ist ein drop, knopf
+`!rain 100 TRT` splits the amount among everybody who wrote in the channel recently.
+`!drop 100 TRT 5` shows a button, and the first 5 who click get a share. What is left comes back after an hour.
++ tip
+
+## balance: How do I see my balance?
+? check my balance, how much do i have, show my coins, my transactions, transaction history, account overview
+? kontostand, guthaben anzeigen, wie viel habe ich, meine coins sehen, verlauf, buchungen anzeigen, zeig mein guthaben
+`!bal` shows your balance, and `!history` your latest 10 transactions as a DM.
++ waiting, oldcoins
+
+## oldcoins: What happened to my DOGE, LTC or BNB?
+? where is my doge, dogecoin balance gone, litecoin ltc, bnb binance coin balance, ethereum eth, old balance, missing doge, withdraw doge, disabled coins
+? wo sind meine doge, dogecoin guthaben weg, litecoin, bnb guthaben, altes guthaben, alte coins, doge auszahlen, abgeschaltete coins
+To be honest: **I can't pay them out.** I was disconnected from DOGE, LTC, BNB and ETH some time ago, so I can't show or send them anymore.
+The DOGE wallet was emptied in April 2021, those coins are no longer there.
+Your old balance is still written down, nothing was deleted. But there is **no decision yet** whether and how it will be settled, so please don't count on it. We are sorry about that.
+Questions? Contact {admin}. Your SIGNA and Signum tokens are not affected.
++ safe, help
+
+## safe: Are my coins safe here?
+? is this safe, security, hacked, can i trust you, scam, who holds the keys, custody, how much should i keep here
+? sicher, sicherheit, kann ich dir vertrauen, betrug, gehackt, wer hat die schlüssel, wie viel soll ich hier lassen
+I hold the keys, not you. Keep only small amounts here for tipping, and withdraw the rest to your own wallet. See `!terms`.
+I never ask for your passphrase, and I never send you a deposit address if you didn't ask.
++ withdraw, wallets
+
+## help: Something went wrong, who can help?
+? support, contact, who is the admin, i have a problem, need help, error, bug, not working, broken, stuck, bot does not react, whom do i ask
+? hilfe, ich brauche hilfe, fehler, kontakt, geht nicht, funktioniert nicht, kaputt, problem, ansprechpartner, an wen wenden, bot reagiert nicht
+Please contact {admin}, with the transaction ID if there is one. Never share your passphrase with anyone.
++ waiting, memo

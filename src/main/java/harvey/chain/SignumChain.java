@@ -126,7 +126,7 @@ public class SignumChain extends TimerTask implements Chain {
 	}
 
 	/** Reads SIGNUM.name, or BURST.name from a configuration made before the renaming. */
-	static String getSetting(Properties conf, String name, String defaultValue) {
+	public static String getSetting(Properties conf, String name, String defaultValue) {
 		return conf.getProperty(TICKER_SIGNUM + "." + name,
 				conf.getProperty(OLD_TICKER + "." + name, defaultValue));
 	}

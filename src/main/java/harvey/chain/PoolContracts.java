@@ -7,6 +7,7 @@ import java.nio.ByteOrder;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
@@ -43,12 +44,13 @@ class PoolContracts {
 		service = NodeService.getInstance(conf.getProperty("swap.node", "https://europe.signum.network"));
 	}
 
-	/** @param codeId makes sure that we read the memory of the right kind of contract */
-	Contract load(String id, String codeId) throws Exception {
+	/** @param codeIds the known versions, makes sure that we read the memory of the right kind of contract */
+	Contract load(String id, List<String> codeIds) throws Exception {
 		SignumAddress address = SignumAddress.fromId(id);
 		AT contract = service.getAt(address).blockingGet();
-		if(!contract.getMachineCodeHashId().getID().equals(codeId))
-			throw new Exception("unexpected contract code");
+		String codeId = contract.getMachineCodeHashId().getID();
+		if(!codeIds.contains(codeId))
+			throw new Exception("this is another kind or version of contract, with the code " + codeId);
 
 		Account account = service.getAccount(address).blockingGet();
 		Map<Long, Long> balances = new HashMap<>();

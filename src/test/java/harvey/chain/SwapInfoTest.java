@@ -87,6 +87,13 @@ class SwapInfoTest {
 	}
 
 	@Test
+	void estimatesLikeRealSwapsInTheOldVersionOfTheContract() {
+		// mainnet transactions 57727847498469799 and 12778180679623753085 in the SIGNA/HOPE pool
+		assertEquals(44528.1812, SwapInfo.estimate(500, 8143.6145, 771675.0802, 0.0025), 44528.1812 * 0.0005);
+		assertEquals(7.37164, SwapInfo.estimate(622.2916, 727146.899, 8642.8645, 0.0025), 7.37164 * 0.0005);
+	}
+
+	@Test
 	void showsBothPricesAndTheLink() {
 		for (String command : new String[] { "!swap", "!swap SIGNA", "!swap trt", "!swap BURST" }) {
 			String text = ask(command);

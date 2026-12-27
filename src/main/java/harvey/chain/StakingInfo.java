@@ -20,7 +20,7 @@ import signumj.entity.response.Transaction;
 public class StakingInfo {
 
 	private static final String DEFAULT_POOLS = "13420738867631717395";
-	private static final String POOL_CODE = "3735293229655148902";
+	private static final List<String> POOL_CODES = List.of("3735293229655148902");
 	// positions in the memory of the contract
 	private static final int PLEDGE_TOKEN = 2;
 	private static final int YIELD_TOKEN = 4;
@@ -60,7 +60,7 @@ public class StakingInfo {
 	}
 
 	private static Pool load(PoolContracts contracts, String id) throws Exception {
-		Contract contract = contracts.load(id, POOL_CODE);
+		Contract contract = contracts.load(id, POOL_CODES);
 		long tokenId = contract.word(PLEDGE_TOKEN);
 		Token token = contracts.getToken(tokenId);
 		long yieldId = contract.word(YIELD_TOKEN);

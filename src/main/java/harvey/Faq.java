@@ -69,6 +69,11 @@ class Faq {
 	private static final double SURE_RATING = 0.6;
 	private static final double MAYBE_RATING = 0.1;
 	private static final int MAX_SUGGESTIONS = 3;
+	/** A rater can take a short question like "wann binance" for English. These words are in only one of the languages */
+	private static final Set<String> GERMAN_WORDS = Set.of("wann", "wo", "wie", "wer", "warum", "wieso", "welche", "ist", "sind", "ich", "mein", "meine",
+			"kann", "gibt", "der", "das", "und", "nicht", "ein", "eine", "fuer");
+	private static final Set<String> ENGLISH_WORDS = Set.of("when", "where", "how", "who", "why", "what", "which", "is", "are", "i", "my", "can", "does",
+			"the", "and", "not", "a", "for", "to");
 
 	/** Enough for an answer, or less if no other topic comes close */
 	private static final double SURE = 0.5;
@@ -200,11 +205,14 @@ class Faq {
 		return line;
 	}
 
-	static Set<String> getWords(String text) {
+	private static List<String> splitWords(String text) {
 		String plain = text.toLowerCase(Locale.ENGLISH).replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss");
 		plain = Normalizer.normalize(plain, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replace("'", "");
-		return Arrays.stream(plain.split("[^\\p{L}\\p{N}]+")).filter(word -> !word.isEmpty() && !STOP_WORDS.contains(word))
-				.collect(Collectors.toCollection(LinkedHashSet::new));
+		return Arrays.stream(plain.split("[^\\p{L}\\p{N}]+")).filter(word -> !word.isEmpty()).toList();
+	}
+
+	static Set<String> getWords(String text) {
+		return splitWords(text).stream().filter(word -> !STOP_WORDS.contains(word)).collect(Collectors.toCollection(LinkedHashSet::new));
 	}
 
 	/** @return 1 for the same word, 0 for different ones */
@@ -333,10 +341,16 @@ class Faq {
 		catch (RuntimeException e) {
 			rating = CompletableFuture.failedFuture(e);
 		}
-		return rating.thenCompose(result -> write(shorten(question), result, writer)).exceptionally(e -> {
+		return rating.thenCompose(result -> write(shorten(question), new Rating(result.topics, checkLanguage(question, result.language)), writer)).exceptionally(e -> {
 			log.warn("using the local search for !ask: {}", e.getMessage());
 			return local;
 		});
+	}
+
+	private static String checkLanguage(String question, String language) {
+		List<String> words = splitWords(question);
+		return language.equals("en") && words.stream().anyMatch(GERMAN_WORDS::contains) && words.stream().noneMatch(ENGLISH_WORDS::contains)
+				? "de" : language;
 	}
 
 	private static String shorten(String question) {

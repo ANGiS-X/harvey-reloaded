@@ -101,7 +101,7 @@ With free space on your hard disks, no special hardware needed.
 2. Fill disk space with plot files. That happens only once
 3. Join a pool: [list of pools](https://docs.signum.network/signum/signum-pools-list)
 4. Start the miner. It reads the plots for a moment with every block
-Committing SIGNA increases your chances. Guide with a calculator: <https://www.signum.network/hdd-mining>
+Committing SIGNA increases your chances. Is it worth it? The calculator in the guide shows what you could earn: <https://www.signum.network/hdd-mining>
 [BTDEX](https://github.com/btdex/btdex) can plot, mine and trade in a single program.
 + special, wallets
 

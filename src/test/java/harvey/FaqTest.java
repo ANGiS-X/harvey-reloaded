@@ -101,6 +101,14 @@ class FaqTest {
 	}
 
 	@Test
+	void noticesShortGermanQuestions() {
+		for (String question : new String[] { "wann binance?", "Wo wallet", "ist das safe" })
+			assertTrue(faq.reply(question, rater(Map.of("safe", 1.0), "en"), null).join().text().contains("Meistens"), question);
+		for (String question : new String[] { "when binance", "was my deposit lost", "is it safe", "what does wann mean" })
+			assertFalse(faq.reply(question, rater(Map.of("safe", 1.0), "en"), null).join().text().contains("Meistens"), question);
+	}
+
+	@Test
 	void topicsAboutMoneyAreNeverRewritten() throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		for (String topic : "deposit waiting memo withdraw fees safe oldcoins help binance wallets".split(" ")) {

@@ -2,8 +2,6 @@ package harvey;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -85,6 +83,8 @@ public class DiscordBot extends ListenerAdapter {
 
 	Database db;
 
+	Monitor monitor;
+
 	SignumChain signum;
 
 	LinkedHashMap<String, Chain> chains = new LinkedHashMap<>();
@@ -112,6 +112,7 @@ public class DiscordBot extends ListenerAdapter {
 		mainServer = conf.getProperty("mainServer");
 		welcomeTip = Long.parseLong(conf.getProperty("welcomeTip", "0"));
 
+		monitor = Monitor.create(conf);
 		db = new Database(dbpath);
 
 		jda = JDABuilder.createDefault(token,
@@ -179,10 +180,23 @@ public class DiscordBot extends ListenerAdapter {
 
 		if(tbot!=null)
 			tbot.setChains(chains);
+
+		List<Chain> signumChains = new ArrayList<>(chains.values());
+		signumChains.remove(tsignum);
+		HealthChecks.addTo(monitor, conf, db, jda, signum, signumChains);
+		monitor.start();
+		monitor.reportStart(db);
 	}
 
 	public static void main(String[] args) throws Exception {
-		new DiscordBot();
+		try {
+			new DiscordBot();
+		}
+		catch (Throwable e) {
+			// other threads may already run and would keep a half started bot alive
+			e.printStackTrace();
+			System.exit(1);
+		}
 	}
 
 	@Override
@@ -1154,17 +1168,15 @@ public class DiscordBot extends ListenerAdapter {
 		}catch (Exception e) {
 			event.getChannel().sendMessage("```" + e.getMessage() + "```");
 			log.error(e.getMessage());
+			monitor.reportError("command " + content.split("\\s+")[0], e);
 
 			// Report the stack trace to the admin user
 			User user = jda.retrieveUserById(admin).complete();
 			if(user != null) {
-				StringWriter sw = new StringWriter();
-				PrintWriter pw = new PrintWriter(sw);
-				String swStr = sw.toString();
+				String swStr = Monitor.stackTrace(e);
 				if(swStr.length() > 1800)
 					swStr = swStr.substring(0, 1800);
 				String msg = swStr;
-				e.printStackTrace(pw);
 				user.openPrivateChannel().flatMap(channel ->
 				channel.sendMessage("```" + msg + "```")).queue();
 			}

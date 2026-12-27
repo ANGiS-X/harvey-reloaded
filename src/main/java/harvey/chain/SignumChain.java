@@ -19,10 +19,12 @@ import org.slf4j.LoggerFactory;
 import signumj.crypto.SignumCrypto;
 import signumj.entity.SignumAddress;
 import signumj.entity.SignumID;
+import signumj.entity.SignumTimestamp;
 import signumj.entity.SignumValue;
 import signumj.entity.response.Account;
 import signumj.entity.response.AssetBalance;
 import signumj.entity.response.AssetOrder;
+import signumj.entity.response.Block;
 import signumj.entity.response.FeeSuggestion;
 import signumj.entity.response.Transaction;
 import signumj.entity.response.TransactionAppendix;
@@ -80,6 +82,8 @@ public class SignumChain extends TimerTask implements Chain {
 	private Set<String> pendingTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
   private int blockHeight;
+	private volatile long lastBlockTime;
+	private volatile long lastUpdate;
 
 	public static class Token {
 		SignumID id;
@@ -423,7 +427,9 @@ public class SignumChain extends TimerTask implements Chain {
 
 			suggestedFee = NS.suggestFee().blockingGet();
 			wallet = NS.getAccount(address).blockingGet();
-			blockHeight = NS.getBlocks(0, 1).blockingGet()[0].getHeight();
+			Block latestBlock = NS.getBlocks(0, 1).blockingGet()[0];
+			blockHeight = latestBlock.getHeight();
+			lastBlockTime = latestBlock.getTimestamp().getAsInstant().toEpochMilli();
 
 			// Update the supported token balances
 			for(Token token : tokens.values()) {
@@ -589,6 +595,7 @@ public class SignumChain extends TimerTask implements Chain {
 					}
 				}
 			}
+			lastUpdate = System.currentTimeMillis();
 		}
 		catch (Exception e) {
 			log.error(e.getMessage());
@@ -615,6 +622,21 @@ public class SignumChain extends TimerTask implements Chain {
 	@Override
 	public long getHeight() {
 	  return blockHeight;
+	}
+
+	/** @return when balances and deposits were last updated completely, 0 if never */
+	public long getLastUpdate() {
+		return lastUpdate;
+	}
+
+	/** @return when the latest block was made, 0 if not known yet */
+	public long getLastBlockTime() {
+		return lastBlockTime;
+	}
+
+	/** @return number of withdrawals that should be final by now, but are not */
+	public int countDelayedWithdrawals() throws Exception {
+		return withdrawals == null ? 0 : withdrawals.countDelayed(SignumTimestamp.now().getTimestamp());
 	}
 
 	public Token addToken(String id, String ticker, long factor) {

@@ -199,4 +199,15 @@ class SignumWithdrawalsTest {
 		withdrawals.process();
 		assertRefunded();
 	}
+
+	@Test
+	void countsDelayedWithdrawals() throws Exception {
+		withdraw();
+		long started = EXPIRES - SignumWithdrawals.DEADLINE_MINUTES * 60;
+		long limit = started + SignumWithdrawals.DELAYED_MINUTES * 60;
+		assertEquals(0, withdrawals.countDelayed(limit));
+		assertEquals(1, withdrawals.countDelayed(limit + 1));
+		db.confirmWithdrawal(TXID);
+		assertEquals(0, withdrawals.countDelayed(limit + 1));
+	}
 }

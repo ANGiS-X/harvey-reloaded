@@ -33,6 +33,8 @@ class SignumWithdrawals {
 	static final long REFUND_MARGIN_SECONDS = 60 * 60;
 	/** Confirmations after which we stop watching a transaction */
 	static final int FINAL_CONFIRMATIONS = 10;
+	/** Minutes after which a withdrawal should normally be final */
+	static final int DELAYED_MINUTES = 90;
 
 	private static final int UNKNOWN = -1;
 	private static final int SIGNATURE_OFFSET = 96;
@@ -116,6 +118,17 @@ class SignumWithdrawals {
 				log.error("could not process withdrawal " + withdrawal.txid, e);
 			}
 		}
+	}
+
+	/** @param now current Signum time */
+	int countDelayed(long now) throws Exception {
+		int delayed = 0;
+		for (Withdrawal withdrawal : db.getOpenWithdrawals(chain)) {
+			long started = withdrawal.expires - DEADLINE_MINUTES * 60;
+			if(now - started > DELAYED_MINUTES * 60)
+				delayed++;
+		}
+		return delayed;
 	}
 
 	private void process(Withdrawal withdrawal) throws Exception {

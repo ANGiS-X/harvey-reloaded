@@ -274,7 +274,6 @@ public class DiscordBot extends ListenerAdapter {
 				builder.addField("!swap", "if you want to swap coins", true);
 
 				builder.addField("!fees", "displays the withdraw fees", true);
-				builder.addField("!mixing", "SIGNA mixing/anonymization", true);
 				builder.addField("!invite", "check how to invite me to your server", true);
 				builder.addField("!terms", "my terms and conditions", true);
 				builder.addField("!help [here]", "shows this help as a DM or in the present channel if **here**", true);
@@ -385,30 +384,6 @@ public class DiscordBot extends ListenerAdapter {
 
 			}
 			*/
-			else if(content.equals("!mixing")) {
-				if(!event.isFromType(ChannelType.PRIVATE)) {
-					event.getChannel().sendMessage(author.getAsMention() + " I've just sent you a DM with instructions.").queue();
-				}
-
-				EmbedBuilder builder = new EmbedBuilder();
-				//			    newEmbed.setAuthor("Harvey Bot", "https://btdex.trade");
-				//			    newEmbed.setThumbnail(themeDesc.getAvatar());
-				builder.setTitle("SIGNA mixing instructions");
-				builder.setDescription("Make a SIGNA deposit and then ask for multiple withdraws"
-						+ " (here in this private channel between us)."
-						+ " It is also probably a good idea to make the deposit using"
-						+ " an encrypted message and to withdraw to"
-						+ " fresh new addresses in a long timespan.");
-				builder.setFooter(""
-						+ "Perhaps leave some balance behind or !sell it for another currency"
-						+ " so your original deposit cannot be traced back to you.");
-
-				event.getAuthor().openPrivateChannel().flatMap(channel ->
-				channel.sendMessageEmbeds(builder.build())).queue();
-
-				// Send a DM with the deposit details
-				signum.showDepositMessage(author.getId(), new String[0]);
-			}
 			else if(content.equals("!terms")) {
 				EmbedBuilder builder = new EmbedBuilder();
 				//			    newEmbed.setAuthor("Harvey Bot", "https://btdex.trade");

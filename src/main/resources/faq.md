@@ -27,12 +27,17 @@ Welcome! **Signum** is a green blockchain that has been running since 2014, and 
 = what the Signum blockchain is, its advantages, technology and history, comparison with other coins
 ? what is signum, why signum, tell me about signa, advantages, difference to bitcoin or ethereum, green sustainable blockchain, history, burst burstcoin, technology, instead of other coins, since when does it exist
 ? was ist signum, warum signum, was macht signum besonders, vorteile, unterschied zu bitcoin oder ethereum, nachhaltig, umweltfreundlich, geschichte, technologie, speziell, seit wann, statt anderer coins
-- **Green mining:** hard disks instead of power-hungry machines (Proof of Commitment, PoC+)
-- **Cheap:** a payment costs from 0.01 SIGNA
-- **A lot is built in:** tokens, encrypted messages, aliases, automatic payments and smart contracts
+Signum is a blockchain for payments and apps that is secured by **disk space instead of huge amounts of electricity**.
+- **Really green:** mining only reads a tiny part of the hard disks every few minutes. The project says that the network needs less than 0.002 % of Bitcoin's energy
+- **Everybody can mine:** a normal PC or a Raspberry Pi is enough, no expensive special hardware. Committing SIGNA increases your chances (Proof of Commitment, PoC+)
+- **Cheap and predictable:** a payment costs from 0.01 SIGNA, and there are no gas prices that go through the roof
+- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (readable names) and recurring payments
+- **Smart contracts that wake up by themselves:** they can start at a certain block, nobody has to trigger them. By its own account, Signum was the first public blockchain with Turing-complete smart contracts
+- **One transaction, many receivers:** up to 1.2 million token holders can be paid in a single block
 - **Long history:** running since 2014, first as Burstcoin
 - **Community:** nobody owns it, and there is no company with deep pockets behind it
-More: <https://docs.signum.network/signum>
+**To be honest:** that also means we are small, not well known, and only on a few exchanges. If you like technology more than hype, you are right here.
+More: <https://signum.network> and <https://docs.signum.network/signum>
 + mining, build, wallets
 
 ## wallets: Which wallets are there?

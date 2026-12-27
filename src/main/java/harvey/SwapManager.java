@@ -9,6 +9,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import harvey.Database.Booking;
 import harvey.Markets.Price;
 import harvey.chain.SignumChain;
 import net.dv8tion.jda.api.JDA;
@@ -227,19 +228,13 @@ public class SwapManager {
 				dx = (long)x1 - pool.x0;
 			}
 			
-			// update the pool side
+			db.book("swap",
+					new Booking(pool.getUser(), pool.xTicker, dx),
+					new Booking(pool.getUser(), pool.yTicker, dy),
+					new Booking(user, pool.xTicker, -dx),
+					new Booking(user, pool.yTicker, -dy));
 			pool.x0 += dx;
-			pool.y0 += dy;			
-			db.changeBalance(pool.getUser(), pool.xTicker, dx);
-			db.recordTransaction(pool.getUser(), pool.xTicker, "swap", dx);
-			db.changeBalance(pool.getUser(), pool.yTicker, dy);
-			db.recordTransaction(pool.getUser(), pool.yTicker, "swap", dy);
-
-			// update the user side
-			db.changeBalance(user, pool.xTicker, -dx);
-			db.recordTransaction(user, pool.xTicker, "swap", -dx);
-			db.changeBalance(user, pool.yTicker, -dy);
-			db.recordTransaction(user, pool.yTicker, "swap", -dy);
+			pool.y0 += dy;
 
 			log.info("swap {} {} dx {} dy {}", pool.xTicker, pool.yTicker, dx, dy);
 			

@@ -537,8 +537,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 						if(confirmed && !db.isTransactionRecorded(ticker, txid)) {
 							log.info("transaction {} confirmed for address {}", txid, userAddress);
 
-							db.recordTransaction(user, ticker, txid, amount);
-							db.changeBalance(user, ticker, amount);
+							db.book(txid, new Booking(user, ticker, amount));
 							pendingTxs.remove(txid);
 						}
 

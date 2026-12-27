@@ -43,7 +43,7 @@ public class Markets extends TimerTask {
 		static Price c_b(Price a_b, Price a_c){
 			Price c_b = new Price();
 			
-			// Assuming c is more liquid we already have the burst bid/ask difference
+			// Assuming c is more liquid we already have the SIGNA bid/ask difference
 			double a_c_price = (a_c.ask + a_c.bid)/2;
 			if(a_c_price > 0) {
 				c_b.bid = (a_b.bid)/a_c_price;
@@ -79,7 +79,7 @@ public class Markets extends TimerTask {
 	private Markets() {
 		client = new OkHttpClient();
 
-		Timer timer = new Timer("BURST timer");
+		Timer timer = new Timer("Markets timer");
 		timer.schedule(this, 0, 60_000);
 	}
 	
@@ -126,26 +126,26 @@ public class Markets extends TimerTask {
 			
 			updateMarkets();
 			
-			Price btc_burst = prices.get("SIGNA-BTC");
+			Price btc_signa = prices.get("SIGNA-BTC");
 			Price btc_doge = prices.get("DOGE-BTC");
 			Price btc_ltc = prices.get("LTC-BTC");
 			
-			Price doge_burst = Price.c_b(btc_burst, btc_doge);
-			Price ltc_burst = Price.c_b(btc_burst, btc_ltc);
+			Price doge_signa = Price.c_b(btc_signa, btc_doge);
+			Price ltc_signa = Price.c_b(btc_signa, btc_ltc);
 			
-			prices.put("BTC-BURST", btc_burst);
+			prices.put("BTC-SIGNA", btc_signa);
 			prices.put("BTC-DOGE", btc_doge);
 			prices.put("BTC-LTC", btc_ltc);
-			prices.put("DOGE-BURST", doge_burst);
-			prices.put("LTC-BURST", ltc_burst);
+			prices.put("DOGE-SIGNA", doge_signa);
+			prices.put("LTC-SIGNA", ltc_signa);
 						
 			Price usd_btc = prices.get("BTC-USD");
 			Price btc_usd = Price.inv(usd_btc);
 			
-			Price usd_burst = Price.c_b(btc_burst, btc_usd);
+			Price usd_signa = Price.c_b(btc_signa, btc_usd);
 			Price usd_doge = Price.c_b(btc_doge, btc_usd);
 			Price usd_ltc = Price.c_b(btc_ltc, btc_usd);
-			prices.put("USD-BURST", usd_burst);
+			prices.put("USD-SIGNA", usd_signa);
 			prices.put("USD-DOGE", usd_doge);
 			prices.put("USD-LTC", usd_ltc);
 		}

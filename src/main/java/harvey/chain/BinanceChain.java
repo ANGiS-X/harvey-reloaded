@@ -51,7 +51,7 @@ public class BinanceChain extends TimerTask implements Chain {
 
     public static final String TICKER_BNB = "BNB";
     public static final String SYMBOL = "BNB";
-    public static final SignumValue ONE_BURST = SignumValue.fromSigna(1);
+    public static final SignumValue ONE_SIGNA = SignumValue.fromSigna(1);
 
     private MessageDigest digest;
     private Logger log = LoggerFactory.getLogger(BinanceChain.class);
@@ -494,7 +494,7 @@ public class BinanceChain extends TimerTask implements Chain {
     }
 
     @Override
-    public long getBurstPrice() {
+    public long getSignaPrice() {
         return 0;
     }
     

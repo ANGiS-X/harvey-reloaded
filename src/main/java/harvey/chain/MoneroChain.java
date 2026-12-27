@@ -39,7 +39,7 @@ import net.dv8tion.jda.api.entities.MessageEmbed;
 public class MoneroChain extends TimerTask implements Chain {
 
 	public static final String TICKER = "XMR";
-	public static final SignumValue ONE_BURST = SignumValue.fromSigna(1);
+	public static final SignumValue ONE_SIGNA = SignumValue.fromSigna(1);
 
 	private Logger log = LoggerFactory.getLogger(MoneroChain.class);
 
@@ -114,17 +114,17 @@ public class MoneroChain extends TimerTask implements Chain {
 		System.out.println(balance);
 		System.out.println(subaddress.getAddress());
 
-//		address = BurstCrypto.getInstance().getSignumAddressFromPassphrase(passphrase);
-//		pubkey = BurstCrypto.getInstance().getPublicKey(passphrase);
-//		privkey = BurstCrypto.getInstance().getPrivateKey(passphrase);
+//		address = SignumCrypto.getInstance().getSignumAddressFromPassphrase(passphrase);
+//		pubkey = SignumCrypto.getInstance().getPublicKey(passphrase);
+//		privkey = SignumCrypto.getInstance().getPrivateKey(passphrase);
 //
 //		if(node==null || node.length()==0) {
 //			log.warn("no node set, not listening");
 //		}
 //		else {
-//			NS = BurstNodeService.getInstance(node);
+//			NS = NodeService.getInstance(node);
 //
-//			Timer timer = new Timer("BURST timer");
+//			Timer timer = new Timer("Signum timer");
 //			timer.scheduleAtFixedRate(this, 0, 30_000);
 //
 //			log.info("listening for {}", address.getFullAddress());
@@ -153,7 +153,7 @@ public class MoneroChain extends TimerTask implements Chain {
 		builder.setTitle("Deposit instructions");
 		//	"burst:\\/\\/requestBurst?receiver=" + address.getFullAddress());
 
-		String msg = "Please deposit " + (testnet ? "TESTNET" : "") + " **BURST** to\n`" + address.getFullAddress() + "`"
+		String msg = "Please deposit " + (testnet ? "TESTNET" : "") + " **SIGNA** to\n`" + address.getFullAddress() + "`"
 				+ "\nWith the **following message** (either encrypted or plain text)\n`" + user + "`";	    
 		builder.setDescription(msg);
 
@@ -231,7 +231,7 @@ public class MoneroChain extends TimerTask implements Chain {
 			throw new Exception("not enough balance to pay the transaction fee");
 
 		if(withdrawAmount.longValue() > wallet.getBalance().longValue()) {
-			String msg = "not enough BURST balance on my hot wallet, try again later";
+			String msg = "not enough SIGNA balance on my hot wallet, try again later";
 			log.warn(msg);
 			throw new Exception(msg);
 		}
@@ -243,7 +243,7 @@ public class MoneroChain extends TimerTask implements Chain {
 
 		Single<TransactionBroadcast> tx = utx.flatMap(unsignedTransactionBytes -> {
 
-			byte[] signedTransactionBytes = BurstCrypto.getInstance().signTransaction(privkey, unsignedTransactionBytes);
+			byte[] signedTransactionBytes = SignumCrypto.getInstance().signTransaction(privkey, unsignedTransactionBytes);
 
 			return NS.broadcastTransaction(signedTransactionBytes);
 		});
@@ -389,7 +389,7 @@ public class MoneroChain extends TimerTask implements Chain {
 	}
 
     @Override
-    public long getBurstPrice() {
+    public long getSignaPrice() {
         return 0;
     }
 	@Override

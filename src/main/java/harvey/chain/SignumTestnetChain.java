@@ -46,7 +46,7 @@ import net.dv8tion.jda.api.entities.User;
 public class SignumTestnetChain extends TimerTask implements Chain {
 
     public static final String TICKER_TSIGNA = "TSIGNA";
-	public static final SignumValue ONE_BURST = SignumValue.fromSigna(1);
+	public static final SignumValue ONE_SIGNA = SignumValue.fromSigna(1);
 
 	private MessageDigest digest;
 	private Logger log = LoggerFactory.getLogger(SignumTestnetChain.class);
@@ -59,7 +59,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 	private String botId;
 
-	BurstChain mainnet;
+	SignumChain mainnet;
 	private NodeService NS;
 	private SignumAddress address;
 	private int nconfs;
@@ -94,14 +94,14 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		Properties conf = new Properties();
 		conf.load(input);
 
-		BurstChain mainnet = new BurstChain(conf, null, null, null);
+		SignumChain mainnet = new SignumChain(conf, null, null, null);
 
-		SignumTestnetChain burst = new SignumTestnetChain(mainnet, conf, null, null, null);
+		SignumTestnetChain signum = new SignumTestnetChain(mainnet, conf, null, null, null);
 
-		burst.run();
+		signum.run();
 	}
 
-	public SignumTestnetChain(BurstChain mainnet, Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
+	public SignumTestnetChain(SignumChain mainnet, Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
 		this.db = db;
 		this.jda = jda;
 		this.tbot = tbot;
@@ -362,7 +362,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 				NodeService mainNS = mainnet.getNodeService();
 				try {
 					Account rewardAccount = mainNS.getAccount(address).blockingGet();
-					if(rewardAccount.getBalance().longValue() > 10L * ONE_BURST.longValue()){
+					if(rewardAccount.getBalance().longValue() > 10L * ONE_SIGNA.longValue()){
 						int firstIndex = 0;
 						HashSet<SignumAddress> miners = new HashSet<>();
 						for (int i = 0; i < 8; i++) {
@@ -392,7 +392,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 						}
 						log.info("number of miners {}", miners.size());
 						if(miners.size() > 1){
-							SignumValue amount = rewardAccount.getBalance().subtract(ONE_BURST).divide(miners.size());
+							SignumValue amount = rewardAccount.getBalance().subtract(ONE_SIGNA).divide(miners.size());
 							SignumValue fee = suggestedFee.getCheapFee().multiply(miners.size()/8 + 1);
 							Single<byte[]> utx = mainNS.generateMultiOutSameTransaction(pubkey, amount, fee, 20, miners);
 
@@ -589,7 +589,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	}
 
 	@Override
-	public long getBurstPrice() {
+	public long getSignaPrice() {
 		return 0;
 	}
 

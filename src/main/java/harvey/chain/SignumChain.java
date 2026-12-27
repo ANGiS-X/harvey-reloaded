@@ -12,6 +12,7 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.function.Consumer;
 
 import org.apache.commons.codec.binary.Hex;
 import org.slf4j.Logger;
@@ -60,6 +61,7 @@ public class SignumChain extends TimerTask implements Chain {
 	private Database db;
 	private SignumWithdrawals withdrawals;
 	private PendingPayments pendingPayments;
+	private UnmatchedDeposits unmatchedDeposits;
 
 	private JDA jda;
 	private TelegramBotInterface tbot;
@@ -85,6 +87,8 @@ public class SignumChain extends TimerTask implements Chain {
 	private HashMap<String, Token> tokens = new HashMap<>();
   private int blockHeight;
 	private volatile long lastBlockTime;
+	/** About a day, so that a deposit is still found after problems */
+	private static final int LOOKBACK_BLOCKS = 360;
 	private volatile long lastUpdate;
 
 	public static class Token {
@@ -124,7 +128,13 @@ public class SignumChain extends TimerTask implements Chain {
 				conf.getProperty(OLD_TICKER + "." + name, defaultValue));
 	}
 
-	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
+	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot) throws Exception {
+		this(conf, db, jda, tbot, text -> {});
+	}
+
+	/** @param operator is told about deposits that could not be assigned to a user */
+	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot,
+			Consumer<String> operator) throws Exception {
 		this.db = db;
 		this.jda = jda;
 		this.tbot = tbot;
@@ -156,7 +166,9 @@ public class SignumChain extends TimerTask implements Chain {
 		    NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
 			if(db != null) {
 				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
-						new Notifier(jda, tbot)::send);
+						messenger(new Notifier(jda, tbot), operator));
+				unmatchedDeposits = new UnmatchedDeposits(db, withdrawals, this::signRefund,
+						parseAccounts(getSetting(conf, "topup", "")), operator, SignumTimestamp.now().getTimestamp());
 			}
 
 			Timer timer = new Timer("Signum timer");
@@ -248,6 +260,82 @@ public class SignumChain extends TimerTask implements Chain {
 		catch (Exception e) {
 			e.printStackTrace();
 			log.error(e.getMessage());
+		}
+	}
+
+	private static SignumWithdrawals.Messenger messenger(Notifier users, Consumer<String> operator) {
+		return (user, title, msg, footer) -> {
+			if(UnmatchedDeposits.isRefund(user))
+				operator.accept("The refund of " + user + " did not reach the blockchain and is not repeated."
+						+ " The coins are still in the wallet, please send them back by hand.");
+			else
+				users.send(user, title, msg, footer);
+		};
+	}
+
+	/** @param addresses separated by ; */
+	static Set<Long> parseAccounts(String addresses) {
+		Set<Long> accounts = new HashSet<>();
+		for (String account : addresses.split(";")) {
+			if(account.trim().isEmpty())
+				continue;
+			try {
+				accounts.add(SignumAddress.fromRs(account.trim()).getSignedLongId());
+			}
+			catch (Exception e) {
+				throw new IllegalArgumentException("SIGNUM.topup contains an invalid address: " + account);
+			}
+		}
+		return accounts;
+	}
+
+	private byte[] signRefund(long recipient, long amount, String message) throws Exception {
+		// the message needs a second fee unit
+		SignumValue networkFee = suggestedFee.getCheapFee().multiply(2);
+		if(networkFee.longValue() > UnmatchedDeposits.FEE)
+			throw new Exception("the network fee is too high for refunds at the moment");
+		return sign(NS.generateTransactionWithMessage(SignumAddress.fromId(recipient), pubkey, SignumValue.fromNQT(amount),
+				networkFee, SignumWithdrawals.DEADLINE_MINUTES, message, null));
+	}
+
+	/** @return the message of a payment, null if there is none or it cannot be read */
+	private String getMemo(Transaction tx) {
+		if(tx.getAppendages() == null)
+			return null;
+		for (TransactionAppendix append : tx.getAppendages()) {
+			if(append instanceof PlaintextMessageAppendix)
+				return ((PlaintextMessageAppendix) append).getMessage();
+			if(append instanceof EncryptedMessageAppendix) {
+				try {
+					return new String(((EncryptedMessageAppendix) append).getEncryptedMessage()
+							.decrypt(privkey, tx.getSenderPublicKey()), StandardCharsets.UTF_8);
+				}
+				catch (Exception e) {
+					log.debug("cannot decrypt the message of {}: {}", tx.getId().getID(), e.getMessage());
+				}
+			}
+		}
+		return null;
+	}
+
+	private void handleUnmatched(Transaction tx, String ticker, long amount, String memo) {
+		if(unmatchedDeposits == null || tx.getSender().getSignedLongId() == address.getSignedLongId())
+			return;
+		UnmatchedDeposits.Deposit deposit = new UnmatchedDeposits.Deposit();
+		deposit.txid = tx.getId().getID();
+		deposit.ticker = ticker;
+		deposit.sender = tx.getSender().getSignedLongId();
+		deposit.amount = amount;
+		deposit.memo = memo;
+		deposit.isPlainPayment = tx.getType() == 0 && tx.getSubtype() == 0;
+		deposit.confirmations = tx.getConfirmations();
+		deposit.timestamp = tx.getTimestamp().getTimestamp();
+		try {
+			unmatchedDeposits.handle(deposit);
+		}
+		catch (Exception e) {
+			// tried again with the next update
+			log.warn("could not handle deposit {}: {}", deposit.txid, e.toString());
 		}
 	}
 
@@ -489,7 +577,7 @@ public class SignumChain extends TimerTask implements Chain {
 				}
 				if(txRecorded) {
 					// keep monitoring the more recent blocks only
-					lastBlockRecorded = tx.getBlockHeight() - nconfs;
+					lastBlockRecorded = tx.getBlockHeight() - Math.max(nconfs, LOOKBACK_BLOCKS);
 					continue;
 				}
 
@@ -497,8 +585,7 @@ public class SignumChain extends TimerTask implements Chain {
 
 				Token token = null;
 
-				if(tx.getAppendages()!=null && tx.getAppendages().length > 0
-						&& tx.getRecipient().getSignedLongId()==address.getSignedLongId()) {
+				if(tx.getRecipient() != null && tx.getRecipient().getSignedLongId()==address.getSignedLongId()) {
 
 					long amount = tx.getAmount().longValue();
 
@@ -522,51 +609,18 @@ public class SignumChain extends TimerTask implements Chain {
 
 					// zero amount messages are ignored
 					if(amount <= 0) {
-						log.info("Ignoring zero amount tx {}", tx.getId().getID());
+						log.debug("Ignoring zero amount tx {}", tx.getId().getID());
 						continue;
 					}
 
 					String txid = tx.getId().getID();
-					TransactionAppendix append = tx.getAppendages()[0];
-					String userAddress = null;
-
-					if(append instanceof PlaintextMessageAppendix) {
-						PlaintextMessageAppendix appendMessage = (PlaintextMessageAppendix) append;
-						log.debug("plain text message on txid {}", txid);
-
-						userAddress = appendMessage.getMessage();
-						if(userAddress.length() > 32)
-							continue;
-					}
-					if(append instanceof EncryptedMessageAppendix) {
-						EncryptedMessageAppendix appendMessage = (EncryptedMessageAppendix) append;
-						log.debug("encrypted message on txid {}", txid);
-
-						try {
-						  byte[] rawMessage = appendMessage.getEncryptedMessage().decrypt(privkey, tx.getSenderPublicKey());
-						  userAddress = new String(rawMessage);
-						}
-						catch (Exception e) {
-                          log.error("Cannot decrypt message {}", e.getMessage());
-                        }
-
-						if(userAddress==null || userAddress.length() > 32) {
-						  // record it so we don't go for it again later
-						  db.recordTransaction(botId, TICKER_SIGNUM, tx.getId().getID(), 0);
-						  continue;
-						}
-					}
-
+					String userAddress = getMemo(tx);
 					String ticker = token == null ? getTicker() : token.ticker;
 					String tickerDisplay = token == null ? getTickerDisplay() : token.ticker;
-					if(userAddress!=null) {
-
-						String user = db.getUser(userAddress, ticker);
-						if(user == null) {
-							log.info("transaction {}, address {} has no user associated", txid, userAddress);
-							continue;
-						}
-
+					String user = userAddress == null ? null : db.getUser(userAddress, ticker);
+					if(user == null)
+						handleUnmatched(tx, ticker, amount, userAddress);
+					else {
 						if(confirmed && !db.isTransactionRecorded(ticker, txid)) {
 							log.info("transaction {} confirmed for address {}", txid, userAddress);
 

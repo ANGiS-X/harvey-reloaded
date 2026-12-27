@@ -100,6 +100,17 @@ class SignumWithdrawals {
 		}
 	}
 
+	/**
+	 * Sends a deposit back, at most once.
+	 *
+	 * @throws Exception if nothing was sent
+	 */
+	void startRefund(String name, String ticker, String depositId, byte[] signedTx) throws Exception {
+		String txid = getTransactionId(signedTx);
+		db.startRefund(chain, name, txid, Hex.encodeHexString(signedTx), getExpiration(signedTx), ticker, depositId);
+		broadcast(txid, signedTx);
+	}
+
 	/** Follows up on all withdrawals that are not final yet. To be called regularly. */
 	void process() {
 		List<Withdrawal> open;

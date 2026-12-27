@@ -131,7 +131,7 @@ public class DiscordBot extends ListenerAdapter {
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null, swapManager);
 
-		signum = new SignumChain(conf, db, jda, tbot);
+		signum = new SignumChain(conf, db, jda, tbot, monitor::addNotice);
 		chains.put(signum.getTicker(), signum);
 
 		SignumTokenChain TRT = new TRTChain(signum);

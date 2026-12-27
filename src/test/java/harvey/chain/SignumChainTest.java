@@ -1,6 +1,7 @@
 package harvey.chain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Properties;
 
@@ -25,5 +26,12 @@ class SignumChainTest {
 		assertEquals("false", SignumChain.getSetting(conf, "testnet", "true"));
 		conf.setProperty("SIGNUM.testnet", "new");
 		assertEquals("new", SignumChain.getSetting(conf, "testnet", "true"));
+	}
+
+	@Test
+	void readsTheTopUpAddresses() {
+		assertEquals(0, SignumChain.parseAccounts("").size());
+		assertEquals(2, SignumChain.parseAccounts("S-JJQS-MMA4-GHB4-4ZNZU; S-Y3RT-LCYX-ZZ4F-BMSKR").size());
+		assertThrows(IllegalArgumentException.class, () -> SignumChain.parseAccounts("S-JJQS-MMA4-GHB4-4ZNZX"));
 	}
 }

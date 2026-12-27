@@ -76,6 +76,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	private Account wallet;
 
 	private Set<String> pendingTxs = new HashSet<>();
+	private Set<String> loggedTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
   	private int blockHeight;
 
@@ -539,7 +540,8 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 						String user = db.getUser(userAddress, ticker);
 						if(user == null) {
-							log.info("transaction {}, address {} has no user associated", txid, userAddress);
+							if(loggedTxs.add(txid))
+								log.info("transaction {}, address {} has no user associated", txid, userAddress);
 							continue;
 						}
 

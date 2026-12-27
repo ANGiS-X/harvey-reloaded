@@ -66,6 +66,8 @@ public class Monitor {
 	private final String heartbeatUrl;
 	private final List<CheckState> checks = new ArrayList<>();
 	private final Map<String, Long> lastReports = new HashMap<>();
+	private final List<String> notices = new ArrayList<>();
+	private long lastNoticeMail;
 	private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(task -> {
 		Thread thread = new Thread(task, "Monitor");
 		thread.setDaemon(true);
@@ -121,6 +123,7 @@ public class Monitor {
 			}
 			update(state, problem);
 		}
+		sendNotices();
 	}
 
 	private void update(CheckState state, String problem) {
@@ -140,6 +143,25 @@ public class Monitor {
 		if(due && send("Problem: " + state.name, problem)) {
 			state.mailed = true;
 			state.lastMail = now;
+		}
+	}
+
+	/** Mails something worth knowing. Notices are collected, there is at most one mail per hour. */
+	public void addNotice(String text) {
+		synchronized (notices) {
+			notices.add(text);
+		}
+	}
+
+	private void sendNotices() {
+		long now = clock.getAsLong();
+		synchronized (notices) {
+			if(notices.isEmpty() || now - lastNoticeMail < HOUR)
+				return;
+			if(send("Notice", String.join("\n\n", notices))) {
+				notices.clear();
+				lastNoticeMail = now;
+			}
 		}
 	}
 

@@ -58,6 +58,9 @@ public class Database {
 	private static final String CONFIRMED = "CONFIRMED";
 	private static final String REFUNDED = "REFUNDED";
 
+	/** Holds the coins of open drops, so that they still count as owed */
+	private static final String DROP_USER = "DROP";
+
 	private Connection conn;
 	
 	private Logger log = LoggerFactory.getLogger(Database.class);
@@ -94,6 +97,23 @@ public class Database {
 				+ "   expires         LONG,"
 				+ "   status          VARCHAR(16))";
 
+		String createDrops = "CREATE TABLE IF NOT EXISTS drops "
+				+ "  (id              VARCHAR(32) PRIMARY KEY,"
+				+ "   channel         VARCHAR(32),"
+				+ "   message         VARCHAR(32),"
+				+ "   sender          VARCHAR(64),"
+				+ "   ticker          VARCHAR(10),"
+				+ "   amount          LONG,"
+				+ "   shares          INT,"
+				+ "   expires         LONG,"
+				+ "   isopen          BOOLEAN)";
+
+		String createDropClaims = "CREATE TABLE IF NOT EXISTS dropclaims "
+				+ "  (dropid          VARCHAR(32),"
+				+ "   user            VARCHAR(64),"
+				+ "   place           INT,"
+				+ "   PRIMARY KEY (dropid, user))";
+
 		try (Statement stmt = conn.createStatement()) {
 			// write commits out immediately instead of up to half a second later
 			stmt.execute("SET WRITE_DELAY 0");
@@ -103,6 +123,8 @@ public class Database {
 			stmt.execute(alterTransactions);
 			stmt.execute(createAddresses);
 			stmt.execute(createMisc);
+			stmt.execute(createDrops);
+			stmt.execute(createDropClaims);
 			stmt.execute("CREATE INDEX IF NOT EXISTS transactions_txid ON transactions(txid)");
 		}
 		
@@ -290,7 +312,7 @@ public class Database {
 
 	/** @return the user that paid for a transaction, null if unknown */
 	public synchronized String getSender(String txid) throws SQLException {
-		return queryFirst(null, res -> res.getString(1), "SELECT user FROM transactions WHERE txid=? AND amount<0", txid);
+		return queryFirst(null, res -> res.getString(1), "SELECT user FROM transactions WHERE txid=? AND amount<0 ORDER BY id", txid);
 	}
 
 	/**
@@ -377,6 +399,91 @@ public class Database {
 			refunded[0] = true;
 		});
 		return refunded[0];
+	}
+
+	/**
+	 * Takes the coins from the sender and keeps them until they are claimed or the drop is closed.
+	 *
+	 * @return false if the sender does not have enough balance
+	 */
+	public synchronized boolean startDrop(String id, String channel, String sender, String ticker, long amountEach,
+			int shares, long expires) throws Exception {
+		if(amountEach <= 0 || shares <= 0)
+			throw new IllegalArgumentException("invalid drop of " + shares + " x " + amountEach);
+		long total = Math.multiplyExact(amountEach, (long) shares);
+		if(getBalance(sender, ticker) < total)
+			return false;
+		atomically(() -> {
+			update("INSERT INTO drops (id, channel, sender, ticker, amount, shares, expires, isopen)"
+					+ " VALUES(?, ?, ?, ?, ?, ?, ?, TRUE)", id, channel, sender, ticker, amountEach, shares, expires);
+			bookAll(getDropTxid(channel, id), Arrays.asList(
+					new Booking(sender, ticker, -total), new Booking(DROP_USER, ticker, total)));
+		});
+		log.info("{} drops {} x {} {}, {}", sender, shares, amountEach, ticker, id);
+		return true;
+	}
+
+	private static String getDropTxid(String channel, String id) {
+		return "discord:" + channel + ":" + id + ":drop";
+	}
+
+	/** @param message the Discord message with the button */
+	public synchronized void setDropMessage(String id, String message) throws SQLException {
+		update("UPDATE drops SET message=? WHERE id=?", message, id);
+	}
+
+	/** @return null if there is no such drop */
+	synchronized Drop getDrop(String id) throws SQLException {
+		List<String> receivers = query(res -> res.getString(1),
+				"SELECT user FROM dropclaims WHERE dropid=? ORDER BY place", id);
+		return queryFirst(null, res -> new Drop(id, res.getString(1), res.getString(2), res.getString(3), res.getString(4),
+				res.getLong(5), res.getInt(6), res.getLong(7), res.getBoolean(8), receivers),
+				"SELECT channel, message, sender, ticker, amount, shares, expires, isopen FROM drops WHERE id=?", id);
+	}
+
+	/** Gives the user a share, but only one and not from an own drop. */
+	synchronized Drop.Claim claimDrop(String id, String user, long now) throws Exception {
+		Drop drop = getDrop(id);
+		if(drop != null && drop.receivers().contains(user))
+			return Drop.Claim.ALREADY_RECEIVED;
+		if(drop == null || !drop.isOpen() || now >= drop.expires())
+			return Drop.Claim.OVER;
+		if(drop.sender().equals(user))
+			return Drop.Claim.OWN_DROP;
+
+		int place = drop.receivers().size() + 1;
+		atomically(() -> {
+			update("INSERT INTO dropclaims (dropid, user, place) VALUES(?, ?, ?)", id, user, place);
+			bookAll(getDropTxid(drop.channel(), id), Arrays.asList(
+					new Booking(DROP_USER, drop.ticker(), -drop.amountEach()), new Booking(user, drop.ticker(), drop.amountEach())));
+			if(place == drop.shares())
+				update("UPDATE drops SET isopen=FALSE WHERE id=?", id);
+		});
+		log.info("{} got {} {} from drop {}", user, drop.amountEach(), drop.ticker(), id);
+		return Drop.Claim.RECEIVED;
+	}
+
+	/**
+	 * Ends a drop and gives the rest back to the sender.
+	 *
+	 * @return false if it was not open
+	 */
+	public synchronized boolean closeDrop(String id) throws Exception {
+		Drop drop = getDrop(id);
+		if(drop == null || !drop.isOpen())
+			return false;
+		long rest = drop.amountEach() * (drop.shares() - drop.receivers().size());
+		atomically(() -> {
+			update("UPDATE drops SET isopen=FALSE WHERE id=?", id);
+			bookAll(getDropTxid(drop.channel(), id) + "back", Arrays.asList(
+					new Booking(DROP_USER, drop.ticker(), -rest), new Booking(drop.sender(), drop.ticker(), rest)));
+		});
+		log.info("drop {} closed, {} {} went back to {}", id, rest, drop.ticker(), drop.sender());
+		return true;
+	}
+
+	public synchronized List<String> getExpiredDrops(long now) throws SQLException {
+		return query(res -> res.getString(1), "SELECT id FROM drops WHERE isopen AND expires<=? ORDER BY expires", now);
 	}
 
 	public synchronized long getBalanceTotal(String ticker) throws SQLException {

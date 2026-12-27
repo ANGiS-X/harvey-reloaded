@@ -12,6 +12,7 @@
 
 # User balances and database dumps
 /db/
+/db_dev/
 *.db
 *.sql
 *.sql.zip

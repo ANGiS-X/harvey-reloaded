@@ -28,6 +28,7 @@ import harvey.Markets.Price;
 import harvey.TelegramBotInterface;
 import harvey.chain.SignumChain;
 import harvey.chain.SignumTokenChain;
+import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
 import harvey.chain.TRTChain;
 
@@ -72,6 +73,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 	private Markets markets;
 	
 	private SwapInfo swapInfo;
+	private StakingInfo stakingInfo;
 
 	private int withdrawFee;
 
@@ -121,6 +123,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		withdrawFee = Integer.parseInt(conf.getProperty("withdrawFee", "5"));
 		this.markets = markets;
 		swapInfo = new SwapInfo(conf);
+		stakingInfo = new StakingInfo(conf);
 
 		this.db = db;
 	}
@@ -243,6 +246,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 					"/deposit - Gives you deposit instructions for a given coin, syntax: /deposit TICKER\n" + 
 					"/withdraw - Withdraw to the given address, if the amount is zero your entire balance is sent, syntax: /withdraw ADDRESS AMOUNT TICKER\n" +
 					"/swap - Shows the price of TRT, and where to swap\n" +
+					"/staking - Shows what staking TRT brings, syntax: /staking AMOUNT\n" +
 					"/market - Displays market information, syntax: /market TICKER\n" +
 					"/fees - Displays the withdraw fees\n" + 
 					"/terms - Shows my terms and conditions";
@@ -380,6 +384,9 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		}
 		else if(content.startsWith("/swap")) {
 			sendMessage(chatId, getAsMention(user) + " " + swapInfo.answer(content.split("\\s+")));
+		}
+		else if(content.startsWith("/staking")) {
+			sendMessage(chatId, getAsMention(user) + " " + stakingInfo.answer(content.split("\\s+")));
 		}
 		else if(content.startsWith("/withdraw")) {
 			String[] args = content.split("\\s+");

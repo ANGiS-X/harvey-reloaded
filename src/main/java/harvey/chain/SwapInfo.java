@@ -24,9 +24,9 @@ public class SwapInfo {
 
 	static final String POOL = "12678971275568162596";
 	private static final String POOL_CODE = "5192999337183104486";
-	private static final String TRT_ID = "12402415494995249540";
-	private static final double TRT_FACTOR = 10_000;
-	private static final double ONE_SIGNA = 100_000_000;
+	static final String TRT_ID = "12402415494995249540";
+	static final double TRT_FACTOR = 10_000;
+	static final double ONE_SIGNA = 100_000_000;
 	// positions in the memory of the contract
 	private static final int TOKEN_X = 1;
 	private static final int TOKEN_Y = 2;
@@ -54,25 +54,30 @@ public class SwapInfo {
 
 	/** Prices are always from mainnet, also for a test bot. */
 	public SwapInfo(Properties conf) {
-		this(loadFrom(conf.getProperty("swap.node", "https://europe.signum.network")));
+		this(loadFrom(getNode(conf)));
 	}
 
 	SwapInfo(Source source) {
 		this.source = source;
 	}
 
-	private static Source loadFrom(String node) {
-		NodeService service = NodeService.getInstance(node);
+	static NodeService getNode(Properties conf) {
+		return NodeService.getInstance(conf.getProperty("swap.node", "https://europe.signum.network"));
+	}
+
+	private static Source loadFrom(NodeService service) {
 		return () -> load(service);
 	}
 
-	private static Pool load(NodeService service) throws Exception {
-		SignumAddress address = SignumAddress.fromId(POOL);
+	/** @param signa and trt what the contract holds, @param activation SIGNA it takes for each transaction */
+	record Contract(ByteBuffer memory, double signa, double trt, double activation) {
+	}
+
+	/** @param codeId makes sure that we read the memory of the right kind of contract */
+	static Contract loadContract(NodeService service, SignumAddress address, String codeId) throws Exception {
 		AT contract = service.getAt(address).blockingGet();
-		ByteBuffer memory = ByteBuffer.wrap(contract.getMachineData()).order(ByteOrder.LITTLE_ENDIAN);
-		if(!contract.getMachineCodeHashId().getID().equals(POOL_CODE) || memory.getLong(TOKEN_X * 8) != 0
-				|| !Long.toUnsignedString(memory.getLong(TOKEN_Y * 8)).equals(TRT_ID))
-			throw new Exception("this is not the SIGNA/TRT pool");
+		if(!contract.getMachineCodeHashId().getID().equals(codeId))
+			throw new Exception("unexpected contract code");
 
 		Account account = service.getAccount(address).blockingGet();
 		double trt = 0;
@@ -80,9 +85,19 @@ public class SwapInfo {
 			if(balance.getAssetId().getID().equals(TRT_ID))
 				trt = balance.getBalance().longValue() / TRT_FACTOR;
 		}
-		return new Pool(account.getBalance().longValue() / ONE_SIGNA, trt,
+		return new Contract(ByteBuffer.wrap(contract.getMachineData()).order(ByteOrder.LITTLE_ENDIAN),
+				account.getBalance().longValue() / ONE_SIGNA, trt, contract.getMinimumActivation().longValue() / ONE_SIGNA);
+	}
+
+	private static Pool load(NodeService service) throws Exception {
+		Contract contract = loadContract(service, SignumAddress.fromId(POOL), POOL_CODE);
+		ByteBuffer memory = contract.memory;
+		if(memory.getLong(TOKEN_X * 8) != 0
+				|| !Long.toUnsignedString(memory.getLong(TOKEN_Y * 8)).equals(TRT_ID))
+			throw new Exception("this is not the SIGNA/TRT pool");
+		return new Pool(contract.signa, contract.trt,
 				(memory.getLong(SWAP_FEE * 8) + memory.getLong(PLATFORM_FEE * 8)) / 10_000d,
-				contract.getMinimumActivation().longValue() / ONE_SIGNA);
+				contract.activation);
 	}
 
 	private synchronized Pool getPool() throws Exception {
@@ -140,7 +155,7 @@ public class SwapInfo {
 		return SignumChain.toTicker(ticker).equals(SignumChain.TICKER_SIGNUM);
 	}
 
-	private static boolean isTrt(String ticker) {
+	static boolean isTrt(String ticker) {
 		return ticker.equalsIgnoreCase(TRT);
 	}
 
@@ -166,7 +181,7 @@ public class SwapInfo {
 		return text + "\nNothing was swapped. To do it, `withdraw` to your own wallet and go to " + LINK;
 	}
 
-	private static String format(double value) {
+	static String format(double value) {
 		return new DecimalFormat("#,##0.####", DecimalFormatSymbols.getInstance(Locale.ENGLISH)).format(value);
 	}
 }

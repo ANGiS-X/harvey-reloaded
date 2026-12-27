@@ -4,7 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -70,5 +75,23 @@ class DatabaseRenameTest {
 		assertThrows(Exception.class, () -> new Database(dir.toString()));
 		assertEquals(120, db.getBalanceTotal("BURST"));
 		assertEquals(1, db.getBalanceTotal(SIGNUM));
+	}
+
+	@Test
+	void keepsTheOrderOfTransactionsFromAnOldDatabase() throws Exception {
+		db.recordTransaction("bob", "BURST", "first", 1);
+		db.recordTransaction("bob", "TRT", "second", 2);
+		db.recordTransaction("bob", "BURST", "third", 3);
+		// old databases have no numbers
+		try (Connection connection = DriverManager.getConnection("jdbc:h2:" + dir + "/db", "bot", "");
+				Statement statement = connection.createStatement()) {
+			statement.execute("ALTER TABLE transactions DROP PRIMARY KEY");
+			statement.execute("ALTER TABLE transactions DROP COLUMN id");
+		}
+
+		List<String> order = new ArrayList<>();
+		for (Database.Transaction transaction : new Database(dir.toString()).getTransactions("bob", 10))
+			order.add(transaction.txid);
+		assertEquals(Arrays.asList("third", "second", "first"), order);
 	}
 }

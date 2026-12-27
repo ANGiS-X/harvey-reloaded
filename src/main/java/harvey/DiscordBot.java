@@ -27,6 +27,7 @@ import harvey.SwapManager.LiquidityPool;
 import harvey.chain.BinanceChain;
 import harvey.chain.SignumChain;
 import harvey.chain.SignumTokenChain;
+import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
 import harvey.chain.CLMSIChain;
 import harvey.chain.CSLICESChain;
@@ -100,6 +101,8 @@ public class DiscordBot extends ListenerAdapter {
 
 	SwapInfo swapInfo;
 
+	StakingInfo stakingInfo;
+
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
 		Locale.setDefault(Locale.ENGLISH);
@@ -132,6 +135,7 @@ public class DiscordBot extends ListenerAdapter {
 
 		swapManager = new SwapManager(conf, db);
 		swapInfo = new SwapInfo(conf);
+		stakingInfo = new StakingInfo(conf);
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -275,7 +279,9 @@ public class DiscordBot extends ListenerAdapter {
 								+ " if the amount is zero your entire"
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
+				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
 				builder.addField("!swap", "price of TRT, and where to swap", true);
+				builder.addField("!staking [AMOUNT]", "what staking TRT brings", true);
 
 				builder.addField("!fees", "displays the withdraw fees", true);
 				builder.addField("!invite", "check how to invite me to your server", true);
@@ -481,6 +487,24 @@ public class DiscordBot extends ListenerAdapter {
 				builder.setTitle("Swap SIGNA and TRT");
 				builder.setDescription(swapInfo.answer(content.split("\\s+")));
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+			}
+			else if(content.startsWith("!staking")) {
+				EmbedBuilder builder = new EmbedBuilder();
+				builder.setTitle("Stake TRT");
+				builder.setDescription(stakingInfo.answer(content.split("\\s+")));
+				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+			}
+			else if(content.equals("!history")) {
+				List<String> lines = new History(db, this::formatAmount).describe(author.getId(), 10);
+				EmbedBuilder builder = new EmbedBuilder();
+				builder.setTitle("Your latest transactions");
+				builder.setDescription(lines.isEmpty() ? "Nothing yet, use !help to get info on how to !deposit coins."
+						: String.join("\n", lines));
+
+				if(!event.isFromType(ChannelType.PRIVATE))
+					event.getChannel().sendMessage(author.getAsMention() + " check the DM I just sent you.").queue();
+				event.getAuthor().openPrivateChannel().flatMap(channel ->
+					channel.sendMessageEmbeds(builder.build())).queue();
 			}
 			else if(content.startsWith("!withdraw")) {
 				String[] args = content.split("\\s+");
@@ -1122,6 +1146,11 @@ public class DiscordBot extends ListenerAdapter {
 		return amount;
 	}
 
+
+	private String formatAmount(String ticker, long amount) {
+		Chain chain = chains.get(ticker);
+		return chain == null ? null : chain.format(amount) + " " + chain.getTickerDisplay();
+	}
 
 	private Chain parseChain(String ticker, MessageReceivedEvent event) {
 		Chain chain = chains.get(SignumChain.toTicker(ticker));

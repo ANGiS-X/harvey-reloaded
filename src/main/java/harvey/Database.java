@@ -110,6 +110,12 @@ public class Database {
 //		maintenance = "DELETE FROM balances WHERE ticker='WEENUS'";
 //		stmt.execute(maintenance);
 				
+		if(!queryFirst(false, res -> true, "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS"
+				+ " WHERE TABLE_NAME='TRANSACTIONS' AND COLUMN_NAME='ID'")) {
+			// numbers the existing rows in the order they were added, which an update would change
+			update("ALTER TABLE transactions ADD COLUMN id IDENTITY");
+		}
+
 		renameTicker(path, "BURST", "SIGNUM");
 
 		log.info("initialized");
@@ -253,6 +259,29 @@ public class Database {
 			bookings.add(new Booking(receiver, ticker, amountEach));
 		book(txid, bookings.toArray(new Booking[0]));
 		return true;
+	}
+
+	public static class Transaction {
+		public final String ticker;
+		public final long amount;
+		public final String txid;
+
+		Transaction(String ticker, long amount, String txid) {
+			this.ticker = ticker;
+			this.amount = amount;
+			this.txid = txid;
+		}
+	}
+
+	/** @return what changed the balances of the user, the latest first */
+	public synchronized List<Transaction> getTransactions(String user, int limit) throws SQLException {
+		return query(res -> new Transaction(res.getString(1), res.getLong(2), res.getString(3)),
+				"SELECT ticker, amount, txid FROM transactions WHERE user=? AND amount<>0 ORDER BY id DESC LIMIT ?", user, limit);
+	}
+
+	/** @return the user that paid for a transaction, null if unknown */
+	public synchronized String getSender(String txid) throws SQLException {
+		return queryFirst(null, res -> res.getString(1), "SELECT user FROM transactions WHERE txid=? AND amount<0", txid);
 	}
 
 	/**

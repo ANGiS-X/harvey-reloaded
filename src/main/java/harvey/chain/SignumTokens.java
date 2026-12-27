@@ -56,10 +56,10 @@ class SignumTokens {
 				throw new IllegalArgumentException("SIGNUM.tokens: '" + entry.trim() + "' is not like TICKER:ID");
 			String ticker = parts[0].toUpperCase();
 			String id = parts[1];
-			// the database has room for 6 characters, and only digits would look like an amount
-			if(!ticker.matches("[A-Z0-9]{1,6}") || ticker.matches("\\d+") || RESERVED.contains(ticker))
+			// names on the blockchain have up to 10 characters, and only digits would look like an amount
+			if(!ticker.matches("[A-Z0-9]{1,10}") || ticker.matches("\\d+") || RESERVED.contains(ticker))
 				throw new IllegalArgumentException("SIGNUM.tokens: " + ticker
-						+ " cannot be used, take up to 6 letters and digits that are not a name of SIGNA");
+						+ " cannot be used, take up to 10 letters and digits that are not a name of SIGNA");
 			if(specs.stream().anyMatch(spec -> spec.ticker.equals(ticker) || spec.id.equals(id)))
 				throw new IllegalArgumentException("SIGNUM.tokens: " + entry.trim() + " is there twice");
 

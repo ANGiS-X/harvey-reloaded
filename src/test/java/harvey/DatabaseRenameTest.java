@@ -94,4 +94,27 @@ class DatabaseRenameTest {
 			order.add(transaction.txid);
 		assertEquals(Arrays.asList("third", "second", "first"), order);
 	}
+
+	@Test
+	void makesRoomForLongerTickersInAnOldDatabase() throws Exception {
+		db.changeBalance("bob", "TRT", 5);
+		db.recordTransaction("bob", "TRT", "first", 5);
+		db.recordTransaction("bob", "TRT", "second", 5);
+		try (Connection connection = DriverManager.getConnection("jdbc:h2:" + dir + "/db", "bot", "");
+				Statement statement = connection.createStatement()) {
+			for (String table : new String[] { "balances", "transactions", "addresses" })
+				statement.execute("ALTER TABLE " + table + " ALTER COLUMN ticker VARCHAR(6)");
+		}
+
+		Database old = new Database(dir.toString());
+		old.changeBalance("bob", "SOVRNSTACK", 7);
+		old.recordTransaction("bob", "SOVRNSTACK", "third", 7);
+		old.setAddress("bob", "SOVRNSTACK", "memo");
+		assertEquals(7, old.getBalance("bob", "SOVRNSTACK"));
+		assertEquals(5, old.getBalance("bob", "TRT"));
+		List<String> order = new ArrayList<>();
+		for (Database.Transaction transaction : old.getTransactions("bob", 10))
+			order.add(transaction.txid);
+		assertEquals(Arrays.asList("third", "second", "first"), order);
+	}
 }

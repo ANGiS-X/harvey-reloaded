@@ -280,7 +280,7 @@ public class DiscordBot extends ListenerAdapter {
 								+ " if the amount is zero your entire"
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
-				builder.addField("!faq [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false);
+				builder.addField("!ask [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false);
 				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
 				builder.addField("!swap", "token prices, and where to swap", true);
 				builder.addField("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true);
@@ -407,7 +407,7 @@ public class DiscordBot extends ListenerAdapter {
 						+ " to be extra safe."
 						+ " All operations are final and cannot be reverted."
 						+ " Be **extra careful with impersonators asking for a deposit**."
-						+ (clef == null ? "" : " Your questions to `!faq` are sent to Cloudflare to find the answer, without your name.")
+						+ (clef == null ? "" : " Your questions to `!ask` are sent to Cloudflare to find the answer, without your name.")
 						+ " I never send you a deposit message if you don't ask."
 						+ " Always check my nick "
 						+ "(" + jda.getSelfUser().getName() + "#" + jda.getSelfUser().getDiscriminator() + ")"
@@ -489,7 +489,7 @@ public class DiscordBot extends ListenerAdapter {
 				builder.setDescription(swapInfo.answer(content.split("\\s+")));
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
-			else if(content.equals("!faq") || content.startsWith("!faq ")) {
+			else if(content.equals("!ask") || content.startsWith("!ask ")) {
 				String question = Faq.getQuestion(event.getMessage().getContentRaw());
 				faq.reply(question, clef).thenAccept(reply -> {
 					if(!question.isEmpty() && reply.topic() == null)
@@ -499,7 +499,7 @@ public class DiscordBot extends ListenerAdapter {
 					builder.setDescription(reply.text());
 					event.getChannel().sendMessageEmbeds(builder.build()).queue();
 				}).exceptionally(e -> {
-					log.error("!faq failed", e);
+					log.error("!ask failed", e);
 					return null;
 				});
 			}

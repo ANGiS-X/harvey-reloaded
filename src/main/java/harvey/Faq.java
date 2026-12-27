@@ -270,7 +270,7 @@ class Faq {
 	 * @return the question without the command, and without names and IDs
 	 */
 	static String getQuestion(String message) {
-		return withoutMentions(message.trim().replaceFirst("^(!bot\\s+)?!faq", "")).trim();
+		return withoutMentions(message.trim().replaceFirst("^(!bot\\s+)?!ask", "")).trim();
 	}
 
 	static String withoutMentions(String text) {
@@ -298,7 +298,7 @@ class Faq {
 			rating = CompletableFuture.failedFuture(e);
 		}
 		return rating.thenApply(this::decide).exceptionally(e -> {
-			log.warn("using the local search for !faq: {}", e.getMessage());
+			log.warn("using the local search for !ask: {}", e.getMessage());
 			return local;
 		});
 	}
@@ -316,15 +316,15 @@ class Faq {
 	private String describe(String topic) {
 		Entry entry = entries.get(topic);
 		return "**" + entry.question + "**\n" + entry.answer.toString().trim() + (entry.related.isEmpty() ? ""
-				: "\n\nRelated: " + entry.related.stream().map(other -> "`!faq " + other + "`").collect(Collectors.joining(" ")));
+				: "\n\nRelated: " + entry.related.stream().map(other -> "`!ask " + other + "`").collect(Collectors.joining(" ")));
 	}
 
 	/** @param similar the best ones first, the list of all topics is shown if it is empty */
 	private String suggest(List<Entry> similar) {
 		if(!similar.isEmpty())
 			return UNCLEAR + list(similar.subList(0, Math.min(MAX_SUGGESTIONS, similar.size())));
-		return "Ask me in your own words, for example `!faq I have an idea for an app, where do I start?`\n" + list(entries.values())
-				+ "\nOr choose a topic, like `!faq " + entries.keySet().iterator().next() + "`";
+		return "Ask me in your own words, for example `!ask I have an idea for an app, where do I start?`\n" + list(entries.values())
+				+ "\nOr choose a topic, like `!ask " + entries.keySet().iterator().next() + "`";
 	}
 
 	private static String list(Iterable<Entry> entries) {

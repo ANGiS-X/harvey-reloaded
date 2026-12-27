@@ -86,7 +86,7 @@ test {
 
 // ./gradlew compareFaq --args=/path/to/config.properties
 tasks.register('compareFaq', JavaExec) {
-    description = 'Compares the local search of !faq with the Clef models'
+    description = 'Compares the local search of !ask with the Clef models'
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'harvey.FaqComparison'
 }

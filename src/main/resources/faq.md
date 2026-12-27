@@ -1,7 +1,7 @@
-Questions and answers for !faq. Copy this file and set faq.file in the config to use your own.
+Questions and answers for !ask. Copy this file and set faq.file in the config to use your own.
 
     # Group               starts a group in the overview
-    ## topic: Question    starts an entry, "!faq topic" shows it directly
+    ## topic: Question    starts an entry, "!ask topic" shows it directly
     = description         what the topic is about, in English. It is not shown, only used for Clef (see the config)
     ? other questions     separated by commas, in any language. They are not shown, more of them make the search better
     + topic, topic        related entries
@@ -14,8 +14,8 @@ Questions and answers for !faq. Copy this file and set faq.file in the config to
 ? what is this, who are you, what can harvey do, how does this bot work, i am new here, how to begin, getting started, first steps, beginner, newbie, explain harvey
 ? neu hier, ich bin neu, was ist das, was kann harvey, was macht der bot, wie funktioniert harvey, wie fange ich an, erste schritte, anleitung, erklärung, harvey erklären, anfänger, was kann ich hier tun
 Welcome! **Signum** is a green blockchain that has been running since 2014, and SIGNA is its coin. **I'm Harvey**, I keep a small balance for you so that you can tip others right here on Discord.
-1. Get a wallet for your own coins: `!faq wallets`
-2. Get some SIGNA: `!faq exchanges`, or be nice and wait for a tip
+1. Get a wallet for your own coins: `!ask wallets`
+2. Get some SIGNA: `!ask exchanges`, or be nice and wait for a tip
 3. Send me a little with `!deposit` and tip someone: `!tip 10 SIGNA @user`
 + special, wallets, tip, safe
 
@@ -59,8 +59,8 @@ So don't leave your coins on an exchange, withdraw them to your own wallet. This
 ? when binance, wen binance, binance listing, get listed on binance, when coinbase, when kraken, big exchange listing, why not on binance
 ? wann binance, wann kommt binance, binance listung, wann coinbase, große börse, warum nicht auf binance
 Right after they accept tips as a listing fee. 😄
-Big exchanges cost big money, and we are a community coin with a very small budget: no VC, no marketing department, just us and a bot called Harvey. We have already burned enough money on listings, see `!faq exchanges`.
-What really gets us there are **killer apps** that people want to use. Got an idea? Try `!faq build`. You build it, and Binance can ask us "when Signum?"
+Big exchanges cost big money, and we are a community coin with a very small budget: no VC, no marketing department, just us and a bot called Harvey. We have already burned enough money on listings, see `!ask exchanges`.
+What really gets us there are **killer apps** that people want to use. Got an idea? Try `!ask build`. You build it, and Binance can ask us "when Signum?"
 + build, exchanges
 
 ## swap: How do I swap tokens?
@@ -75,7 +75,7 @@ Here, `!swap` shows the prices, and `!swap 10 SIGNA for TRT` what you would get.
 = locking tokens like TRT to earn rewards
 ? stake my tokens, staking rewards, interest, passive income, yield, earn, apy apr
 ? staken, staking belohnung, zinsen, rendite, passives einkommen, damit verdienen, lohnt sich staking
-You lock tokens like TRT in a contract and get a share of what it pays, mostly in SIGNA. SIGNA itself is not staked, but miners can commit it: `!faq mining`.
+You lock tokens like TRT in a contract and get a share of what it pays, mostly in SIGNA. SIGNA itself is not staked, but miners can commit it: `!ask mining`.
 `!staking` shows what the pools pay, and `!staking 5000 TRT` your share. You stake with your own wallet on [SignumSwap](https://www.signumswap.com). Payouts are not guaranteed.
 + swap, mining
 
@@ -84,7 +84,7 @@ You lock tokens like TRT in a contract and get a share of what it pays, mostly i
 ? start mining signa, miner, hard disk hdd, plotting plots, mining pool, commitment, hardware, energy, gpu, is mining profitable, block reward, disk space, join a pool to mine, how does plotting work, hard drives
 ? minen, wie kann ich minen, mining anfangen, festplatte, plotten, mining pool, welche hardware, stromverbrauch, lohnt sich mining
 With free space on your hard disks, no special hardware needed.
-1. Get a wallet: `!faq wallets`
+1. Get a wallet: `!ask wallets`
 2. Fill disk space with plot files. That happens only once
 3. Join a pool: [list of pools](https://docs.signum.network/signum/signum-pools-list)
 4. Start the miner. It reads the plots for a moment with every block

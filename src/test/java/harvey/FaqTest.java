@@ -41,14 +41,14 @@ class FaqTest {
 	void listsTheQuestions() {
 		String text = faq.answer("");
 		assertTrue(text.contains("**deposit**: How do I deposit?\n**safe**: Is it safe?"), text);
-		assertTrue(text.contains("__Harvey__") && text.contains("`!faq deposit`"), text);
+		assertTrue(text.contains("__Harvey__") && text.contains("`!ask deposit`"), text);
 		assertFalse(text.contains("comment"), text);
 	}
 
 	@Test
 	void answersAQuestion() {
 		assertEquals("**How do I deposit?**\nUse `!deposit`.\nThe minimum is 5 SIGNA.", faq.answer(" Deposit "));
-		assertEquals("**Is it safe?**\nMostly.\n\nRelated: `!faq deposit`", faq.answer("safe"));
+		assertEquals("**Is it safe?**\nMostly.\n\nRelated: `!ask deposit`", faq.answer("safe"));
 	}
 
 	@Test
@@ -113,10 +113,10 @@ class FaqTest {
 
 	@Test
 	void readsTheQuestionWithoutMentions() {
-		assertEquals("can someone tip someone in someone?", Faq.getQuestion("!faq  can <@!123456> tip <@&99> in <#77>? "));
-		assertEquals("a < b and c > d", Faq.getQuestion("!faq a < b and c > d"));
-		assertEquals("", Faq.getQuestion("!faq"));
-		assertEquals("what now", Faq.getQuestion("!bot !faq what now"));
+		assertEquals("can someone tip someone in someone?", Faq.getQuestion("!ask  can <@!123456> tip <@&99> in <#77>? "));
+		assertEquals("a < b and c > d", Faq.getQuestion("!ask a < b and c > d"));
+		assertEquals("", Faq.getQuestion("!ask"));
+		assertEquals("what now", Faq.getQuestion("!bot !ask what now"));
 	}
 
 	@Test

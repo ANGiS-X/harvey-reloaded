@@ -29,7 +29,7 @@ class ClefTest {
 	private String url;
 	private int status = 200;
 	private String answer = "{\"success\":true,\"result\":{\"model\":\"clef-2\",\"answers\":{\"topic\":{\"type\":\"choice\",\"choice\":\"safe\","
-			+ "\"probabilities\":{\"deposit\":0.1,\"safe\":0.7,\"none\":0.2},\"confidence\":0.6}},\"usage\":{\"input_tokens\":1,\"output_tokens\":0}}}";
+			+ "\"probabilities\":{\"deposit\":0.1,\"safe\":0.7,\"none\":0.2},\"confidence\":0.6},\"language\":{\"type\":\"choice\",\"choice\":\"de\",\"probabilities\":{},\"confidence\":1}},\"usage\":{\"input_tokens\":1,\"output_tokens\":0}}}";
 	private int requests;
 	private String path;
 	private String authorization;
@@ -63,7 +63,7 @@ class ClefTest {
 
 	@Test
 	void asksForTheTopic() {
-		assertEquals(Map.of("deposit", 0.1, "safe", 0.7, "none", 0.2), create(10).rate("ist das sicher? ü", TOPICS).join());
+		assertEquals(new Faq.Rating(Map.of("deposit", 0.1, "safe", 0.7, "none", 0.2), "de"), create(10).rate("ist das sicher? ü", TOPICS).join());
 		assertEquals("/accounts/account1/ai/run/@cf/cloudflare/clef-2", path);
 		assertEquals("Bearer cf_secret", authorization);
 		assertEquals("clef-2", body.get("model").getAsString());

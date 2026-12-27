@@ -33,13 +33,31 @@ class Faq {
 	interface Rater {
 		/**
 		 * @param topics what each topic is about
-		 * @return the probability of each topic, and of {@link Faq#NONE}
+		 * @return failed if there is no rating
 		 */
-		CompletableFuture<Map<String, Double>> rate(String question, Map<String, String> topics);
+		CompletableFuture<Rating> rate(String question, Map<String, String> topics);
 	}
 
-	/** @param topic null if there is no clear one */
-	record Reply(String topic, String text) {
+	interface Writer {
+		/** @return an answer to the question that is based on the facts, in the language of the question */
+		CompletableFuture<String> write(String question, String facts);
+	}
+
+	/**
+	 * @param topics the probability of each topic, and of {@link Faq#NONE}
+	 * @param language of the question, like "de"
+	 */
+	record Rating(Map<String, Double> topics, String language) {
+	}
+
+	/**
+	 * @param topic null if there is no clear one
+	 * @param generated true if a {@link Writer} has written the text
+	 */
+	record Reply(String topic, String text, boolean generated) {
+		Reply(String topic, String text) {
+			this(topic, text, false);
+		}
 	}
 
 	static final String NONE = "none";
@@ -73,6 +91,9 @@ class Faq {
 			+ " kann kannst koennen man will wird werden zu von im in an geht wieder ganz eigentlich am auf fuer mit und oder wenn dies hier da wie was wann warum wer"
 			+ " welche bitte hallo habe hab hat haben denn mal so nur noch auch etwas was gibt es damit am besten wen moechte muss tun").split(" ")));
 
+	private record Translation(String question, StringBuilder answer) {
+	}
+
 	private static class Entry {
 		final String topic;
 		final String question;
@@ -80,6 +101,8 @@ class Faq {
 		String description = "";
 		final List<String> related = new ArrayList<>();
 		final StringBuilder answer = new StringBuilder();
+		/** For each language. With any of them, the topic is never given to a {@link Writer} */
+		final Map<String, Translation> translations = new HashMap<>();
 		final List<Set<String>> examples = new ArrayList<>();
 		final Set<String> words = new HashSet<>();
 
@@ -111,6 +134,7 @@ class Faq {
 	/** @param values for the placeholders, without the braces */
 	Faq(String text, Map<String, String> values) {
 		Entry entry = null;
+		StringBuilder answer = null;
 		String group = null;
 		for (String line : text.split("\r?\n")) {
 			// everything before the first group is a comment
@@ -123,8 +147,16 @@ class Faq {
 				if(parts.length != 2)
 					throw new IllegalArgumentException("FAQ: '" + line + "' is not like '## topic: Question'");
 				entry = new Entry(group, parts[0].trim().toLowerCase(Locale.ENGLISH), parts[1].trim());
+				answer = entry.answer;
 				if(entries.put(entry.topic, entry) != null)
 					throw new IllegalArgumentException("FAQ: the topic " + entry.topic + " is there twice");
+			}
+			else if(entry != null && line.startsWith("### ")) {
+				String[] parts = line.substring(4).split(":", 2);
+				if(parts.length != 2)
+					throw new IllegalArgumentException("FAQ: '" + line + "' is not like '### de: Question'");
+				answer = new StringBuilder();
+				entry.translations.put(parts[0].trim(), new Translation(parts[1].trim(), answer));
 			}
 			else if(entry != null && line.startsWith("? ")) {
 				for (String example : line.substring(2).split(","))
@@ -135,7 +167,7 @@ class Faq {
 			else if(entry != null && line.startsWith("+ "))
 				entry.related.addAll(Arrays.asList(line.substring(2).trim().split("\\s*,\\s*")));
 			else if(entry != null)
-				entry.answer.append(fill(line, values)).append('\n');
+				answer.append(fill(line, values)).append('\n');
 		}
 		if(entries.isEmpty())
 			throw new IllegalArgumentException("FAQ: there are no questions");
@@ -261,7 +293,7 @@ class Faq {
 	String answer(String input) {
 		String topic = findTopic(input);
 		if(topic != null)
-			return describe(topic);
+			return describe(topic, "en");
 		return suggest(search(input).stream().map(Match::entry).toList());
 	}
 
@@ -284,39 +316,80 @@ class Faq {
 		return topics;
 	}
 
-	/** @param rater used for free questions, null for the local search. It is also used if the rater fails */
-	CompletableFuture<Reply> reply(String input, Rater rater) {
+	/**
+	 * @param rater finds the topic of a free question, null for the local search. That is also used if the rater fails
+	 * @param writer writes the answer to a free question, null for the text of the file. That is also used if the writer
+	 *               fails, or if its answer contains something that is not in the file
+	 */
+	CompletableFuture<Reply> reply(String input, Rater rater, Writer writer) {
 		Reply local = new Reply(findTopic(input), answer(input));
 		String question = input.trim();
 		if(rater == null || question.isEmpty() || entries.containsKey(question.toLowerCase(Locale.ENGLISH)))
 			return CompletableFuture.completedFuture(local);
-		CompletableFuture<Map<String, Double>> rating;
+		CompletableFuture<Rating> rating;
 		try {
-			rating = rater.rate(question.substring(0, Math.min(MAX_INPUT, question.length())), getTopics());
+			rating = rater.rate(shorten(question), getTopics());
 		}
 		catch (RuntimeException e) {
 			rating = CompletableFuture.failedFuture(e);
 		}
-		return rating.thenApply(this::decide).exceptionally(e -> {
+		return rating.thenCompose(result -> write(shorten(question), result, writer)).exceptionally(e -> {
 			log.warn("using the local search for !ask: {}", e.getMessage());
 			return local;
 		});
 	}
 
-	Reply decide(Map<String, Double> rating) {
+	private static String shorten(String question) {
+		return question.substring(0, Math.min(MAX_INPUT, question.length()));
+	}
+
+	private CompletableFuture<Reply> write(String question, Rating result, Writer writer) {
+		Reply original = decide(result);
+		Entry entry = original.topic == null ? null : entries.get(original.topic);
+		if(entry == null || writer == null || !entry.translations.isEmpty())
+			return CompletableFuture.completedFuture(original);
+		String facts = entry.question + "\n" + entry.answer.toString().trim();
+		CompletableFuture<String> text;
+		try {
+			text = writer.write(question, facts);
+		}
+		catch (RuntimeException e) {
+			text = CompletableFuture.failedFuture(e);
+		}
+		return text.thenApply(answer -> {
+			String problem = AnswerCheck.findProblem(answer, facts);
+			if(problem != null)
+				throw new IllegalStateException("the answer was refused, " + problem);
+			return new Reply(entry.topic, answer + listRelated(entry, result.language), true);
+		}).exceptionally(e -> {
+			log.warn("using the original text for !ask {}: {}", entry.topic, e.getMessage());
+			return original;
+		});
+	}
+
+	Reply decide(Rating result) {
+		Map<String, Double> rating = result.topics;
 		List<Entry> likely = entries.values().stream()
 				.filter(entry -> rating.getOrDefault(entry.topic, 0.0) >= MAYBE_RATING)
 				.sorted(Comparator.comparingDouble((Entry entry) -> rating.get(entry.topic)).reversed())
 				.toList();
 		if(!likely.isEmpty() && rating.get(likely.get(0).topic) >= SURE_RATING)
-			return new Reply(likely.get(0).topic, describe(likely.get(0).topic));
+			return new Reply(likely.get(0).topic, describe(likely.get(0).topic, result.language));
 		return new Reply(null, suggest(rating.getOrDefault(NONE, 0.0) >= SURE_RATING ? List.of() : likely));
 	}
 
-	private String describe(String topic) {
+	/** @param language English is used if there is no translation */
+	private String describe(String topic, String language) {
 		Entry entry = entries.get(topic);
-		return "**" + entry.question + "**\n" + entry.answer.toString().trim() + (entry.related.isEmpty() ? ""
-				: "\n\nRelated: " + entry.related.stream().map(other -> "`!ask " + other + "`").collect(Collectors.joining(" ")));
+		Translation text = entry.translations.getOrDefault(language, new Translation(entry.question, entry.answer));
+		return "**" + text.question + "**\n" + text.answer.toString().trim() + listRelated(entry, language);
+	}
+
+	private static String listRelated(Entry entry, String language) {
+		if(entry.related.isEmpty())
+			return "";
+		return "\n\n" + (language.equals("de") ? "Mehr dazu" : "Related") + ": "
+				+ entry.related.stream().map(other -> "`!ask " + other + "`").collect(Collectors.joining(" "));
 	}
 
 	/** @param similar the best ones first, the list of all topics is shown if it is empty */

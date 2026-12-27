@@ -4,6 +4,8 @@ Questions and answers for !ask. Copy this file and set faq.file in the config to
     ## topic: Question    starts an entry, "!ask topic" shows it directly
     = description         what the topic is about, in English. It is not shown, only used for Clef (see the config)
     ? other questions     separated by commas, in any language. They are not shown, more of them make the search better
+    ### de: Question      starts a translation. With any translation, the entry is shown as it is and never rewritten by AI.
+                          Use that for everything about money and safety
     + topic, topic        related entries
     {name}                is replaced with the current setting
 
@@ -43,6 +45,13 @@ More: <https://docs.signum.network/signum>
 - **Neo Classic Wallet** by deleterium: an alternative that comes with the Signum node software
 Overview: <https://signum.network/wallet>
 **Write down your passphrase and never share it.** Nobody can restore it, and nobody from Signum will ask for it.
+### de: Welche Wallets gibt es?
+- **XT Wallet**, Browser-Erweiterung: [Chrome](https://chromewebstore.google.com/detail/signum-xt-wallet/kdgponmicjmjiejhifbjgembdcaclcib), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/signum-xt-wallet/)
+- **Signum Mobile Wallet V2:** [iPhone](https://apps.apple.com/us/app/signum-mobile-wallet-v2/id6761561116), [Android](https://play.google.com/store/apps/details?id=com.signum.mobile.wallet)
+- **[Phoenix](https://phoenix-wallet.rocks/)**, für den Desktop: wird nicht mehr weiterentwickelt, nur noch gewartet. Fang also besser mit einer der anderen an
+- **Neo Classic Wallet** von deleterium: eine Alternative, die mit der Signum-Node-Software kommt
+Übersicht: <https://signum.network/wallet>
+**Schreib deine Passphrase auf und gib sie niemals weiter.** Niemand kann sie wiederherstellen, und niemand von Signum wird dich danach fragen.
 + exchanges, deposit, safe
 
 ## exchanges: Where can I buy or trade SIGNA?
@@ -61,6 +70,10 @@ So don't leave your coins on an exchange, withdraw them to your own wallet. This
 Right after they accept tips as a listing fee. 😄
 Big exchanges cost big money, and we are a community coin with a very small budget: no VC, no marketing department, just us and a bot called Harvey. We have already burned enough money on listings, see `!ask exchanges`.
 What really gets us there are **killer apps** that people want to use. Got an idea? Try `!ask build`. You build it, and Binance can ask us "when Signum?"
+### de: Wann kommt Binance?
+Sobald sie Trinkgeld als Listing-Gebühr akzeptieren. 😄
+Große Börsen kosten großes Geld, und wir sind ein Community-Coin mit sehr kleinem Budget: keine Investoren, keine Marketingabteilung, nur wir und ein Bot namens Harvey. Für Listings haben wir schon genug Geld verbrannt, siehe `!ask exchanges`.
+Was uns wirklich dorthin bringt, sind **Killer-Apps**, die Leute benutzen wollen. Du hast eine Idee? Probier `!ask build`. Du baust sie, und dann kann Binance uns fragen: „Wann Signum?“
 + build, exchanges
 
 ## swap: How do I swap tokens?
@@ -129,6 +142,9 @@ Many ideas don't need a contract at all: tokens, messages and automatic payments
 ? wie zahle ich ein, einzahlen, einzahlung machen, guthaben aufladen, signa an harvey senden, adresse zum einzahlen, guthaben auf harvey bekommen
 Use `!deposit`, or for example `!deposit TRT` for a token. I send you my address and your personal memo as a DM.
 **Always add the memo**, it tells me that the coins are yours. The minimum is {mindeposit} SIGNA, tokens have none.
+### de: Wie zahle ich ein?
+Mit `!deposit`, oder zum Beispiel `!deposit TRT` für einen Token. Ich schicke dir meine Adresse und dein persönliches Memo als DM.
+**Gib immer das Memo an**, nur daran erkenne ich, dass die Coins dir gehören. Das Minimum sind {mindeposit} SIGNA, für Token gibt es keins.
 + waiting, memo
 
 ## waiting: Where is my deposit?
@@ -137,6 +153,9 @@ Use `!deposit`, or for example `!deposit TRT` for a token. I send you my address
 ? wo ist meine einzahlung, einzahlung fehlt, einzahlung nicht angekommen, wie lange dauert die einzahlung, warum so lange, bestätigungen, noch nicht da
 A deposit needs {confirmations} confirmations, which is about {minutes} minutes. `!bal` shows what is still pending.
 If it takes much longer, check that you added the memo from `!deposit`.
+### de: Wo bleibt meine Einzahlung?
+Eine Einzahlung braucht {confirmations} Bestätigungen, das sind ungefähr {minutes} Minuten. `!bal` zeigt, was noch unterwegs ist.
+Dauert es viel länger, prüf bitte, ob du das Memo von `!deposit` angegeben hast.
 + memo, help
 
 ## memo: I forgot the memo, what now?
@@ -146,6 +165,10 @@ If it takes much longer, check that you added the memo from `!deposit`.
 SIGNA with a missing or wrong memo are sent back after about 40 minutes, minus 0.1 SIGNA. The same happens to deposits below {mindeposit} SIGNA.
 Tokens are not sent back automatically, please contact {admin}.
 **Never deposit from an exchange without the memo.** The refund goes to the address it came from, and the exchange may not credit it to you.
+### de: Ich habe das Memo vergessen, was nun?
+SIGNA mit fehlendem oder falschem Memo schicke ich nach ungefähr 40 Minuten zurück, abzüglich 0.1 SIGNA. Das gilt auch für Einzahlungen unter {mindeposit} SIGNA.
+Token gehen nicht automatisch zurück, wende dich dafür bitte an {admin}.
+**Zahle nie von einer Börse ohne das Memo ein.** Die Rückzahlung geht an die Adresse, von der die Coins kamen, und die Börse schreibt sie dir vielleicht nicht gut.
 + waiting, help
 
 ## withdraw: How do I withdraw?
@@ -154,6 +177,9 @@ Tokens are not sent back automatically, please contact {admin}.
 ? auszahlen, wie zahle ich aus, auszahlung, abheben, an meine wallet senden, geld abziehen, geld raus bekommen, auszahlen auf meine wallet
 Use `!withdraw ADDRESS AMOUNT TICKER`, for example `!withdraw S-... 100 SIGNA`. With the amount 0 you withdraw everything.
 Check the address twice, a withdrawal cannot be undone.
+### de: Wie zahle ich aus?
+Mit `!withdraw ADDRESS AMOUNT TICKER`, zum Beispiel `!withdraw S-... 100 SIGNA`. Mit dem Betrag 0 zahlst du alles aus.
+Prüf die Adresse lieber zweimal, eine Auszahlung lässt sich nicht rückgängig machen.
 + fees, wallets
 
 ## fees: What does it cost?
@@ -161,6 +187,8 @@ Check the address twice, a withdrawal cannot be undone.
 ? how much are the fees, withdrawal fee, commission, is it free, charges, costs, cost of a withdrawal
 ? gebühren, was kostet das, kosten, wie hoch sind die gebühren, ist das kostenlos, was kostet eine auszahlung
 Tipping and depositing are free. Withdrawals cost {withdrawfee} % plus the network fee, see `!fees`.
+### de: Was kostet das?
+Trinkgeld und Einzahlungen sind kostenlos. Auszahlungen kosten {withdrawfee} % plus die Netzwerkgebühr, siehe `!fees`.
 + withdraw
 
 ## tip: How do I tip someone?
@@ -194,6 +222,11 @@ To be honest: **I can't pay them out.** I was disconnected from DOGE, LTC, BNB a
 The DOGE wallet was emptied in April 2021, those coins are no longer there.
 Your old balance is still written down, nothing was deleted. But there is **no decision yet** whether and how it will be settled, so please don't count on it. We are sorry about that.
 Questions? Contact {admin}. Your SIGNA and Signum tokens are not affected.
+### de: Was ist mit meinen DOGE, LTC oder BNB passiert?
+Ganz ehrlich: **Ich kann sie nicht auszahlen.** Ich wurde vor einiger Zeit von DOGE, LTC, BNB und ETH getrennt und kann sie weder anzeigen noch verschicken.
+Die DOGE-Wallet wurde im April 2021 geleert, diese Coins sind nicht mehr da.
+Dein altes Guthaben ist weiterhin notiert, gelöscht wurde nichts. Es gibt aber **noch keine Entscheidung**, ob und wie es ausgeglichen wird, also rechne bitte nicht damit. Das tut uns leid.
+Fragen? Wende dich an {admin}. Deine SIGNA und Signum-Token sind nicht betroffen.
 + safe, help
 
 ## safe: Are my coins safe here?
@@ -202,6 +235,9 @@ Questions? Contact {admin}. Your SIGNA and Signum tokens are not affected.
 ? sicher, sicherheit, kann ich dir vertrauen, betrug, gehackt, wer hat die schlüssel, wie viel soll ich hier lassen
 I hold the keys, not you. Keep only small amounts here for tipping, and withdraw the rest to your own wallet. See `!terms`.
 I never ask for your passphrase, and I never send you a deposit address if you didn't ask.
+### de: Sind meine Coins hier sicher?
+Die Schlüssel habe ich, nicht du. Lass nur kleine Beträge für Trinkgeld hier und zahle den Rest an deine eigene Wallet aus. Siehe `!terms`.
+Ich frage nie nach deiner Passphrase, und ich schicke dir nie eine Einzahlungsadresse, wenn du nicht danach gefragt hast.
 + withdraw, wallets
 
 ## help: Something went wrong, who can help?
@@ -209,4 +245,6 @@ I never ask for your passphrase, and I never send you a deposit address if you d
 ? support, contact, who is the admin, i have a problem, need help, error, bug, not working, broken, stuck, bot does not react, whom do i ask
 ? hilfe, ich brauche hilfe, fehler, kontakt, geht nicht, funktioniert nicht, kaputt, problem, ansprechpartner, an wen wenden, bot reagiert nicht
 Please contact {admin}, with the transaction ID if there is one. Never share your passphrase with anyone.
+### de: Etwas ist schiefgegangen, wer hilft mir?
+Wende dich bitte an {admin}, am besten mit der Transaktions-ID, falls es eine gibt. Gib niemals deine Passphrase weiter.
 + waiting, memo

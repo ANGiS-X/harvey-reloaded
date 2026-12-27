@@ -107,6 +107,8 @@ public class DiscordBot extends ListenerAdapter {
 	Faq faq;
 	/** null if it is not configured */
 	Clef clef;
+	/** null if it is not configured */
+	TextModel textModel;
 
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
@@ -149,6 +151,7 @@ public class DiscordBot extends ListenerAdapter {
 				"withdrawfee", String.valueOf(withdrawFee / 10f),
 				"admin", "<@" + admin + ">"));
 		clef = Clef.create(conf);
+		textModel = TextModel.create(conf);
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -407,7 +410,7 @@ public class DiscordBot extends ListenerAdapter {
 						+ " to be extra safe."
 						+ " All operations are final and cannot be reverted."
 						+ " Be **extra careful with impersonators asking for a deposit**."
-						+ (clef == null ? "" : " Your questions to `!ask` are sent to Cloudflare to find the answer, without your name.")
+						+ (clef == null ? "" : " Your questions to `!ask` are sent to Cloudflare to find and write the answer, without your name.")
 						+ " I never send you a deposit message if you don't ask."
 						+ " Always check my nick "
 						+ "(" + jda.getSelfUser().getName() + "#" + jda.getSelfUser().getDiscriminator() + ")"
@@ -491,12 +494,16 @@ public class DiscordBot extends ListenerAdapter {
 			}
 			else if(content.equals("!ask") || content.startsWith("!ask ")) {
 				String question = Faq.getQuestion(event.getMessage().getContentRaw());
-				faq.reply(question, clef).thenAccept(reply -> {
+				if(clef != null && !question.isEmpty())
+					event.getChannel().sendTyping().queue();
+				faq.reply(question, clef, textModel).thenAccept(reply -> {
 					if(!question.isEmpty() && reply.topic() == null)
 						log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
 					EmbedBuilder builder = new EmbedBuilder();
 					builder.setTitle("Questions and answers");
 					builder.setDescription(reply.text());
+					if(reply.generated())
+						builder.setFooter("Written by AI, the original is in !ask " + reply.topic());
 					event.getChannel().sendMessageEmbeds(builder.build()).queue();
 				}).exceptionally(e -> {
 					log.error("!ask failed", e);

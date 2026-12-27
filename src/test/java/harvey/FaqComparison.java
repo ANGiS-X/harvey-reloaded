@@ -70,7 +70,7 @@ class FaqComparison {
 			List<CompletableFuture<Faq.Reply>> replies = new ArrayList<>();
 			for (int j = i; j < Math.min(lines.length, i + PARALLEL); j++) {
 				String question = lines[j].split(": ", 2)[1];
-				replies.add(clef == null ? faq.reply(question, null)
+				replies.add(clef == null ? faq.reply(question, null, null)
 						: clef.rate(question, faq.getTopics()).thenApply(faq::decide).exceptionally(e -> null));
 			}
 			for (int j = 0; j < replies.size(); j++) {

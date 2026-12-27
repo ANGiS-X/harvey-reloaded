@@ -1,9 +1,5 @@
 package harvey;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -13,7 +9,6 @@ import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 
 /**
  * Finds the topic of a question with Clef, a decision model that runs at Cloudflare. It does not
@@ -22,12 +17,7 @@ import com.google.gson.JsonParser;
  */
 class Clef implements Faq.Rater {
 
-	static final String API_URL = "https://api.cloudflare.com/client/v4";
-	private static final Duration TIMEOUT = Duration.ofSeconds(5);
-
-	private final HttpClient client = HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
-	private final URI uri;
-	private final String apiToken;
+	private final WorkersAi ai;
 	private final String model;
 	private final int maxPerDay;
 	private LocalDate day;
@@ -39,15 +29,12 @@ class Clef implements Faq.Rater {
 		String apiToken = conf.getProperty("ai.apiToken", "").trim();
 		if(accountId.isEmpty() || apiToken.isEmpty())
 			return null;
-		return new Clef(API_URL, accountId, apiToken, conf.getProperty("ai.model", "@cf/cloudflare/clef-2").trim(),
-				Integer.parseInt(conf.getProperty("ai.maxPerDay", "500").trim()));
+		return new Clef(WorkersAi.API_URL, accountId, apiToken, conf.getProperty("ai.model", "@cf/cloudflare/clef-2").trim(),
+				Integer.parseInt(conf.getProperty("ai.maxPerDay", "300").trim()));
 	}
 
 	Clef(String url, String accountId, String apiToken, String model, int maxPerDay) {
-		if(!accountId.matches("\\w+") || !model.matches("@cf/[\\w-]+/\\w[\\w.-]*"))
-			throw new IllegalArgumentException("ai.accountId or ai.model is not valid, a model is like @cf/cloudflare/clef-2");
-		this.uri = URI.create(url + "/accounts/" + accountId + "/ai/run/" + model);
-		this.apiToken = apiToken;
+		this.ai = new WorkersAi(url, accountId, apiToken, model, Duration.ofSeconds(5));
 		this.model = model;
 		this.maxPerDay = maxPerDay;
 	}
@@ -62,8 +49,20 @@ class Clef implements Faq.Rater {
 		return requests++ < maxPerDay;
 	}
 
+	private static JsonObject createLanguageQuestion() {
+		JsonObject criteria = new JsonObject();
+		criteria.addProperty("en", "English");
+		criteria.addProperty("de", "German");
+		criteria.addProperty("other", "Another language");
+		JsonObject question = new JsonObject();
+		question.addProperty("type", "choice");
+		question.addProperty("instructions", "Which language is the question written in?");
+		question.add("criteria", criteria);
+		return question;
+	}
+
 	@Override
-	public CompletableFuture<Map<String, Double>> rate(String question, Map<String, String> topics) {
+	public CompletableFuture<Faq.Rating> rate(String question, Map<String, String> topics) {
 		if(!isAllowed())
 			return CompletableFuture.failedFuture(new IllegalStateException("ai.maxPerDay is reached"));
 
@@ -77,28 +76,20 @@ class Clef implements Faq.Rater {
 		choice.add("criteria", criteria);
 		JsonObject questions = new JsonObject();
 		questions.add("topic", choice);
+		questions.add("language", createLanguageQuestion());
 		JsonObject body = new JsonObject();
 		body.addProperty("model", model.substring(model.lastIndexOf('/') + 1));
 		body.addProperty("state", Faq.withoutMentions(question));
 		body.add("questions", questions);
 
-		HttpRequest request = HttpRequest.newBuilder(uri)
-				.timeout(TIMEOUT)
-				.header("Authorization", "Bearer " + apiToken)
-				.header("Content-Type", "application/json")
-				.header("User-Agent", "harvey-bot")
-				.POST(HttpRequest.BodyPublishers.ofString(body.toString()))
-				.build();
-		return client.sendAsync(request, HttpResponse.BodyHandlers.ofString()).thenApply(Clef::read);
+		return ai.run(body).thenApply(Clef::read);
 	}
 
-	private static Map<String, Double> read(HttpResponse<String> response) {
-		if(response.statusCode() / 100 != 2)
-			throw new IllegalStateException("Cloudflare answered " + response.statusCode() + ": " + response.body());
-		Map<String, Double> rating = new HashMap<>();
-		JsonParser.parseString(response.body()).getAsJsonObject().getAsJsonObject("result").getAsJsonObject("answers")
-				.getAsJsonObject("topic").getAsJsonObject("probabilities").entrySet()
-				.forEach(entry -> rating.put(entry.getKey(), entry.getValue().getAsDouble()));
-		return rating;
+	private static Faq.Rating read(JsonObject result) {
+		JsonObject answers = result.getAsJsonObject("answers");
+		Map<String, Double> topics = new HashMap<>();
+		answers.getAsJsonObject("topic").getAsJsonObject("probabilities").entrySet()
+				.forEach(entry -> topics.put(entry.getKey(), entry.getValue().getAsDouble()));
+		return new Faq.Rating(topics, answers.getAsJsonObject("language").get("choice").getAsString());
 	}
 }

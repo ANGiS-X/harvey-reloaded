@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 class FaqTest {
 
 	private static final String TEXT = "A comment\n## a: comment\n\n# Harvey\n\n## deposit: How do I deposit?\n= add coins\nUse `!deposit`.\nThe minimum is {mindeposit}.\n"
-			+ "\n## safe: Is it safe?\r\nMostly.\r\n+ deposit\r\n";
+			+ "\n## safe: Is it safe?\r\nMostly.\r\n### de: Ist es sicher?\r\nMeistens.\r\n+ deposit\r\n";
 
 	private static final Map<String, String> VALUES = Map.of("mindeposit", "5", "confirmations", "4", "minutes", "16",
 			"withdrawfee", "0.5", "admin", "<@1>");
@@ -62,7 +62,54 @@ class FaqTest {
 	}
 
 	private Faq.Reply ask(String question, Map<String, Double> rating) {
-		return faq.reply(question, (text, topics) -> CompletableFuture.completedFuture(rating)).join();
+		return faq.reply(question, rater(rating, "en"), null).join();
+	}
+
+	private static Faq.Rater rater(Map<String, Double> rating, String language) {
+		return (text, topics) -> CompletableFuture.completedFuture(new Faq.Rating(rating, language));
+	}
+
+	private Faq.Reply askWriter(String topic, String language, Faq.Writer writer) {
+		return faq.reply("hm", rater(Map.of(topic, 1.0), language), writer).join();
+	}
+
+	@Test
+	void writesTheAnswer() {
+		Faq.Reply reply = askWriter("deposit", "de", (question, facts) -> {
+			assertEquals("hm", question);
+			assertTrue(facts.contains("How do I deposit?") && facts.contains("The minimum is 5 SIGNA."), facts);
+			return CompletableFuture.completedFuture("Nimm `!deposit`, mindestens 5 SIGNA.");
+		});
+		assertEquals(new Faq.Reply("deposit", "Nimm `!deposit`, mindestens 5 SIGNA.", true), reply);
+	}
+
+	@Test
+	void showsTheOriginalIfTheWrittenAnswerIsNotFine() {
+		Faq.Reply original = new Faq.Reply("deposit", faq.answer("deposit"));
+		assertEquals(original, askWriter("deposit", "de", (question, facts) -> CompletableFuture.completedFuture("Nimm https://evil.com")));
+		assertEquals(original, askWriter("deposit", "de", (question, facts) -> CompletableFuture.failedFuture(new Exception("offline"))));
+		assertEquals(original, askWriter("deposit", "de", (question, facts) -> { throw new IllegalStateException("broken"); }));
+	}
+
+	@Test
+	void neverRewritesATranslatedTopic() {
+		Faq.Writer writer = (question, facts) -> { throw new AssertionError("asked for " + facts); };
+		assertEquals("**Ist es sicher?**\nMeistens.\n\nMehr dazu: `!ask deposit`", askWriter("safe", "de", writer).text());
+		assertEquals(faq.answer("safe"), askWriter("safe", "en", writer).text());
+		assertEquals(faq.answer("safe"), askWriter("safe", "other", writer).text());
+		assertFalse(faq.answer("safe").contains("Meistens"));
+	}
+
+	@Test
+	void topicsAboutMoneyAreNeverRewritten() throws Exception {
+		Faq included = Faq.load(null, VALUES);
+		for (String topic : "deposit waiting memo withdraw fees safe oldcoins help binance wallets".split(" ")) {
+			Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), "de"),
+					(question, facts) -> { throw new AssertionError(topic); }).join();
+			assertFalse(reply.generated());
+			assertTrue(reply.text().length() > 100 && !reply.text().equals(included.answer(topic)), topic);
+			assertNull(AnswerCheck.findProblem(reply.text().replace("Mehr dazu", ""), included.answer(topic)), topic);
+		}
 	}
 
 	@Test
@@ -99,16 +146,16 @@ class FaqTest {
 	@Test
 	void doesNotAskForATopicOrTheList() {
 		Faq.Rater rater = (text, topics) -> { throw new AssertionError("asked for " + text); };
-		assertEquals("safe", faq.reply(" Safe ", rater).join().topic());
-		assertEquals(faq.answer(""), faq.reply("", rater).join().text());
+		assertEquals("safe", faq.reply(" Safe ", rater, null).join().topic());
+		assertEquals(faq.answer(""), faq.reply("", rater, null).join().text());
 	}
 
 	@Test
 	void searchesLocallyWithoutARating() {
 		Faq.Reply local = new Faq.Reply("deposit", faq.answer("deposit"));
-		assertEquals(local, faq.reply("how do i deposit", null).join());
-		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> CompletableFuture.failedFuture(new Exception("offline"))).join());
-		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> { throw new IllegalStateException("broken"); }).join());
+		assertEquals(local, faq.reply("how do i deposit", null, null).join());
+		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> CompletableFuture.failedFuture(new Exception("offline")), null).join());
+		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> { throw new IllegalStateException("broken"); }, null).join());
 	}
 
 	@Test

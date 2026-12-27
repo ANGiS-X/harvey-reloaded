@@ -4,9 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
+
 import org.junit.jupiter.api.Test;
 
 import harvey.chain.SwapInfo.Pool;
+import harvey.chain.SwapInfo.Reserve;
 
 class SwapInfoTest {
 
@@ -14,13 +17,58 @@ class SwapInfoTest {
 	private static final String LINK = "https://www.signumswap.com/liquidity-pools/";
 
 	private int loads;
-	private Pool pool = new Pool(1000, 2000, FEE, 1.8);
-	private final SwapInfo info = new SwapInfo(() -> {
+	private Pool pool = pool("1", "SIGNA", 1000, "TRT", 2000);
+	private final SwapInfo info = new SwapInfo(Arrays.asList("1"), id -> {
 		loads++;
 		if(pool == null)
 			throw new Exception("offline");
 		return pool;
 	});
+
+	private static Pool pool(String id, String x, double amountX, String y, double amountY) {
+		return new Pool(id, new Reserve(x, amountX), new Reserve(y, amountY), FEE, 1.8);
+	}
+
+	private final Pool usd = pool("2", "SIGNA", 480_000, "1USDS", 550);
+	private final Pool doge = pool("3", "sigDOGE", 67_000, "1USDS", 6_300);
+	private final Pool smallUsd = pool("4", "SIGNA", 4_800, "1USDS", 5.5);
+
+	private String askAll(String command) {
+		SwapInfo all = new SwapInfo(Arrays.asList("4", "1", "2", "3", "9"), id -> switch (id) {
+			case "1" -> pool;
+			case "2" -> usd;
+			case "3" -> doge;
+			case "4" -> smallUsd;
+			default -> throw new Exception("offline");
+		});
+		return all.answer(command.split("\\s+"));
+	}
+
+	@Test
+	void showsAllPoolsOrThoseOfOneToken() {
+		String text = askAll("!swap");
+		for (String part : new String[] { "1 TRT = 0.5 SIGNA", "1 1USDS = 872.7273 SIGNA", "1 1USDS = 10.6349 sigDOGE", LINK + "3" })
+			assertContains(text, part);
+		assertFalse(askAll("!swap 1usds").contains("TRT"));
+		assertContains(askAll("!swap sigdoge"), "1 sigDOGE = 0.09403 1USDS");
+	}
+
+	@Test
+	void givesAnExampleForTheTokenThatWasAskedFor() {
+		assertContains(askAll("!swap sigDOGE"), "`!swap 10 sigDOGE for 1USDS`");
+	}
+
+	@Test
+	void takesTheBestPoolOfAPair() {
+		assertContains(askAll("!swap 1000 SIGNA for 1USDS"), LINK + "2");
+		assertContains(askAll("!swap 10 sigDOGE for 1usds"), LINK + "3");
+	}
+
+	@Test
+	void doesNotClaimThatAPairIsUnknownIfAPoolIsMissing() {
+		assertContains(askAll("!swap 10 ZTH for SIGNA"), "try again later");
+		assertContains(askAll("!swap ZTH"), "try again later");
+	}
 
 	private String ask(String command) {
 		return info.answer(command.split("\\s+"));
@@ -88,13 +136,13 @@ class SwapInfoTest {
 	void survivesANodeThatDoesNotAnswer() {
 		pool = null;
 		assertContains(ask("!swap"), "try again later");
-		pool = new Pool(1000, 2000, FEE, 1.8);
+		pool = pool("1", "SIGNA", 1000, "TRT", 2000);
 		assertContains(ask("!swap"), "1 TRT = 0.5 SIGNA");
 	}
 
 	@Test
 	void doesNotShowAPriceForAnEmptyPool() {
-		pool = new Pool(0, 0, FEE, 1.8);
+		pool = pool("1", "SIGNA", 0, "TRT", 0);
 		assertContains(ask("!swap"), "try again later");
 	}
 }

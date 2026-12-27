@@ -3,6 +3,7 @@ package harvey.chain;
 import java.io.FileInputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -85,6 +86,7 @@ public class SignumChain extends TimerTask implements Chain {
 
 	private Set<String> pendingTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
+	private final List<Chain> tokenChains = new ArrayList<>();
   private int blockHeight;
 	private long minDeposit;
 	private volatile long lastBlockTime;
@@ -106,10 +108,9 @@ public class SignumChain extends TimerTask implements Chain {
 		conf.load(input);
 
 		SignumChain signum = new SignumChain(conf, null, null, null);
-		SignumTokenChain TRT = new TRTChain(signum);
-
 		signum.run();
-		System.out.println(TRT.getWalletBalance());
+		for (Chain token : signum.getTokenChains())
+			System.out.println(token.getTicker() + " " + token.getWalletBalance());
 	}
 
 	/**
@@ -161,11 +162,21 @@ public class SignumChain extends TimerTask implements Chain {
 		pubkey = SignumCrypto.getInstance().getPublicKey(passphrase);
 		privkey = SignumCrypto.getInstance().getPrivateKey(passphrase);
 
-		if(node==null || node.length()==0) {
+		boolean hasNode = node != null && node.length() > 0;
+		if(hasNode)
+			NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
+
+		// before we listen, otherwise deposits of these tokens would be ignored
+		List<SignumTokens.Spec> specs = SignumTokens.parse(getSetting(conf, "tokens", null), isTestnet(), this::getDecimals);
+		if(db != null)
+			SignumTokens.check(db, specs, isTestnet(), operator);
+		for (SignumTokens.Spec spec : specs)
+			tokenChains.add(new SignumTokenChain(this, spec));
+
+		if(!hasNode) {
 			log.warn("no node set or no db available, not listening");
 		}
 		else {
-		    NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
 			if(db != null) {
 				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
 						messenger(new Notifier(jda, tbot), operator));
@@ -178,6 +189,22 @@ public class SignumChain extends TimerTask implements Chain {
 
 			log.info("listening for {}", address.getFullAddress());
 		}
+	}
+
+	private int getDecimals(String tokenId) throws Exception {
+		if(NS == null)
+			throw new Exception("SIGNUM.node is needed to read the decimals of token " + tokenId);
+		try {
+			return NS.getAsset(SignumID.fromLong(tokenId)).blockingGet().getDecimals();
+		}
+		catch (RuntimeException e) {
+			throw new Exception("could not read token " + tokenId + " from SIGNUM.tokens, is the ID right and the node online?", e);
+		}
+	}
+
+	/** @return the tokens from the configuration */
+	public List<Chain> getTokenChains() {
+		return Collections.unmodifiableList(tokenChains);
 	}
 
     @Override

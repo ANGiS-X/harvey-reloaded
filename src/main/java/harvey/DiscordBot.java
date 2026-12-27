@@ -26,16 +26,9 @@ import harvey.Markets.Price;
 import harvey.SwapManager.LiquidityPool;
 import harvey.chain.BinanceChain;
 import harvey.chain.SignumChain;
-import harvey.chain.SignumTokenChain;
 import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
-import harvey.chain.CLMSIChain;
-import harvey.chain.CSLICESChain;
-import harvey.chain.PIZZAChain;
-import harvey.chain.SPACEChain;
 import harvey.chain.SignumTestnetChain;
-import harvey.chain.TMGChain;
-import harvey.chain.TRTChain;
 import harvey.telegram.TelegramBot;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
@@ -142,8 +135,8 @@ public class DiscordBot extends ListenerAdapter {
 		signum = new SignumChain(conf, db, jda, tbot, monitor::addNotice);
 		chains.put(signum.getTicker(), signum);
 
-		SignumTokenChain TRT = new TRTChain(signum);
-		chains.put(TRT.getTicker(), TRT);
+		for (Chain token : signum.getTokenChains())
+			chains.put(token.getTicker(), token);
 
 //		BitcoinChain litecoin = new LitecoinChain(conf, db, jda, tbot);
 //		chains.put(litecoin.getTicker(), litecoin);
@@ -165,23 +158,6 @@ public class DiscordBot extends ListenerAdapter {
 
 //		BitcoinChain bitcoin = new BitcoinChain(conf, db, jda, tbot);
 //		chains.put(bitcoin.getTicker(), bitcoin);
-
-		if(!signum.isTestnet()) {
-			SignumTokenChain TMG = new TMGChain(signum);
-			chains.put(TMG.getTicker(), TMG);
-
-			SignumTokenChain SPACE = new SPACEChain(signum);
-			chains.put(SPACE.getTicker(), SPACE);
-
-			SignumTokenChain CLMSI = new CLMSIChain(signum);
-			chains.put(CLMSI.getTicker(), CLMSI);
-
-			SignumTokenChain CSLICES = new CSLICESChain(signum);
-			chains.put(CSLICES.getTicker(), CSLICES);
-
-			SignumTokenChain PIZZA = new PIZZAChain(signum);
-			chains.put(PIZZA.getTicker(), PIZZA);
-		}
 
 		log.info("List of coins:");
 		for (String key : chains.keySet()) {
@@ -280,8 +256,8 @@ public class DiscordBot extends ListenerAdapter {
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
 				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
-				builder.addField("!swap", "price of TRT, and where to swap", true);
-				builder.addField("!staking [AMOUNT]", "what staking TRT brings", true);
+				builder.addField("!swap", "token prices, and where to swap", true);
+				builder.addField("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true);
 
 				builder.addField("!fees", "displays the withdraw fees", true);
 				builder.addField("!invite", "check how to invite me to your server", true);
@@ -484,13 +460,13 @@ public class DiscordBot extends ListenerAdapter {
 			}
 			else if(content.startsWith("!swap")) {
 				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle("Swap SIGNA and TRT");
+				builder.setTitle("Token prices");
 				builder.setDescription(swapInfo.answer(content.split("\\s+")));
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
 			else if(content.startsWith("!staking")) {
 				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle("Stake TRT");
+				builder.setTitle("Staking");
 				builder.setDescription(stakingInfo.answer(content.split("\\s+")));
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}

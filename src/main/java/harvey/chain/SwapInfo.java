@@ -1,115 +1,75 @@
 package harvey.chain;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import signumj.entity.SignumAddress;
-import signumj.entity.response.AT;
-import signumj.entity.response.Account;
-import signumj.entity.response.AssetBalance;
-import signumj.service.NodeService;
+import harvey.chain.PoolContracts.Contract;
+import harvey.chain.PoolContracts.Token;
 
 /**
- * Tells users what the SIGNA/TRT liquidity pool on the blockchain offers (SIP-49).
+ * Tells users the prices in the liquidity pools on the blockchain (SIP-49).
  * Harvey does not swap by himself, users do that with their own wallet.
  */
 public class SwapInfo {
 
-	static final String POOL = "12678971275568162596";
+	private static final String DEFAULT_POOLS = "12678971275568162596;1542430461719358656";
 	private static final String POOL_CODE = "5192999337183104486";
-	static final String TRT_ID = "12402415494995249540";
-	static final double TRT_FACTOR = 10_000;
-	static final double ONE_SIGNA = 100_000_000;
 	// positions in the memory of the contract
 	private static final int TOKEN_X = 1;
 	private static final int TOKEN_Y = 2;
 	private static final int SWAP_FEE = 6;
 	private static final int PLATFORM_FEE = 7;
 
-	private static final String LINK = "https://www.signumswap.com/liquidity-pools/" + POOL;
-	private static final String TRT = "TRT";
+	private static final String LINK = "https://www.signumswap.com/liquidity-pools/";
 	private static final double BIG_IMPACT = 0.05;
 	private static final long CACHE_MILLIS = 60_000;
 
 	private static final Logger log = LoggerFactory.getLogger(SwapInfo.class);
 
+	record Reserve(String token, double amount) {
+	}
+
 	/** @param fee as a fraction, @param activation SIGNA the contract takes for each swap */
-	record Pool(double signa, double trt, double fee, double activation) {
+	record Pool(String id, Reserve x, Reserve y, double fee, double activation) {
+		boolean has(String token) {
+			return PoolContracts.isSame(x.token, token) || PoolContracts.isSame(y.token, token);
+		}
 	}
 
-	interface Source {
-		Pool load() throws Exception;
+	private record Swap(Pool pool, Reserve in, Reserve out, double result) {
 	}
 
-	private final Source source;
-	private Pool cached;
-	private long cachedAt;
+	private final Pools<Pool> pools;
 
-	/** Prices are always from mainnet, also for a test bot. */
 	public SwapInfo(Properties conf) {
-		this(loadFrom(getNode(conf)));
+		this(Pools.parseIds(conf.getProperty("swap.pools", DEFAULT_POOLS)), loadFrom(new PoolContracts(conf)));
 	}
 
-	SwapInfo(Source source) {
-		this.source = source;
-	}
-
-	static NodeService getNode(Properties conf) {
-		return NodeService.getInstance(conf.getProperty("swap.node", "https://europe.signum.network"));
-	}
-
-	private static Source loadFrom(NodeService service) {
-		return () -> load(service);
-	}
-
-	/** @param signa and trt what the contract holds, @param activation SIGNA it takes for each transaction */
-	record Contract(ByteBuffer memory, double signa, double trt, double activation) {
-	}
-
-	/** @param codeId makes sure that we read the memory of the right kind of contract */
-	static Contract loadContract(NodeService service, SignumAddress address, String codeId) throws Exception {
-		AT contract = service.getAt(address).blockingGet();
-		if(!contract.getMachineCodeHashId().getID().equals(codeId))
-			throw new Exception("unexpected contract code");
-
-		Account account = service.getAccount(address).blockingGet();
-		double trt = 0;
-		for (AssetBalance balance : account.getAssetBalances()) {
-			if(balance.getAssetId().getID().equals(TRT_ID))
-				trt = balance.getBalance().longValue() / TRT_FACTOR;
-		}
-		return new Contract(ByteBuffer.wrap(contract.getMachineData()).order(ByteOrder.LITTLE_ENDIAN),
-				account.getBalance().longValue() / ONE_SIGNA, trt, contract.getMinimumActivation().longValue() / ONE_SIGNA);
-	}
-
-	private static Pool load(NodeService service) throws Exception {
-		Contract contract = loadContract(service, SignumAddress.fromId(POOL), POOL_CODE);
-		ByteBuffer memory = contract.memory;
-		if(memory.getLong(TOKEN_X * 8) != 0
-				|| !Long.toUnsignedString(memory.getLong(TOKEN_Y * 8)).equals(TRT_ID))
-			throw new Exception("this is not the SIGNA/TRT pool");
-		return new Pool(contract.signa, contract.trt,
-				(memory.getLong(SWAP_FEE * 8) + memory.getLong(PLATFORM_FEE * 8)) / 10_000d,
-				contract.activation);
-	}
-
-	private synchronized Pool getPool() throws Exception {
-		long now = System.currentTimeMillis();
-		if(cached == null || now - cachedAt > CACHE_MILLIS) {
-			Pool pool = source.load();
-			if(!(pool.signa > 0 && pool.trt > 0))
+	SwapInfo(List<String> ids, Pools.Source<Pool> source) {
+		pools = new Pools<>(ids, CACHE_MILLIS, id -> {
+			Pool pool = source.load(id);
+			if(!(pool.x.amount > 0 && pool.y.amount > 0))
 				throw new Exception("the pool is empty");
-			cached = pool;
-			cachedAt = now;
-		}
-		return cached;
+			return pool;
+		});
+	}
+
+	private static Pools.Source<Pool> loadFrom(PoolContracts contracts) {
+		return id -> {
+			Contract contract = contracts.load(id, POOL_CODE);
+			return new Pool(id, getReserve(contracts, contract, TOKEN_X), getReserve(contracts, contract, TOKEN_Y),
+					(contract.word(SWAP_FEE) + contract.word(PLATFORM_FEE)) / 10_000d, contract.activation());
+		};
+	}
+
+	private static Reserve getReserve(PoolContracts contracts, Contract contract, int position) {
+		long id = contract.word(position);
+		Token token = contracts.getToken(id);
+		return new Reserve(token.name(), contract.balances().getOrDefault(id, 0L) / token.factor());
 	}
 
 	/** @return what one gets, calculated like in the contract: the fee is not paid out, but counts for the reserve */
@@ -120,68 +80,101 @@ public class SwapInfo {
 	/** @param args the command split at spaces, like swap [AMOUNT] [TICKER] [for TICKER] */
 	public String answer(String[] args) {
 		String command = args[0];
-		String usage = "I know the price of SIGNA and TRT, try `" + command + "` or `" + command + " 10 SIGNA for TRT`";
-
-		boolean isEstimate = args.length == 5;
-		double amount = 0;
-		boolean fromSigna = false;
-		if(isEstimate) {
-			try {
-				amount = Double.parseDouble(args[1]);
-			}
-			catch (NumberFormatException e) {
-				return usage;
-			}
-			fromSigna = isSigna(args[2]);
-			boolean isValid = amount > 0 && amount < 1e12 && args[3].equalsIgnoreCase("for")
-					&& (fromSigna ? isTrt(args[4]) : isTrt(args[2]) && isSigna(args[4]));
-			if(!isValid)
-				return usage;
-		}
-		else if(args.length > 2 || (args.length == 2 && !isSigna(args[1]) && !isTrt(args[1])))
-			return usage;
-
 		try {
-			Pool pool = getPool();
-			return isEstimate ? describeSwap(pool, amount, fromSigna) : describePrices(pool, command);
+			Pools.Result<Pool> result = pools.get();
+			List<Pool> all = result.pools();
+			if(all.isEmpty())
+				return "There are no liquidity pools set up.";
+
+			String usage = "I know the prices of these pairs: " + String.join(", ", all.stream().map(SwapInfo::getPair).toList())
+					+ ". Try `" + command + "` or " + getExample(all, command);
+
+			if(args.length == 1)
+				return describe(all, command);
+
+			if(args.length == 2) {
+				List<Pool> found = all.stream().filter(pool -> pool.has(args[1])).toList();
+				if(found.isEmpty())
+					return result.isComplete() ? usage : unavailable();
+				return describe(found, command);
+			}
+
+			double amount = PoolContracts.parseAmount(args[1]);
+			if(args.length != 5 || Double.isNaN(amount) || !args[3].equalsIgnoreCase("for"))
+				return usage;
+			// the best one, if there are several pools for the same pair
+			return all.stream().filter(pool -> pool.has(args[2]) && pool.has(args[4]) && !isSameToken(pool, args[2], args[4]))
+					.map(pool -> calculate(pool, amount, args[2]))
+					.max(Comparator.comparingDouble(Swap::result))
+					.map(swap -> describeSwap(swap, amount))
+					.orElse(result.isComplete() ? usage : unavailable());
 		}
 		catch (Exception e) {
-			log.warn("could not read the liquidity pool: {}", e.toString());
-			return "I can't reach the liquidity pool right now, please try again later.";
+			log.warn("could not read the liquidity pools: {}", e.toString());
+			return unavailable();
 		}
 	}
 
-	private static boolean isSigna(String ticker) {
-		return SignumChain.toTicker(ticker).equals(SignumChain.TICKER_SIGNUM);
+	private static String unavailable() {
+		return "I can't reach the liquidity pool right now, please try again later.";
 	}
 
-	static boolean isTrt(String ticker) {
-		return ticker.equalsIgnoreCase(TRT);
+	private static boolean isSameToken(Pool pool, String one, String other) {
+		return PoolContracts.isSame(pool.x.token, one) == PoolContracts.isSame(pool.x.token, other);
 	}
 
-	private static String describePrices(Pool pool, String command) {
-		return "**1 TRT = " + format(pool.signa / pool.trt) + " SIGNA**\n"
-				+ "**1 SIGNA = " + format(pool.trt / pool.signa) + " TRT**\n"
-				+ "The pool holds " + format(pool.signa) + " SIGNA and " + format(pool.trt) + " TRT.\n\n"
-				+ "See what you would get: `" + command + " 10 SIGNA for TRT`\n"
-				+ "Swap with your own wallet: " + LINK;
+	private static Swap calculate(Pool pool, double amount, String from) {
+		boolean isFromX = PoolContracts.isSame(pool.x.token, from);
+		Reserve in = isFromX ? pool.x : pool.y;
+		Reserve out = isFromX ? pool.y : pool.x;
+		return new Swap(pool, in, out, estimate(amount, in.amount, out.amount, pool.fee));
 	}
 
-	private static String describeSwap(Pool pool, double amount, boolean fromSigna) {
-		double in = fromSigna ? pool.signa : pool.trt;
-		double out = fromSigna ? pool.trt : pool.signa;
-		double result = estimate(amount, in, out, pool.fee);
-		double impact = 1 - result / (amount * out / in);
+	private static String getPair(Pool pool) {
+		return pool.x.token + "/" + pool.y.token;
+	}
 
-		String text = "**" + format(amount) + (fromSigna ? " SIGNA" : " TRT") + "** would give you about **"
-				+ format(result) + (fromSigna ? " TRT" : " SIGNA") + "**.\n"
-				+ "The contract also takes " + format(pool.activation) + " SIGNA for each swap, plus the network fee.\n";
+	private static String describePrice(Reserve one, Reserve other) {
+		return "**1 " + one.token + " = " + format(other.amount / one.amount) + " " + other.token + "**";
+	}
+
+	private static String getExample(List<Pool> pools, String command) {
+		return "`" + command + " 10 " + pools.get(0).x.token + " for " + pools.get(0).y.token + "`";
+	}
+
+	private static String describe(List<Pool> pools, String command) {
+		String example = getExample(pools, command);
+		return pools.size() == 1 ? describePool(pools.get(0), example) : describeAll(pools, example);
+	}
+
+	private static String describeAll(List<Pool> pools, String example) {
+		StringBuilder text = new StringBuilder();
+		for (Pool pool : pools)
+			text.append(describePrice(pool.y, pool.x)).append(", [").append(getPair(pool)).append("](")
+					.append(LINK).append(pool.id).append(")\n");
+		return text + "\nSee what you would get: " + example;
+	}
+
+	private static String describePool(Pool pool, String example) {
+		return describePrice(pool.y, pool.x) + "\n" + describePrice(pool.x, pool.y) + "\n"
+				+ "The pool holds " + format(pool.x.amount) + " " + pool.x.token + " and "
+				+ format(pool.y.amount) + " " + pool.y.token + ".\n\n"
+				+ "See what you would get: " + example + "\n"
+				+ "Swap with your own wallet: " + LINK + pool.id;
+	}
+
+	private static String describeSwap(Swap swap, double amount) {
+		double impact = 1 - swap.result / (amount * swap.out.amount / swap.in.amount);
+
+		String text = "**" + format(amount) + " " + swap.in.token + "** would give you about **"
+				+ format(swap.result) + " " + swap.out.token + "**.\n"
+				+ "The contract also takes " + format(swap.pool.activation) + " SIGNA for each swap, plus the network fee.\n";
 		if(impact > BIG_IMPACT)
 			text += "⚠️ This is " + Math.round(impact * 100) + " % worse than the current price, because the pool is small.\n";
-		return text + "\nNothing was swapped. To do it, `withdraw` to your own wallet and go to " + LINK;
+		return text + "\nNothing was swapped. To do it, `withdraw` to your own wallet and go to " + LINK + swap.pool.id;
 	}
 
-	static String format(double value) {
-		return new DecimalFormat("#,##0.####", DecimalFormatSymbols.getInstance(Locale.ENGLISH)).format(value);
+	private static String format(double value) {
+		return PoolContracts.format(value);
 	}
 }

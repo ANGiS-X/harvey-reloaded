@@ -27,10 +27,8 @@ import harvey.Markets;
 import harvey.Markets.Price;
 import harvey.TelegramBotInterface;
 import harvey.chain.SignumChain;
-import harvey.chain.SignumTokenChain;
 import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
-import harvey.chain.TRTChain;
 
 /* Command list to be given to @bot_father:
 
@@ -91,8 +89,8 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 			
 			SignumChain signum = new SignumChain(conf, db, null, tbot);
 			chains.put(signum.getTicker(), signum);
-			SignumTokenChain TRT = new TRTChain(signum);
-			chains.put(TRT.getTicker(), TRT);
+			for (Chain token : signum.getTokenChains())
+				chains.put(token.getTicker(), token);
 			
 			tbot.setChains(chains);
 		} catch (Exception e) {
@@ -245,8 +243,8 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 					"/bal - Shows all your balances in a DM\n" + 
 					"/deposit - Gives you deposit instructions for a given coin, syntax: /deposit TICKER\n" + 
 					"/withdraw - Withdraw to the given address, if the amount is zero your entire balance is sent, syntax: /withdraw ADDRESS AMOUNT TICKER\n" +
-					"/swap - Shows the price of TRT, and where to swap\n" +
-					"/staking - Shows what staking TRT brings, syntax: /staking AMOUNT\n" +
+					"/swap - Shows token prices, and where to swap\n" +
+					"/staking - Shows what staking tokens brings, syntax: /staking AMOUNT TICKER\n" +
 					"/market - Displays market information, syntax: /market TICKER\n" +
 					"/fees - Displays the withdraw fees\n" + 
 					"/terms - Shows my terms and conditions";

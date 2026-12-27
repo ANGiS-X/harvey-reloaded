@@ -9,7 +9,9 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -385,6 +387,14 @@ public class Database {
 	public synchronized String getMisc(String name) throws SQLException {
 		return queryFirst(null, res -> res.getString(1),
 				"SELECT value FROM misc WHERE name=?", name);
+	}
+
+	/** @return all values with a name that starts with the prefix, by the rest of the name */
+	public synchronized Map<String, String> getMiscValues(String prefix) throws SQLException {
+		Map<String, String> values = new LinkedHashMap<>();
+		query(res -> values.put(res.getString(1).substring(prefix.length()), res.getString(2)),
+				"SELECT name, value FROM misc WHERE name LIKE ? ORDER BY name", prefix + "%");
+		return values;
 	}
 
 	public synchronized void setMisc(String name, String value) throws SQLException {

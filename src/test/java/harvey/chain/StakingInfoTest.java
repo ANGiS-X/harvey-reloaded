@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
@@ -16,14 +17,43 @@ class StakingInfoTest {
 	private static final long NOW = 1_000 * DAY;
 	private static final String LINK = "https://www.signumswap.com/staking-pools/";
 
+	private static final Pool TRT_POOL = new Pool("1", "TRT", 995_000, 1600, 1000, 30.4, 0.9, null, 0);
+
 	private int loads;
-	private Pool pool = new Pool(995_000, 1600, 1000, 30.4, 0.9);
-	private final StakingInfo info = new StakingInfo(() -> {
+	private Pool pool = TRT_POOL;
+	private final StakingInfo info = new StakingInfo(Arrays.asList("1"), id -> {
 		loads++;
 		if(pool == null)
 			throw new Exception("offline");
 		return pool;
 	});
+
+	private String askAll(String command) {
+		Pool zth = new Pool("2", "ZTH", 900, 50, 10, 0, 0.9, "SIJU", 2_125_733);
+		return new StakingInfo(Arrays.asList("1", "2"), id -> id.equals("1") ? TRT_POOL : zth).answer(command.split("\\s+"));
+	}
+
+	@Test
+	void showsSeveralPools() {
+		String text = askAll("!staking");
+		for (String part : new String[] { "TRT", "1,600 SIGNA", "ZTH", "50 SIGNA", "not locked", LINK + "2" })
+			assertContains(text, part);
+		assertContains(askAll("!staking 100 zth"), "5 SIGNA** per day");
+		assertFalse(askAll("!staking ZTH").contains("staking-pools/1"));
+		assertContains(askAll("!staking ZTH"), "`!staking 5000 ZTH`");
+	}
+
+	@Test
+	void asksForTheTokenIfThereAreSeveral() {
+		assertContains(askAll("!staking 5000"), "`!staking 5000 TRT`");
+	}
+
+	@Test
+	void tellsAboutOtherPayoutsAndTheEnd() {
+		String text = askAll("!staking ZTH");
+		assertContains(text, "SIJU, which is not counted");
+		assertContains(text, "ends at block 2125733");
+	}
 
 	private String ask(String command) {
 		return info.answer(command.split("\\s+"));
@@ -72,14 +102,13 @@ class StakingInfoTest {
 	void explainsWrongCommands() {
 		for (String command : new String[] { "!staking x", "!staking -5 TRT", "!staking NaN", "!staking 5000 SIGNA", "!staking 1 2 3" })
 			assertContains(ask(command), "`!staking 5000 TRT`");
-		assertEquals(0, loads);
 	}
 
 	@Test
 	void asksTheNodeOnlyOnceInAWhileAndSurvivesFailures() {
 		pool = null;
 		assertContains(ask("!staking"), "try again later");
-		pool = new Pool(995_000, 1600, 1000, 30.4, 0.9);
+		pool = TRT_POOL;
 		ask("!staking");
 		ask("!staking 5000");
 		assertEquals(2, loads);

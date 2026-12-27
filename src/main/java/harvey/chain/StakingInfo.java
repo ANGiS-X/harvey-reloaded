@@ -1,31 +1,34 @@
 package harvey.chain;
 
-import java.nio.ByteBuffer;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import harvey.chain.PoolContracts.Contract;
+import harvey.chain.PoolContracts.Token;
 import signumj.entity.SignumAddress;
 import signumj.entity.response.Transaction;
-import signumj.service.NodeService;
 
 /**
- * Tells users what staking TRT in the contract on the blockchain brings (SIP-45).
- * Harvey does not stake by himself, because staked coins are locked.
+ * Tells users what staking in the contracts on the blockchain brings (SIP-45).
+ * Harvey does not stake by himself, because staked coins can be locked.
  */
 public class StakingInfo {
 
-	private static final String POOL = "13420738867631717395";
+	private static final String DEFAULT_POOLS = "13420738867631717395";
 	private static final String POOL_CODE = "3735293229655148902";
 	// positions in the memory of the contract
 	private static final int PLEDGE_TOKEN = 2;
+	private static final int YIELD_TOKEN = 4;
+	private static final int EXPIRY_BLOCK = 8;
 	private static final int MINIMUM = 9;
 	private static final int LOCK_MINUTES = 16;
 
-	private static final String LINK = "https://www.signumswap.com/staking-pools/" + POOL;
+	private static final String LINK = "https://www.signumswap.com/staking-pools/";
 	private static final long DAY = 24 * 60 * 60 * 1000L;
 	private static final int AVERAGE_DAYS = 7;
 	private static final int MAX_TRANSACTIONS = 100;
@@ -33,51 +36,51 @@ public class StakingInfo {
 
 	private static final Logger log = LoggerFactory.getLogger(StakingInfo.class);
 
-	/** Amounts in TRT, except for perDay and activation in SIGNA */
-	record Pool(double staked, double perDay, double minimum, double lockDays, double activation) {
+	/**
+	 * @param staked and minimum in the token, perDay and activation in SIGNA
+	 * @param yieldToken paid in addition, null if none
+	 * @param expiryBlock 0 if it does not end
+	 */
+	record Pool(String id, String token, double staked, double perDay, double minimum, double lockDays,
+			double activation, String yieldToken, long expiryBlock) {
 	}
 
-	interface Source {
-		Pool load() throws Exception;
-	}
+	private final Pools<Pool> pools;
 
-	private final Source source;
-	private Pool cached;
-	private long cachedAt;
-
-	/** Always from mainnet, also for a test bot. */
 	public StakingInfo(Properties conf) {
-		this(loadFrom(SwapInfo.getNode(conf)));
+		this(Pools.parseIds(conf.getProperty("staking.pools", DEFAULT_POOLS)), loadFrom(new PoolContracts(conf)));
 	}
 
-	StakingInfo(Source source) {
-		this.source = source;
+	StakingInfo(List<String> ids, Pools.Source<Pool> source) {
+		pools = new Pools<>(ids, CACHE_MILLIS, source);
 	}
 
-	private static Source loadFrom(NodeService service) {
-		return () -> load(service);
+	private static Pools.Source<Pool> loadFrom(PoolContracts contracts) {
+		return id -> load(contracts, id);
 	}
 
-	private static Pool load(NodeService service) throws Exception {
-		SignumAddress address = SignumAddress.fromId(POOL);
-		SwapInfo.Contract contract = SwapInfo.loadContract(service, address, POOL_CODE);
-		ByteBuffer memory = contract.memory();
-		if(!Long.toUnsignedString(memory.getLong(PLEDGE_TOKEN * 8)).equals(SwapInfo.TRT_ID))
-			throw new Exception("this is not the TRT staking pool");
+	private static Pool load(PoolContracts contracts, String id) throws Exception {
+		Contract contract = contracts.load(id, POOL_CODE);
+		long tokenId = contract.word(PLEDGE_TOKEN);
+		Token token = contracts.getToken(tokenId);
+		long yieldId = contract.word(YIELD_TOKEN);
 
+		SignumAddress address = SignumAddress.fromId(id);
 		long now = System.currentTimeMillis();
 		long oldest = now;
 		Map<Long, Double> payouts = new HashMap<>();
-		for (Transaction tx : service.getAccountTransactions(address, 0, MAX_TRANSACTIONS - 1, false).blockingGet()) {
+		for (Transaction tx : contracts.service.getAccountTransactions(address, 0, MAX_TRANSACTIONS - 1, false).blockingGet()) {
 			long time = tx.getTimestamp().getAsInstant().toEpochMilli();
 			oldest = Math.min(oldest, time);
 			boolean isPayout = tx.getType() == 2 && tx.getSubtype() == 8
 					&& tx.getSender().getSignedLongId() == address.getSignedLongId();
 			if(isPayout)
-				payouts.merge(time, tx.getAmount().longValue() / SwapInfo.ONE_SIGNA, Double::sum);
+				payouts.merge(time, tx.getAmount().longValue() / PoolContracts.ONE_SIGNA, Double::sum);
 		}
-		return new Pool(contract.trt(), averagePerDay(payouts, oldest, now), memory.getLong(MINIMUM * 8) / SwapInfo.TRT_FACTOR,
-				memory.getLong(LOCK_MINUTES * 8) / (24 * 60d), contract.activation());
+		return new Pool(id, token.name(), contract.balances().getOrDefault(tokenId, 0L) / token.factor(),
+				averagePerDay(payouts, oldest, now), contract.word(MINIMUM) / token.factor(),
+				contract.word(LOCK_MINUTES) / (24 * 60d), contract.activation(),
+				yieldId == 0 ? null : contracts.getToken(yieldId).name(), contract.word(EXPIRY_BLOCK));
 	}
 
 	/**
@@ -94,59 +97,89 @@ public class StakingInfo {
 		return sum * DAY / span;
 	}
 
-	private synchronized Pool getPool() throws Exception {
-		long now = System.currentTimeMillis();
-		if(cached == null || now - cachedAt > CACHE_MILLIS) {
-			cached = source.load();
-			cachedAt = now;
-		}
-		return cached;
-	}
-
-	/** @param args the command split at spaces, like staking [AMOUNT [TRT]] */
+	/** @param args the command split at spaces, like staking [AMOUNT] [TICKER] */
 	public String answer(String[] args) {
 		String command = args[0];
-		String usage = "I can tell what staking TRT brings, try `" + command + "` or `" + command + " 5000 TRT`";
-		double amount = 0;
-		if(args.length > 1) {
-			try {
-				amount = Double.parseDouble(args[1]);
-			}
-			catch (NumberFormatException e) {
-				return usage;
-			}
-			if(!(amount > 0 && amount < 1e12) || args.length > 3 || (args.length == 3 && !SwapInfo.isTrt(args[2])))
-				return usage;
-		}
-
 		try {
-			Pool pool = getPool();
+			Pools.Result<Pool> result = pools.get();
+			List<Pool> all = result.pools();
+			if(all.isEmpty())
+				return "There are no staking pools set up.";
+
+			List<String> tokens = all.stream().map(Pool::token).distinct().toList();
+			String usage = "I can tell what staking brings for " + String.join(", ", tokens) + ". Try `" + command + "` or " + getExample(all.get(0), command);
+
 			if(args.length == 1)
-				return describePool(pool, command);
-			if(amount < pool.minimum)
-				return "You need to stake at least " + SwapInfo.format(pool.minimum) + " TRT to get a share.";
-			return "Staking **" + SwapInfo.format(amount) + " TRT** would give you about **"
-					+ SwapInfo.format(pool.perDay * amount / (pool.staked + amount)) + " SIGNA** per day.\n"
-					+ describeRisk(pool) + "\nStake with your own wallet: " + LINK;
+				return all.size() == 1 ? describePool(all.get(0), command) : describeAll(all, command);
+
+			double amount = PoolContracts.parseAmount(args[1]);
+			boolean isAmount = !Double.isNaN(amount);
+			boolean isValid = args.length == 2 ? !isAmount || (tokens.size() == 1 && result.isComplete()) : args.length == 3 && isAmount;
+			if(!isValid)
+				return usage;
+
+			String ticker = args.length == 3 ? args[2] : isAmount ? tokens.get(0) : args[1];
+			List<String> answers = all.stream().filter(pool -> PoolContracts.isSame(pool.token, ticker))
+					.map(pool -> isAmount ? describeStake(pool, amount) : describePool(pool, command)).toList();
+			if(answers.isEmpty())
+				return result.isComplete() ? usage : unavailable();
+			return String.join("\n\n", answers);
 		}
 		catch (Exception e) {
-			log.warn("could not read the staking pool: {}", e.toString());
-			return "I can't reach the staking pool right now, please try again later.";
+			log.warn("could not read the staking pools: {}", e.toString());
+			return unavailable();
 		}
+	}
+
+	private static String unavailable() {
+		return "I can't reach the staking pool right now, please try again later.";
+	}
+
+	private static String getExample(Pool pool, String command) {
+		return "`" + command + " 5000 " + pool.token + "`";
+	}
+
+	private static String describeAll(List<Pool> pools, String command) {
+		StringBuilder text = new StringBuilder();
+		for (Pool pool : pools)
+			text.append("**").append(pool.token).append("**: about ").append(format(pool.perDay)).append(" SIGNA a day for ")
+					.append(format(pool.staked)).append(" staked, ").append(describeLock(pool)).append(", [open](")
+					.append(LINK).append(pool.id).append(")\n");
+		return text + "\nThe payouts are the average of the last days and can change or stop at any time.\n"
+				+ "See what you would get: " + getExample(pools.get(0), command);
+	}
+
+	private static String describeStake(Pool pool, double amount) {
+		if(amount < pool.minimum)
+			return "You need to stake at least " + format(pool.minimum) + " " + pool.token + " to get a share.";
+		return "Staking **" + format(amount) + " " + pool.token + "** would give you about **"
+				+ format(pool.perDay * amount / (pool.staked + amount)) + " SIGNA** per day.\n"
+				+ describeRisk(pool) + "\nStake with your own wallet: " + LINK + pool.id;
 	}
 
 	private static String describePool(Pool pool, String command) {
-		return "The pool pays about **" + SwapInfo.format(pool.perDay) + " SIGNA** a day to everyone who stakes TRT.\n"
-				+ "Staked so far: " + SwapInfo.format(pool.staked) + " TRT\n"
-				+ "You need at least " + SwapInfo.format(pool.minimum) + " TRT, and "
-				+ SwapInfo.format(pool.activation) + " SIGNA for the contract.\n"
+		return "The pool pays about **" + format(pool.perDay) + " SIGNA** a day to everyone who stakes " + pool.token + ".\n"
+				+ "Staked so far: " + format(pool.staked) + " " + pool.token + "\n"
+				+ "You need at least " + format(pool.minimum) + " " + pool.token + ", and "
+				+ format(pool.activation) + " SIGNA for the contract.\n"
 				+ describeRisk(pool) + "\n"
-				+ "See what you would get: `" + command + " 5000 TRT`\n"
-				+ "Stake with your own wallet: " + LINK;
+				+ "See what you would get: " + getExample(pool, command) + "\n"
+				+ "Stake with your own wallet: " + LINK + pool.id;
+	}
+
+	private static String describeLock(Pool pool) {
+		return pool.lockDays > 0 ? "locked for " + Math.max(1, Math.round(pool.lockDays)) + " days" : "not locked";
 	}
 
 	private static String describeRisk(Pool pool) {
-		return "Your TRT are **locked for " + Math.round(pool.lockDays) + " days**, which start again if you add more."
-				+ " The payout is the average of the last days and can change or stop at any time.\n";
+		return "Your " + pool.token + " are **" + describeLock(pool) + "**"
+				+ (pool.lockDays > 0 ? ", which start again if you add more." : ".")
+				+ " The payout is the average of the last days and can change or stop at any time.\n"
+				+ (pool.yieldToken != null ? "The pool can also pay " + pool.yieldToken + ", which is not counted here.\n" : "")
+				+ (pool.expiryBlock != 0 ? "The pool ends at block " + pool.expiryBlock + ".\n" : "");
+	}
+
+	private static String format(double value) {
+		return PoolContracts.format(value);
 	}
 }

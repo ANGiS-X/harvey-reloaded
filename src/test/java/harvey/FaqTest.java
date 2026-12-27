@@ -274,7 +274,7 @@ class FaqTest {
 	@Test
 	void everyAnswerFitsIntoAMessage() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String topic : "new special wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance oldcoins safe help"
+		for (String topic : "new special ideas tokenomics wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance oldcoins safe help"
 				.split(" ")) {
 			assertEquals(topic, included.findTopic(topic));
 			assertTrue(included.answer(topic).length() < 4000, topic);

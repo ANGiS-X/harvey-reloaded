@@ -27,18 +27,49 @@ Welcome! **Signum** is a green blockchain that has been running since 2014, and 
 = what the Signum blockchain is, its advantages, technology and history, comparison with other coins
 ? what is signum, why signum, tell me about signa, advantages, difference to bitcoin or ethereum, green sustainable blockchain, history, burst burstcoin, technology, instead of other coins, since when does it exist
 ? was ist signum, warum signum, was macht signum besonders, vorteile, unterschied zu bitcoin oder ethereum, nachhaltig, umweltfreundlich, geschichte, technologie, speziell, seit wann, statt anderer coins
-Signum is a blockchain for payments and apps that is secured by **disk space instead of huge amounts of electricity**.
+**Signum is not just a coin, it is a complete blockchain platform** for payments, tokens and apps. And it is secured by disk space instead of huge amounts of electricity.
 - **Really green:** mining only reads a tiny part of the hard disks every few minutes. The project says that the network needs less than 0.002 % of Bitcoin's energy
 - **Everybody can mine:** a normal PC or a Raspberry Pi is enough, no expensive special hardware. Committing SIGNA increases your chances (Proof of Commitment, PoC+)
 - **Cheap and predictable:** a payment costs from 0.01 SIGNA, and there are no gas prices that go through the roof
-- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (readable names) and recurring payments
+- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (readable names), escrow and recurring payments. From tracing coffee beans to games, see `!ask ideas`
 - **Smart contracts that wake up by themselves:** they can start at a certain block, nobody has to trigger them. By its own account, Signum was the first public blockchain with Turing-complete smart contracts
 - **One transaction, many receivers:** up to 1.2 million token holders can be paid in a single block
 - **Long history:** running since 2014, first as Burstcoin
 - **Community:** nobody owns it, and there is no company with deep pockets behind it
 **To be honest:** that also means we are small, not well known, and only on a few exchanges. If you like technology more than hype, you are right here.
 More: <https://signum.network> and <https://docs.signum.network/signum>
-+ mining, build, wallets
++ ideas, tokenomics, mining, build
+
+## ideas: What can I use Signum for?
+= use cases, fields of application and inspiration: tracking, tracing, supply chains, certificates, gaming, loyalty programs, tickets, shops, machines. Not how to develop them
+? use cases of signum, real world applications, tracking, tracing, supply chain, proof of origin, certificates, notarize a document, gaming, loyalty points, tickets, membership, inspiration, more than a coin, platform
+? anwendungsfälle von signum, einsatzgebiete, rückverfolgung, lieferkette, herkunftsnachweis, zertifikate, dokumente beglaubigen, spiele, treuepunkte, eintrittskarten, mitgliedschaft, inspiration, mehr als eine coin, plattform
+**More than you think, because Signum is a platform and not just a coin.** Tokens, messages, names, escrow and recurring payments are part of the blockchain itself, so many ideas work without a single smart contract.
+- **Tracking and tracing:** every step of a product, from the harvest to the shop, becomes a message on the blockchain. Customers scan a QR code and see the whole journey, and nobody can change it afterwards
+- **Proof:** store the fingerprint of a contract, diploma, photo or measurement. It proves that the file existed and was not changed, without showing it to anybody
+- **Gaming:** items and in-game money that really belong to the players, and tournaments or lotteries that start each round by themselves. With a block every 4 minutes it fits turn-based games, rewards and trading better than fast action
+- **Clubs, shops and events:** memberships, tickets and loyalty points as tokens, subscriptions as recurring payments, escrow for deals between strangers
+- **Machines and AI agents:** sensors that sign their data, and programs that pay each other tiny amounts
+- **Token economies:** pay thousands of holders with one transaction, see `!ask tokenomics`
+**Now combine them:** a coffee roaster puts a QR code on every bag that shows where the beans come from. Buyers collect loyalty tokens, and once a month all holders get a little thank-you in SIGNA. All of that is already built in.
+What would you build? Tell us here, and `!ask build` shows you the tools.
++ tokenomics, build, special
+
+## tokenomics: What can I do with tokens?
+= designing a token and its economy: creating your own token, supply, minting, burning, paying holders, dividends, treasury, trading. Not swapping existing tokens
+? create my own token, issue a token, launch a coin, tokenomics, token economy, dividends, pay all holders, distribution to holders, airdrop to holders, mint, burn, treasury, supply, cashback, cost of a token
+? eigenen token erstellen, token herausgeben, eigene coin, token ökonomie, dividende, ausschüttung an halter, alle halter bezahlen, verbrennen, menge erhöhen, was kostet ein token
+**Build a whole economy, without writing a smart contract.** On many other blockchains you need contracts for this, on Signum it is built in:
+- **Your own token in minutes:** one transaction for 150 SIGNA. You decide whether the supply is fixed, or whether you can mint more later
+- **Pay all holders at once:** a single transaction shares SIGNA or any token among all holders, in proportion to what they hold. That works for up to 1.2 million holders in a block, for a tiny fee per holder
+- **Treasury accounts:** reserves that are visible to everybody, but do not count as circulating supply
+- **Burn:** make a token scarcer, for example a little with every use
+- **A market from the first minute:** everybody can trade your token for SIGNA on the blockchain, and liquidity pools are on [SignumSwap](https://www.signumswap.com)
+- **Autopilot:** smart contracts can hold, mint and distribute tokens at fixed times. Standard contracts for staking and liquidity pools already exist
+- **Cashback:** run the node for your app yourself, enter your account in its settings, and get back 25 % of the fees of the transactions that are created there
+**Some food for thought:** a game that pays its best players from the treasury every week. A band that shares its income with its fans. Loyalty points that become scarcer with every coffee. An energy cooperative that pays its members automatically.
+Promising holders a profit can be regulated by law, so check that first. Ready? `!ask build`
++ ideas, build, staking, swap
 
 ## wallets: Which wallets are there?
 = apps and programs to keep your own SIGNA, creating an account, passphrase
@@ -136,8 +167,8 @@ There are NFTs on Signum, and the place for them is [SignumArt](https://www.sign
 - [SmartC Testbed](https://github.com/ohager/signum-smartc-testbed): automated tests
 - [SmartC skill](https://github.com/ohager/signum-smartc-skill) for AI assistants
 **Know-how:** [guides](https://docs.signum.network/signum), [standards (SIPs)](https://github.com/signum-network/SIPs)
-Many ideas don't need a contract at all: tokens, messages and automatic payments are built in. Tell us about your idea here, someone will help.
-+ special, nft, swap
+Many ideas don't need a contract at all: tokens, messages and automatic payments are built in. Looking for inspiration? `!ask ideas` Tell us about your idea here, someone will help.
++ ideas, tokenomics, nft
 
 # Harvey
 

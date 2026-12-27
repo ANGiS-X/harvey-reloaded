@@ -533,6 +533,10 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			pendingPayments.setDeposits(pendingDeposits);
 		}
 		catch (Exception e) {
+			if(SignumChain.isConnectionProblem(e)) {
+				log.warn("the node did not answer, trying again in 30 seconds: {}", e.getMessage());
+				return;
+			}
 			log.error(e.getMessage());
 			e.printStackTrace();
 			return;

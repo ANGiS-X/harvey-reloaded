@@ -1,6 +1,7 @@
 package harvey.chain;
 
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Collections;
@@ -726,6 +727,10 @@ public class SignumChain extends TimerTask implements Chain {
 			lastUpdate = System.currentTimeMillis();
 		}
 		catch (Exception e) {
+			if(isConnectionProblem(e)) {
+				log.warn("the node did not answer, trying again in 30 seconds: {}", e.getMessage());
+				return;
+			}
 			log.error(e.getMessage());
 			e.printStackTrace();
 			return;
@@ -750,6 +755,15 @@ public class SignumChain extends TimerTask implements Chain {
 	@Override
 	public long getHeight() {
 	  return blockHeight;
+	}
+
+	/** @return true if the node did not answer, so that trying again may help */
+	static boolean isConnectionProblem(Throwable error) {
+		for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+			if(cause instanceof IOException)
+				return true;
+		}
+		return false;
 	}
 
 	/** @return when balances and deposits were last updated completely, 0 if never */

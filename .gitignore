@@ -1,0 +1,29 @@
+# Secrets: never commit the real config (hot wallet passphrase, bot tokens)
+*.properties
+!config-sample.properties
+!gradle/wrapper/gradle-wrapper.properties
+!src/**/*.properties
+.env*
+
+# User balances and database dumps
+/db/
+*.db
+*.sql
+*.sql.zip
+
+# Build output
+/build/
+/.gradle/
+/out/
+/bin/
+
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+
+# IDE
+/.idea/
+*.iml
+.classpath
+.project
+.settings/

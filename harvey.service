@@ -1,0 +1,15 @@
+[Unit]
+Description=Harvey
+After=network.target
+Wants=network.target
+
+[Service]
+ExecStart=/usr/bin/java -jar /home/jjos/harvey/build/libs/harvey-all.jar
+
+WorkingDirectory=/home/jjos/harvey/
+User=jjos
+Restart=always
+RestartSec=90
+
+[Install]
+WantedBy=multi-user.target

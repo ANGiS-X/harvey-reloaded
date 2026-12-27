@@ -23,7 +23,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import harvey.Markets.Price;
-import harvey.SwapManager.LiquidityPool;
 import harvey.chain.BinanceChain;
 import harvey.chain.SignumChain;
 import harvey.chain.StakingInfo;
@@ -90,8 +89,6 @@ public class DiscordBot extends ListenerAdapter {
 
 	// Markets markets;
 
-	SwapManager swapManager;
-
 	SwapInfo swapInfo;
 
 	StakingInfo stakingInfo;
@@ -126,7 +123,6 @@ public class DiscordBot extends ListenerAdapter {
 				.setLargeThreshold(50)
 				.build();
 
-		swapManager = new SwapManager(conf, db);
 		swapInfo = new SwapInfo(conf);
 		stakingInfo = new StakingInfo(conf);
 		// markets = Markets.getInstance();
@@ -280,8 +276,6 @@ public class DiscordBot extends ListenerAdapter {
                         "(admin only) shows the balance for top 10 (or the given N) accounts of every chain", true);
                     builder.addField("!height",
                         "(admin only) shows the block height for all chains", true);
-					builder.addField("!pools",
-							"(admin only) lists liquidity pools and balances", true);
 					builder.addField("!excess",
 							"(admin only) shows the bot wallet excess balance", true);
 					builder.addField("!excessfix",
@@ -943,22 +937,7 @@ public class DiscordBot extends ListenerAdapter {
 
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
-			else if(content.equals("!pools")) {
-				if(!isAdmin(event))
-					return;
 
-				ArrayList<LiquidityPool> pools = swapManager.getPools();
-				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle("Available Pools");
-				for(LiquidityPool p : pools) {
-					Chain xChain = chains.get(p.xTicker);
-					Chain yChain = chains.get(p.yTicker);
-					if(xChain != null && yChain != null)
-						builder.addField(p.getUser(), xChain.format(p.getXBalance()) + " " + xChain.getTicker() +
-								" " + yChain.format(p.getYBalance()) + " " + yChain.getTicker(), false);
-				}
-				event.getChannel().sendMessageEmbeds(builder.build()).queue();
-			}
 			else if(content.equals("!total")) {
 				if(!isAdmin(event))
 					return;

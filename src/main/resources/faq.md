@@ -31,29 +31,30 @@ Welcome! **Signum** is a green blockchain that has been running since 2014, and 
 - **Really green:** mining only reads a tiny part of the hard disks every few minutes. The project says that the network needs less than 0.002 % of Bitcoin's energy
 - **Everybody can mine:** a normal PC or a Raspberry Pi is enough, no expensive special hardware. Committing SIGNA increases your chances (Proof of Commitment, PoC+)
 - **Cheap and predictable:** a payment costs from 0.01 SIGNA, and there are no gas prices that go through the roof
-- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (readable names) and recurring payments. From tracing coffee beans to games, see `!ask ideas`
+- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (named data packets that you own, can update and sell) and recurring payments. From tracing coffee beans to games, see `!ask ideas`
 - **Smart contracts that wake up by themselves:** they can start at a certain block, nobody has to trigger them. By its own account, Signum was the first public blockchain with Turing-complete smart contracts
 - **One transaction, many receivers:** up to 1.2 million token holders can be paid in a single block
 - **Long history:** running since 2014, first as Burstcoin
 - **Community:** nobody owns it, and there is no company with deep pockets behind it
 **To be honest:** that also means we are small, not well known, and only on a few exchanges. If you like technology more than hype, you are right here.
 More: <https://signum.network> and <https://docs.signum.network/signum>
-+ ideas, tokenomics, mining, build
++ ideas, tokenomics, aliases, mining
 
 ## ideas: What can I use Signum for?
 = use cases, fields of application and inspiration: tracking, tracing, supply chains, certificates, gaming, loyalty programs, tickets, shops, machines. Not how to develop them
 ? use cases of signum, real world applications, tracking, tracing, supply chain, proof of origin, certificates, notarize a document, gaming, loyalty points, tickets, membership, inspiration, more than a coin, platform
 ? anwendungsfälle von signum, einsatzgebiete, rückverfolgung, lieferkette, herkunftsnachweis, zertifikate, dokumente beglaubigen, spiele, treuepunkte, eintrittskarten, mitgliedschaft, inspiration, mehr als eine coin, plattform
-**More than you think, because Signum is a platform and not just a coin.** Tokens, messages, names and recurring payments are part of the blockchain itself, so many ideas work without a single smart contract.
+**More than you think, because Signum is a platform and not just a coin.** Tokens, messages, aliases and recurring payments are part of the blockchain itself, so many ideas work without a single smart contract.
 - **Tracking and tracing:** every step of a product, from the harvest to the shop, becomes a message on the blockchain. Customers scan a QR code and see the whole journey, and nobody can change it afterwards
 - **Proof:** store the fingerprint of a contract, diploma, photo or measurement. It proves that the file existed and was not changed, without showing it to anybody
 - **Gaming:** items and in-game money that really belong to the players, and tournaments or lotteries that start each round by themselves. With a block every 4 minutes it fits turn-based games, rewards and trading better than fast action
 - **Clubs, shops and events:** memberships, tickets and loyalty points as tokens, subscriptions as recurring payments. A small smart contract can hold the money in deals between strangers until both sides are happy
 - **Machines and AI agents:** sensors that sign their data, and programs that pay each other tiny amounts
+- **Names and living data:** aliases work like NFTs that you can update: a domain, a profile, or a game character that levels up and can be sold. See `!ask aliases`
 - **Token economies:** pay thousands of holders with one transaction, see `!ask tokenomics`
 **Now combine them:** a coffee roaster puts a QR code on every bag that shows where the beans come from. Buyers collect loyalty tokens, and once a month all holders get a little thank-you in SIGNA. All of that is already built in.
 What would you build? Tell us here, and `!ask build` shows you the tools.
-+ tokenomics, build, special
++ tokenomics, aliases, build
 
 ## tokenomics: What can I do with tokens?
 = designing a token and its economy: creating your own token, supply, minting, burning, paying holders, dividends, treasury, trading. Not swapping existing tokens
@@ -70,6 +71,20 @@ What would you build? Tell us here, and `!ask build` shows you the tools.
 **Some food for thought:** a game that pays its best players from the treasury every week. A band that shares its income with its fans. Loyalty points that become scarcer with every coffee. An energy cooperative that pays its members automatically.
 Promising holders a profit can be regulated by law, so check that first. Ready? `!ask build`
 + ideas, build, staking, swap
+
+## aliases: What are aliases?
+= aliases and the Signum Name System (SNS): names and domains on the blockchain, updatable data packets that can be transferred and sold
+? alias, aliases, signum name system, sns, blockchain domain, register a name, domain name, tld, updatable nft, buy an alias, sell my alias, transfer an alias, what does an alias cost
+? alias, aliase, namen registrieren, eigene domain, domain auf der blockchain, name statt adresse, veränderbares nft, alias kaufen, alias verkaufen, alias übertragen, was kostet ein alias
+**An alias is much more than a readable name.** It is a small data packet on the blockchain with a unique name, and it belongs to you. Think of it as an NFT that you can update:
+- **Your content:** up to 1,000 characters, for example an address, a link, a profile or the data of your app. Everybody can read it, only the owner can change it
+- **Updatable:** change the content whenever you like, the name stays the same
+- **Transferable:** give it away or sell it, publicly or to one certain account. No smart contract needed. You can buy aliases on the [marketplace of SignumSwap](https://www.signumswap.com/alias/marketplace)
+- **Name spaces:** `.signum` is the default, and there are others like `.crypto`, `.nft` or `.web3`. You can even create your own ending: others pay to use it, and the renewals go to you
+**See it live:** the [Signum Name System](https://sns.signum.network/) uses aliases as domains that lead to wallets and websites. The alias `nfts`, for example, points to SignumArt.
+**What you could build with it:** a game character that levels up and is then sold. A product passport that changes hands together with the product. A membership card with a status. Settings for your app that you can change without touching the contract.
+**What it costs:** 0.2 SIGNA to set it, and 12.5 SIGNA every 3 months to keep it. If the balance is too low for the renewal, the alias is deleted and anybody can take the name. Did you get an alias from somebody? Update it once, so that the renewal moves to your account.
++ nft, ideas, build
 
 ## wallets: Which wallets are there?
 = apps and programs to keep your own SIGNA, creating an account, passphrase
@@ -146,7 +161,7 @@ Committing SIGNA increases your chances. Is it worth it? The calculator in the g
 ? nfts, nft marketplace, digital art, collectibles, mint an nft, sell my art, signumart
 ? nft kaufen, nft erstellen, kunst verkaufen, sammeln, bilder, künstler
 There are NFTs on Signum, and the place for them is [SignumArt](https://www.signumart.io): create, buy, sell and auction them. Each one is a smart contract on the blockchain.
-+ wallets, build
++ aliases, wallets, build
 
 ## build: How do I start building apps?
 = ideas for apps, developer tools, APIs, SDKs, documentation, smart contracts, testnet, integrating Signum in websites

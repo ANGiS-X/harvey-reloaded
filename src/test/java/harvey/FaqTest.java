@@ -197,6 +197,15 @@ class FaqTest {
 		assertTrue(included.answer("deposit").contains("memo"));
 	}
 
+	@Test
+	void questionsAboutAliasesHaveTheirOwnText() throws Exception {
+		Faq included = Faq.load(null, VALUES);
+		for (String question : new String[] { "aliases", "alias", "sns", "was sind aliases?", "what is an alias", "wo kann ich einen alias kaufen?",
+				"how do i sell my alias", "was ist das signum name system" })
+			assertEquals("aliases", included.findTopic(question), question);
+		assertTrue(included.answer("aliases").contains("https://www.signumswap.com/alias/marketplace"));
+	}
+
 	private static double measure(String name, String... lines) throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		int right = 0;
@@ -274,7 +283,7 @@ class FaqTest {
 	@Test
 	void everyAnswerFitsIntoAMessage() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String topic : "new special ideas tokenomics wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance oldcoins safe help"
+		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance oldcoins safe help"
 				.split(" ")) {
 			assertEquals(topic, included.findTopic(topic));
 			assertTrue(included.answer(topic).length() < 4000, topic);

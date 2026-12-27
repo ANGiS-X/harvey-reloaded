@@ -116,7 +116,7 @@ class ClefTest {
 		conf.setProperty("ai.apiToken", "cf_secret");
 		assertTrue(Clef.create(conf) != null);
 		for (String model : new String[] { "clef-2", "@cf/cloudflare/../x", "@cf/cloudflare/clef-2?x" }) {
-			conf.setProperty("ai.model", model);
+			conf.setProperty("ai.decisionModel", model);
 			assertThrows(IllegalArgumentException.class, () -> Clef.create(conf), model);
 		}
 	}

@@ -42,7 +42,7 @@ class FaqComparison {
 		measure("local", faq, null);
 		conf.setProperty("ai.maxPerDay", "1000");
 		for (String model : new String[] { "@cf/cloudflare/clef-flash", "@cf/cloudflare/clef-2" }) {
-			conf.setProperty("ai.model", model);
+			conf.setProperty("ai.decisionModel", model);
 			Clef clef = Clef.create(conf);
 			if(clef == null) {
 				System.out.println("ai.accountId and ai.apiToken are not set");

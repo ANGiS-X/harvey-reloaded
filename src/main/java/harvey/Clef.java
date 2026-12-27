@@ -29,7 +29,7 @@ class Clef implements Faq.Rater {
 		String apiToken = conf.getProperty("ai.apiToken", "").trim();
 		if(accountId.isEmpty() || apiToken.isEmpty())
 			return null;
-		return new Clef(WorkersAi.API_URL, accountId, apiToken, conf.getProperty("ai.model", "@cf/cloudflare/clef-2").trim(),
+		return new Clef(WorkersAi.API_URL, accountId, apiToken, conf.getProperty("ai.decisionModel", "@cf/cloudflare/clef-2").trim(),
 				Integer.parseInt(conf.getProperty("ai.maxPerDay", "200").trim()));
 	}
 

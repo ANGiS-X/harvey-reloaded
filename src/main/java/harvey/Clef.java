@@ -35,18 +35,18 @@ class Clef implements Faq.Rater {
 
 	/** @return null if it is not configured */
 	static Clef create(Properties conf) {
-		String accountId = conf.getProperty("clef.accountId", "").trim();
-		String apiToken = conf.getProperty("clef.apiToken", "").trim();
+		String accountId = conf.getProperty("ai.accountId", "").trim();
+		String apiToken = conf.getProperty("ai.apiToken", "").trim();
 		if(accountId.isEmpty() || apiToken.isEmpty())
 			return null;
-		return new Clef(API_URL, accountId, apiToken, conf.getProperty("clef.model", "clef-2").trim(),
-				Integer.parseInt(conf.getProperty("clef.maxPerDay", "500").trim()));
+		return new Clef(API_URL, accountId, apiToken, conf.getProperty("ai.model", "@cf/cloudflare/clef-2").trim(),
+				Integer.parseInt(conf.getProperty("ai.maxPerDay", "500").trim()));
 	}
 
 	Clef(String url, String accountId, String apiToken, String model, int maxPerDay) {
-		if(!accountId.matches("\\w+") || !model.matches("[\\w.-]+"))
-			throw new IllegalArgumentException("clef.accountId or clef.model is not valid");
-		this.uri = URI.create(url + "/accounts/" + accountId + "/ai/run/@cf/cloudflare/" + model);
+		if(!accountId.matches("\\w+") || !model.matches("@cf/[\\w-]+/\\w[\\w.-]*"))
+			throw new IllegalArgumentException("ai.accountId or ai.model is not valid, a model is like @cf/cloudflare/clef-2");
+		this.uri = URI.create(url + "/accounts/" + accountId + "/ai/run/" + model);
 		this.apiToken = apiToken;
 		this.model = model;
 		this.maxPerDay = maxPerDay;
@@ -65,7 +65,7 @@ class Clef implements Faq.Rater {
 	@Override
 	public CompletableFuture<Map<String, Double>> rate(String question, Map<String, String> topics) {
 		if(!isAllowed())
-			return CompletableFuture.failedFuture(new IllegalStateException("clef.maxPerDay is reached"));
+			return CompletableFuture.failedFuture(new IllegalStateException("ai.maxPerDay is reached"));
 
 		JsonObject criteria = new JsonObject();
 		topics.forEach(criteria::addProperty);
@@ -78,7 +78,7 @@ class Clef implements Faq.Rater {
 		JsonObject questions = new JsonObject();
 		questions.add("topic", choice);
 		JsonObject body = new JsonObject();
-		body.addProperty("model", model);
+		body.addProperty("model", model.substring(model.lastIndexOf('/') + 1));
 		body.addProperty("state", Faq.withoutMentions(question));
 		body.add("questions", questions);
 

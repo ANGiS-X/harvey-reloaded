@@ -58,7 +58,7 @@ class ClefTest {
 	}
 
 	private Clef create(int maxPerDay) {
-		return new Clef(url, "account1", "cf_secret", "clef-2", maxPerDay);
+		return new Clef(url, "account1", "cf_secret", "@cf/cloudflare/clef-2", maxPerDay);
 	}
 
 	@Test
@@ -111,11 +111,13 @@ class ClefTest {
 	void isOffWithoutAToken() {
 		Properties conf = new Properties();
 		assertNull(Clef.create(conf));
-		conf.setProperty("clef.accountId", "account1");
+		conf.setProperty("ai.accountId", "account1");
 		assertNull(Clef.create(conf));
-		conf.setProperty("clef.apiToken", "cf_secret");
+		conf.setProperty("ai.apiToken", "cf_secret");
 		assertTrue(Clef.create(conf) != null);
-		conf.setProperty("clef.model", "clef/../x");
-		assertThrows(IllegalArgumentException.class, () -> Clef.create(conf));
+		for (String model : new String[] { "clef-2", "@cf/cloudflare/../x", "@cf/cloudflare/clef-2?x" }) {
+			conf.setProperty("ai.model", model);
+			assertThrows(IllegalArgumentException.class, () -> Clef.create(conf), model);
+		}
 	}
 }

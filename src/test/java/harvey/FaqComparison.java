@@ -8,7 +8,7 @@ import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Compares the local search with the Clef models, using the clef settings of a config file:
+ * Compares the local search with the Clef models, using the ai settings of a config file:
  * ./gradlew compareFaq --args=/path/to/config.properties
  * It sends about 170 short requests to Cloudflare, well within the free allocation of a day.
  */
@@ -40,12 +40,12 @@ class FaqComparison {
 		// only needed to fill the answers, which are not shown here
 		Faq faq = Faq.load(null, Map.of("mindeposit", "", "confirmations", "", "minutes", "", "withdrawfee", "", "admin", ""));
 		measure("local", faq, null);
-		conf.setProperty("clef.maxPerDay", "1000");
-		for (String model : new String[] { "clef-flash", "clef-2" }) {
-			conf.setProperty("clef.model", model);
+		conf.setProperty("ai.maxPerDay", "1000");
+		for (String model : new String[] { "@cf/cloudflare/clef-flash", "@cf/cloudflare/clef-2" }) {
+			conf.setProperty("ai.model", model);
 			Clef clef = Clef.create(conf);
 			if(clef == null) {
-				System.out.println("clef.accountId and clef.apiToken are not set");
+				System.out.println("ai.accountId and ai.apiToken are not set");
 				return;
 			}
 			// shows a wrong token at once, instead of the results of the local search

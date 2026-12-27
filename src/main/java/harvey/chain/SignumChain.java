@@ -167,7 +167,7 @@ public class SignumChain extends TimerTask implements Chain {
 			if(db != null) {
 				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
 						messenger(new Notifier(jda, tbot), operator));
-				unmatchedDeposits = new UnmatchedDeposits(db, withdrawals, this::signRefund,
+				unmatchedDeposits = new UnmatchedDeposits(db, withdrawals, new RefundPayer(),
 						parseAccounts(getSetting(conf, "topup", "")), operator, SignumTimestamp.now().getTimestamp());
 			}
 
@@ -289,13 +289,31 @@ public class SignumChain extends TimerTask implements Chain {
 		return accounts;
 	}
 
+	private class RefundPayer implements UnmatchedDeposits.Payer {
+		@Override
+		public byte[] sign(long recipient, long amount, String message) throws Exception {
+			return signRefund(recipient, amount, message);
+		}
+
+		@Override
+		public void sendMessage(long recipient, String message) throws Exception {
+			NS.broadcastTransaction(SignumChain.this.sign(NS.generateTransactionWithMessage(SignumAddress.fromId(recipient),
+					pubkey, getMessageFee(), SignumWithdrawals.DEADLINE_MINUTES, message, null))).blockingGet();
+		}
+	}
+
 	private byte[] signRefund(long recipient, long amount, String message) throws Exception {
-		// the message needs a second fee unit
-		SignumValue networkFee = suggestedFee.getCheapFee().multiply(2);
-		if(networkFee.longValue() > UnmatchedDeposits.FEE)
-			throw new Exception("the network fee is too high for refunds at the moment");
 		return sign(NS.generateTransactionWithMessage(SignumAddress.fromId(recipient), pubkey, SignumValue.fromNQT(amount),
-				networkFee, SignumWithdrawals.DEADLINE_MINUTES, message, null));
+				getMessageFee(), SignumWithdrawals.DEADLINE_MINUTES, message, null));
+	}
+
+	/** @return the fee for a transaction with a message, which needs a second fee unit */
+	private SignumValue getMessageFee() throws Exception {
+		SignumValue fee = suggestedFee.getCheapFee().multiply(2);
+		// the sender's fee has to cover the announcement and the refund
+		if(fee.longValue() * 2 > UnmatchedDeposits.FEE)
+			throw new Exception("the network fee is too high for refunds at the moment");
+		return fee;
 	}
 
 	/** @return the message of a payment, null if there is none or it cannot be read */

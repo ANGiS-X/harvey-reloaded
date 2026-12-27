@@ -52,6 +52,7 @@ class UnmatchedDepositsTest {
 
 	private final List<String> payments = new ArrayList<>();
 	private final List<String> notices = new ArrayList<>();
+	private final List<String> messages = new ArrayList<>();
 	private final SilentNode node = new SilentNode();
 	private boolean nodeWorks = true;
 	private Database db;
@@ -69,11 +70,21 @@ class UnmatchedDepositsTest {
 	private UnmatchedDeposits create(long now) throws Exception {
 		withdrawals = new SignumWithdrawals(db, SIGNUM, Arrays.asList(node),
 				(user, title, msg, footer) -> notices.add(user + ": " + title));
-		return new UnmatchedDeposits(db, withdrawals, (recipient, amount, message) -> {
-			if(!nodeWorks)
-				throw new Exception("offline");
-			payments.add(recipient + " gets " + amount + ", " + message);
-			return Hex.decodeHex(TX.toCharArray());
+		return new UnmatchedDeposits(db, withdrawals, new UnmatchedDeposits.Payer() {
+			@Override
+			public byte[] sign(long recipient, long amount, String message) throws Exception {
+				if(!nodeWorks)
+					throw new Exception("offline");
+				payments.add(recipient + " gets " + amount + ", " + message);
+				return Hex.decodeHex(TX.toCharArray());
+			}
+
+			@Override
+			public void sendMessage(long recipient, String message) throws Exception {
+				if(!nodeWorks)
+					throw new Exception("offline");
+				messages.add(recipient + ": " + message);
+			}
 		}, new HashSet<>(Arrays.asList(OWNER)), notices::add, now);
 	}
 
@@ -218,5 +229,70 @@ class UnmatchedDepositsTest {
 		assertEquals(0, db.getBalanceTotal(SIGNUM));
 		unmatched.handle(deposit(null));
 		assertEquals(1, payments.size());
+	}
+
+	private static Deposit fresh(String memo, int confirmations) {
+		Deposit deposit = deposit(memo);
+		deposit.confirmations = confirmations;
+		return deposit;
+	}
+
+	@Test
+	void tellsTheSenderOnceThatARefundWillCome() throws Exception {
+		unmatched.handle(fresh(null, 0));
+		assertEquals(0, messages.size());
+
+		unmatched.handle(fresh(null, 1));
+		unmatched.handle(fresh(null, 2));
+		create(START + 5000).handle(fresh(null, 3));
+		assertEquals(1, messages.size());
+		assertTrue(messages.get(0).startsWith("77: ") && messages.get(0).contains("no memo"), messages.get(0));
+		assertKept(false);
+
+		unmatched.handle(fresh(null, 10));
+		assertRefundedOnce();
+		assertEquals(1, messages.size());
+	}
+
+	@Test
+	void tellsTheSenderThatTheMemoIsWrong() throws Exception {
+		unmatched.handle(fresh("typo", 1));
+		assertTrue(messages.get(0).contains("unknown memo"), messages.get(0));
+	}
+
+	@Test
+	void promisesNoRefundIfThereWillBeNone() throws Exception {
+		Deposit owner = fresh(null, 1);
+		owner.sender = OWNER;
+		Deposit dust = fresh(null, 1);
+		dust.amount = UnmatchedDeposits.FEE;
+		Deposit token = fresh(null, 1);
+		token.isPlainPayment = false;
+		Deposit old = fresh(null, 1);
+		old.timestamp = START - 1;
+		for (Deposit deposit : Arrays.asList(owner, dust, token, old, fresh("testmemo", 1), fresh("alicememo", 1),
+				fresh("Refund of deposit 1", 1)))
+			unmatched.handle(deposit);
+		assertEquals(Collections.emptyList(), messages);
+		assertKept(false);
+	}
+
+	@Test
+	void stillRefundsIfTheMessageCannotBeSent() throws Exception {
+		nodeWorks = false;
+		unmatched.handle(fresh(null, 1));
+		nodeWorks = true;
+		unmatched.handle(fresh(null, 10));
+		assertRefundedOnce();
+	}
+
+	@Test
+	void theMessageFitsIntoTwoFeeUnits() throws Exception {
+		Deposit deposit = fresh("typo", 1);
+		deposit.txid = "18446744073709551615";
+		unmatched.handle(deposit);
+		int length = messages.get(0).length() - "77: ".length();
+		// two units of 184 bytes, minus the transaction itself
+		assertTrue(length > 0 && length <= 2 * 184 - 176 - 5, "length " + length);
 	}
 }

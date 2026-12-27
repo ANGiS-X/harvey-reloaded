@@ -40,10 +40,14 @@ class UnmatchedDeposits {
 
 	interface Payer {
 		byte[] sign(long recipient, long amount, String message) throws Exception;
+
+		/** Sends a message without any coins */
+		void sendMessage(long recipient, String message) throws Exception;
 	}
 
 	/** Payments before this time may have been settled by hand and are not touched */
 	private static final String START = "refunds.start";
+	private static final String ANNOUNCED = "refunds.announced:";
 	private static final String USER_PREFIX = "deposit:";
 
 	private static final Logger log = LoggerFactory.getLogger(UnmatchedDeposits.class);
@@ -81,7 +85,7 @@ class UnmatchedDeposits {
 		if(logged.add(deposit.txid))
 			log.info("deposit {} has no user associated, memo {}", deposit.txid, deposit.memo);
 
-		if(deposit.timestamp < start || deposit.confirmations < CONFIRMATIONS
+		if(deposit.timestamp < start || deposit.confirmations < 1
 				|| db.isTransactionRecorded(deposit.ticker, deposit.txid))
 			return;
 
@@ -89,18 +93,43 @@ class UnmatchedDeposits {
 		if(memoTickers.contains(deposit.ticker))
 			return; // it does have a user, who could just not be read
 
-		if(topUpAccounts.contains(deposit.sender))
-			keep(deposit, null);
-		else if(deposit.memo != null && deposit.memo.startsWith(REFUND_MESSAGE))
-			keep(deposit, "it is a refund itself");
+		// why the operator has to look at a deposit that is not refunded
+		String reason = null;
+		if(deposit.memo != null && deposit.memo.startsWith(REFUND_MESSAGE))
+			reason = "it is a refund itself";
 		else if(!memoTickers.isEmpty())
-			keep(deposit, "its memo is for " + memoTickers);
+			reason = "its memo is for " + memoTickers;
 		else if(!deposit.isPlainPayment)
-			keep(deposit, "it is a token or was sent by a contract");
-		else if(deposit.amount <= FEE)
-			keep(deposit, null);
-		else
+			reason = "it is a token or was sent by a contract";
+
+		boolean isTopUp = topUpAccounts.contains(deposit.sender);
+		boolean isRefundable = !isTopUp && reason == null && deposit.amount > FEE;
+
+		if(deposit.confirmations < CONFIRMATIONS) {
+			if(isRefundable)
+				announceRefund(deposit);
+		}
+		else if(isRefundable)
 			refund(deposit);
+		else
+			keep(deposit, isTopUp ? null : reason);
+	}
+
+	/** Tells the sender early, at most once. The refund itself does not depend on it. */
+	private void announceRefund(Deposit deposit) throws Exception {
+		String name = ANNOUNCED + deposit.txid;
+		if(db.getMisc(name) != null)
+			return;
+		db.setMisc(name, "1");
+		try {
+			payer.sendMessage(deposit.sender, "Your deposit " + deposit.txid + " has "
+					+ (deposit.memo == null ? "no memo" : "an unknown memo")
+					+ ". You get it back minus 0.1 SIGNA in about 40 minutes. Use !deposit to get your memo.");
+			log.info("told the sender of deposit {} about the refund", deposit.txid);
+		}
+		catch (Exception e) {
+			log.warn("could not tell the sender of deposit {} about the refund: {}", deposit.txid, e.toString());
+		}
 	}
 
 	private void keep(Deposit deposit, String reason) throws Exception {

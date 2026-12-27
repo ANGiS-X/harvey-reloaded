@@ -80,7 +80,7 @@ Promising holders a profit can be regulated by law, so check that first. Ready? 
 - **Your content:** up to 1,000 characters, for example an address, a link, a profile or the data of your app. Everybody can read it, only the owner can change it
 - **Updatable:** change the content whenever you like, the name stays the same
 - **Transferable:** give it away or sell it, publicly or to one certain account. No smart contract needed. You can buy aliases on the [marketplace of SignumSwap](https://www.signumswap.com/alias/marketplace)
-- **Name spaces:** `.signum` is the default, and there are others like `.crypto`, `.nft` or `.web3`. You can even create your own ending: others pay to use it, and the renewals go to you
+- **Name spaces:** `.signum` is the default, and there are others like `.crypto`, `.nft` or `.web3`. You can even create your own ending for at least 100,000 SIGNA, which are burned. The renewals of all names with your ending then go to you
 **See it live:** the [Signum Name System](https://sns.signum.network/) uses aliases as domains that lead to wallets and websites. The alias `nfts`, for example, points to SignumArt.
 **What you could build with it:** a game character that levels up and is then sold. A product passport that changes hands together with the product. A membership card with a status. Settings for your app that you can change without touching the contract.
 **What it costs:** 0.2 SIGNA to set it, and 12.5 SIGNA every 3 months to keep it. If the balance is too low for the renewal, the alias is deleted and anybody can take the name. Did you get an alias from somebody? Update it once, so that the renewal moves to your account.

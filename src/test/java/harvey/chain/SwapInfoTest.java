@@ -33,8 +33,9 @@ class SwapInfoTest {
 	@Test
 	void estimatesLikeRealSwaps() {
 		// mainnet transactions 3898471949836108017 and 16557814118922166517
-		assertEquals(400.0713, SwapInfo.estimate(194.5167, 1300.13, 3094.519, FEE), 400.0713 * 0.005);
-		assertEquals(2697.3, SwapInfo.estimate(2096.6654, 1000.998, 3997.5, FEE), 2697.3 * 0.005);
+		assertEquals(400.0713, SwapInfo.estimate(194.5167, 1300.13, 3094.519, FEE), 400.0713 * 0.0005);
+		// here the user got slightly more, because the contract pays at least what was asked for
+		assertEquals(2688, SwapInfo.estimate(2096.6654, 1000.998, 3997.5, FEE), 1);
 	}
 
 	@Test
@@ -49,9 +50,9 @@ class SwapInfoTest {
 
 	@Test
 	void estimatesInBothDirections() {
-		// 10 * 0.9935 = 9.935; 2000 * 9.935 / 1009.935 and 1000 * 9.935 / 2009.935
-		assertContains(ask("!swap 10 SIGNA for TRT"), "19.6745 TRT");
-		assertContains(ask("!swap 10 trt for signa"), "4.9429 SIGNA");
+		// 10 * 0.9935 = 9.935; 2000 * 9.935 / 1010 and 1000 * 9.935 / 2010
+		assertContains(ask("!swap 10 SIGNA for TRT"), "19.6733 TRT");
+		assertContains(ask("!swap 10 trt for signa"), "4.9428 SIGNA");
 		assertContains(ask("!swap 10 SIGNA for TRT"), LINK);
 	}
 

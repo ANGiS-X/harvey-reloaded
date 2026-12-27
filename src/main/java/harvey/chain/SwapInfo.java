@@ -97,10 +97,9 @@ public class SwapInfo {
 		return cached;
 	}
 
-	/** @return what one gets, the pool keeps the product of its reserves constant */
+	/** @return what one gets, calculated like in the contract: the fee is not paid out, but counts for the reserve */
 	static double estimate(double amount, double reserveIn, double reserveOut, double fee) {
-		double in = amount * (1 - fee);
-		return reserveOut * in / (reserveIn + in);
+		return reserveOut * amount * (1 - fee) / (reserveIn + amount);
 	}
 
 	/** @param args the command split at spaces, like swap [AMOUNT] [TICKER] [for TICKER] */

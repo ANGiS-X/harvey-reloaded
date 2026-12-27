@@ -21,6 +21,39 @@ import org.slf4j.LoggerFactory;
  */
 public class Database {
 
+	/** A change of one balance. */
+	public static class Booking {
+		public final String user;
+		public final String ticker;
+		public final long amount;
+
+		public Booking(String user, String ticker, long amount) {
+			this.user = user;
+			this.ticker = ticker;
+			this.amount = amount;
+		}
+	}
+
+	/** A withdrawal that is booked, but not yet final on the blockchain. */
+	public static class Withdrawal {
+		public final String txid;
+		public final String user;
+		public final String signedTx;
+		/** Signum time after which no block can include the transaction */
+		public final long expires;
+
+		Withdrawal(String txid, String user, String signedTx, long expires) {
+			this.txid = txid;
+			this.user = user;
+			this.signedTx = signedTx;
+			this.expires = expires;
+		}
+	}
+
+	private static final String PENDING = "PENDING";
+	private static final String CONFIRMED = "CONFIRMED";
+	private static final String REFUNDED = "REFUNDED";
+
 	private Connection conn;
 	
 	private Logger log = LoggerFactory.getLogger(Database.class);
@@ -49,7 +82,18 @@ public class Database {
 				+ "  (name            VARCHAR(64),"
 				+ "   value         VARCHAR(128))";
 
+		String createWithdrawals = "CREATE TABLE IF NOT EXISTS withdrawals "
+				+ "  (txid            VARCHAR(64) PRIMARY KEY,"
+				+ "   chain           VARCHAR(16),"
+				+ "   user            VARCHAR(64),"
+				+ "   signedtx        VARCHAR(10000),"
+				+ "   expires         LONG,"
+				+ "   status          VARCHAR(16))";
+
 		try (Statement stmt = conn.createStatement()) {
+			// write commits out immediately instead of up to half a second later
+			stmt.execute("SET WRITE_DELAY 0");
+			stmt.execute(createWithdrawals);
 			stmt.execute(createBalances);
 			stmt.execute(createTransactions);
 			stmt.execute(alterTransactions);
@@ -98,6 +142,91 @@ public class Database {
 		try (PreparedStatement ps = prepare(sql, params)) {
 			return ps.executeUpdate();
 		}
+	}
+
+	private interface Work {
+		void run() throws Exception;
+	}
+
+	/** Runs the given work completely or, if it throws, not at all. */
+	private void atomically(Work work) throws Exception {
+		conn.setAutoCommit(false);
+		try {
+			work.run();
+			conn.commit();
+		}
+		catch (Exception e) {
+			conn.rollback();
+			throw e;
+		}
+		finally {
+			conn.setAutoCommit(true);
+		}
+	}
+
+	private void book(Booking booking, String txid) throws SQLException {
+		// makes sure there is a row to update
+		getBalance(booking.user, booking.ticker);
+		update("UPDATE balances SET balance=balance+? WHERE user=? AND ticker=?",
+				booking.amount, booking.user, booking.ticker);
+		update("INSERT INTO transactions (user, ticker, txid, amount) VALUES(?, ?, ?, ?)",
+				booking.user, booking.ticker, txid, booking.amount);
+	}
+
+	/**
+	 * Books a signed transaction before it is broadcast. Either everything is
+	 * stored or, if a balance is too low, nothing.
+	 *
+	 * @param chain ticker of the chain the transaction is for
+	 */
+	public synchronized void startWithdrawal(String chain, String user, String txid, String signedTx,
+			long expires, List<Booking> bookings) throws Exception {
+		atomically(() -> {
+			update("INSERT INTO withdrawals (txid, chain, user, signedtx, expires, status) VALUES(?, ?, ?, ?, ?, ?)",
+					txid, chain, user, signedTx, expires, PENDING);
+			for (Booking booking : bookings) {
+				book(booking, txid);
+				if(booking.amount < 0 && getBalance(booking.user, booking.ticker) < 0)
+					throw new Exception("not enough balance");
+			}
+		});
+		// must survive a power loss, because the coins are sent next
+		update("CHECKPOINT SYNC");
+	}
+
+	public synchronized List<Withdrawal> getOpenWithdrawals(String chain) throws SQLException {
+		return query(res -> new Withdrawal(res.getString(1), res.getString(2), res.getString(3), res.getLong(4)),
+				"SELECT txid, user, signedtx, expires FROM withdrawals WHERE chain=? AND status=?", chain, PENDING);
+	}
+
+	private boolean closeWithdrawal(String txid, String status) throws SQLException {
+		return update("UPDATE withdrawals SET status=? WHERE txid=? AND status=?", status, txid, PENDING) == 1;
+	}
+
+	/** @return false if the withdrawal was not open */
+	public synchronized boolean confirmWithdrawal(String txid) throws SQLException {
+		return closeWithdrawal(txid, CONFIRMED);
+	}
+
+	/**
+	 * Reverses all bookings of a withdrawal that can no longer reach the blockchain.
+	 *
+	 * @return false if the withdrawal was not open
+	 */
+	public synchronized boolean refundWithdrawal(String txid) throws Exception {
+		boolean[] refunded = { false };
+		atomically(() -> {
+			if(!closeWithdrawal(txid, REFUNDED))
+				return;
+			List<Booking> bookings = query(
+					res -> new Booking(res.getString(1), res.getString(2), -res.getLong(3)),
+					"SELECT user, ticker, amount FROM transactions WHERE txid=?", txid);
+			for (Booking booking : bookings) {
+				book(booking, "refund:" + txid);
+			}
+			refunded[0] = true;
+		});
+		return refunded[0];
 	}
 
 	public synchronized long getBalanceTotal(String ticker) throws SQLException {

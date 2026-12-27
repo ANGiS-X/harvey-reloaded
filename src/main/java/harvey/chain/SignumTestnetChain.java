@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Properties;
@@ -33,7 +34,9 @@ import signumj.response.attachment.AssetTransferAttachment;
 import signumj.service.NodeService;
 import harvey.Chain;
 import harvey.Database;
+import harvey.Database.Booking;
 import harvey.DiscordBot;
+import harvey.Notifier;
 import harvey.TelegramBotInterface;
 import io.reactivex.Single;
 import net.dv8tion.jda.api.EmbedBuilder;
@@ -49,6 +52,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	private Logger log = LoggerFactory.getLogger(SignumTestnetChain.class);
 
 	private Database db;
+	private SignumWithdrawals withdrawals;
 
 	private JDA jda;
 	private TelegramBotInterface tbot;
@@ -104,6 +108,8 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		this.mainnet = mainnet;
 
 		botId = conf.getProperty("botId");
+		if((botId == null || botId.isEmpty()) && jda != null)
+			botId = jda.getSelfUser().getId();
 
 		passphrase = conf.getProperty("SIGNUM_TESTNET.passphrase");
 		String node = conf.getProperty("SIGNUM_TESTNET.node");
@@ -119,6 +125,10 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		}
 		else {
 		    NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
+			if(db != null) {
+				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
+						new Notifier(jda, tbot)::send);
+			}
 
 			Timer timer = new Timer("Signum testnet timer");
 			timer.scheduleAtFixedRate(this, 0, 30_000);
@@ -279,8 +289,15 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		catch (Exception e) {
 			throw new Exception("invalid address:\n`" + userAddress + "`");
 		}
-		if(NS==null) {
+		if(NS==null || withdrawals==null) {
 			throw new Exception(getTicker() + " under maintenance, try again later");
+		}
+
+		if(suggestedFee == null || wallet == null) {
+			throw new Exception(getTicker() + " is still starting up, try again in a minute");
+		}
+		if(recipient.getSignedLongId() == address.getSignedLongId()) {
+			throw new Exception("this is my own address, please withdraw to your own wallet");
 		}
 
 		SignumValue networkFee = suggestedFee.getCheapFee();
@@ -309,49 +326,20 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			throw new Exception(msg);
 		}
 
-		// first adjust balances
-		db.changeBalance(user, getTicker(), -withdrawAmount.longValue());
 		// fees go to BOT user
 		long fees = withdrawAmount.longValue() - networkFee.longValue() - amountToSend.longValue();
-		db.changeBalance(botId, getTicker(), fees);
 
-		Single<byte[]> utx = NS.generateTransaction(recipient, pubkey, amountToSend, networkFee, 1440, null);
-
-		Single<TransactionBroadcast> tx = utx.flatMap(unsignedTransactionBytes -> {
-
-			byte[] signedTransactionBytes = SignumCrypto.getInstance().signTransaction(privkey, unsignedTransactionBytes);
-
-			return NS.broadcastTransaction(signedTransactionBytes);
-		});
-		TransactionBroadcast tb = tx.blockingGet();
-
-		// Then record the TX (in case there is some problem people are unable to drain the account)
-        db.recordTransaction(user, getTicker(), tb.getTransactionId().getID(), -withdrawAmount.longValue());
-        db.recordTransaction(botId, getTicker(), tb.getTransactionId().getID(), fees);
+		byte[] signedTx = sign(NS.generateTransaction(recipient, pubkey, amountToSend, networkFee,
+				SignumWithdrawals.DEADLINE_MINUTES, null));
+		withdrawals.start(user, signedTx, Arrays.asList(
+				new Booking(user, getTicker(), -withdrawAmount.longValue()),
+				new Booking(botId, getTicker(), fees)));
 
 		log.info("{} withdraw {} to {}", user, withdrawAmount.longValue(), userAddress);
+	}
 
-		String title = "Withdraw has been broadcast!";
-		String desc = "Transaction ID of your withdrawal:\n"
-				+ "`" + tb.getTransactionId().getID() + "`";
-		String footer = "Check your balance with the !bal command.";
-
-		if(tbot!=null && tbot.validUser(user)) {
-			// telegram user
-			tbot.sendMessage(user, title, desc, footer);
-		}
-		else {
-			User userJDA = jda.retrieveUserById(user).complete();
-			if(userJDA != null && !userJDA.getId().equals(botId)) {
-				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle(title);
-				builder.setDescription(desc);
-				builder.setFooter(footer);
-
-				userJDA.openPrivateChannel().flatMap(channel ->
-				channel.sendMessageEmbeds(builder.build())).queue();
-			}
-		}
+	private byte[] sign(Single<byte[]> utx) {
+		return SignumCrypto.getInstance().signTransaction(privkey, utx.blockingGet());
 	}
 
 	@Override
@@ -359,6 +347,9 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 		try{
 			log.debug("checking blockchain");
+
+			if(withdrawals != null)
+				withdrawals.process();
 
 			suggestedFee = NS.suggestFee().blockingGet();
 			wallet = NS.getAccount(address).blockingGet();

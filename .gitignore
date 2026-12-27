@@ -5,6 +5,11 @@
 !src/**/*.properties
 .env*
 
+# Coin wallets: contain unencrypted private keys
+*.wallet
+*.wallet.*
+*.spvchain
+
 # User balances and database dumps
 /db/
 *.db

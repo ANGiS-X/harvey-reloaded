@@ -65,7 +65,7 @@ public class BinanceTokenChain implements Chain {
 	}
 
 	@Override
-	public long getBurstPrice() {
+	public long getSignaPrice() {
 		return 0;
 	}
 	

@@ -649,7 +649,7 @@ public class EthereumChain extends TimerTask implements Chain {
 	}
 
     @Override
-    public long getBurstPrice() {
+    public long getSignaPrice() {
         return 0;
     }
 	@Override

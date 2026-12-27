@@ -21,7 +21,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 class DatabaseTest {
 
-	private static final String BURST = "BURST";
+	private static final String SIGNUM = "SIGNUM";
 	private static final String MEMO = "0123456789abcdef0123456789abcdef";
 
 	@TempDir
@@ -32,40 +32,40 @@ class DatabaseTest {
 	@BeforeEach
 	void open() throws Exception {
 		db = new Database(dir.toString());
-		db.changeBalance("alice", BURST, 100);
-		db.setAddress("alice", BURST, MEMO);
+		db.changeBalance("alice", SIGNUM, 100);
+		db.setAddress("alice", SIGNUM, MEMO);
 	}
 
 	@Test
 	void findsTheOwnerOfADepositMemo() {
-		assertEquals("alice", db.getUser(MEMO, BURST));
+		assertEquals("alice", db.getUser(MEMO, SIGNUM));
 		assertNull(db.getUser(MEMO, "TRT"));
-		assertNull(db.getUser("unknown", BURST));
+		assertNull(db.getUser("unknown", SIGNUM));
 	}
 
 	@Test
 	void depositMemoCannotRunItsOwnSql() throws Exception {
-		assertNull(db.getUser("';DELETE FROM balances;--", BURST));
-		assertEquals(100, db.getBalanceTotal(BURST));
+		assertNull(db.getUser("';DELETE FROM balances;--", SIGNUM));
+		assertEquals(100, db.getBalanceTotal(SIGNUM));
 	}
 
 	@Test
 	void depositMemoCannotMatchAnotherUser() {
-		assertNull(db.getUser("' OR user='alice", BURST));
+		assertNull(db.getUser("' OR user='alice", SIGNUM));
 	}
 
 	@Test
 	void valuesWithQuotesAreStoredLiterally() throws Exception {
 		String user = "o'brien";
-		assertTrue(db.changeBalance(user, BURST, 7));
-		assertTrue(db.recordTransaction(user, BURST, "tx'1", 7));
-		db.setAddress(user, BURST, "me'mo");
+		assertTrue(db.changeBalance(user, SIGNUM, 7));
+		assertTrue(db.recordTransaction(user, SIGNUM, "tx'1", 7));
+		db.setAddress(user, SIGNUM, "me'mo");
 		db.setMisc("na'me", "va'lue");
 
-		assertEquals(7, db.getBalance(user, BURST));
-		assertEquals(7, db.getBalanceFromHistory(user, BURST));
-		assertTrue(db.isTransactionRecorded(BURST, "tx'1"));
-		assertEquals("me'mo", db.getAddress(user, BURST));
+		assertEquals(7, db.getBalance(user, SIGNUM));
+		assertEquals(7, db.getBalanceFromHistory(user, SIGNUM));
+		assertTrue(db.isTransactionRecorded(SIGNUM, "tx'1"));
+		assertEquals("me'mo", db.getAddress(user, SIGNUM));
 		assertEquals("va'lue", db.getMisc("na'me"));
 	}
 
@@ -81,26 +81,26 @@ class DatabaseTest {
 
 	@Test
 	void tracksBalancesPerUserAndTicker() throws Exception {
-		db.changeBalance("alice", BURST, -30);
+		db.changeBalance("alice", SIGNUM, -30);
 		db.changeBalance("alice", "TRT", 5);
-		db.changeBalance("bob", BURST, 200);
+		db.changeBalance("bob", SIGNUM, 200);
 
-		assertEquals(70, db.getBalance("alice", BURST));
+		assertEquals(70, db.getBalance("alice", SIGNUM));
 		assertEquals(5, db.getBalance("alice", "TRT"));
-		assertEquals(270, db.getBalanceTotal(BURST));
-		assertEquals(Arrays.asList("bob", "alice"), db.getTopAccounts(BURST, 10));
-		assertEquals(Arrays.asList("bob"), db.getTopAccounts(BURST, 1));
+		assertEquals(270, db.getBalanceTotal(SIGNUM));
+		assertEquals(Arrays.asList("bob", "alice"), db.getTopAccounts(SIGNUM, 10));
+		assertEquals(Arrays.asList("bob"), db.getTopAccounts(SIGNUM, 1));
 	}
 
 	@Test
 	void knowsWhichUsersAndTransactionsItHasSeen() throws Exception {
-		assertTrue(db.hasRecord("alice", BURST));
-		assertFalse(db.hasRecord("nobody", BURST));
-		assertFalse(db.isTransactionRecorded(BURST, "tx1"));
-		db.recordTransaction("alice", BURST, "tx1", 1);
-		assertTrue(db.isTransactionRecorded(BURST, "tx1"));
+		assertTrue(db.hasRecord("alice", SIGNUM));
+		assertFalse(db.hasRecord("nobody", SIGNUM));
+		assertFalse(db.isTransactionRecorded(SIGNUM, "tx1"));
+		db.recordTransaction("alice", SIGNUM, "tx1", 1);
+		assertTrue(db.isTransactionRecorded(SIGNUM, "tx1"));
 		assertFalse(db.isTransactionRecorded("TRT", "tx1"));
-		assertEquals(Arrays.asList(MEMO), db.getAddresses(BURST));
+		assertEquals(Arrays.asList(MEMO), db.getAddresses(SIGNUM));
 	}
 
 	@Test
@@ -109,7 +109,7 @@ class DatabaseTest {
 		ExecutorService pool = Executors.newFixedThreadPool(threads);
 		try {
 			List<Future<Boolean>> results = IntStream.range(0, threads * changes)
-					.mapToObj(i -> pool.submit(() -> db.changeBalance("alice", BURST, 1)))
+					.mapToObj(i -> pool.submit(() -> db.changeBalance("alice", SIGNUM, 1)))
 					.collect(Collectors.toList());
 			for (Future<Boolean> result : results)
 				assertTrue(result.get());
@@ -117,7 +117,7 @@ class DatabaseTest {
 		finally {
 			pool.shutdownNow();
 		}
-		assertEquals(100 + threads * changes, db.getBalance("alice", BURST));
+		assertEquals(100 + threads * changes, db.getBalance("alice", SIGNUM));
 	}
 
 	@Test

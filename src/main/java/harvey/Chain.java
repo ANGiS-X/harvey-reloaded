@@ -21,9 +21,9 @@ public interface Chain {
 	public long getHeight();
 
 	/**
-	 * @return the Burst price (if a Burst token) or 0.
+	 * @return the SIGNA price (if a Signum token) or 0.
 	 */
-	public long getBurstPrice();
+	public long getSignaPrice();
 	
 	/**
 	 * @return the USD price if available or 0.

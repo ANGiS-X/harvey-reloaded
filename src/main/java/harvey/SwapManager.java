@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import harvey.Markets.Price;
+import harvey.chain.SignumChain;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.User;
 
@@ -75,7 +76,7 @@ public class SwapManager {
 			if(poolX == null || poolX.length() == 0 || poolY == null || poolY.length() == 0)
 				break;
 			
-			LiquidityPool pool = new LiquidityPool(poolX, poolY);
+			LiquidityPool pool = new LiquidityPool(SignumChain.toTicker(poolX), SignumChain.toTicker(poolY));
 			pools.add(pool);
 			log.info("Liquidity pool added {}", pool.getUser());
 		}
@@ -103,7 +104,7 @@ public class SwapManager {
 		Properties conf = new Properties();
 		conf.load(new FileInputStream("config.properties"));
 		
-		String x = "BURST";
+		String x = "SIGNUM";
 		String y = "TRT";
 		String user = "USER";
 		

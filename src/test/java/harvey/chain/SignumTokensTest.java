@@ -65,10 +65,15 @@ class SignumTokensTest {
 
 	@Test
 	void refusesWrongSettings() {
-		for (String setting : new String[] { "ZTH", "ZTH:abc", "TOOLONG:" + ZTH, "Z-H:" + ZTH, "123:" + ZTH, "SIGNA:" + ZTH,
+		for (String setting : new String[] { "ZTH", "ZTH:abc", "ELEVENCHARS:" + ZTH, "Z-H:" + ZTH, "123:" + ZTH, "SIGNA:" + ZTH,
 				"BURST:" + ZTH, "TSIGNA:" + ZTH, "ZTH:" + ZTH + ";ZTH:" + TRT, "ZTH:" + ZTH + ";ZZZ:" + ZTH })
 			assertThrows(IllegalArgumentException.class, () -> parse(setting), setting);
 		assertThrows(IllegalArgumentException.class, () -> SignumTokens.parse("ZTH:" + ZTH, false, id -> 9));
+	}
+
+	@Test
+	void acceptsNamesAsLongAsOnTheBlockchain() throws Exception {
+		assertEquals("SOVRNSTACK", parse("SovrnStack:" + ZTH).get(0).ticker());
 	}
 
 	@Test

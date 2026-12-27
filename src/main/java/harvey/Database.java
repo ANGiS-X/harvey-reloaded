@@ -67,19 +67,19 @@ public class Database {
 
 		String createBalances = "CREATE TABLE IF NOT EXISTS balances " 
 				+ "  (user            VARCHAR(64),"
-				+ "   ticker          VARCHAR(6),"
+				+ "   ticker          VARCHAR(10),"
 				+ "   balance         LONG)";
 
 		String createTransactions = "CREATE TABLE IF NOT EXISTS transactions " 
 				+ "  (user            VARCHAR(64),"
-				+ "   ticker          VARCHAR(6),"
+				+ "   ticker          VARCHAR(10),"
 				+ "   amount          LONG,"
 				+ "   txid            VARCHAR(64))";
 		String alterTransactions = "ALTER TABLE transactions ALTER COLUMN txid VARCHAR(256)";
 
 		String createAddresses = "CREATE TABLE IF NOT EXISTS addresses " 
 				+ "  (user            VARCHAR(64),"
-				+ "   ticker          VARCHAR(6),"
+				+ "   ticker          VARCHAR(10),"
 				+ "   address         VARCHAR(128))";
 		
 		String createMisc = "CREATE TABLE IF NOT EXISTS misc " 
@@ -112,6 +112,13 @@ public class Database {
 //		maintenance = "DELETE FROM balances WHERE ticker='WEENUS'";
 //		stmt.execute(maintenance);
 				
+		// old databases have only room for 6 characters
+		for (String table : new String[] { "balances", "transactions", "addresses" }) {
+			if(queryFirst(false, res -> true, "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME=?"
+					+ " AND COLUMN_NAME='TICKER' AND CHARACTER_MAXIMUM_LENGTH<10", table.toUpperCase()))
+				update("ALTER TABLE " + table + " ALTER COLUMN ticker VARCHAR(10)");
+		}
+
 		if(!queryFirst(false, res -> true, "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS"
 				+ " WHERE TABLE_NAME='TRANSACTIONS' AND COLUMN_NAME='ID'")) {
 			// numbers the existing rows in the order they were added, which an update would change

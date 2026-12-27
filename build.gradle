@@ -101,7 +101,12 @@ tasks.register('askExamples', JavaExec) {
 // The runnable fat jar is build/libs/harvey.jar
 jar {
     archiveClassifier = 'plain'
+    // the release workflow sets it with -Pversion=v1.2.3
+    manifest {
+        attributes 'Implementation-Version': project.version == 'unspecified' ? 'dev' : project.version
+    }
 }
 shadowJar {
     archiveClassifier = ''
+    archiveVersion = ''
 }

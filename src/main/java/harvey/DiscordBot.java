@@ -201,6 +201,8 @@ public class DiscordBot extends ListenerAdapter {
 		// also returns the rest of drops that expired while the bot was down
 		Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(this::closeExpiredDrops, 1, 1, TimeUnit.MINUTES);
 		monitor.reportStart(db);
+		// deploy/harvey.sh waits for this line
+		log.info("Harvey {} is running", DiscordBot.class.getPackage().getImplementationVersion());
 	}
 
 	public static void main(String[] args) throws Exception {

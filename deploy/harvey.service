@@ -1,0 +1,31 @@
+# Installed and updated by harvey.sh, use "systemctl edit harvey" for your own changes
+[Unit]
+Description=Harvey, the tipping bot for Signum
+Wants=network-online.target
+After=network-online.target
+# never give up, for example if the network is down for longer
+StartLimitIntervalSec=0
+
+[Service]
+User=harvey
+# config.properties and the database are here
+WorkingDirectory=/var/lib/harvey
+# optional, for example JAVA_TOOL_OPTIONS=-Xmx512m
+EnvironmentFile=-/etc/harvey/harvey.env
+ExecStart=/usr/bin/java -XX:+ExitOnOutOfMemoryError -jar /opt/harvey/current/harvey.jar
+# restarts after a crash, but not after the command !shutdown
+Restart=on-failure
+RestartSec=30
+# the exit code of Java after a normal stop
+SuccessExitStatus=143
+
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/harvey
+
+[Install]
+WantedBy=multi-user.target

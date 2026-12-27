@@ -295,4 +295,39 @@ class UnmatchedDepositsTest {
 		// two units of 184 bytes, minus the transaction itself
 		assertTrue(length > 0 && length <= 2 * 184 - 176 - 5, "length " + length);
 	}
+
+	private static Deposit small(int confirmations) {
+		Deposit deposit = fresh("alicememo", confirmations);
+		deposit.amount = 999_999_999;
+		deposit.minimum = 1_000_000_000;
+		return deposit;
+	}
+
+	@Test
+	void sendsBackADepositBelowTheMinimum() throws Exception {
+		unmatched.handle(small(1));
+		assertEquals(1, messages.size());
+		assertTrue(messages.get(0).contains("below the minimum of 10 SIGNA"), messages.get(0));
+
+		unmatched.handle(small(10));
+		assertEquals(1, payments.size());
+		assertTrue(payments.get(0).startsWith("77 gets 989999999, "), payments.get(0));
+		assertTrue(payments.get(0).endsWith("below the minimum"), payments.get(0));
+	}
+
+	@Test
+	void creditsTheMinimumItselfAndDepositsFromBeforeTheFirstStart() {
+		assertTrue(unmatched.isTooSmall(999, 1000, START));
+		assertFalse(unmatched.isTooSmall(1000, 1000, START));
+		assertFalse(unmatched.isTooSmall(999, 1000, START - 1));
+	}
+
+	@Test
+	void tellsTheOperatorAboutASmallDepositFromATopUpAccount() throws Exception {
+		Deposit deposit = small(10);
+		deposit.sender = OWNER;
+		unmatched.handle(deposit);
+		assertKept(true);
+		assertEquals(1, notices.size());
+	}
 }

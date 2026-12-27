@@ -86,6 +86,7 @@ public class SignumChain extends TimerTask implements Chain {
 	private Set<String> pendingTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
   private int blockHeight;
+	private long minDeposit;
 	private volatile long lastBlockTime;
 	/** About a day, so that a deposit is still found after problems */
 	private static final int LOOKBACK_BLOCKS = 360;
@@ -149,6 +150,7 @@ public class SignumChain extends TimerTask implements Chain {
 		pendingPayments = new PendingPayments(db, nconfs);
 		testnet = getSetting(conf, "testnet", "true").equals("true");
 		maxtip = SignumValue.fromSigna(getSetting(conf, "maxtip", "10000"));
+		minDeposit = SignumValue.fromSigna(getSetting(conf, "mindeposit", "5")).longValue();
 
 	    // Address prefix and coin name
         SignumUtils.setAddressPrefix(isTestnet() ? "TS" : "S");
@@ -235,6 +237,12 @@ public class SignumChain extends TimerTask implements Chain {
 					+ "\nWith the **following memo message** (either encrypted or plain text)\n`" + depositAddress + "`";
 			String footer = "If you forget the message your deposit will not be routed to your account, "
 					+ "your deposit will be available after " + nconfs + " confirmations.";
+			if(ticker.equals(TICKER_SIGNUM)) {
+				String fee = SignumValue.fromNQT(UnmatchedDeposits.FEE).toUnformattedString() + " SIGNA";
+				msg += "\nThe **minimum is " + format(minDeposit) + " " + displayTicker + "**.";
+				footer = "Smaller deposits, or without the correct message, are sent back minus " + fee
+						+ ". Your deposit will be available after " + nconfs + " confirmations.";
+			}
 
 			if(tbot!=null && tbot.validUser(user)) {
 				// telegram version
@@ -336,7 +344,7 @@ public class SignumChain extends TimerTask implements Chain {
 		return null;
 	}
 
-	private void handleUnmatched(Transaction tx, String ticker, long amount, String memo) {
+	private void handleUnmatched(Transaction tx, String ticker, long amount, long minimum, String memo) {
 		if(unmatchedDeposits == null || tx.getSender().getSignedLongId() == address.getSignedLongId())
 			return;
 		UnmatchedDeposits.Deposit deposit = new UnmatchedDeposits.Deposit();
@@ -344,6 +352,7 @@ public class SignumChain extends TimerTask implements Chain {
 		deposit.ticker = ticker;
 		deposit.sender = tx.getSender().getSignedLongId();
 		deposit.amount = amount;
+		deposit.minimum = minimum;
 		deposit.memo = memo;
 		deposit.isPlainPayment = tx.getType() == 0 && tx.getSubtype() == 0;
 		deposit.confirmations = tx.getConfirmations();
@@ -636,8 +645,11 @@ public class SignumChain extends TimerTask implements Chain {
 					String ticker = token == null ? getTicker() : token.ticker;
 					String tickerDisplay = token == null ? getTickerDisplay() : token.ticker;
 					String user = userAddress == null ? null : db.getUser(userAddress, ticker);
-					if(user == null)
-						handleUnmatched(tx, ticker, amount, userAddress);
+					// tokens have no minimum
+					long minimum = token == null ? minDeposit : 0;
+					if(user == null || (unmatchedDeposits != null
+							&& unmatchedDeposits.isTooSmall(amount, minimum, tx.getTimestamp().getTimestamp())))
+						handleUnmatched(tx, ticker, amount, minimum, userAddress);
 					else {
 						if(confirmed && !db.isTransactionRecorded(ticker, txid)) {
 							log.info("transaction {} confirmed for address {}", txid, userAddress);

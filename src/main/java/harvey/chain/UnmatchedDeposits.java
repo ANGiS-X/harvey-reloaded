@@ -11,10 +11,11 @@ import org.slf4j.LoggerFactory;
 
 import harvey.Database;
 import harvey.Database.Booking;
+import signumj.entity.SignumValue;
 
 /**
  * Sends deposits back that cannot be assigned to a user, because their memo is
- * missing or unknown.
+ * missing or unknown, or that are too small.
  */
 class UnmatchedDeposits {
 
@@ -29,6 +30,8 @@ class UnmatchedDeposits {
 		String ticker;
 		long sender;
 		long amount;
+		/** Smaller deposits are sent back even if they have a user, 0 for none */
+		long minimum;
 		/** null if missing or not readable */
 		String memo;
 		/** false for tokens and payments made by contracts */
@@ -80,6 +83,11 @@ class UnmatchedDeposits {
 		return user.startsWith(USER_PREFIX);
 	}
 
+	/** @return true if a deposit with a user has to be handled here, because it is too small */
+	boolean isTooSmall(long amount, long minimum, long timestamp) {
+		return amount < minimum && timestamp >= start;
+	}
+
 	/** To be called regularly for every deposit without a user, until it is recorded. */
 	void handle(Deposit deposit) throws Exception {
 		if(logged.add(deposit.txid))
@@ -90,41 +98,50 @@ class UnmatchedDeposits {
 			return;
 
 		List<String> memoTickers = deposit.memo == null ? Collections.emptyList() : db.getAddressTickers(deposit.memo);
-		if(memoTickers.contains(deposit.ticker))
+		boolean isTooSmall = memoTickers.contains(deposit.ticker)
+				&& isTooSmall(deposit.amount, deposit.minimum, deposit.timestamp);
+		if(memoTickers.contains(deposit.ticker) && !isTooSmall)
 			return; // it does have a user, who could just not be read
 
 		// why the operator has to look at a deposit that is not refunded
 		String reason = null;
 		if(deposit.memo != null && deposit.memo.startsWith(REFUND_MESSAGE))
 			reason = "it is a refund itself";
-		else if(!memoTickers.isEmpty())
+		else if(!memoTickers.isEmpty() && !isTooSmall)
 			reason = "its memo is for " + memoTickers;
 		else if(!deposit.isPlainPayment)
 			reason = "it is a token or was sent by a contract";
 
 		boolean isTopUp = topUpAccounts.contains(deposit.sender);
+		if(isTopUp)
+			reason = isTooSmall ? "it is below the minimum but came from a top-up account" : null;
 		boolean isRefundable = !isTopUp && reason == null && deposit.amount > FEE;
 
 		if(deposit.confirmations < CONFIRMATIONS) {
 			if(isRefundable)
-				announceRefund(deposit);
+				announceRefund(deposit, isTooSmall);
 		}
 		else if(isRefundable)
-			refund(deposit);
+			refund(deposit, isTooSmall);
 		else
-			keep(deposit, isTopUp ? null : reason);
+			keep(deposit, reason);
 	}
 
 	/** Tells the sender early, at most once. The refund itself does not depend on it. */
-	private void announceRefund(Deposit deposit) throws Exception {
+	private void announceRefund(Deposit deposit, boolean isTooSmall) throws Exception {
 		String name = ANNOUNCED + deposit.txid;
 		if(db.getMisc(name) != null)
 			return;
 		db.setMisc(name, "1");
 		try {
-			payer.sendMessage(deposit.sender, "Your deposit " + deposit.txid + " has "
-					+ (deposit.memo == null ? "no memo" : "an unknown memo")
-					+ ". You get it back minus 0.1 SIGNA in about 40 minutes. Use !deposit to get your memo.");
+			String problem = "has " + (deposit.memo == null ? "no memo" : "an unknown memo");
+			String hint = " Use !deposit to get your memo.";
+			if(isTooSmall) {
+				problem = "is below the minimum of " + SignumValue.fromNQT(deposit.minimum).toUnformattedString() + " SIGNA";
+				hint = "";
+			}
+			payer.sendMessage(deposit.sender, "Your deposit " + deposit.txid + " " + problem
+					+ ". You get it back minus 0.1 SIGNA in about 40 minutes." + hint);
 			log.info("told the sender of deposit {} about the refund", deposit.txid);
 		}
 		catch (Exception e) {
@@ -140,8 +157,8 @@ class UnmatchedDeposits {
 					+ reason + ". Please check it.");
 	}
 
-	private void refund(Deposit deposit) throws Exception {
-		String problem = deposit.memo == null ? "memo missing" : "memo unknown";
+	private void refund(Deposit deposit, boolean isTooSmall) throws Exception {
+		String problem = isTooSmall ? "below the minimum" : deposit.memo == null ? "memo missing" : "memo unknown";
 		byte[] signedTx = payer.sign(deposit.sender, deposit.amount - FEE, REFUND_MESSAGE + deposit.txid + ": " + problem);
 		withdrawals.startRefund(USER_PREFIX + deposit.txid, deposit.ticker, deposit.txid, signedTx);
 

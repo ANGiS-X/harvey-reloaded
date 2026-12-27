@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Properties;
@@ -25,7 +26,6 @@ import signumj.entity.response.AssetOrder;
 import signumj.entity.response.FeeSuggestion;
 import signumj.entity.response.Transaction;
 import signumj.entity.response.TransactionAppendix;
-import signumj.entity.response.TransactionBroadcast;
 import signumj.response.appendix.EncryptedMessageAppendix;
 import signumj.response.appendix.PlaintextMessageAppendix;
 import signumj.response.attachment.AssetTransferAttachment;
@@ -33,7 +33,9 @@ import signumj.service.NodeService;
 import signumj.util.SignumUtils;
 import harvey.Chain;
 import harvey.Database;
+import harvey.Database.Booking;
 import harvey.DiscordBot;
+import harvey.Notifier;
 import harvey.TelegramBotInterface;
 import io.reactivex.Single;
 import net.dv8tion.jda.api.EmbedBuilder;
@@ -51,6 +53,7 @@ public class BurstChain extends TimerTask implements Chain {
 	private Logger log = LoggerFactory.getLogger(BurstChain.class);
 
 	private Database db;
+	private SignumWithdrawals withdrawals;
 
 	private JDA jda;
 	private TelegramBotInterface tbot;
@@ -102,6 +105,8 @@ public class BurstChain extends TimerTask implements Chain {
 		this.tbot = tbot;
 
 		botId = conf.getProperty("botId");
+		if((botId == null || botId.isEmpty()) && jda != null)
+			botId = jda.getSelfUser().getId();
 
 		passphrase = conf.getProperty("BURST.passphrase");
 		String node = conf.getProperty("BURST.node");
@@ -123,6 +128,10 @@ public class BurstChain extends TimerTask implements Chain {
 		}
 		else {
 		    NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
+			if(db != null) {
+				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
+						new Notifier(jda, tbot)::send);
+			}
 
 			Timer timer = new Timer("BURST timer");
 			timer.scheduleAtFixedRate(this, 0, 30_000);
@@ -268,8 +277,15 @@ public class BurstChain extends TimerTask implements Chain {
 		catch (Exception e) {
 			throw new Exception("invalid address:\n`" + userAddress + "`");
 		}
-		if(NS==null) {
+		if(NS==null || withdrawals==null) {
 			throw new Exception(getTicker() + " under maintenance, try again later");
+		}
+
+		if(suggestedFee == null || wallet == null) {
+			throw new Exception(getTicker() + " is still starting up, try again in a minute");
+		}
+		if(recipient.getSignedLongId() == address.getSignedLongId()) {
+			throw new Exception("this is my own address, please withdraw to your own wallet");
 		}
 
 		SignumValue networkFee = suggestedFee.getCheapFee();
@@ -298,42 +314,16 @@ public class BurstChain extends TimerTask implements Chain {
 			throw new Exception(msg);
 		}
 
-		// first adjust balances
-		db.changeBalance(user, TICKER_BURST, -withdrawAmount.longValue());
 		// fees go to BOT user
 		long fees = withdrawAmount.longValue() - networkFee.longValue() - amountToSend.longValue();
-		db.changeBalance(botId, TICKER_BURST, fees);
 
-		Single<byte[]> utx = NS.generateTransaction(recipient, pubkey, amountToSend, networkFee, 1440, null);
-		TransactionBroadcast tb = signTransaction(utx);
-
-		// Then record the TX (in case there is some problem people are unable to drain the account)
-        db.recordTransaction(user, TICKER_BURST, tb.getTransactionId().getID(), -withdrawAmount.longValue());
-        db.recordTransaction(botId, TICKER_BURST, tb.getTransactionId().getID(), fees);
+		byte[] signedTx = sign(NS.generateTransaction(recipient, pubkey, amountToSend, networkFee,
+				SignumWithdrawals.DEADLINE_MINUTES, null));
+		withdrawals.start(user, signedTx, Arrays.asList(
+				new Booking(user, TICKER_BURST, -withdrawAmount.longValue()),
+				new Booking(botId, TICKER_BURST, fees)));
 
 		log.info("{} withdraw {} to {}", user, withdrawAmount.longValue(), userAddress);
-
-		String title = "Withdraw has been broadcast!";
-		String desc = "Transaction ID of your withdrawal:\n"
-				+ "`" + tb.getTransactionId().getID() + "`";
-		String footer = "Check your balance with the !bal command.";
-
-		if(tbot!=null && tbot.validUser(user)) {
-			// telegram user
-			tbot.sendMessage(user, title, desc, footer);
-		}
-		else {
-			User userJDA = jda.retrieveUserById(user).complete();
-			if(userJDA != null && !userJDA.getId().equals(botId)) {
-				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle(title);
-				builder.setDescription(desc);
-				builder.setFooter(footer);
-
-				userJDA.openPrivateChannel().flatMap(channel ->
-				channel.sendMessageEmbeds(builder.build())).queue();
-			}
-		}
 	}
 
 	public void withdrawToken(BurstTokenChain tokenChain, String user, String userAddress, String amount, int withdrawFee) throws Exception {
@@ -350,8 +340,15 @@ public class BurstChain extends TimerTask implements Chain {
 		catch (Exception e) {
 			throw new Exception("invalid address:\n`" + userAddress + "`");
 		}
-		if(NS==null) {
+		if(NS==null || withdrawals==null) {
 			throw new Exception(ticker + " under maintenance, try again later");
+		}
+
+		if(suggestedFee == null || wallet == null) {
+			throw new Exception(ticker + " is still starting up, try again in a minute");
+		}
+		if(recipient.getSignedLongId() == address.getSignedLongId()) {
+			throw new Exception("this is my own address, please withdraw to your own wallet");
 		}
 
 		SignumValue networkFee = suggestedFee.getCheapFee();
@@ -379,58 +376,21 @@ public class BurstChain extends TimerTask implements Chain {
 			throw new Exception(msg);
 		}
 
-		// change the balances
-		db.changeBalance(user, TICKER_BURST, -networkFee.longValue());
-		db.changeBalance(user, ticker, -withdrawAmount);
-
-
-		Single<byte[]> utx = NS.generateTransferAssetTransaction(pubkey, recipient,
-				tokens.get(ticker).id, amountToSend, null, networkFee, 1440);
-		TransactionBroadcast tb = signTransaction(utx);
-
-		// and then record it
-		db.recordTransaction(user, TICKER_BURST, tb.getTransactionId().getID(), -networkFee.longValue());
-		db.recordTransaction(user, ticker, tb.getTransactionId().getID(), -withdrawAmount);
-
 		// fees go to BOT user
 		long fees = withdrawAmount - amountToSend.longValue();
-		String botId = jda.getSelfUser().getId();
-		db.changeBalance(botId, ticker, fees);
-		db.recordTransaction(botId, ticker, tb.getTransactionId().getID(), fees);
+
+		byte[] signedTx = sign(NS.generateTransferAssetTransaction(pubkey, recipient,
+				tokens.get(ticker).id, amountToSend, null, networkFee, SignumWithdrawals.DEADLINE_MINUTES));
+		withdrawals.start(user, signedTx, Arrays.asList(
+				new Booking(user, TICKER_BURST, -networkFee.longValue()),
+				new Booking(user, ticker, -withdrawAmount),
+				new Booking(botId, ticker, fees)));
 
 		log.info("{} withdraw {} to {}", user, withdrawAmount, userAddress);
-
-		String title = "Withdraw has been broadcast!";
-		String desc = "Transaction ID of your withdrawal:\n"
-				+ "`" + tb.getTransactionId().getID() + "`";
-		String footer = "Check your balance with the !bal command.";
-
-		if(tbot!=null && tbot.validUser(user)) {
-			// telegram version
-			tbot.sendMessage(user, title, desc, footer);
-		}
-		else {
-			User userJDA = jda.retrieveUserById(user).complete();
-			if(userJDA != null && !userJDA.getId().equals(botId)) {
-				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle(title);
-				builder.setDescription(desc);
-				builder.setFooter(footer);
-
-				userJDA.openPrivateChannel().flatMap(channel ->
-				channel.sendMessageEmbeds(builder.build())).queue();
-			}
-		}
 	}
 
-	public TransactionBroadcast signTransaction(Single<byte[]> utx){
-		Single<TransactionBroadcast> tx = utx.flatMap(unsignedTransactionBytes -> {
-
-			byte[] signedTransactionBytes = SignumCrypto.getInstance().signTransaction(privkey, unsignedTransactionBytes);
-
-			return NS.broadcastTransaction(signedTransactionBytes);
-		});
-		return tx.blockingGet();
+	private byte[] sign(Single<byte[]> utx) {
+		return SignumCrypto.getInstance().signTransaction(privkey, utx.blockingGet());
 	}
 
 	@Override
@@ -438,6 +398,9 @@ public class BurstChain extends TimerTask implements Chain {
 
 		try{
 			log.debug("checking blockchain");
+
+			if(withdrawals != null)
+				withdrawals.process();
 
 			suggestedFee = NS.suggestFee().blockingGet();
 			wallet = NS.getAccount(address).blockingGet();

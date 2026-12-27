@@ -9,7 +9,9 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -110,6 +112,12 @@ public class Database {
 //		maintenance = "DELETE FROM balances WHERE ticker='WEENUS'";
 //		stmt.execute(maintenance);
 				
+		if(!queryFirst(false, res -> true, "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS"
+				+ " WHERE TABLE_NAME='TRANSACTIONS' AND COLUMN_NAME='ID'")) {
+			// numbers the existing rows in the order they were added, which an update would change
+			update("ALTER TABLE transactions ADD COLUMN id IDENTITY");
+		}
+
 		renameTicker(path, "BURST", "SIGNUM");
 
 		log.info("initialized");
@@ -255,6 +263,29 @@ public class Database {
 		return true;
 	}
 
+	public static class Transaction {
+		public final String ticker;
+		public final long amount;
+		public final String txid;
+
+		Transaction(String ticker, long amount, String txid) {
+			this.ticker = ticker;
+			this.amount = amount;
+			this.txid = txid;
+		}
+	}
+
+	/** @return what changed the balances of the user, the latest first */
+	public synchronized List<Transaction> getTransactions(String user, int limit) throws SQLException {
+		return query(res -> new Transaction(res.getString(1), res.getLong(2), res.getString(3)),
+				"SELECT ticker, amount, txid FROM transactions WHERE user=? AND amount<>0 ORDER BY id DESC LIMIT ?", user, limit);
+	}
+
+	/** @return the user that paid for a transaction, null if unknown */
+	public synchronized String getSender(String txid) throws SQLException {
+		return queryFirst(null, res -> res.getString(1), "SELECT user FROM transactions WHERE txid=? AND amount<0", txid);
+	}
+
 	/**
 	 * Books a signed transaction before it is broadcast. Either everything is
 	 * stored or, if a balance is too low, nothing.
@@ -356,6 +387,14 @@ public class Database {
 	public synchronized String getMisc(String name) throws SQLException {
 		return queryFirst(null, res -> res.getString(1),
 				"SELECT value FROM misc WHERE name=?", name);
+	}
+
+	/** @return all values with a name that starts with the prefix, by the rest of the name */
+	public synchronized Map<String, String> getMiscValues(String prefix) throws SQLException {
+		Map<String, String> values = new LinkedHashMap<>();
+		query(res -> values.put(res.getString(1).substring(prefix.length()), res.getString(2)),
+				"SELECT name, value FROM misc WHERE name LIKE ? ORDER BY name", prefix + "%");
+		return values;
 	}
 
 	public synchronized void setMisc(String name, String value) throws SQLException {

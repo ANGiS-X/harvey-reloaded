@@ -26,14 +26,9 @@ import harvey.Markets.Price;
 import harvey.SwapManager.LiquidityPool;
 import harvey.chain.BinanceChain;
 import harvey.chain.SignumChain;
-import harvey.chain.SignumTokenChain;
-import harvey.chain.CLMSIChain;
-import harvey.chain.CSLICESChain;
-import harvey.chain.PIZZAChain;
-import harvey.chain.SPACEChain;
+import harvey.chain.StakingInfo;
+import harvey.chain.SwapInfo;
 import harvey.chain.SignumTestnetChain;
-import harvey.chain.TMGChain;
-import harvey.chain.TRTChain;
 import harvey.telegram.TelegramBot;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
@@ -97,6 +92,10 @@ public class DiscordBot extends ListenerAdapter {
 
 	SwapManager swapManager;
 
+	SwapInfo swapInfo;
+
+	StakingInfo stakingInfo;
+
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
 		Locale.setDefault(Locale.ENGLISH);
@@ -127,15 +126,17 @@ public class DiscordBot extends ListenerAdapter {
 				.setLargeThreshold(50)
 				.build();
 
-		swapManager = new SwapManager(conf, db, jda);
+		swapManager = new SwapManager(conf, db);
+		swapInfo = new SwapInfo(conf);
+		stakingInfo = new StakingInfo(conf);
 		// markets = Markets.getInstance();
-		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null, swapManager);
+		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
 		signum = new SignumChain(conf, db, jda, tbot, monitor::addNotice);
 		chains.put(signum.getTicker(), signum);
 
-		SignumTokenChain TRT = new TRTChain(signum);
-		chains.put(TRT.getTicker(), TRT);
+		for (Chain token : signum.getTokenChains())
+			chains.put(token.getTicker(), token);
 
 //		BitcoinChain litecoin = new LitecoinChain(conf, db, jda, tbot);
 //		chains.put(litecoin.getTicker(), litecoin);
@@ -157,23 +158,6 @@ public class DiscordBot extends ListenerAdapter {
 
 //		BitcoinChain bitcoin = new BitcoinChain(conf, db, jda, tbot);
 //		chains.put(bitcoin.getTicker(), bitcoin);
-
-		if(!signum.isTestnet()) {
-			SignumTokenChain TMG = new TMGChain(signum);
-			chains.put(TMG.getTicker(), TMG);
-
-			SignumTokenChain SPACE = new SPACEChain(signum);
-			chains.put(SPACE.getTicker(), SPACE);
-
-			SignumTokenChain CLMSI = new CLMSIChain(signum);
-			chains.put(CLMSI.getTicker(), CLMSI);
-
-			SignumTokenChain CSLICES = new CSLICESChain(signum);
-			chains.put(CSLICES.getTicker(), CSLICES);
-
-			SignumTokenChain PIZZA = new PIZZAChain(signum);
-			chains.put(PIZZA.getTicker(), PIZZA);
-		}
 
 		log.info("List of coins:");
 		for (String key : chains.keySet()) {
@@ -271,7 +255,9 @@ public class DiscordBot extends ListenerAdapter {
 								+ " if the amount is zero your entire"
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
-				builder.addField("!swap", "if you want to swap coins", true);
+				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
+				builder.addField("!swap", "token prices, and where to swap", true);
+				builder.addField("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true);
 
 				builder.addField("!fees", "displays the withdraw fees", true);
 				builder.addField("!invite", "check how to invite me to your server", true);
@@ -473,115 +459,28 @@ public class DiscordBot extends ListenerAdapter {
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
 			else if(content.startsWith("!swap")) {
-				// !swap AMOUNT SIGNA for TRT
-				String[] args = content.split("\\s+");
-				if(args.length!=5) {
-					boolean hasAny = false;
+				EmbedBuilder builder = new EmbedBuilder();
+				builder.setTitle("Token prices");
+				builder.setDescription(swapInfo.answer(content.split("\\s+")));
+				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+			}
+			else if(content.startsWith("!staking")) {
+				EmbedBuilder builder = new EmbedBuilder();
+				builder.setTitle("Staking");
+				builder.setDescription(stakingInfo.answer(content.split("\\s+")));
+				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+			}
+			else if(content.equals("!history")) {
+				List<String> lines = new History(db, this::formatAmount).describe(author.getId(), 10);
+				EmbedBuilder builder = new EmbedBuilder();
+				builder.setTitle("Your latest transactions");
+				builder.setDescription(lines.isEmpty() ? "Nothing yet, use !help to get info on how to !deposit coins."
+						: String.join("\n", lines));
 
-					if(args.length < 2) {
-						event.getChannel().sendMessage(author.getAsMention() + " tell me the coin you want to swap to check on prices, for example:\n"
-								+ "`!swap SIGNA`").queue();
-						return;
-					}
-					Chain xChain = parseChain(args[1].toUpperCase(), event);
-					if(xChain == null) {
-						return;
-					}
-
-					// show what we have
-					EmbedBuilder builder = new EmbedBuilder();
-					String desc = author.getAsMention() + " so you want to swap your **" + xChain.getTickerDisplay() + "**, check these options:";
-
-					for(Chain yChain : chains.values()) {
-						if(yChain == xChain)
-							continue;
-
-						boolean inverted = false;
-						LiquidityPool pool = swapManager.findPool(xChain.getTicker(), yChain.getTicker());
-						if(pool == null) {
-							inverted = true;
-							pool = swapManager.findPool(yChain.getTicker(), xChain.getTicker());
-						}
-						if(pool != null) {
-							pool.updateBalances();
-							if(pool.getYBalance() == 0 || pool.getXBalance() == 0)
-								continue;
-							long price = (long)(pool.getYBalance() * (double)xChain.parse("1") / pool.getXBalance());
-							if(inverted)
-								price = (long)(pool.getXBalance() * (double)xChain.parse("1") / pool.getYBalance());
-							if(price <= 0)
-								continue;
-
-							long xin = inverted ? pool.getYBalance() : pool.getXBalance();
-							xin /= 100;
-
-							hasAny = true;
-							String priceMsg = "**" + yChain.format(price) + " " + yChain.getTickerDisplay() + "** per " + xChain.getTickerDisplay() + ", just hit me:";
-							String cmd = "`!swap " + xChain.format(xin) + " " + xChain.getTickerDisplay()
-							+ " for " + yChain.getTickerDisplay() + "`";
-
-							// cmd += " x0 " + pool.getXBalance() + " y0 " + pool.getYBalance();
-
-							builder.addField(priceMsg, cmd, false);
-						}
-					}
-
-					if(!hasAny)
-						builder.setDescription(author.getAsMention() + " I don't have a liquidity pool available for **" + xChain.getTickerDisplay() + "** right now , please ask again later.");
-					else {
-						builder.setDescription(desc);
-						builder.setFooter("You can swap smaller amounts."
-							+ " Prices are defined from the liquidity pool balances and can suffer price slippage."
-							+ " There is a 0.25 % trading fee.");
-					}
-
-					event.getChannel().sendMessageEmbeds(builder.build()).queue();
-				}
-				else {
-					// !swap AMOUNT SIGNA for BTC
-					String amountStr = args[1];
-					String xTicker = args[2].toUpperCase();
-					String forStr = args[3];
-					String yTicker = args[4].toUpperCase();
-
-					Chain xChain = parseChain(xTicker, event);
-					if(xChain == null)
-					  return;
-					Chain yChain = parseChain(yTicker, event);
-					if(yChain == null)
-					  return;
-
-					long amount = parseAmount(amountStr, xChain, event);
-					if(amount <= 0 || xChain == null || yChain == null || xChain == yChain || !"for".equals(forStr)) {
-						event.getChannel().sendMessage(author.getAsMention() + " invalid command, a valid example would be\n"
-								+ "`!swap 10 SIGNA for TRT`").queue();
-						return;
-					}
-
-					LiquidityPool pool = swapManager.findPool(xChain.getTicker(), yChain.getTicker());
-					if(pool == null)
-						pool = swapManager.findPool(yChain.getTicker(), xChain.getTicker());
-					if(pool == null) {
-						event.getChannel().sendMessage(author.getAsMention() + " I don't have a liquidity pool for swaping " +
-								"`" + xTicker + "` and `" + yTicker + "`").queue();
-						return;
-					}
-
-					try {
-						long yAmount = swapManager.makeSwap(author.getId(), xChain.getTicker(), yChain.getTicker(), amount);
-						EmbedBuilder builder = new EmbedBuilder();
-						builder.setTitle("Swapped!");
-						builder.setDescription(author.getAsMention() +
-								" you just swapped **" + xChain.format(amount) + " " + xChain.getTickerDisplay() + "** "
-								+ " for **" + yChain.format(yAmount) + " " + yChain.getTickerDisplay() + "**.");
-						builder.setFooter("Check your !balance or call for !help.");
-						event.getChannel().sendMessageEmbeds(builder.build()).queue();
-					}
-					catch (Exception e) {
-						event.getChannel().sendMessage(author.getAsMention() + " " + e.getMessage()).queue();
-						return;
-					}
-				}
+				if(!event.isFromType(ChannelType.PRIVATE))
+					event.getChannel().sendMessage(author.getAsMention() + " check the DM I just sent you.").queue();
+				event.getAuthor().openPrivateChannel().flatMap(channel ->
+					channel.sendMessageEmbeds(builder.build())).queue();
 			}
 			else if(content.startsWith("!withdraw")) {
 				String[] args = content.split("\\s+");
@@ -1223,6 +1122,11 @@ public class DiscordBot extends ListenerAdapter {
 		return amount;
 	}
 
+
+	private String formatAmount(String ticker, long amount) {
+		Chain chain = chains.get(ticker);
+		return chain == null ? null : chain.format(amount) + " " + chain.getTickerDisplay();
+	}
 
 	private Chain parseChain(String ticker, MessageReceivedEvent event) {
 		Chain chain = chains.get(SignumChain.toTicker(ticker));

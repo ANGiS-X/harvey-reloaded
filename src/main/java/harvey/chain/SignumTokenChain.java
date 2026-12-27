@@ -1,13 +1,17 @@
 package harvey.chain;
 
 import java.util.List;
+import java.util.Map;
 
 import signumj.entity.SignumValue;
 import harvey.Chain;
 import harvey.chain.SignumChain.Token;
 
+/** A token on the Signum blockchain, see SignumTokens for the list. */
 public class SignumTokenChain implements Chain {
-	
+
+	private static final Map<String, String> SYMBOLS = Map.of("TRT", "\u0167", "CSLICE", "CSLICES");
+
 	String ticker, symbol;
 	long maxTip;
 	long factor;
@@ -15,15 +19,16 @@ public class SignumTokenChain implements Chain {
 	SignumChain signum;
 	Token token;
 	
-	public SignumTokenChain(SignumChain signum, String ticker, String symbol, String id, long factor) {
-		this.ticker = ticker;
-		this.symbol = symbol;
+	SignumTokenChain(SignumChain signum, SignumTokens.Spec spec) {
+		this.ticker = spec.ticker();
+		this.symbol = SYMBOLS.getOrDefault(ticker, ticker);
 		this.signum = signum;
-		this.factor = factor;
+		// NQT for the smallest part of the token
+		this.factor = SignumValue.fromSigna(1).longValue() / (long) Math.pow(10, spec.decimals());
 		
 		maxTip = signum.getMaxTip()/factor;
 		
-		token = signum.addToken(id, ticker, factor);
+		token = signum.addToken(spec.id(), ticker, factor);
 	}
 
 	@Override

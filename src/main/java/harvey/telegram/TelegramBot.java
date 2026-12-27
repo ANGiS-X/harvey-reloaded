@@ -25,12 +25,10 @@ import harvey.Chain;
 import harvey.Database;
 import harvey.Markets;
 import harvey.Markets.Price;
-import harvey.SwapManager;
-import harvey.SwapManager.LiquidityPool;
 import harvey.TelegramBotInterface;
 import harvey.chain.SignumChain;
-import harvey.chain.SignumTokenChain;
-import harvey.chain.TRTChain;
+import harvey.chain.StakingInfo;
+import harvey.chain.SwapInfo;
 
 /* Command list to be given to @bot_father:
 
@@ -72,7 +70,8 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 	
 	private Markets markets;
 	
-	private SwapManager swapManager;
+	private SwapInfo swapInfo;
+	private StakingInfo stakingInfo;
 
 	private int withdrawFee;
 
@@ -85,13 +84,13 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 			String dbpath = conf.getProperty("dbpath", "db");
 			Database db = new Database(dbpath);
 			
-			TelegramBot tbot = initBot(conf, db, null, null);
+			TelegramBot tbot = initBot(conf, db, null);
 			LinkedHashMap<String, Chain> chains = new LinkedHashMap<>();
 			
 			SignumChain signum = new SignumChain(conf, db, null, tbot);
 			chains.put(signum.getTicker(), signum);
-			SignumTokenChain TRT = new TRTChain(signum);
-			chains.put(TRT.getTicker(), TRT);
+			for (Chain token : signum.getTokenChains())
+				chains.put(token.getTicker(), token);
 			
 			tbot.setChains(chains);
 		} catch (Exception e) {
@@ -99,11 +98,11 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		}
 	}
 	
-	public static TelegramBot initBot(Properties conf, Database db, Markets markets, SwapManager swapManager) {
+	public static TelegramBot initBot(Properties conf, Database db, Markets markets) {
 		TelegramBotsApi telegramBotsApi;
 		try {
 			telegramBotsApi = new TelegramBotsApi(DefaultBotSession.class);
-			TelegramBot tbot = new TelegramBot(conf, db, markets, swapManager);		
+			TelegramBot tbot = new TelegramBot(conf, db, markets);		
 			telegramBotsApi.registerBot(tbot);
 			
 			return tbot;
@@ -113,7 +112,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		return null;
 	}
 
-	private TelegramBot(Properties conf, Database db, Markets markets, SwapManager swapManager) {
+	private TelegramBot(Properties conf, Database db, Markets markets) {
 		username = conf.getProperty("t.username");
 		token = conf.getProperty("t.token");
 		
@@ -121,7 +120,8 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		
 		withdrawFee = Integer.parseInt(conf.getProperty("withdrawFee", "5"));
 		this.markets = markets;
-		this.swapManager = swapManager;
+		swapInfo = new SwapInfo(conf);
+		stakingInfo = new StakingInfo(conf);
 
 		this.db = db;
 	}
@@ -243,7 +243,8 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 					"/bal - Shows all your balances in a DM\n" + 
 					"/deposit - Gives you deposit instructions for a given coin, syntax: /deposit TICKER\n" + 
 					"/withdraw - Withdraw to the given address, if the amount is zero your entire balance is sent, syntax: /withdraw ADDRESS AMOUNT TICKER\n" +
-					"/swap - Swap your coins using liquidity pools\n" +
+					"/swap - Shows token prices, and where to swap\n" +
+					"/staking - Shows what staking tokens brings, syntax: /staking AMOUNT TICKER\n" +
 					"/market - Displays market information, syntax: /market TICKER\n" +
 					"/fees - Displays the withdraw fees\n" + 
 					"/terms - Shows my terms and conditions";
@@ -380,112 +381,10 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 			sendMessage(chatId, title, builder.toString(), footer);
 		}
 		else if(content.startsWith("/swap")) {
-			// !swap AMOUNT SIGNA for TRT
-			String[] args = content.split("\\s+");
-			if(args.length!=5) {
-				boolean hasAny = false;
-				
-				if(args.length < 2) {
-					sendMessage(chatId, getAsMention(user) +  " tell me the coin you want to swap to check on prices, for example:\n"
-							+ "`!swap SIGNA`");
-					return;
-				}
-				Chain xChain = chains.get(SignumChain.toTicker(args[1]));
-				if(xChain == null) {
-					sendMessage(chatId, getAsMention(user) + " `" + args[1] + "` is not a valid ticker.");
-					return;
-				}
-				
-				// show what we have
-				StringBuilder builder = new StringBuilder();
-				builder.append(getAsMention(user) + " so you want to swap your **" + xChain.getTicker() + "**, check these options:");
-				
-				for(Chain yChain : chains.values()) {
-					if(yChain == xChain)
-						continue;
-
-					boolean inverted = false;
-					LiquidityPool pool = swapManager.findPool(xChain.getTicker(), yChain.getTicker());
-					if(pool == null) {
-						inverted = true;
-						pool = swapManager.findPool(yChain.getTicker(), xChain.getTicker());
-					}
-					if(pool != null) {
-						if(pool.getYBalance() == 0 || pool.getXBalance() == 0)
-							continue;
-						long price = (long)(pool.getYBalance() * (double)xChain.parse("1") / pool.getXBalance());
-						if(inverted)
-							price = (long)(pool.getXBalance() * (double)xChain.parse("1") / pool.getYBalance());
-						if(price <= 0)
-							continue;
-
-						long xin = inverted ? pool.getYBalance() : pool.getXBalance();
-						xin /= 100;
-
-						hasAny = true;									
-						String priceMsg = "**" + yChain.format(price) + " " + yChain.getTicker() + "** per " + xChain.getTicker() + ", just hit me:";
-						String cmd = "`/swap " + xChain.format(xin) + " " + xChain.getTicker()
-						+ " for " + yChain.getTicker() + "`";
-						
-						// cmd += " x0 " + pool.getXBalance() + " y0 " + pool.getYBalance();
-
-						builder.append("\n" + priceMsg + "\n" + cmd);
-					}
-				}
-				String desc = builder.toString();
-				String footer = null;
-				
-				if(!hasAny)
-					desc = getAsMention(user) + " I don't have a liquidity pool available for **" + xChain.getTicker() + "** right now , please ask again later.";
-				else {
-					footer = "You can swap smaller amounts."
-						+ " Prices are defined from the liquidity pool balances and can suffer price slippage."
-						+ " There is a 0.25 % trading fee.";
-				}
-				sendMessage(chatId, null, desc, footer);
-			}
-			else {
-				// !swap AMOUNT SIGNA for BTC
-				String amountStr = args[1];
-				String xTicker = SignumChain.toTicker(args[2]);
-				String forStr = args[3];
-				String yTicker = SignumChain.toTicker(args[4]);
-				
-				Chain xChain = chains.get(xTicker);
-				Chain yChain = chains.get(yTicker);
-				
-				long amount = 0;
-				if(xChain != null)
-					amount = parseAmount(amountStr, xChain, chatId, user);
-				if(amount <= 0 || xChain == null || yChain == null || xChain == yChain || !"for".equals(forStr)) {
-					sendMessage(chatId, getAsMention(user) + " invalid command, a valid example would be\n"
-							+ "`!swap 10 SIGNA for TRT`");
-					return;
-				}
-				
-				LiquidityPool pool = swapManager.findPool(xTicker, yTicker);
-				if(pool == null)
-					pool = swapManager.findPool(yTicker, xTicker);
-				if(pool == null) {
-					sendMessage(chatId, getAsMention(user) + " I don't have a liquidity pool for swaping " +
-							"`" + xTicker + "` and `" + yTicker + "`");
-					return;
-				}
-
-				try {
-					long yAmount = swapManager.makeSwap(USER_PREFIX + userID, xTicker, yTicker, amount);
-					String title = "Swapped!";
-					String desc = getAsMention(user) +
-							" you just swapped **" + xChain.format(amount) + " " + xChain.getTicker() + "** "
-							+ " for **" + yChain.format(yAmount) + " " + yChain.getTicker() + "**.";
-					String footer = "Check your /balance or call for /help.";
-					sendMessage(chatId, title, desc, footer);
-				}
-				catch (Exception e) {
-					sendMessage(chatId, getAsMention(user) + " " + e.getMessage());
-					return;
-				}					
-			}
+			sendMessage(chatId, getAsMention(user) + " " + swapInfo.answer(content.split("\\s+")));
+		}
+		else if(content.startsWith("/staking")) {
+			sendMessage(chatId, getAsMention(user) + " " + stakingInfo.answer(content.split("\\s+")));
 		}
 		else if(content.startsWith("/withdraw")) {
 			String[] args = content.split("\\s+");

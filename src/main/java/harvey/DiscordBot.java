@@ -105,6 +105,8 @@ public class DiscordBot extends ListenerAdapter {
 	StakingInfo stakingInfo;
 
 	Faq faq;
+	/** null if it is not configured */
+	Clef clef;
 
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
@@ -146,6 +148,7 @@ public class DiscordBot extends ListenerAdapter {
 				"minutes", String.valueOf(4 * confirmations),
 				"withdrawfee", String.valueOf(withdrawFee / 10f),
 				"admin", "<@" + admin + ">"));
+		clef = Clef.create(conf);
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -404,6 +407,7 @@ public class DiscordBot extends ListenerAdapter {
 						+ " to be extra safe."
 						+ " All operations are final and cannot be reverted."
 						+ " Be **extra careful with impersonators asking for a deposit**."
+						+ (clef == null ? "" : " Your questions to `!faq` are sent to Cloudflare to find the answer, without your name.")
 						+ " I never send you a deposit message if you don't ask."
 						+ " Always check my nick "
 						+ "(" + jda.getSelfUser().getName() + "#" + jda.getSelfUser().getDiscriminator() + ")"
@@ -486,13 +490,18 @@ public class DiscordBot extends ListenerAdapter {
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
 			else if(content.equals("!faq") || content.startsWith("!faq ")) {
-				String question = content.substring("!faq".length()).trim();
-				if(!question.isEmpty() && faq.findTopic(question) == null)
-					log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
-				EmbedBuilder builder = new EmbedBuilder();
-				builder.setTitle("Questions and answers");
-				builder.setDescription(faq.answer(question));
-				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+				String question = Faq.getQuestion(event.getMessage().getContentRaw());
+				faq.reply(question, clef).thenAccept(reply -> {
+					if(!question.isEmpty() && reply.topic() == null)
+						log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
+					EmbedBuilder builder = new EmbedBuilder();
+					builder.setTitle("Questions and answers");
+					builder.setDescription(reply.text());
+					event.getChannel().sendMessageEmbeds(builder.build()).queue();
+				}).exceptionally(e -> {
+					log.error("!faq failed", e);
+					return null;
+				});
 			}
 			else if(content.startsWith("!staking")) {
 				EmbedBuilder builder = new EmbedBuilder();

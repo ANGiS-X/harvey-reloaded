@@ -17,14 +17,40 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Answers frequently asked questions. Free text is compared with example questions: rare words
  * count more (IDF), and similar words count too, which covers typos and different endings.
- * All of this runs locally, without any service.
+ * All of this runs locally, without any service. A {@link Rater} can be used instead of it.
  */
 class Faq {
+
+	interface Rater {
+		/**
+		 * @param topics what each topic is about
+		 * @return the probability of each topic, and of {@link Faq#NONE}
+		 */
+		CompletableFuture<Map<String, Double>> rate(String question, Map<String, String> topics);
+	}
+
+	/** @param topic null if there is no clear one */
+	record Reply(String topic, String text) {
+	}
+
+	static final String NONE = "none";
+	static final String UNCLEAR = "I'm not sure what you mean. Is it one of these?\n";
+
+	private static final Logger log = LoggerFactory.getLogger(Faq.class);
+
+	/** The same for the probabilities of a rater */
+	private static final double SURE_RATING = 0.6;
+	private static final double MAYBE_RATING = 0.1;
+	private static final int MAX_SUGGESTIONS = 3;
 
 	/** Enough for an answer, or less if no other topic comes close */
 	private static final double SURE = 0.5;
@@ -51,6 +77,7 @@ class Faq {
 		final String topic;
 		final String question;
 		final String group;
+		String description = "";
 		final List<String> related = new ArrayList<>();
 		final StringBuilder answer = new StringBuilder();
 		final List<Set<String>> examples = new ArrayList<>();
@@ -103,6 +130,8 @@ class Faq {
 				for (String example : line.substring(2).split(","))
 					entry.examples.add(getWords(example));
 			}
+			else if(entry != null && line.startsWith("= "))
+				entry.description = line.substring(2).trim();
 			else if(entry != null && line.startsWith("+ "))
 				entry.related.addAll(Arrays.asList(line.substring(2).trim().split("\\s*,\\s*")));
 			else if(entry != null)
@@ -110,6 +139,8 @@ class Faq {
 		}
 		if(entries.isEmpty())
 			throw new IllegalArgumentException("FAQ: there are no questions");
+		if(entries.containsKey(NONE))
+			throw new IllegalArgumentException("FAQ: " + NONE + " cannot be a topic");
 		for (Entry one : entries.values()) {
 			if(!entries.keySet().containsAll(one.related))
 				throw new IllegalArgumentException("FAQ: unknown topic in " + one.related + " of " + one.topic);
@@ -229,14 +260,69 @@ class Faq {
 	/** @param input a topic or question, empty for the list of topics */
 	String answer(String input) {
 		String topic = findTopic(input);
-		if(topic != null) {
-			Entry entry = entries.get(topic);
-			return "**" + entry.question + "**\n" + entry.answer.toString().trim() + (entry.related.isEmpty() ? ""
-					: "\n\nRelated: " + entry.related.stream().map(other -> "`!faq " + other + "`").collect(Collectors.joining(" ")));
+		if(topic != null)
+			return describe(topic);
+		return suggest(search(input).stream().map(Match::entry).toList());
+	}
+
+	/**
+	 * @param message the raw content, because the displayed one contains the names of mentioned users
+	 * @return the question without the command, and without names and IDs
+	 */
+	static String getQuestion(String message) {
+		return withoutMentions(message.trim().replaceFirst("^(!bot\\s+)?!faq", "")).trim();
+	}
+
+	static String withoutMentions(String text) {
+		return text.replaceAll("<[@#][^>]*>", "someone");
+	}
+
+	/** @return what each topic is about */
+	Map<String, String> getTopics() {
+		Map<String, String> topics = new LinkedHashMap<>();
+		entries.values().forEach(entry -> topics.put(entry.topic, (entry.question + " " + entry.description).trim()));
+		return topics;
+	}
+
+	/** @param rater used for free questions, null for the local search. It is also used if the rater fails */
+	CompletableFuture<Reply> reply(String input, Rater rater) {
+		Reply local = new Reply(findTopic(input), answer(input));
+		String question = input.trim();
+		if(rater == null || question.isEmpty() || entries.containsKey(question.toLowerCase(Locale.ENGLISH)))
+			return CompletableFuture.completedFuture(local);
+		CompletableFuture<Map<String, Double>> rating;
+		try {
+			rating = rater.rate(question.substring(0, Math.min(MAX_INPUT, question.length())), getTopics());
 		}
-		List<Entry> similar = search(input).stream().limit(3).map(Match::entry).toList();
+		catch (RuntimeException e) {
+			rating = CompletableFuture.failedFuture(e);
+		}
+		return rating.thenApply(this::decide).exceptionally(e -> {
+			log.warn("using the local search for !faq: {}", e.getMessage());
+			return local;
+		});
+	}
+
+	Reply decide(Map<String, Double> rating) {
+		List<Entry> likely = entries.values().stream()
+				.filter(entry -> rating.getOrDefault(entry.topic, 0.0) >= MAYBE_RATING)
+				.sorted(Comparator.comparingDouble((Entry entry) -> rating.get(entry.topic)).reversed())
+				.toList();
+		if(!likely.isEmpty() && rating.get(likely.get(0).topic) >= SURE_RATING)
+			return new Reply(likely.get(0).topic, describe(likely.get(0).topic));
+		return new Reply(null, suggest(rating.getOrDefault(NONE, 0.0) >= SURE_RATING ? List.of() : likely));
+	}
+
+	private String describe(String topic) {
+		Entry entry = entries.get(topic);
+		return "**" + entry.question + "**\n" + entry.answer.toString().trim() + (entry.related.isEmpty() ? ""
+				: "\n\nRelated: " + entry.related.stream().map(other -> "`!faq " + other + "`").collect(Collectors.joining(" ")));
+	}
+
+	/** @param similar the best ones first, the list of all topics is shown if it is empty */
+	private String suggest(List<Entry> similar) {
 		if(!similar.isEmpty())
-			return "I'm not sure what you mean. Is it one of these?\n" + list(similar);
+			return UNCLEAR + list(similar.subList(0, Math.min(MAX_SUGGESTIONS, similar.size())));
 		return "Ask me in your own words, for example `!faq I have an idea for an app, where do I start?`\n" + list(entries.values())
 				+ "\nOr choose a topic, like `!faq " + entries.keySet().iterator().next() + "`";
 	}

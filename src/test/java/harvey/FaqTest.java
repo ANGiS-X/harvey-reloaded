@@ -7,16 +7,33 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.Test;
 
 class FaqTest {
 
-	private static final String TEXT = "A comment\n## a: comment\n\n# Harvey\n\n## deposit: How do I deposit?\nUse `!deposit`.\nThe minimum is {mindeposit}.\n"
+	private static final String TEXT = "A comment\n## a: comment\n\n# Harvey\n\n## deposit: How do I deposit?\n= add coins\nUse `!deposit`.\nThe minimum is {mindeposit}.\n"
 			+ "\n## safe: Is it safe?\r\nMostly.\r\n+ deposit\r\n";
 
 	private static final Map<String, String> VALUES = Map.of("mindeposit", "5", "confirmations", "4", "minutes", "16",
 			"withdrawfee", "0.5", "admin", "<@1>");
+
+	/** Only for measuring. Do not adjust the search or the file to these, or the result means nothing. */
+	static final String[] NEW_QUESTIONS = { "build: i'm a python developer, can i do something with signum", "build: wo gibt es tutorials für entwickler",
+				"build: my startup idea needs a blockchain, where do i begin", "build: gibt es eine testumgebung", "build: wie schreibe ich einen smart contract",
+				"binance: binance when", "binance: kommt signa mal auf eine große börse wie binance", "mining: is it still worth mining signa",
+				"mining: ich habe 20 tb festplatten rumliegen, kann ich damit minen", "mining: what is commitment", "wallets: how do i get a signa address",
+				"wallets: brauche ich eine wallet", "wallets: is there a wallet for windows", "nft: kann ich meine bilder als nft verkaufen", "nft: do nfts exist on signum",
+				"exchanges: how to sell my signa for usd", "exchanges: warum ist bitmart weg", "exchanges: kann ich signa mit euro kaufen",
+				"swap: where can i trade tokens", "swap: was ist trt wert", "special: tell me the story of burstcoin", "special: was sind die vorteile von signum",
+				"new: i just joined the server, what is going on here", "new: wofür ist harvey da", "oldcoins: where did my litecoins go", "oldcoins: bekomme ich meine doge zurück",
+				"deposit: send coins to the bot", "deposit: wie lade ich mein konto auf", "waiting: deposit pending for hours", "waiting: wann kommt meine einzahlung an",
+				"memo: i put the wrong text in the memo", "memo: einzahlung ohne memo gemacht", "withdraw: how can i get my signa out of harvey", "withdraw: ich will alles abheben",
+				"fees: is there a fee for withdrawing", "fees: kostet tippen was", "tip: how to tip multiple people", "tip: wie schicke ich einem freund signa",
+				"rain: what is rain", "rain: ich möchte coins verlosen", "balance: how many trt do i own", "balance: wie ist mein kontostand",
+				"staking: what do i earn if i stake", "staking: wo kann ich meine token staken", "safe: is harvey trustworthy", "safe: was passiert wenn harvey gehackt wird",
+				"help: i need to talk to a human", "help: transaktion hängt, wer hilft mir" };
 
 	private final Faq faq = new Faq(TEXT, Map.of("mindeposit", "5 SIGNA"));
 
@@ -42,6 +59,64 @@ class FaqTest {
 	@Test
 	void showsTheListIfNothingFits() {
 		assertEquals(faq.answer(""), faq.answer("lambo"));
+	}
+
+	private Faq.Reply ask(String question, Map<String, Double> rating) {
+		return faq.reply(question, (text, topics) -> CompletableFuture.completedFuture(rating)).join();
+	}
+
+	@Test
+	void describesTheTopics() {
+		assertEquals(Map.of("deposit", "How do I deposit? add coins", "safe", "Is it safe?"), faq.getTopics());
+		assertFalse(faq.answer("deposit").contains("add coins"));
+	}
+
+	@Test
+	void usesTheRating() {
+		assertEquals(new Faq.Reply("safe", faq.answer("safe")), ask("how do i deposit", Map.of("safe", 0.9, "deposit", 0.1, "none", 0.0)));
+	}
+
+	@Test
+	void suggestsTopicsIfTheRatingIsNotClear() {
+		Faq.Reply reply = ask("hm", Map.of("safe", 0.45, "deposit", 0.35, "none", 0.2));
+		assertNull(reply.topic());
+		assertTrue(reply.text().startsWith("I'm not sure"), reply.text());
+		assertTrue(reply.text().indexOf("**safe**") < reply.text().indexOf("**deposit**"), reply.text());
+		assertFalse(ask("hm", Map.of("safe", 0.5, "deposit", 0.01, "none", 0.49)).text().contains("**deposit**"));
+	}
+
+	@Test
+	void showsTheListIfNoTopicFits() {
+		assertEquals(new Faq.Reply(null, faq.answer("")), ask("how do i deposit", Map.of("safe", 0.03, "deposit", 0.02, "none", 0.95)));
+		assertEquals(new Faq.Reply(null, faq.answer("")), ask("how do i deposit", Map.of("safe", 0.15, "deposit", 0.05, "none", 0.8)));
+	}
+
+	@Test
+	void ignoresUnknownTopicsInTheRating() {
+		assertEquals("safe", ask("hm", Map.of("safe", 0.7, "other", 0.9)).topic());
+	}
+
+	@Test
+	void doesNotAskForATopicOrTheList() {
+		Faq.Rater rater = (text, topics) -> { throw new AssertionError("asked for " + text); };
+		assertEquals("safe", faq.reply(" Safe ", rater).join().topic());
+		assertEquals(faq.answer(""), faq.reply("", rater).join().text());
+	}
+
+	@Test
+	void searchesLocallyWithoutARating() {
+		Faq.Reply local = new Faq.Reply("deposit", faq.answer("deposit"));
+		assertEquals(local, faq.reply("how do i deposit", null).join());
+		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> CompletableFuture.failedFuture(new Exception("offline"))).join());
+		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> { throw new IllegalStateException("broken"); }).join());
+	}
+
+	@Test
+	void readsTheQuestionWithoutMentions() {
+		assertEquals("can someone tip someone in someone?", Faq.getQuestion("!faq  can <@!123456> tip <@&99> in <#77>? "));
+		assertEquals("a < b and c > d", Faq.getQuestion("!faq a < b and c > d"));
+		assertEquals("", Faq.getQuestion("!faq"));
+		assertEquals("what now", Faq.getQuestion("!bot !faq what now"));
 	}
 
 	@Test
@@ -123,20 +198,7 @@ class FaqTest {
 	/** Only for measuring. Do not adjust the search or the file to these, or the result means nothing. */
 	@Test
 	void understandsQuestionsItWasNotAdjustedTo() throws Exception {
-		assertTrue(measure("new", "build: i'm a python developer, can i do something with signum", "build: wo gibt es tutorials für entwickler",
-				"build: my startup idea needs a blockchain, where do i begin", "build: gibt es eine testumgebung", "build: wie schreibe ich einen smart contract",
-				"binance: binance when", "binance: kommt signa mal auf eine große börse wie binance", "mining: is it still worth mining signa",
-				"mining: ich habe 20 tb festplatten rumliegen, kann ich damit minen", "mining: what is commitment", "wallets: how do i get a signa address",
-				"wallets: brauche ich eine wallet", "wallets: is there a wallet for windows", "nft: kann ich meine bilder als nft verkaufen", "nft: do nfts exist on signum",
-				"exchanges: how to sell my signa for usd", "exchanges: warum ist bitmart weg", "exchanges: kann ich signa mit euro kaufen",
-				"swap: where can i trade tokens", "swap: was ist trt wert", "special: tell me the story of burstcoin", "special: was sind die vorteile von signum",
-				"new: i just joined the server, what is going on here", "new: wofür ist harvey da", "oldcoins: where did my litecoins go", "oldcoins: bekomme ich meine doge zurück",
-				"deposit: send coins to the bot", "deposit: wie lade ich mein konto auf", "waiting: deposit pending for hours", "waiting: wann kommt meine einzahlung an",
-				"memo: i put the wrong text in the memo", "memo: einzahlung ohne memo gemacht", "withdraw: how can i get my signa out of harvey", "withdraw: ich will alles abheben",
-				"fees: is there a fee for withdrawing", "fees: kostet tippen was", "tip: how to tip multiple people", "tip: wie schicke ich einem freund signa",
-				"rain: what is rain", "rain: ich möchte coins verlosen", "balance: how many trt do i own", "balance: wie ist mein kontostand",
-				"staking: what do i earn if i stake", "staking: wo kann ich meine token staken", "safe: is harvey trustworthy", "safe: was passiert wenn harvey gehackt wird",
-				"help: i need to talk to a human", "help: transaktion hängt, wer hilft mir") >= 0.6);
+		assertTrue(measure("new", NEW_QUESTIONS) >= 0.6);
 	}
 
 	@Test

@@ -84,6 +84,13 @@ test {
     useJUnitPlatform()
 }
 
+// ./gradlew compareFaq --args=/path/to/config.properties
+tasks.register('compareFaq', JavaExec) {
+    description = 'Compares the local search of !faq with the Clef models'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'harvey.FaqComparison'
+}
+
 // The runnable fat jar is build/libs/harvey.jar
 jar {
     archiveClassifier = 'plain'

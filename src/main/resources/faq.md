@@ -31,7 +31,7 @@ Welcome! **Signum** is a green blockchain that has been running since 2014, and 
 - **Really green:** mining only reads a tiny part of the hard disks every few minutes. The project says that the network needs less than 0.002 % of Bitcoin's energy
 - **Everybody can mine:** a normal PC or a Raspberry Pi is enough, no expensive special hardware. Committing SIGNA increases your chances (Proof of Commitment, PoC+)
 - **Cheap and predictable:** a payment costs from 0.01 SIGNA, and there are no gas prices that go through the roof
-- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (readable names), escrow and recurring payments. From tracing coffee beans to games, see `!ask ideas`
+- **A lot is built in**, without any smart contract: your own tokens, public or encrypted messages, aliases (readable names) and recurring payments. From tracing coffee beans to games, see `!ask ideas`
 - **Smart contracts that wake up by themselves:** they can start at a certain block, nobody has to trigger them. By its own account, Signum was the first public blockchain with Turing-complete smart contracts
 - **One transaction, many receivers:** up to 1.2 million token holders can be paid in a single block
 - **Long history:** running since 2014, first as Burstcoin
@@ -44,11 +44,11 @@ More: <https://signum.network> and <https://docs.signum.network/signum>
 = use cases, fields of application and inspiration: tracking, tracing, supply chains, certificates, gaming, loyalty programs, tickets, shops, machines. Not how to develop them
 ? use cases of signum, real world applications, tracking, tracing, supply chain, proof of origin, certificates, notarize a document, gaming, loyalty points, tickets, membership, inspiration, more than a coin, platform
 ? anwendungsfälle von signum, einsatzgebiete, rückverfolgung, lieferkette, herkunftsnachweis, zertifikate, dokumente beglaubigen, spiele, treuepunkte, eintrittskarten, mitgliedschaft, inspiration, mehr als eine coin, plattform
-**More than you think, because Signum is a platform and not just a coin.** Tokens, messages, names, escrow and recurring payments are part of the blockchain itself, so many ideas work without a single smart contract.
+**More than you think, because Signum is a platform and not just a coin.** Tokens, messages, names and recurring payments are part of the blockchain itself, so many ideas work without a single smart contract.
 - **Tracking and tracing:** every step of a product, from the harvest to the shop, becomes a message on the blockchain. Customers scan a QR code and see the whole journey, and nobody can change it afterwards
 - **Proof:** store the fingerprint of a contract, diploma, photo or measurement. It proves that the file existed and was not changed, without showing it to anybody
 - **Gaming:** items and in-game money that really belong to the players, and tournaments or lotteries that start each round by themselves. With a block every 4 minutes it fits turn-based games, rewards and trading better than fast action
-- **Clubs, shops and events:** memberships, tickets and loyalty points as tokens, subscriptions as recurring payments, escrow for deals between strangers
+- **Clubs, shops and events:** memberships, tickets and loyalty points as tokens, subscriptions as recurring payments. A small smart contract can hold the money in deals between strangers until both sides are happy
 - **Machines and AI agents:** sensors that sign their data, and programs that pay each other tiny amounts
 - **Token economies:** pay thousands of holders with one transaction, see `!ask tokenomics`
 **Now combine them:** a coffee roaster puts a QR code on every bag that shows where the beans come from. Buyers collect loyalty tokens, and once a month all holders get a little thank-you in SIGNA. All of that is already built in.

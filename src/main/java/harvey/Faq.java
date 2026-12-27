@@ -317,6 +317,12 @@ class Faq {
 		return text.replaceAll("<[@#][^>]*>", "someone");
 	}
 
+	/** @return false for a topic or the list of topics, which need no rating */
+	boolean isFreeQuestion(String input) {
+		String question = input.trim().toLowerCase(Locale.ENGLISH);
+		return !question.isEmpty() && !entries.containsKey(question);
+	}
+
 	/** @return what each topic is about */
 	Map<String, String> getTopics() {
 		Map<String, String> topics = new LinkedHashMap<>();
@@ -332,7 +338,7 @@ class Faq {
 	CompletableFuture<Reply> reply(String input, Rater rater, Writer writer) {
 		Reply local = new Reply(findTopic(input), answer(input));
 		String question = input.trim();
-		if(rater == null || question.isEmpty() || entries.containsKey(question.toLowerCase(Locale.ENGLISH)))
+		if(rater == null || !isFreeQuestion(input))
 			return CompletableFuture.completedFuture(local);
 		CompletableFuture<Rating> rating;
 		try {

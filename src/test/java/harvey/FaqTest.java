@@ -109,6 +109,13 @@ class FaqTest {
 	}
 
 	@Test
+	void knowsWhatNeedsARating() {
+		assertTrue(faq.isFreeQuestion("how do i deposit"));
+		assertFalse(faq.isFreeQuestion(" Deposit "));
+		assertFalse(faq.isFreeQuestion(" "));
+	}
+
+	@Test
 	void topicsAboutMoneyAreNeverRewritten() throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		for (String topic : "deposit waiting memo withdraw fees safe oldcoins help binance wallets".split(" ")) {

@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.time.OffsetDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -109,6 +110,7 @@ public class DiscordBot extends ListenerAdapter {
 	Clef clef;
 	/** null if it is not configured */
 	TextModel textModel;
+	AskLimit askLimit;
 
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
@@ -152,6 +154,7 @@ public class DiscordBot extends ListenerAdapter {
 				"admin", "<@" + admin + ">"));
 		clef = Clef.create(conf);
 		textModel = TextModel.create(conf);
+		askLimit = new AskLimit(Integer.parseInt(conf.getProperty("ai.maxPerUser", "20").trim()), Instant::now);
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -494,14 +497,18 @@ public class DiscordBot extends ListenerAdapter {
 			}
 			else if(content.equals("!ask") || content.startsWith("!ask ")) {
 				String question = Faq.getQuestion(event.getMessage().getContentRaw());
-				if(clef != null && !question.isEmpty())
+				AskLimit.Result limit = clef != null && faq.isFreeQuestion(question)
+						? askLimit.use(event.getAuthor().getId()) : new AskLimit.Result(false, null);
+				if(limit.allowed())
 					event.getChannel().sendTyping().queue();
-				faq.reply(question, clef, textModel).thenAccept(reply -> {
+				faq.reply(question, limit.allowed() ? clef : null, textModel).thenAccept(reply -> {
 					if(!question.isEmpty() && reply.topic() == null)
 						log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
 					EmbedBuilder builder = new EmbedBuilder();
 					builder.setTitle("Questions and answers");
 					builder.setDescription(reply.text());
+					if(limit.note() != null)
+						builder.addField("Daily limit", limit.note(), false);
 					if(reply.generated())
 						builder.setFooter("Written by AI, the original is in !ask " + reply.topic());
 					event.getChannel().sendMessageEmbeds(builder.build()).queue();

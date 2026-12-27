@@ -203,8 +203,8 @@ public class SignumChain extends TimerTask implements Chain {
 		showDepositMessage(user, getTicker(), TICKER_SIGNA);
 	}
 
-	public NodeService getNodeService(){
-		return NS;
+	SignumAddress getAddress() {
+		return address;
 	}
 
 	public void showDepositMessage(String user, String ticker, String displayTicker) {

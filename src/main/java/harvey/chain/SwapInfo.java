@@ -17,7 +17,8 @@ import harvey.chain.PoolContracts.Token;
 public class SwapInfo {
 
 	private static final String DEFAULT_POOLS = "12678971275568162596;1542430461719358656";
-	private static final String POOL_CODE = "5192999337183104486";
+	// both versions used by SignumSwap, they calculate alike and have the same memory
+	private static final List<String> POOL_CODES = List.of("2588253152591293552", "5192999337183104486");
 	// positions in the memory of the contract
 	private static final int TOKEN_X = 1;
 	private static final int TOKEN_Y = 2;
@@ -60,7 +61,7 @@ public class SwapInfo {
 
 	private static Pools.Source<Pool> loadFrom(PoolContracts contracts) {
 		return id -> {
-			Contract contract = contracts.load(id, POOL_CODE);
+			Contract contract = contracts.load(id, POOL_CODES);
 			return new Pool(id, getReserve(contracts, contract, TOKEN_X), getReserve(contracts, contract, TOKEN_Y),
 					(contract.word(SWAP_FEE) + contract.word(PLATFORM_FEE)) / 10_000d, contract.activation());
 		};

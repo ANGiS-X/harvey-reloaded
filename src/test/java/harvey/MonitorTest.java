@@ -125,4 +125,28 @@ class MonitorTest {
 		conf.setProperty("resend.apiKey", "re_test");
 		assertThrows(IllegalArgumentException.class, () -> Monitor.create(conf));
 	}
+
+	@Test
+	void collectsNoticesInOneMailPerHour() {
+		monitor.addNotice("first");
+		monitor.addNotice("second");
+		after(MINUTE);
+		assertEquals(1, mails.size());
+		monitor.addNotice("third");
+		after(MINUTE);
+		assertEquals(1, mails.size());
+		after(HOUR);
+		after(HOUR);
+		assertEquals(2, mails.size());
+	}
+
+	@Test
+	void keepsNoticesIfTheMailCannotBeSent() {
+		monitor.addNotice("first");
+		mailWorks = false;
+		after(MINUTE);
+		mailWorks = true;
+		after(MINUTE);
+		assertEquals(1, mails.size());
+	}
 }

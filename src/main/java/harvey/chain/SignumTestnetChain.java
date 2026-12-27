@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Properties;
 import java.util.Set;
 import java.util.Timer;
@@ -23,11 +24,9 @@ import signumj.entity.SignumValue;
 import signumj.entity.response.Account;
 import signumj.entity.response.AssetBalance;
 import signumj.entity.response.AssetOrder;
-import signumj.entity.response.Block;
 import signumj.entity.response.FeeSuggestion;
 import signumj.entity.response.Transaction;
 import signumj.entity.response.TransactionAppendix;
-import signumj.entity.response.TransactionBroadcast;
 import signumj.response.appendix.EncryptedMessageAppendix;
 import signumj.response.appendix.PlaintextMessageAppendix;
 import signumj.response.attachment.AssetTransferAttachment;
@@ -53,13 +52,13 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 	private Database db;
 	private SignumWithdrawals withdrawals;
+	private PendingPayments pendingPayments;
 
 	private JDA jda;
 	private TelegramBotInterface tbot;
 
 	private String botId;
 
-	SignumChain mainnet;
 	private NodeService NS;
 	private SignumAddress address;
 	private int nconfs;
@@ -74,12 +73,12 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	private Account wallet;
 
 	private Set<String> pendingTxs = new HashSet<>();
+	private Set<String> loggedTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
   	private int blockHeight;
 
 	private String addressPrefix = "TS";
 
-	private long rewardTimer = 0;
 
 	public static class Token {
 		SignumID id;
@@ -105,7 +104,6 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		this.db = db;
 		this.jda = jda;
 		this.tbot = tbot;
-		this.mainnet = mainnet;
 
 		botId = conf.getProperty("botId");
 		if((botId == null || botId.isEmpty()) && jda != null)
@@ -114,9 +112,12 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		passphrase = conf.getProperty("SIGNUM_TESTNET.passphrase");
 		String node = conf.getProperty("SIGNUM_TESTNET.node");
 		nconfs = Integer.parseInt(conf.getProperty("SIGNUM_TESTNET.nconfs", "1"));
+		pendingPayments = new PendingPayments(db, nconfs);
 		maxtip = SignumValue.fromSigna(conf.getProperty("SIGNUM_TESTNET.maxtip", "10000"));
 
 		address = SignumCrypto.getInstance().getAddressFromPassphrase(passphrase);
+		if(address.getSignedLongId() == mainnet.getAddress().getSignedLongId())
+			throw new IllegalArgumentException("SIGNUM_TESTNET.passphrase must not be the same as SIGNUM.passphrase");
 		pubkey = SignumCrypto.getInstance().getPublicKey(passphrase);
 		privkey = SignumCrypto.getInstance().getPrivateKey(passphrase);
 
@@ -216,6 +217,11 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			e.printStackTrace();
 			log.error(e.getMessage());
 		}
+	}
+
+	@Override
+	public List<String> getPending(String user) throws Exception {
+		return pendingPayments.describe(user, getTicker(), this::format);
 	}
 
 	@Override
@@ -355,62 +361,6 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			wallet = NS.getAccount(address).blockingGet();
 			blockHeight = NS.getBlocks(0, 1).blockingGet()[0].getHeight();
 
-			if(System.currentTimeMillis() - rewardTimer > 60 * 60 * 1000){
-				// check for this every hour, minimum
-				rewardTimer = System.currentTimeMillis();
-
-				NodeService mainNS = mainnet.getNodeService();
-				try {
-					Account rewardAccount = mainNS.getAccount(address).blockingGet();
-					if(rewardAccount.getBalance().longValue() > 10L * ONE_SIGNA.longValue()){
-						int firstIndex = 0;
-						HashSet<SignumAddress> miners = new HashSet<>();
-						for (int i = 0; i < 8; i++) {
-							Block[] blocks = NS.getBlocks(firstIndex, firstIndex + 90).blockingGet();
-							firstIndex += blocks.length;
-							for(Block block : blocks){
-								SignumAddress miner = block.getGenerator();
-								if(!miners.contains(miner)){
-									try{
-										Account mainAccount = mainNS.getAccount(miner).blockingGet();
-										if(mainAccount.getPublicKey() != null){
-											miners.add(miner);
-											SignumAddress pool = NS.getRewardRecipient(miner).blockingGet();
-											if(!miners.contains(pool)){
-												Account poolMainAccount = mainNS.getAccount(pool).blockingGet();
-												if(poolMainAccount.getPublicKey() != null){
-													miners.add(pool);
-												}
-											}
-										}
-									}
-									catch (Exception e){
-										log.error(e.getMessage());
-									}
-								}
-							}
-						}
-						log.info("number of miners {}", miners.size());
-						if(miners.size() > 1){
-							SignumValue amount = rewardAccount.getBalance().subtract(ONE_SIGNA).divide(miners.size());
-							SignumValue fee = suggestedFee.getCheapFee().multiply(miners.size()/8 + 1);
-							Single<byte[]> utx = mainNS.generateMultiOutSameTransaction(pubkey, amount, fee, 20, miners);
-
-							Single<TransactionBroadcast> tx = utx.flatMap(unsignedTransactionBytes -> {
-								byte[] signedTransactionBytes = SignumCrypto.getInstance().signTransaction(privkey, unsignedTransactionBytes);
-								return mainNS.broadcastTransaction(signedTransactionBytes);
-							});
-							TransactionBroadcast tb = tx.blockingGet();
-							log.info("testnet rewards paid with TXID {}", tb.getTransactionId().getID());
-						}
-					}
-				}
-				catch(Exception e){
-					log.error(e.getMessage());
-				}
-			}
-
-
 			// Update the supported token balances
 			for(Token token : tokens.values()) {
 				log.debug("Checking balances for token id {}", token.id.getID());
@@ -442,6 +392,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			}
 
 			int lastBlockRecorded = 0;
+			List<PendingPayments.Deposit> pendingDeposits = new ArrayList<>();
 
 			for (Transaction tx : txs) {
 
@@ -530,7 +481,8 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 						String user = db.getUser(userAddress, ticker);
 						if(user == null) {
-							log.info("transaction {}, address {} has no user associated", txid, userAddress);
+							if(loggedTxs.add(txid))
+								log.info("transaction {}, address {} has no user associated", txid, userAddress);
 							continue;
 						}
 
@@ -539,7 +491,11 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 							db.book(txid, new Booking(user, ticker, amount));
 							pendingTxs.remove(txid);
+							pendingPayments.removeDeposit(txid);
 						}
+
+						if(!confirmed)
+							pendingDeposits.add(new PendingPayments.Deposit(txid, user, ticker, amount, tx.getConfirmations()));
 
 						if(confirmed || !pendingTxs.contains(txid)) {
 							// report we got the deposit
@@ -574,6 +530,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 					}
 				}
 			}
+			pendingPayments.setDeposits(pendingDeposits);
 		}
 		catch (Exception e) {
 			log.error(e.getMessage());

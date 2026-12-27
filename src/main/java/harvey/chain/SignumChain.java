@@ -7,10 +7,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Properties;
 import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.function.Consumer;
 
 import org.apache.commons.codec.binary.Hex;
 import org.slf4j.Logger;
@@ -58,6 +60,8 @@ public class SignumChain extends TimerTask implements Chain {
 
 	private Database db;
 	private SignumWithdrawals withdrawals;
+	private PendingPayments pendingPayments;
+	private UnmatchedDeposits unmatchedDeposits;
 
 	private JDA jda;
 	private TelegramBotInterface tbot;
@@ -82,7 +86,10 @@ public class SignumChain extends TimerTask implements Chain {
 	private Set<String> pendingTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
   private int blockHeight;
+	private long minDeposit;
 	private volatile long lastBlockTime;
+	/** About a day, so that a deposit is still found after problems */
+	private static final int LOOKBACK_BLOCKS = 360;
 	private volatile long lastUpdate;
 
 	public static class Token {
@@ -122,7 +129,13 @@ public class SignumChain extends TimerTask implements Chain {
 				conf.getProperty(OLD_TICKER + "." + name, defaultValue));
 	}
 
-	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
+	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot) throws Exception {
+		this(conf, db, jda, tbot, text -> {});
+	}
+
+	/** @param operator is told about deposits that could not be assigned to a user */
+	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot,
+			Consumer<String> operator) throws Exception {
 		this.db = db;
 		this.jda = jda;
 		this.tbot = tbot;
@@ -134,8 +147,10 @@ public class SignumChain extends TimerTask implements Chain {
 		passphrase = getSetting(conf, "passphrase", null);
 		String node = getSetting(conf, "node", null);
 		nconfs = Integer.parseInt(getSetting(conf, "nconfs", "1"));
+		pendingPayments = new PendingPayments(db, nconfs);
 		testnet = getSetting(conf, "testnet", "true").equals("true");
 		maxtip = SignumValue.fromSigna(getSetting(conf, "maxtip", "10000"));
+		minDeposit = SignumValue.fromSigna(getSetting(conf, "mindeposit", "5")).longValue();
 
 	    // Address prefix and coin name
         SignumUtils.setAddressPrefix(isTestnet() ? "TS" : "S");
@@ -153,7 +168,9 @@ public class SignumChain extends TimerTask implements Chain {
 		    NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
 			if(db != null) {
 				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
-						new Notifier(jda, tbot)::send);
+						messenger(new Notifier(jda, tbot), operator));
+				unmatchedDeposits = new UnmatchedDeposits(db, withdrawals, new RefundPayer(),
+						parseAccounts(getSetting(conf, "topup", "")), operator, SignumTimestamp.now().getTimestamp());
 			}
 
 			Timer timer = new Timer("Signum timer");
@@ -188,8 +205,8 @@ public class SignumChain extends TimerTask implements Chain {
 		showDepositMessage(user, getTicker(), TICKER_SIGNA);
 	}
 
-	public NodeService getNodeService(){
-		return NS;
+	SignumAddress getAddress() {
+		return address;
 	}
 
 	public void showDepositMessage(String user, String ticker, String displayTicker) {
@@ -220,6 +237,12 @@ public class SignumChain extends TimerTask implements Chain {
 					+ "\nWith the **following memo message** (either encrypted or plain text)\n`" + depositAddress + "`";
 			String footer = "If you forget the message your deposit will not be routed to your account, "
 					+ "your deposit will be available after " + nconfs + " confirmations.";
+			if(ticker.equals(TICKER_SIGNUM)) {
+				String fee = SignumValue.fromNQT(UnmatchedDeposits.FEE).toUnformattedString() + " SIGNA";
+				msg += "\nThe **minimum is " + format(minDeposit) + " " + displayTicker + "**.";
+				footer = "Smaller deposits, or without the correct message, are sent back minus " + fee
+						+ ". Your deposit will be available after " + nconfs + " confirmations.";
+			}
 
 			if(tbot!=null && tbot.validUser(user)) {
 				// telegram version
@@ -246,6 +269,110 @@ public class SignumChain extends TimerTask implements Chain {
 			e.printStackTrace();
 			log.error(e.getMessage());
 		}
+	}
+
+	private static SignumWithdrawals.Messenger messenger(Notifier users, Consumer<String> operator) {
+		return (user, title, msg, footer) -> {
+			if(UnmatchedDeposits.isRefund(user))
+				operator.accept("The refund of " + user + " did not reach the blockchain and is not repeated."
+						+ " The coins are still in the wallet, please send them back by hand.");
+			else
+				users.send(user, title, msg, footer);
+		};
+	}
+
+	/** @param addresses separated by ; */
+	static Set<Long> parseAccounts(String addresses) {
+		Set<Long> accounts = new HashSet<>();
+		for (String account : addresses.split(";")) {
+			if(account.trim().isEmpty())
+				continue;
+			try {
+				accounts.add(SignumAddress.fromRs(account.trim()).getSignedLongId());
+			}
+			catch (Exception e) {
+				throw new IllegalArgumentException("SIGNUM.topup contains an invalid address: " + account);
+			}
+		}
+		return accounts;
+	}
+
+	private class RefundPayer implements UnmatchedDeposits.Payer {
+		@Override
+		public byte[] sign(long recipient, long amount, String message) throws Exception {
+			return signRefund(recipient, amount, message);
+		}
+
+		@Override
+		public void sendMessage(long recipient, String message) throws Exception {
+			NS.broadcastTransaction(SignumChain.this.sign(NS.generateTransactionWithMessage(SignumAddress.fromId(recipient),
+					pubkey, getMessageFee(), SignumWithdrawals.DEADLINE_MINUTES, message, null))).blockingGet();
+		}
+	}
+
+	private byte[] signRefund(long recipient, long amount, String message) throws Exception {
+		return sign(NS.generateTransactionWithMessage(SignumAddress.fromId(recipient), pubkey, SignumValue.fromNQT(amount),
+				getMessageFee(), SignumWithdrawals.DEADLINE_MINUTES, message, null));
+	}
+
+	/** @return the fee for a transaction with a message, which needs a second fee unit */
+	private SignumValue getMessageFee() throws Exception {
+		SignumValue fee = suggestedFee.getCheapFee().multiply(2);
+		// the sender's fee has to cover the announcement and the refund
+		if(fee.longValue() * 2 > UnmatchedDeposits.FEE)
+			throw new Exception("the network fee is too high for refunds at the moment");
+		return fee;
+	}
+
+	/** @return the message of a payment, null if there is none or it cannot be read */
+	private String getMemo(Transaction tx) {
+		if(tx.getAppendages() == null)
+			return null;
+		for (TransactionAppendix append : tx.getAppendages()) {
+			if(append instanceof PlaintextMessageAppendix)
+				return ((PlaintextMessageAppendix) append).getMessage();
+			if(append instanceof EncryptedMessageAppendix) {
+				try {
+					return new String(((EncryptedMessageAppendix) append).getEncryptedMessage()
+							.decrypt(privkey, tx.getSenderPublicKey()), StandardCharsets.UTF_8);
+				}
+				catch (Exception e) {
+					log.debug("cannot decrypt the message of {}: {}", tx.getId().getID(), e.getMessage());
+				}
+			}
+		}
+		return null;
+	}
+
+	private void handleUnmatched(Transaction tx, String ticker, long amount, long minimum, String memo) {
+		if(unmatchedDeposits == null || tx.getSender().getSignedLongId() == address.getSignedLongId())
+			return;
+		UnmatchedDeposits.Deposit deposit = new UnmatchedDeposits.Deposit();
+		deposit.txid = tx.getId().getID();
+		deposit.ticker = ticker;
+		deposit.sender = tx.getSender().getSignedLongId();
+		deposit.amount = amount;
+		deposit.minimum = minimum;
+		deposit.memo = memo;
+		deposit.isPlainPayment = tx.getType() == 0 && tx.getSubtype() == 0;
+		deposit.confirmations = tx.getConfirmations();
+		deposit.timestamp = tx.getTimestamp().getTimestamp();
+		try {
+			unmatchedDeposits.handle(deposit);
+		}
+		catch (Exception e) {
+			// tried again with the next update
+			log.warn("could not handle deposit {}: {}", deposit.txid, e.toString());
+		}
+	}
+
+	@Override
+	public List<String> getPending(String user) throws Exception {
+		return getPending(user, this);
+	}
+
+	List<String> getPending(String user, Chain chain) throws Exception {
+		return pendingPayments.describe(user, chain.getTicker(), chain::format);
 	}
 
 	@Override
@@ -462,6 +589,7 @@ public class SignumChain extends TimerTask implements Chain {
 			}
 
 			int lastBlockRecorded = 0;
+			List<PendingPayments.Deposit> pendingDeposits = new ArrayList<>();
 
 			for (Transaction tx : txs) {
 
@@ -476,7 +604,7 @@ public class SignumChain extends TimerTask implements Chain {
 				}
 				if(txRecorded) {
 					// keep monitoring the more recent blocks only
-					lastBlockRecorded = tx.getBlockHeight() - nconfs;
+					lastBlockRecorded = tx.getBlockHeight() - Math.max(nconfs, LOOKBACK_BLOCKS);
 					continue;
 				}
 
@@ -484,8 +612,7 @@ public class SignumChain extends TimerTask implements Chain {
 
 				Token token = null;
 
-				if(tx.getAppendages()!=null && tx.getAppendages().length > 0
-						&& tx.getRecipient().getSignedLongId()==address.getSignedLongId()) {
+				if(tx.getRecipient() != null && tx.getRecipient().getSignedLongId()==address.getSignedLongId()) {
 
 					long amount = tx.getAmount().longValue();
 
@@ -509,57 +636,31 @@ public class SignumChain extends TimerTask implements Chain {
 
 					// zero amount messages are ignored
 					if(amount <= 0) {
-						log.info("Ignoring zero amount tx {}", tx.getId().getID());
+						log.debug("Ignoring zero amount tx {}", tx.getId().getID());
 						continue;
 					}
 
 					String txid = tx.getId().getID();
-					TransactionAppendix append = tx.getAppendages()[0];
-					String userAddress = null;
-
-					if(append instanceof PlaintextMessageAppendix) {
-						PlaintextMessageAppendix appendMessage = (PlaintextMessageAppendix) append;
-						log.debug("plain text message on txid {}", txid);
-
-						userAddress = appendMessage.getMessage();
-						if(userAddress.length() > 32)
-							continue;
-					}
-					if(append instanceof EncryptedMessageAppendix) {
-						EncryptedMessageAppendix appendMessage = (EncryptedMessageAppendix) append;
-						log.debug("encrypted message on txid {}", txid);
-
-						try {
-						  byte[] rawMessage = appendMessage.getEncryptedMessage().decrypt(privkey, tx.getSenderPublicKey());
-						  userAddress = new String(rawMessage);
-						}
-						catch (Exception e) {
-                          log.error("Cannot decrypt message {}", e.getMessage());
-                        }
-
-						if(userAddress==null || userAddress.length() > 32) {
-						  // record it so we don't go for it again later
-						  db.recordTransaction(botId, TICKER_SIGNUM, tx.getId().getID(), 0);
-						  continue;
-						}
-					}
-
+					String userAddress = getMemo(tx);
 					String ticker = token == null ? getTicker() : token.ticker;
 					String tickerDisplay = token == null ? getTickerDisplay() : token.ticker;
-					if(userAddress!=null) {
-
-						String user = db.getUser(userAddress, ticker);
-						if(user == null) {
-							log.info("transaction {}, address {} has no user associated", txid, userAddress);
-							continue;
-						}
-
+					String user = userAddress == null ? null : db.getUser(userAddress, ticker);
+					// tokens have no minimum
+					long minimum = token == null ? minDeposit : 0;
+					if(user == null || (unmatchedDeposits != null
+							&& unmatchedDeposits.isTooSmall(amount, minimum, tx.getTimestamp().getTimestamp())))
+						handleUnmatched(tx, ticker, amount, minimum, userAddress);
+					else {
 						if(confirmed && !db.isTransactionRecorded(ticker, txid)) {
 							log.info("transaction {} confirmed for address {}", txid, userAddress);
 
 							db.book(txid, new Booking(user, ticker, amount));
 							pendingTxs.remove(txid);
+							pendingPayments.removeDeposit(txid);
 						}
+
+						if(!confirmed)
+							pendingDeposits.add(new PendingPayments.Deposit(txid, user, ticker, amount, tx.getConfirmations()));
 
 						if(confirmed || !pendingTxs.contains(txid)) {
 							// report we got the deposit
@@ -594,6 +695,7 @@ public class SignumChain extends TimerTask implements Chain {
 					}
 				}
 			}
+			pendingPayments.setDeposits(pendingDeposits);
 			lastUpdate = System.currentTimeMillis();
 		}
 		catch (Exception e) {

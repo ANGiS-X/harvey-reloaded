@@ -1,5 +1,8 @@
 package harvey;
 
+import java.util.Collections;
+import java.util.List;
+
 public interface Chain {
 
     public String getTicker();
@@ -16,6 +19,13 @@ public interface Chain {
 
 	public long getBalance(String user);
 	
+	/**
+	 * @return a line for each deposit or withdrawal of the user that is still being confirmed
+	 */
+	public default List<String> getPending(String user) throws Exception {
+		return Collections.emptyList();
+	}
+
 	public long getWalletBalance();
 	
 	public long getHeight();

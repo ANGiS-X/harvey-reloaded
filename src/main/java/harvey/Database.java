@@ -101,6 +101,7 @@ public class Database {
 			stmt.execute(alterTransactions);
 			stmt.execute(createAddresses);
 			stmt.execute(createMisc);
+			stmt.execute("CREATE INDEX IF NOT EXISTS transactions_txid ON transactions(txid)");
 		}
 		
 //		String maintenance = "DELETE FROM addresses WHERE ticker='BTC'";
@@ -269,6 +270,40 @@ public class Database {
 		});
 		// must survive a power loss, because the coins are sent next
 		update("CHECKPOINT SYNC");
+	}
+
+	/**
+	 * Books a signed transaction that sends a deposit back. The deposit is recorded
+	 * in the same step, so that it is neither credited nor sent back again.
+	 */
+	public synchronized void startRefund(String chain, String name, String txid, String signedTx, long expires,
+			String ticker, String depositId) throws Exception {
+		if(isTransactionRecorded(ticker, depositId))
+			throw new Exception("deposit " + depositId + " is already settled");
+		atomically(() -> {
+			update("INSERT INTO withdrawals (txid, chain, user, signedtx, expires, status) VALUES(?, ?, ?, ?, ?, ?)",
+					txid, chain, name, signedTx, expires, PENDING);
+			book(new Booking(name, ticker, 0), depositId);
+		});
+		update("CHECKPOINT SYNC");
+	}
+
+	/** @return the coins a deposit memo was made for, empty if it is unknown */
+	public synchronized List<String> getAddressTickers(String address) throws SQLException {
+		return query(res -> res.getString(1), "SELECT ticker FROM addresses WHERE address=?", address);
+	}
+
+	/** @return what the user paid, including fees, for each withdrawal that is not final yet */
+	public synchronized List<Long> getOpenWithdrawalAmounts(String user, String ticker) throws SQLException {
+		List<Long> amounts = new ArrayList<>();
+		for (String txid : query(res -> res.getString(1),
+				"SELECT txid FROM withdrawals WHERE user=? AND status=?", user, PENDING)) {
+			long amount = queryFirst(0L, res -> -res.getLong(1),
+					"SELECT SUM(amount) FROM transactions WHERE txid=? AND user=? AND ticker=?", txid, user, ticker);
+			if(amount > 0)
+				amounts.add(amount);
+		}
+		return amounts;
 	}
 
 	public synchronized List<Withdrawal> getOpenWithdrawals(String chain) throws SQLException {

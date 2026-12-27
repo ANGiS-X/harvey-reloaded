@@ -442,7 +442,8 @@ public class DiscordBot extends ListenerAdapter {
 				boolean hasAny = false;
 				for(Chain chain : chains.values()) {
 					long balance = chain.getBalance(author.getId());
-					if(balance <= 0L)
+					List<String> pending = chain.getPending(author.getId());
+					if(balance <= 0L && pending.isEmpty())
 						continue;
 					String msg = "**" +
 						(chain.getSymbol()!=null ? chain.getSymbol() + " " : "") +
@@ -463,6 +464,8 @@ public class DiscordBot extends ListenerAdapter {
 						double usdAmount = usdPrice*balance;
 						msg += " (~" + usdFormat.format(usdAmount) + " USD)";
 					}
+					for (String line : pending)
+						msg += "\n" + line;
 					builder.addField(chain.getTickerDisplay(), msg, false);
 					hasAny = true;
 				}

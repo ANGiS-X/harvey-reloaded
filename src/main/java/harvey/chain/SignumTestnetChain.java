@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Properties;
 import java.util.Set;
 import java.util.Timer;
@@ -53,6 +54,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 	private Database db;
 	private SignumWithdrawals withdrawals;
+	private PendingPayments pendingPayments;
 
 	private JDA jda;
 	private TelegramBotInterface tbot;
@@ -114,6 +116,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		passphrase = conf.getProperty("SIGNUM_TESTNET.passphrase");
 		String node = conf.getProperty("SIGNUM_TESTNET.node");
 		nconfs = Integer.parseInt(conf.getProperty("SIGNUM_TESTNET.nconfs", "1"));
+		pendingPayments = new PendingPayments(db, nconfs);
 		maxtip = SignumValue.fromSigna(conf.getProperty("SIGNUM_TESTNET.maxtip", "10000"));
 
 		address = SignumCrypto.getInstance().getAddressFromPassphrase(passphrase);
@@ -216,6 +219,11 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			e.printStackTrace();
 			log.error(e.getMessage());
 		}
+	}
+
+	@Override
+	public List<String> getPending(String user) throws Exception {
+		return pendingPayments.describe(user, getTicker(), this::format);
 	}
 
 	@Override
@@ -442,6 +450,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 			}
 
 			int lastBlockRecorded = 0;
+			List<PendingPayments.Deposit> pendingDeposits = new ArrayList<>();
 
 			for (Transaction tx : txs) {
 
@@ -539,7 +548,11 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 							db.book(txid, new Booking(user, ticker, amount));
 							pendingTxs.remove(txid);
+							pendingPayments.removeDeposit(txid);
 						}
+
+						if(!confirmed)
+							pendingDeposits.add(new PendingPayments.Deposit(txid, user, ticker, amount, tx.getConfirmations()));
 
 						if(confirmed || !pendingTxs.contains(txid)) {
 							// report we got the deposit
@@ -574,6 +587,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 					}
 				}
 			}
+			pendingPayments.setDeposits(pendingDeposits);
 		}
 		catch (Exception e) {
 			log.error(e.getMessage());

@@ -271,6 +271,19 @@ public class Database {
 		update("CHECKPOINT SYNC");
 	}
 
+	/** @return what the user paid, including fees, for each withdrawal that is not final yet */
+	public synchronized List<Long> getOpenWithdrawalAmounts(String user, String ticker) throws SQLException {
+		List<Long> amounts = new ArrayList<>();
+		for (String txid : query(res -> res.getString(1),
+				"SELECT txid FROM withdrawals WHERE user=? AND status=?", user, PENDING)) {
+			long amount = queryFirst(0L, res -> -res.getLong(1),
+					"SELECT SUM(amount) FROM transactions WHERE txid=? AND user=? AND ticker=?", txid, user, ticker);
+			if(amount > 0)
+				amounts.add(amount);
+		}
+		return amounts;
+	}
+
 	public synchronized List<Withdrawal> getOpenWithdrawals(String chain) throws SQLException {
 		return query(res -> new Withdrawal(res.getString(1), res.getString(2), res.getString(3), res.getLong(4)),
 				"SELECT txid, user, signedtx, expires FROM withdrawals WHERE chain=? AND status=?", chain, PENDING);

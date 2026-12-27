@@ -1,5 +1,7 @@
 package harvey.chain;
 
+import java.util.List;
+
 import signumj.entity.SignumValue;
 import harvey.Chain;
 import harvey.chain.SignumChain.Token;
@@ -57,6 +59,11 @@ public class SignumTokenChain implements Chain {
 	@Override
 	public long getBalance(String user) {
 		return signum.getBalance(user, ticker);
+	}
+
+	@Override
+	public List<String> getPending(String user) throws Exception {
+		return signum.getPending(user, this);
 	}
 
 	@Override

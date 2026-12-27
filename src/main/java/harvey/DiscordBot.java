@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.time.OffsetDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -104,6 +105,13 @@ public class DiscordBot extends ListenerAdapter {
 
 	StakingInfo stakingInfo;
 
+	Faq faq;
+	/** null if it is not configured */
+	Clef clef;
+	/** null if it is not configured */
+	TextModel textModel;
+	AskLimit askLimit;
+
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
 		Locale.setDefault(Locale.ENGLISH);
@@ -136,6 +144,17 @@ public class DiscordBot extends ListenerAdapter {
 
 		swapInfo = new SwapInfo(conf);
 		stakingInfo = new StakingInfo(conf);
+		int confirmations = Integer.parseInt(SignumChain.getSetting(conf, "nconfs", "1"));
+		faq = Faq.load(conf.getProperty("faq.file"), Map.of(
+				"mindeposit", SignumChain.getSetting(conf, "mindeposit", "5"),
+				"confirmations", String.valueOf(confirmations),
+				// there is a block every 4 minutes
+				"minutes", String.valueOf(4 * confirmations),
+				"withdrawfee", String.valueOf(withdrawFee / 10f),
+				"admin", "<@" + admin + ">"));
+		clef = Clef.create(conf);
+		textModel = TextModel.create(conf);
+		askLimit = new AskLimit(Integer.parseInt(conf.getProperty("ai.maxPerUser", "20").trim()), Instant::now);
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -267,6 +286,7 @@ public class DiscordBot extends ListenerAdapter {
 								+ " if the amount is zero your entire"
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
+				builder.addField("!ask [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false);
 				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
 				builder.addField("!swap", "token prices, and where to swap", true);
 				builder.addField("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true);
@@ -393,6 +413,7 @@ public class DiscordBot extends ListenerAdapter {
 						+ " to be extra safe."
 						+ " All operations are final and cannot be reverted."
 						+ " Be **extra careful with impersonators asking for a deposit**."
+						+ (clef == null ? "" : " Your questions to `!ask` are sent to Cloudflare to find and write the answer, without your name.")
 						+ " I never send you a deposit message if you don't ask."
 						+ " Always check my nick "
 						+ "(" + jda.getSelfUser().getName() + "#" + jda.getSelfUser().getDiscriminator() + ")"
@@ -473,6 +494,28 @@ public class DiscordBot extends ListenerAdapter {
 				builder.setTitle("Token prices");
 				builder.setDescription(swapInfo.answer(content.split("\\s+")));
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
+			}
+			else if(content.equals("!ask") || content.startsWith("!ask ")) {
+				String question = Faq.getQuestion(event.getMessage().getContentRaw());
+				AskLimit.Result limit = clef != null && faq.isFreeQuestion(question)
+						? askLimit.use(event.getAuthor().getId()) : new AskLimit.Result(false, null);
+				if(limit.allowed())
+					event.getChannel().sendTyping().queue();
+				faq.reply(question, limit.allowed() ? clef : null, textModel).thenAccept(reply -> {
+					if(!question.isEmpty() && reply.topic() == null)
+						log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
+					EmbedBuilder builder = new EmbedBuilder();
+					builder.setTitle("Questions and answers");
+					builder.setDescription(reply.text());
+					if(limit.note() != null)
+						builder.addField("Daily limit", limit.note(), false);
+					if(reply.generated())
+						builder.setFooter("Written by AI, the original is in !ask " + reply.topic());
+					event.getChannel().sendMessageEmbeds(builder.build()).queue();
+				}).exceptionally(e -> {
+					log.error("!ask failed", e);
+					return null;
+				});
 			}
 			else if(content.startsWith("!staking")) {
 				EmbedBuilder builder = new EmbedBuilder();

@@ -1,11 +1,11 @@
 package harvey.chain;
 
-public class TMGChain extends BurstTokenChain {
+public class TMGChain extends SignumTokenChain {
 	
 	static final String TICKER = "TMG";
 	
-	public TMGChain(BurstChain burst) {
-		super(burst, TICKER, TICKER,
-				burst.isTestnet() ? "0" : "11955007191311588286", 1_000_000);
+	public TMGChain(SignumChain signum) {
+		super(signum, TICKER, TICKER,
+				signum.isTestnet() ? "0" : "11955007191311588286", 1_000_000);
 	}
 }

@@ -19,10 +19,12 @@ import org.slf4j.LoggerFactory;
 import signumj.crypto.SignumCrypto;
 import signumj.entity.SignumAddress;
 import signumj.entity.SignumID;
+import signumj.entity.SignumTimestamp;
 import signumj.entity.SignumValue;
 import signumj.entity.response.Account;
 import signumj.entity.response.AssetBalance;
 import signumj.entity.response.AssetOrder;
+import signumj.entity.response.Block;
 import signumj.entity.response.FeeSuggestion;
 import signumj.entity.response.Transaction;
 import signumj.entity.response.TransactionAppendix;
@@ -42,15 +44,17 @@ import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.User;
 
-public class BurstChain extends TimerTask implements Chain {
+public class SignumChain extends TimerTask implements Chain {
 
-    public static final String TICKER_BURST = "BURST";
+    public static final String TICKER_SIGNUM = "SIGNUM";
     public static final String TICKER_SIGNA = "SIGNA";
+    /** Name of the coin until 2021, still found in old addresses, configurations, and habits */
+    private static final String OLD_TICKER = "BURST";
 	public static final String SYMBOL = "\uA7A8";
-	public static final SignumValue ONE_BURST = SignumValue.fromSigna(1);
+	public static final SignumValue ONE_SIGNA = SignumValue.fromSigna(1);
 
 	private MessageDigest digest;
-	private Logger log = LoggerFactory.getLogger(BurstChain.class);
+	private Logger log = LoggerFactory.getLogger(SignumChain.class);
 
 	private Database db;
 	private SignumWithdrawals withdrawals;
@@ -78,6 +82,8 @@ public class BurstChain extends TimerTask implements Chain {
 	private Set<String> pendingTxs = new HashSet<>();
 	private HashMap<String, Token> tokens = new HashMap<>();
   private int blockHeight;
+	private volatile long lastBlockTime;
+	private volatile long lastUpdate;
 
 	public static class Token {
 		SignumID id;
@@ -92,14 +98,31 @@ public class BurstChain extends TimerTask implements Chain {
 		Properties conf = new Properties();
 		conf.load(input);
 
-		BurstChain burst = new BurstChain(conf, null, null, null);
-		BurstTokenChain TRT = new TRTChain(burst);
+		SignumChain signum = new SignumChain(conf, null, null, null);
+		SignumTokenChain TRT = new TRTChain(signum);
 
-		burst.run();
+		signum.run();
 		System.out.println(TRT.getWalletBalance());
 	}
 
-	public BurstChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
+	/**
+	 * @return the ticker used internally and in the database, for any name users
+	 * or old configurations have for the native coin
+	 */
+	public static String toTicker(String name) {
+		String ticker = name.toUpperCase();
+		if(ticker.equals(TICKER_SIGNA) || ticker.equals(OLD_TICKER))
+			return TICKER_SIGNUM;
+		return ticker;
+	}
+
+	/** Reads SIGNUM.name, or BURST.name from a configuration made before the renaming. */
+	static String getSetting(Properties conf, String name, String defaultValue) {
+		return conf.getProperty(TICKER_SIGNUM + "." + name,
+				conf.getProperty(OLD_TICKER + "." + name, defaultValue));
+	}
+
+	public SignumChain(Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
 		this.db = db;
 		this.jda = jda;
 		this.tbot = tbot;
@@ -108,15 +131,15 @@ public class BurstChain extends TimerTask implements Chain {
 		if((botId == null || botId.isEmpty()) && jda != null)
 			botId = jda.getSelfUser().getId();
 
-		passphrase = conf.getProperty("BURST.passphrase");
-		String node = conf.getProperty("BURST.node");
-		nconfs = Integer.parseInt(conf.getProperty("BURST.nconfs", "1"));
-		testnet = conf.getProperty("BURST.testnet", "true").equals("true");
-		maxtip = SignumValue.fromSigna(conf.getProperty("BURST.maxtip", "10000"));
+		passphrase = getSetting(conf, "passphrase", null);
+		String node = getSetting(conf, "node", null);
+		nconfs = Integer.parseInt(getSetting(conf, "nconfs", "1"));
+		testnet = getSetting(conf, "testnet", "true").equals("true");
+		maxtip = SignumValue.fromSigna(getSetting(conf, "maxtip", "10000"));
 
 	    // Address prefix and coin name
         SignumUtils.setAddressPrefix(isTestnet() ? "TS" : "S");
-        SignumUtils.addAddressPrefix("BURST");
+        SignumUtils.addAddressPrefix(OLD_TICKER);
         SignumUtils.setValueSuffix("SIGNA");
 
 		address = SignumCrypto.getInstance().getAddressFromPassphrase(passphrase);
@@ -133,7 +156,7 @@ public class BurstChain extends TimerTask implements Chain {
 						new Notifier(jda, tbot)::send);
 			}
 
-			Timer timer = new Timer("BURST timer");
+			Timer timer = new Timer("Signum timer");
 			timer.scheduleAtFixedRate(this, 0, 30_000);
 
 			log.info("listening for {}", address.getFullAddress());
@@ -142,7 +165,7 @@ public class BurstChain extends TimerTask implements Chain {
 
     @Override
     public String getTicker() {
-        return TICKER_BURST;
+        return TICKER_SIGNUM;
     }
 
     @Override
@@ -246,7 +269,7 @@ public class BurstChain extends TimerTask implements Chain {
 
 	@Override
 	public long getBalance(String user) {
-		return getBalance(user, TICKER_BURST);
+		return getBalance(user, TICKER_SIGNUM);
 	}
 
 	public long getBalance(String user, String ticker) {
@@ -267,7 +290,7 @@ public class BurstChain extends TimerTask implements Chain {
 
 	@Override
 	public void withdraw(String user, String userAddress, String amount, int withdrawFee) throws Exception {
-		long balance = db.getBalance(user, TICKER_BURST);
+		long balance = db.getBalance(user, TICKER_SIGNUM);
 
 		SignumAddress recipient;
 
@@ -320,17 +343,17 @@ public class BurstChain extends TimerTask implements Chain {
 		byte[] signedTx = sign(NS.generateTransaction(recipient, pubkey, amountToSend, networkFee,
 				SignumWithdrawals.DEADLINE_MINUTES, null));
 		withdrawals.start(user, signedTx, Arrays.asList(
-				new Booking(user, TICKER_BURST, -withdrawAmount.longValue()),
-				new Booking(botId, TICKER_BURST, fees)));
+				new Booking(user, TICKER_SIGNUM, -withdrawAmount.longValue()),
+				new Booking(botId, TICKER_SIGNUM, fees)));
 
 		log.info("{} withdraw {} to {}", user, withdrawAmount.longValue(), userAddress);
 	}
 
-	public void withdrawToken(BurstTokenChain tokenChain, String user, String userAddress, String amount, int withdrawFee) throws Exception {
+	public void withdrawToken(SignumTokenChain tokenChain, String user, String userAddress, String amount, int withdrawFee) throws Exception {
 		String ticker = tokenChain.getTicker();
 
 		long balance = db.getBalance(user, ticker);
-		long burstBalance = db.getBalance(user, TICKER_BURST);
+		long signaBalance = db.getBalance(user, TICKER_SIGNUM);
 
 		SignumAddress recipient;
 
@@ -364,7 +387,7 @@ public class BurstChain extends TimerTask implements Chain {
 
 		SignumValue amountToSend = SignumValue.fromNQT(withdrawAmount
 				- (withdrawAmount*withdrawFee)/1000);
-		if(networkFee.longValue() > burstBalance)
+		if(networkFee.longValue() > signaBalance)
 			throw new Exception("not enough SIGNA balance to pay the transaction fee");
 
 		if(withdrawAmount > balance)
@@ -382,7 +405,7 @@ public class BurstChain extends TimerTask implements Chain {
 		byte[] signedTx = sign(NS.generateTransferAssetTransaction(pubkey, recipient,
 				tokens.get(ticker).id, amountToSend, null, networkFee, SignumWithdrawals.DEADLINE_MINUTES));
 		withdrawals.start(user, signedTx, Arrays.asList(
-				new Booking(user, TICKER_BURST, -networkFee.longValue()),
+				new Booking(user, TICKER_SIGNUM, -networkFee.longValue()),
 				new Booking(user, ticker, -withdrawAmount),
 				new Booking(botId, ticker, fees)));
 
@@ -404,7 +427,9 @@ public class BurstChain extends TimerTask implements Chain {
 
 			suggestedFee = NS.suggestFee().blockingGet();
 			wallet = NS.getAccount(address).blockingGet();
-			blockHeight = NS.getBlocks(0, 1).blockingGet()[0].getHeight();
+			Block latestBlock = NS.getBlocks(0, 1).blockingGet()[0];
+			blockHeight = latestBlock.getHeight();
+			lastBlockTime = latestBlock.getTimestamp().getAsInstant().toEpochMilli();
 
 			// Update the supported token balances
 			for(Token token : tokens.values()) {
@@ -444,7 +469,7 @@ public class BurstChain extends TimerTask implements Chain {
 					break;
 
 				// Needed because some transactions can be at random order inside the same block
-				boolean txRecorded = db.isTransactionRecorded(TICKER_BURST, tx.getId().getID());
+				boolean txRecorded = db.isTransactionRecorded(TICKER_SIGNUM, tx.getId().getID());
 				for(Token t : tokens.values()) {
 					if(!txRecorded)
 						txRecorded = db.isTransactionRecorded(t.ticker, tx.getId().getID());
@@ -477,7 +502,7 @@ public class BurstChain extends TimerTask implements Chain {
 						if(token == null) {
 							log.info("Received an unsupported token {}", tokenTransfer.getAsset());
 							// record it so we don't go for it again later
-							db.recordTransaction(botId, TICKER_BURST, tx.getId().getID(), 0);
+							db.recordTransaction(botId, TICKER_SIGNUM, tx.getId().getID(), 0);
 							continue;
 						}
 					}
@@ -514,7 +539,7 @@ public class BurstChain extends TimerTask implements Chain {
 
 						if(userAddress==null || userAddress.length() > 32) {
 						  // record it so we don't go for it again later
-						  db.recordTransaction(botId, TICKER_BURST, tx.getId().getID(), 0);
+						  db.recordTransaction(botId, TICKER_SIGNUM, tx.getId().getID(), 0);
 						  continue;
 						}
 					}
@@ -570,6 +595,7 @@ public class BurstChain extends TimerTask implements Chain {
 					}
 				}
 			}
+			lastUpdate = System.currentTimeMillis();
 		}
 		catch (Exception e) {
 			log.error(e.getMessage());
@@ -584,7 +610,7 @@ public class BurstChain extends TimerTask implements Chain {
 	}
 
 	@Override
-	public long getBurstPrice() {
+	public long getSignaPrice() {
 		return 0;
 	}
 
@@ -596,6 +622,21 @@ public class BurstChain extends TimerTask implements Chain {
 	@Override
 	public long getHeight() {
 	  return blockHeight;
+	}
+
+	/** @return when balances and deposits were last updated completely, 0 if never */
+	public long getLastUpdate() {
+		return lastUpdate;
+	}
+
+	/** @return when the latest block was made, 0 if not known yet */
+	public long getLastBlockTime() {
+		return lastBlockTime;
+	}
+
+	/** @return number of withdrawals that should be final by now, but are not */
+	public int countDelayedWithdrawals() throws Exception {
+		return withdrawals == null ? 0 : withdrawals.countDelayed(SignumTimestamp.now().getTimestamp());
 	}
 
 	public Token addToken(String id, String ticker, long factor) {

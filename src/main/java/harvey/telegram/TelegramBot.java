@@ -28,8 +28,8 @@ import harvey.Markets.Price;
 import harvey.SwapManager;
 import harvey.SwapManager.LiquidityPool;
 import harvey.TelegramBotInterface;
-import harvey.chain.BurstChain;
-import harvey.chain.BurstTokenChain;
+import harvey.chain.SignumChain;
+import harvey.chain.SignumTokenChain;
 import harvey.chain.TRTChain;
 
 /* Command list to be given to @bot_father:
@@ -66,7 +66,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 //	private BtcFormat percFormat = BtcFormat.getInstance(0, 2);
 //	private BtcFormat btcFormat = BtcFormat.getInstance(0, 10);
 	
-	private Chain burst;
+	private Chain signum;
 
 	private LinkedHashMap<String, Chain> chains;
 	
@@ -88,9 +88,9 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 			TelegramBot tbot = initBot(conf, db, null, null);
 			LinkedHashMap<String, Chain> chains = new LinkedHashMap<>();
 			
-			BurstChain burst = new BurstChain(conf, db, null, tbot);
-			chains.put(burst.getTicker(), burst);
-			BurstTokenChain TRT = new TRTChain(burst);
+			SignumChain signum = new SignumChain(conf, db, null, tbot);
+			chains.put(signum.getTicker(), signum);
+			SignumTokenChain TRT = new TRTChain(signum);
 			chains.put(TRT.getTicker(), TRT);
 			
 			tbot.setChains(chains);
@@ -132,7 +132,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 	
 	public void setChains(LinkedHashMap<String, Chain> chains) {
 		this.chains = chains;
-		this.burst = chains.get(BurstChain.TICKER_BURST);
+		this.signum = chains.get(SignumChain.TICKER_SIGNUM);
 	}
 
 	@Override
@@ -252,10 +252,10 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		}
 		else if(content.startsWith("/deposit")) {
 			String[] args = content.split("\\s+");
-			String ticker = burst.getTicker();
+			String ticker = signum.getTicker();
 
 			if(args.length > 1) {
-				ticker = args[1].toUpperCase();
+				ticker = SignumChain.toTicker(args[1]);
 			}
 			Chain chain = parseChain(ticker, chatId, user);
 			if(chain == null)
@@ -270,7 +270,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 		}
 		else if(content.startsWith("/market")) {
 			String[] args = content.split("\\s+");
-			String ticker = burst.getTickerDisplay();
+			String ticker = signum.getTickerDisplay();
 
 			if(args.length > 1) {
 				ticker = args[1].toUpperCase();
@@ -339,11 +339,11 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 							chain.format(balance) + "**";
 					double usdPrice = markets.getSellPrice("USD-" + chain.getTicker());
 					if(usdPrice <= 0){
-						// check if this as a Burst price
-						long burstPrice = chain.getBurstPrice();
-						if(burstPrice > 0) {
-							usdPrice = markets.getSellPrice("USD-BURST");
-							usdPrice *= burstPrice;
+						// check if this as a SIGNA price
+						long signaPrice = chain.getSignaPrice();
+						if(signaPrice > 0) {
+							usdPrice = markets.getSellPrice("USD-SIGNA");
+							usdPrice *= signaPrice;
 						}
 					}
 					if(usdPrice > 0) {
@@ -380,17 +380,17 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 			sendMessage(chatId, title, builder.toString(), footer);
 		}
 		else if(content.startsWith("/swap")) {
-			// !swap AMOUNT BURST for TRT
+			// !swap AMOUNT SIGNA for TRT
 			String[] args = content.split("\\s+");
 			if(args.length!=5) {
 				boolean hasAny = false;
 				
 				if(args.length < 2) {
 					sendMessage(chatId, getAsMention(user) +  " tell me the coin you want to swap to check on prices, for example:\n"
-							+ "`!swap BURST`");
+							+ "`!swap SIGNA`");
 					return;
 				}
-				Chain xChain = chains.get(args[1].toUpperCase());
+				Chain xChain = chains.get(SignumChain.toTicker(args[1]));
 				if(xChain == null) {
 					sendMessage(chatId, getAsMention(user) + " `" + args[1] + "` is not a valid ticker.");
 					return;
@@ -445,11 +445,11 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 				sendMessage(chatId, null, desc, footer);
 			}
 			else {
-				// !swap AMOUNT BURST for BTC
+				// !swap AMOUNT SIGNA for BTC
 				String amountStr = args[1];
-				String xTicker = args[2].toUpperCase();
+				String xTicker = SignumChain.toTicker(args[2]);
 				String forStr = args[3];
-				String yTicker = args[4].toUpperCase();
+				String yTicker = SignumChain.toTicker(args[4]);
 				
 				Chain xChain = chains.get(xTicker);
 				Chain yChain = chains.get(yTicker);
@@ -459,7 +459,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 					amount = parseAmount(amountStr, xChain, chatId, user);
 				if(amount <= 0 || xChain == null || yChain == null || xChain == yChain || !"for".equals(forStr)) {
 					sendMessage(chatId, getAsMention(user) + " invalid command, a valid example would be\n"
-							+ "`!swap 10 BURST for TRT`");
+							+ "`!swap 10 SIGNA for TRT`");
 					return;
 				}
 				
@@ -492,11 +492,11 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 
 			String address = null;
 			String amount = null;
-			String ticker = BurstChain.TICKER_BURST;
+			String ticker = SignumChain.TICKER_SIGNUM;
 
 			if(args.length < 2) {
 				sendMessage(chatId, getAsMention(user) + " inconmplete withdraw command. "
-						+ "A valid example would be\n`/withdraw BURST-JJQS-MMA4-GHB4-4ZNZU 10 BURST`");
+						+ "A valid example would be\n`/withdraw S-JJQS-MMA4-GHB4-4ZNZU 10 SIGNA`");
 				return;
 			}
 
@@ -508,7 +508,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 					amount = null; // all balance
 			}
 			if(args.length > 3) {
-				ticker = args[3].toUpperCase();
+				ticker = SignumChain.toTicker(args[3]);
 			}
 
 			Chain chain = parseChain(ticker, chatId, user);
@@ -540,7 +540,7 @@ public class TelegramBot extends TelegramLongPollingBot implements TelegramBotIn
 				return;
 			}
 
-			String ticker = args[2].toUpperCase();
+			String ticker = SignumChain.toTicker(args[2]);
 			long scale = 1L;
 //			if(ticker.equals("SATOSHIS") || ticker.equals("SATS")) {
 //				scale = 100000000L;

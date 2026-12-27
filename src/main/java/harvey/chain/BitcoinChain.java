@@ -466,7 +466,7 @@ public class BitcoinChain implements WalletCoinsReceivedEventListener, Chain {
 	}
 
 	@Override
-    public long getBurstPrice() {
+    public long getSignaPrice() {
         return 0;
     }
 	

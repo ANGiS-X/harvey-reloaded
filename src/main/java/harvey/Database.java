@@ -107,6 +107,8 @@ public class Database {
 //		maintenance = "DELETE FROM balances WHERE ticker='WEENUS'";
 //		stmt.execute(maintenance);
 				
+		renameTicker(path, "BURST", "SIGNUM");
+
 		log.info("initialized");
 	}
 	
@@ -162,6 +164,46 @@ public class Database {
 		finally {
 			conn.setAutoCommit(true);
 		}
+	}
+
+	/**
+	 * Moves all records of a coin to a new ticker, including the names of its
+	 * liquidity pools. Does nothing if there are no records with the old ticker.
+	 */
+	private void renameTicker(String path, String from, String to) throws Exception {
+		if(countRows(from) == 0)
+			return;
+		if(countRows(to) > 0)
+			throw new Exception("the database has records for both " + from + " and " + to
+					+ ", please restore a backup or merge them by hand");
+
+		String backup = path + "/before-rename-" + System.currentTimeMillis() + ".zip";
+		log.info("renaming {} to {}, backup in {}", from, to, backup);
+		update("BACKUP TO " + quote(backup));
+
+		long rows = countRows(from);
+		long balance = getBalanceTotal(from);
+		atomically(() -> {
+			for (String table : new String[] { "balances", "transactions", "addresses" }) {
+				update("UPDATE " + table + " SET ticker=? WHERE ticker=?", to, from);
+			}
+			update("UPDATE withdrawals SET chain=? WHERE chain=?", to, from);
+			for (String table : new String[] { "balances", "transactions" }) {
+				update("UPDATE " + table + " SET user=REPLACE(user, ?, ?) WHERE user LIKE 'LP-%'",
+						"-" + from, "-" + to);
+			}
+			if(countRows(from) != 0 || countRows(to) != rows || getBalanceTotal(to) != balance)
+				throw new Exception("renaming " + from + " to " + to + " failed, nothing was changed");
+		});
+		log.info("renamed {} records", rows);
+	}
+
+	private long countRows(String ticker) throws SQLException {
+		return queryFirst(0L, res -> res.getLong(1),
+				"SELECT (SELECT COUNT(*) FROM balances WHERE ticker=?)"
+				+ " + (SELECT COUNT(*) FROM transactions WHERE ticker=?)"
+				+ " + (SELECT COUNT(*) FROM addresses WHERE ticker=?)"
+				+ " + (SELECT COUNT(*) FROM withdrawals WHERE chain=?)", ticker, ticker, ticker, ticker);
 	}
 
 	private void book(Booking booking, String txid) throws SQLException {

@@ -2,8 +2,6 @@ package harvey;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -25,8 +23,8 @@ import org.slf4j.LoggerFactory;
 import harvey.Markets.Price;
 import harvey.SwapManager.LiquidityPool;
 import harvey.chain.BinanceChain;
-import harvey.chain.BurstChain;
-import harvey.chain.BurstTokenChain;
+import harvey.chain.SignumChain;
+import harvey.chain.SignumTokenChain;
 import harvey.chain.CLMSIChain;
 import harvey.chain.CSLICESChain;
 import harvey.chain.PIZZAChain;
@@ -77,9 +75,6 @@ public class DiscordBot extends ListenerAdapter {
 	String dbpath;
 	int withdrawFee;
 
-    static final String BURST_TICKER = "BURST";
-    static final String SIGNA_TICKER = "SIGNA";
-
     private NumberFormat usdFormat = new DecimalFormat("#0.0000");
     private NumberFormat btcFormat = new DecimalFormat("#0.000000000000");
 	// private BtcFormat usdFormat = BtcFormat.getInstance(0, 4);
@@ -88,7 +83,9 @@ public class DiscordBot extends ListenerAdapter {
 
 	Database db;
 
-	BurstChain burst;
+	Monitor monitor;
+
+	SignumChain signum;
 
 	LinkedHashMap<String, Chain> chains = new LinkedHashMap<>();
 
@@ -115,6 +112,7 @@ public class DiscordBot extends ListenerAdapter {
 		mainServer = conf.getProperty("mainServer");
 		welcomeTip = Long.parseLong(conf.getProperty("welcomeTip", "0"));
 
+		monitor = Monitor.create(conf);
 		db = new Database(dbpath);
 
 		jda = JDABuilder.createDefault(token,
@@ -131,10 +129,10 @@ public class DiscordBot extends ListenerAdapter {
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null, swapManager);
 
-		burst = new BurstChain(conf, db, jda, tbot);
-		chains.put(burst.getTicker(), burst);
+		signum = new SignumChain(conf, db, jda, tbot);
+		chains.put(signum.getTicker(), signum);
 
-		BurstTokenChain TRT = new TRTChain(burst);
+		SignumTokenChain TRT = new TRTChain(signum);
 		chains.put(TRT.getTicker(), TRT);
 
 //		BitcoinChain litecoin = new LitecoinChain(conf, db, jda, tbot);
@@ -146,7 +144,7 @@ public class DiscordBot extends ListenerAdapter {
 //		BinanceChain bc = new BinanceChain(conf, db, jda, tbot);
 //		chains.put(bc.getTicker(), bc);
 
-		SignumTestnetChain tsignum = new SignumTestnetChain(burst, conf, db, jda, tbot);
+		SignumTestnetChain tsignum = new SignumTestnetChain(signum, conf, db, jda, tbot);
 		chains.put(tsignum.getTicker(), tsignum);
 
 //		EthereumChain ethereum = new EthereumChain(conf, db, jda, tbot);
@@ -158,20 +156,20 @@ public class DiscordBot extends ListenerAdapter {
 //		BitcoinChain bitcoin = new BitcoinChain(conf, db, jda, tbot);
 //		chains.put(bitcoin.getTicker(), bitcoin);
 
-		if(!burst.isTestnet()) {
-			BurstTokenChain TMG = new TMGChain(burst);
+		if(!signum.isTestnet()) {
+			SignumTokenChain TMG = new TMGChain(signum);
 			chains.put(TMG.getTicker(), TMG);
 
-			BurstTokenChain SPACE = new SPACEChain(burst);
+			SignumTokenChain SPACE = new SPACEChain(signum);
 			chains.put(SPACE.getTicker(), SPACE);
 
-			BurstTokenChain CLMSI = new CLMSIChain(burst);
+			SignumTokenChain CLMSI = new CLMSIChain(signum);
 			chains.put(CLMSI.getTicker(), CLMSI);
 
-			BurstTokenChain CSLICES = new CSLICESChain(burst);
+			SignumTokenChain CSLICES = new CSLICESChain(signum);
 			chains.put(CSLICES.getTicker(), CSLICES);
 
-			BurstTokenChain PIZZA = new PIZZAChain(burst);
+			SignumTokenChain PIZZA = new PIZZAChain(signum);
 			chains.put(PIZZA.getTicker(), PIZZA);
 		}
 
@@ -182,10 +180,23 @@ public class DiscordBot extends ListenerAdapter {
 
 		if(tbot!=null)
 			tbot.setChains(chains);
+
+		List<Chain> signumChains = new ArrayList<>(chains.values());
+		signumChains.remove(tsignum);
+		HealthChecks.addTo(monitor, conf, db, jda, signum, signumChains);
+		monitor.start();
+		monitor.reportStart(db);
 	}
 
 	public static void main(String[] args) throws Exception {
-		new DiscordBot();
+		try {
+			new DiscordBot();
+		}
+		catch (Throwable e) {
+			// other threads may already run and would keep a half started bot alive
+			e.printStackTrace();
+			System.exit(1);
+		}
 	}
 
 	@Override
@@ -318,7 +329,7 @@ public class DiscordBot extends ListenerAdapter {
 			}
 			else if(content.startsWith("!deposit")) {
 				String[] args = content.split("\\s+");
-				String ticker = burst.getTicker();
+				String ticker = signum.getTicker();
 
 				if(args.length > 1) {
 					ticker = args[1].toUpperCase();
@@ -337,7 +348,7 @@ public class DiscordBot extends ListenerAdapter {
 			/*
 			else if(content.startsWith("!market")) {
 				String[] args = content.split("\\s+");
-				String ticker = burst.getTickerDisplay();
+				String ticker = signum.getTickerDisplay();
 
 				if(args.length > 1) {
 					ticker = args[1].toUpperCase();
@@ -380,7 +391,7 @@ public class DiscordBot extends ListenerAdapter {
 				EmbedBuilder builder = new EmbedBuilder();
 				//			    newEmbed.setAuthor("Harvey Bot", "https://btdex.trade");
 				//			    newEmbed.setThumbnail(themeDesc.getAvatar());
-				builder.setTitle("BURST mixing instructions");
+				builder.setTitle("SIGNA mixing instructions");
 				builder.setDescription("Make a SIGNA deposit and then ask for multiple withdraws"
 						+ " (here in this private channel between us)."
 						+ " It is also probably a good idea to make the deposit using"
@@ -394,7 +405,7 @@ public class DiscordBot extends ListenerAdapter {
 				channel.sendMessageEmbeds(builder.build())).queue();
 
 				// Send a DM with the deposit details
-				burst.showDepositMessage(author.getId(), new String[0]);
+				signum.showDepositMessage(author.getId(), new String[0]);
 			}
 			else if(content.equals("!terms")) {
 				EmbedBuilder builder = new EmbedBuilder();
@@ -439,11 +450,11 @@ public class DiscordBot extends ListenerAdapter {
 						// usdPrice = markets.getSellPrice("USD-" + chain.getTicker());
 					}
 					if(usdPrice <= 0){
-						// check if this as a Burst price
-						long burstPrice = chain.getBurstPrice();
-						if(burstPrice > 0) {
-							// usdPrice = markets.getSellPrice("USD-BURST");
-							usdPrice *= burstPrice;
+						// check if this as a SIGNA price
+						long signaPrice = chain.getSignaPrice();
+						if(signaPrice > 0) {
+							// usdPrice = markets.getSellPrice("USD-SIGNA");
+							usdPrice *= signaPrice;
 						}
 					}
 					if(usdPrice > 0) {
@@ -482,7 +493,7 @@ public class DiscordBot extends ListenerAdapter {
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
 			else if(content.startsWith("!swap")) {
-				// !swap AMOUNT BURST for TRT
+				// !swap AMOUNT SIGNA for TRT
 				String[] args = content.split("\\s+");
 				if(args.length!=5) {
 					boolean hasAny = false;
@@ -547,7 +558,7 @@ public class DiscordBot extends ListenerAdapter {
 					event.getChannel().sendMessageEmbeds(builder.build()).queue();
 				}
 				else {
-					// !swap AMOUNT BURST for BTC
+					// !swap AMOUNT SIGNA for BTC
 					String amountStr = args[1];
 					String xTicker = args[2].toUpperCase();
 					String forStr = args[3];
@@ -597,7 +608,7 @@ public class DiscordBot extends ListenerAdapter {
 
 				String address = null;
 				String amount = null;
-				String ticker = BurstChain.TICKER_BURST;
+				String ticker = SignumChain.TICKER_SIGNUM;
 
 				if(args.length < 2) {
 					event.getChannel().sendMessage(author.getAsMention() + " incomplete command, try something like:\n"
@@ -880,7 +891,7 @@ public class DiscordBot extends ListenerAdapter {
 					return;
 				}
 				String amountStr = args[1];
-				String userTicker = args.length > 2 ? args[2].toUpperCase() : burst.getTicker();
+				String userTicker = args.length > 2 ? args[2].toUpperCase() : signum.getTicker();
 
 				long scale = 1L;
 //				if(userTicker.equals("SATOSHIS") || userTicker.equals("SATS")) {
@@ -1028,10 +1039,10 @@ public class DiscordBot extends ListenerAdapter {
 					return;
 
 				int naccounts = 10;
-				String ticker = BurstChain.TICKER_BURST;
+				String ticker = SignumChain.TICKER_SIGNUM;
 			    String[] args = content.split("\\s+");
 			    if(args.length>1) {
-			        ticker = args[1];
+			        ticker = SignumChain.toTicker(args[1]);
 			    }
 			    if(args.length>2) {
 			        naccounts = Integer.parseInt(args[2]);
@@ -1157,17 +1168,15 @@ public class DiscordBot extends ListenerAdapter {
 		}catch (Exception e) {
 			event.getChannel().sendMessage("```" + e.getMessage() + "```");
 			log.error(e.getMessage());
+			monitor.reportError("command " + content.split("\\s+")[0], e);
 
 			// Report the stack trace to the admin user
 			User user = jda.retrieveUserById(admin).complete();
 			if(user != null) {
-				StringWriter sw = new StringWriter();
-				PrintWriter pw = new PrintWriter(sw);
-				String swStr = sw.toString();
+				String swStr = Monitor.stackTrace(e);
 				if(swStr.length() > 1800)
 					swStr = swStr.substring(0, 1800);
 				String msg = swStr;
-				e.printStackTrace(pw);
 				user.openPrivateChannel().flatMap(channel ->
 				channel.sendMessage("```" + msg + "```")).queue();
 			}
@@ -1197,7 +1206,7 @@ public class DiscordBot extends ListenerAdapter {
 
 		try {
 			String sponsor = jda.getSelfUser().getId();
-			long balance = db.getBalance(sponsor, burst.getTicker());
+			long balance = db.getBalance(sponsor, signum.getTicker());
 			if(balance < welcomeTip) {
 				User adminUser = jda.getUserById(admin);
 				if(adminUser!=null) {
@@ -1207,19 +1216,19 @@ public class DiscordBot extends ListenerAdapter {
 				return;
 			}
 
-			if(!db.hasRecord(event.getMember().getId(), burst.getTicker())) {
+			if(!db.hasRecord(event.getMember().getId(), signum.getTicker())) {
 				String msg = "Welcome " + event.getMember().getAsMention() + ", you just got **" +
-						burst.format(welcomeTip) + " " + BurstChain.TICKER_SIGNA + "**! Check your balance with the `!bal` command.";
+						signum.format(welcomeTip) + " " + SignumChain.TICKER_SIGNA + "**! Check your balance with the `!bal` command.";
 				guild.getDefaultChannel().sendMessage(msg).queue();
 
 				String txid = "discord:" + guild.getDefaultChannel().getId() + ":0:welc";
 
 				// remove balance from sponsor and give to user
-				db.changeBalance(sponsor, burst.getTicker(), -welcomeTip);
-				db.recordTransaction(sponsor, burst.getTicker(), txid, -welcomeTip);
+				db.changeBalance(sponsor, signum.getTicker(), -welcomeTip);
+				db.recordTransaction(sponsor, signum.getTicker(), txid, -welcomeTip);
 
-				db.changeBalance(event.getMember().getId(), burst.getTicker(), welcomeTip);
-				db.recordTransaction(event.getMember().getId(), burst.getTicker(), txid, welcomeTip);
+				db.changeBalance(event.getMember().getId(), signum.getTicker(), welcomeTip);
+				db.recordTransaction(event.getMember().getId(), signum.getTicker(), txid, welcomeTip);
 			}
 			else {
 				String msg = "Welcome " + event.getMember().getAsMention() + "! We met once, didn't we?";
@@ -1246,9 +1255,7 @@ public class DiscordBot extends ListenerAdapter {
 
 
 	private Chain parseChain(String ticker, MessageReceivedEvent event) {
-		Chain chain = chains.get(ticker);
-		if(chain == null && ticker.equalsIgnoreCase(SIGNA_TICKER))
-		  chain = chains.get(BURST_TICKER);
+		Chain chain = chains.get(SignumChain.toTicker(ticker));
 		if(chain == null){
 			event.getChannel().sendMessage(event.getAuthor().getAsMention() + " invalid ticker\n"
 					+ "`" + ticker + "`").queue();

@@ -65,7 +65,7 @@ public class EthTokenChain implements Chain {
 	}
 
 	@Override
-	public long getBurstPrice() {
+	public long getSignaPrice() {
 		return token.price;
 	}
 	@Override

@@ -25,7 +25,7 @@ class SignumWithdrawalsTest {
 	private static final String TXID = "10256209286833423025";
 	private static final long EXPIRES = 390741670L;
 	private static final long SAFE = EXPIRES + SignumWithdrawals.REFUND_MARGIN_SECONDS + 1;
-	private static final String BURST = "BURST";
+	private static final String SIGNUM = "SIGNUM";
 
 	private static class FakeNode implements SignumWithdrawals.Node {
 		boolean online = true;
@@ -71,23 +71,23 @@ class SignumWithdrawalsTest {
 	void open() throws Exception {
 		tx = Hex.decodeHex(TX.toCharArray());
 		db = new Database(dir.toString());
-		db.changeBalance("alice", BURST, 100);
-		withdrawals = new SignumWithdrawals(db, BURST, Arrays.asList(node, other),
+		db.changeBalance("alice", SIGNUM, 100);
+		withdrawals = new SignumWithdrawals(db, SIGNUM, Arrays.asList(node, other),
 				(user, title, msg, footer) -> messages.add(user + ": " + title));
 	}
 
 	private void withdraw() throws Exception {
-		withdrawals.start("alice", tx, Arrays.asList(new Booking("alice", BURST, -60), new Booking("bot", BURST, 2)));
+		withdrawals.start("alice", tx, Arrays.asList(new Booking("alice", SIGNUM, -60), new Booking("bot", SIGNUM, 2)));
 	}
 
 	private void assertPaid() throws Exception {
-		assertEquals(40, db.getBalance("alice", BURST));
-		assertEquals(2, db.getBalance("bot", BURST));
+		assertEquals(40, db.getBalance("alice", SIGNUM));
+		assertEquals(2, db.getBalance("bot", SIGNUM));
 	}
 
 	private void assertRefunded() throws Exception {
-		assertEquals(100, db.getBalance("alice", BURST));
-		assertEquals(0, db.getBalance("bot", BURST));
+		assertEquals(100, db.getBalance("alice", SIGNUM));
+		assertEquals(0, db.getBalance("bot", SIGNUM));
 	}
 
 	@Test
@@ -105,16 +105,16 @@ class SignumWithdrawalsTest {
 
 		node.confirmations = SignumWithdrawals.FINAL_CONFIRMATIONS;
 		withdrawals.process();
-		assertTrue(db.getOpenWithdrawals(BURST).isEmpty());
+		assertTrue(db.getOpenWithdrawals(SIGNUM).isEmpty());
 		assertPaid();
 	}
 
 	@Test
 	void sendsNothingWithoutEnoughBalance() throws Exception {
 		assertThrows(Exception.class, () -> withdrawals.start("alice", tx,
-				Arrays.asList(new Booking("alice", BURST, -101))));
+				Arrays.asList(new Booking("alice", SIGNUM, -101))));
 		assertTrue(node.received.isEmpty());
-		assertEquals(100, db.getBalance("alice", BURST));
+		assertEquals(100, db.getBalance("alice", SIGNUM));
 	}
 
 	@Test
@@ -142,7 +142,7 @@ class SignumWithdrawalsTest {
 		node.accepts = other.accepts = false;
 		withdraw();
 		node.accepts = true;
-		new SignumWithdrawals(new Database(dir.toString()), BURST, Arrays.asList(node), (u, t, m, f) -> {}).process();
+		new SignumWithdrawals(new Database(dir.toString()), SIGNUM, Arrays.asList(node), (u, t, m, f) -> {}).process();
 		assertArrayEquals(tx, node.received.get(0));
 	}
 
@@ -188,7 +188,7 @@ class SignumWithdrawalsTest {
 		node.online = other.online = false;
 		withdrawals.process();
 		assertPaid();
-		assertEquals(1, db.getOpenWithdrawals(BURST).size());
+		assertEquals(1, db.getOpenWithdrawals(SIGNUM).size());
 	}
 
 	@Test
@@ -198,5 +198,16 @@ class SignumWithdrawalsTest {
 		other.chainTime = SAFE;
 		withdrawals.process();
 		assertRefunded();
+	}
+
+	@Test
+	void countsDelayedWithdrawals() throws Exception {
+		withdraw();
+		long started = EXPIRES - SignumWithdrawals.DEADLINE_MINUTES * 60;
+		long limit = started + SignumWithdrawals.DELAYED_MINUTES * 60;
+		assertEquals(0, withdrawals.countDelayed(limit));
+		assertEquals(1, withdrawals.countDelayed(limit + 1));
+		db.confirmWithdrawal(TXID);
+		assertEquals(0, withdrawals.countDelayed(limit + 1));
 	}
 }

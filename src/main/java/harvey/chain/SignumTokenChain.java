@@ -2,26 +2,26 @@ package harvey.chain;
 
 import signumj.entity.SignumValue;
 import harvey.Chain;
-import harvey.chain.BurstChain.Token;
+import harvey.chain.SignumChain.Token;
 
-public class BurstTokenChain implements Chain {
+public class SignumTokenChain implements Chain {
 	
 	String ticker, symbol;
 	long maxTip;
 	long factor;
 	
-	BurstChain burst;
+	SignumChain signum;
 	Token token;
 	
-	public BurstTokenChain(BurstChain burst, String ticker, String symbol, String id, long factor) {
+	public SignumTokenChain(SignumChain signum, String ticker, String symbol, String id, long factor) {
 		this.ticker = ticker;
 		this.symbol = symbol;
-		this.burst = burst;
+		this.signum = signum;
 		this.factor = factor;
 		
-		maxTip = burst.getMaxTip()/factor;
+		maxTip = signum.getMaxTip()/factor;
 		
-		token = burst.addToken(id, ticker, factor);
+		token = signum.addToken(id, ticker, factor);
 	}
 
 	@Override
@@ -41,7 +41,7 @@ public class BurstTokenChain implements Chain {
 
 	@Override
 	public String getFeeText() {
-		return burst.getTransactionFee().toUnformattedString() + " (paid in SIGNA, token ID: " + token.id.getID() + ")";
+		return signum.getTransactionFee().toUnformattedString() + " (paid in SIGNA, token ID: " + token.id.getID() + ")";
 	}
 
 	@Override
@@ -51,12 +51,12 @@ public class BurstTokenChain implements Chain {
 
 	@Override
 	public void showDepositMessage(String user, String[] args) {
-		burst.showDepositMessage(user, ticker, ticker);
+		signum.showDepositMessage(user, ticker, ticker);
 	}
 
 	@Override
 	public long getBalance(String user) {
-		return burst.getBalance(user, ticker);
+		return signum.getBalance(user, ticker);
 	}
 
 	@Override
@@ -65,7 +65,7 @@ public class BurstTokenChain implements Chain {
 	}
 
 	@Override
-	public long getBurstPrice() {
+	public long getSignaPrice() {
 		return token.price;
 	}
 	@Override
@@ -85,16 +85,16 @@ public class BurstTokenChain implements Chain {
 
 	@Override
 	public void withdraw(String user, String userAddress, String amount, int withdrawFee) throws Exception {
-		burst.withdrawToken(this, user, userAddress, amount, withdrawFee);
+		signum.withdrawToken(this, user, userAddress, amount, withdrawFee);
 	}
 
 	@Override
 	public boolean isTestnet() {
-		return burst.isTestnet();
+		return signum.isTestnet();
 	}
 	
 	@Override
 	public long getHeight() {
-	  return burst.getHeight();
+	  return signum.getHeight();
 	}
 }

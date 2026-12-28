@@ -187,7 +187,8 @@ cmd_install() {
 	[[ -d /run/systemd/system ]] || die "this server does not use systemd"
 	install_packages
 	install -d -m 700 "$ETC"
-	if [[ ! -s $TOKEN_FILE ]] && { : </dev/tty; } 2>/dev/null; then
+	# only needed while the repository is private
+	if [[ ! -s $TOKEN_FILE ]] && ! github -o /dev/null "$API/repos/$REPO" 2>/dev/null && { : </dev/tty; } 2>/dev/null; then
 		local token
 		read -rsp "GitHub token that can read $REPO (not shown): " token </dev/tty
 		echo

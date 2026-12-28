@@ -28,9 +28,9 @@ The workflow runs the tests, builds `harvey.jar` and publishes it as a GitHub re
 
 For a Linux server with systemd. An installed Java 21 or newer is used, otherwise it is installed on Ubuntu 22.04 or newer and Debian 13 or newer.
 
-**1. Create a token**, because this repository is private. On GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens. Choose only this repository, and only the permission **Contents: Read-only**. It expires, so note the date: updates stop working then, but Harvey keeps running.
+**1. Only while this repository is private: create a token.** On GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens. Choose only this repository, and only the permission **Contents: Read-only**. It expires, so note the date: updates stop working then, but Harvey keeps running.
 
-**2. Copy the script to the server and install Harvey**, which asks for the token:
+**2. Copy the script to the server and install Harvey**. It asks for the token if one is needed:
 
 ```bash
 scp deploy/harvey.sh you@server:
@@ -72,5 +72,5 @@ Each update backs up the database first. The last 10 backups are in `/var/backup
 |---|---|
 | `/var/lib/harvey` | `config.properties` and `db/`, only readable for Harvey and root |
 | `/opt/harvey` | the installed versions |
-| `/etc/harvey/github-token` | the GitHub token. Replace its content when the token has expired |
+| `/etc/harvey/github-token` | the GitHub token, if one is needed. Replace its content when the token has expired |
 | `/etc/harvey/harvey.env` | optional, for example `JAVA_TOOL_OPTIONS=-Xmx512m` |

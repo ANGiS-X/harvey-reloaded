@@ -263,21 +263,6 @@ They don't need an account, the coins wait for them.
 ? check my balance, how much do i have, show my coins, my transactions, transaction history, account overview
 ? kontostand, guthaben anzeigen, wie viel habe ich, meine coins sehen, verlauf, buchungen anzeigen, zeig mein guthaben
 `!bal` shows your balance, and `!history` your latest 10 transactions as a DM.
-+ waiting, oldcoins
-
-## oldcoins: What happened to my DOGE, LTC or BNB?
-= old balances in DOGE, LTC, BNB and ETH that are not supported anymore
-? where is my doge, dogecoin balance gone, litecoin ltc, bnb binance coin balance, ethereum eth, old balance, missing doge, withdraw doge, disabled coins
-? wo sind meine doge, dogecoin guthaben weg, litecoin, bnb guthaben, altes guthaben, alte coins, doge auszahlen, abgeschaltete coins
-To be honest: **I can't pay them out.** I was disconnected from DOGE, LTC, BNB and ETH some time ago, so I can't show or send them anymore.
-The DOGE wallet was emptied in April 2021, those coins are no longer there.
-Your old balance is still written down, nothing was deleted. But there is **no decision yet** whether and how it will be settled, so please don't count on it. We are sorry about that.
-Questions? Contact {admin}. Your SIGNA and Signum tokens are not affected.
-### de: Was ist mit meinen DOGE, LTC oder BNB passiert?
-Ganz ehrlich: **Ich kann sie nicht auszahlen.** Ich wurde vor einiger Zeit von DOGE, LTC, BNB und ETH getrennt und kann sie weder anzeigen noch verschicken.
-Die DOGE-Wallet wurde im April 2021 geleert, diese Coins sind nicht mehr da.
-Dein altes Guthaben ist weiterhin notiert, gelöscht wurde nichts. Es gibt aber **noch keine Entscheidung**, ob und wie es ausgeglichen wird, also rechne bitte nicht damit. Das tut uns leid.
-Fragen? Wende dich an {admin}. Deine SIGNA und Signum-Token sind nicht betroffen.
 + safe, help
 
 ## safe: Are my coins safe here?

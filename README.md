@@ -74,3 +74,9 @@ Each update backs up the database first. The last 10 backups are in `/var/backup
 | `/opt/harvey` | the installed versions |
 | `/etc/harvey/github-token` | the GitHub token, if one is needed. Replace its content when the token has expired |
 | `/etc/harvey/harvey.env` | optional, for example `JAVA_TOOL_OPTIONS=-Xmx512m` |
+
+## License
+
+[Apache License 2.0](LICENSE). Harvey was created by [jjos2372](https://github.com/jjos2372) and is maintained by [ohager](https://github.com/ohager).
+
+Harvey holds the coins of other people. If you run your own, you are responsible for them.

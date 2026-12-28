@@ -1,1 +1,76 @@
-# harvey
+# Harvey
+
+A tipping bot for the Signum community on Discord. It holds the coins of its users in a hot wallet.
+
+## Run it locally
+
+Needs Java 21.
+
+```bash
+cp config-sample.properties config.properties   # and fill it in
+./gradlew shadowJar
+java -jar build/libs/harvey.jar
+```
+
+`config.properties` and the database `db/` are read from the current folder. `./gradlew test` runs the tests.
+
+## Make a release
+
+On GitHub: **Actions > Release > Run workflow**, and enter a version like `v1.0.0`. Or push a tag:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+The workflow runs the tests, builds `harvey.jar` and publishes it as a GitHub release.
+
+## Install it on a server
+
+For a Linux server with systemd. An installed Java 21 or newer is used, otherwise it is installed on Ubuntu 22.04 or newer and Debian 13 or newer.
+
+**1. Only while this repository is private: create a token.** On GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens. Choose only this repository, and only the permission **Contents: Read-only**. It expires, so note the date: updates stop working then, but Harvey keeps running.
+
+**2. Copy the script to the server and install Harvey**. It asks for the token if one is needed:
+
+```bash
+scp deploy/harvey.sh you@server:
+ssh -t you@server sudo bash harvey.sh install
+```
+
+**3. Stop every other Harvey that uses the same wallet or bot token.** Two of them would credit each deposit twice.
+
+**4. Copy the settings and the database**, if you are moving. Stop Harvey before copying, otherwise the database can be damaged:
+
+```bash
+ssh you@server mkdir -m 700 harvey-move
+scp -r config.properties db you@server:harvey-move/
+ssh -t you@server 'sudo cp -r harvey-move/* /var/lib/harvey/ && rm -r harvey-move'
+```
+
+For a new bot, edit `/var/lib/harvey/config.properties` on the server instead.
+
+**5. Start it:** `sudo harvey start`
+
+If a Signum node runs on the same server, use it with `SIGNUM.node=http://localhost:8125`. After changing the Java of the server, stop Harvey and run `sudo harvey install` again.
+
+## Run it on the server
+
+| Command | What it does |
+|---|---|
+| `sudo harvey update` | installs the latest release. Goes back to the old version if the new one does not start |
+| `sudo harvey update v1.2.3` | installs a certain version |
+| `sudo harvey rollback` | goes back to the version before the last update |
+| `sudo harvey status` / `logs` | version and state / follows the log |
+| `sudo harvey start` / `stop` / `restart` | controls the service |
+| `sudo harvey backup` | backs up the database, Harvey stops for a moment |
+
+Harvey starts with the server, and again 30 seconds after a crash. After `!shutdown` on Discord it stays off until `sudo harvey start`.
+
+Each update backs up the database first. The last 10 backups are in `/var/backups/harvey`, on the same server, so copy them somewhere else regularly. Going back to an old version never restores the database, because coins may have been sent since the backup.
+
+| Path | Content |
+|---|---|
+| `/var/lib/harvey` | `config.properties` and `db/`, only readable for Harvey and root |
+| `/opt/harvey` | the installed versions |
+| `/etc/harvey/github-token` | the GitHub token, if one is needed. Replace its content when the token has expired |
+| `/etc/harvey/harvey.env` | optional, for example `JAVA_TOOL_OPTIONS=-Xmx512m` |

@@ -26,7 +26,7 @@ The workflow runs the tests, builds `harvey.jar` and publishes it as a GitHub re
 
 ## Install it on a server
 
-For a Linux server with systemd. Java is installed automatically on Ubuntu 22.04 or newer and Debian 13 or newer.
+For a Linux server with systemd. An installed Java 21 or newer is used, otherwise it is installed on Ubuntu 22.04 or newer and Debian 13 or newer.
 
 **1. Create a token**, because this repository is private. On GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens. Choose only this repository, and only the permission **Contents: Read-only**. It expires, so note the date: updates stop working then, but Harvey keeps running.
 
@@ -50,6 +50,8 @@ ssh -t you@server 'sudo cp -r harvey-move/* /var/lib/harvey/ && rm -r harvey-mov
 For a new bot, edit `/var/lib/harvey/config.properties` on the server instead.
 
 **5. Start it:** `sudo harvey start`
+
+If a Signum node runs on the same server, use it with `SIGNUM.node=http://localhost:8125`. After changing the Java of the server, stop Harvey and run `sudo harvey install` again.
 
 ## Run it on the server
 

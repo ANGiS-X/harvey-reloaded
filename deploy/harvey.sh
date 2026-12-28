@@ -148,20 +148,39 @@ switch_to() {
 	die "$new does not start, $old is running again"
 }
 
+# Finds a Java that is new enough. The one of the system first, so that updates of it are used
+find_java() {
+	local java major
+	for java in ${JAVA_HOME:+"$JAVA_HOME/bin/java"} /usr/bin/java "$(command -v java || true)" \
+			/usr/lib/jvm/*/bin/java /usr/local/*/bin/java /opt/*/bin/java /opt/*/*/bin/java; do
+		[[ -x $java ]] || continue
+		# the service has no access to home folders
+		[[ ! $(readlink -f "$java") =~ ^/(home|root)/ ]] || continue
+		major=$("$java" -XshowSettings:properties -version 2>&1 | sed -n 's/.*java.specification.version = //p') || continue
+		if [[ $major =~ ^(2[1-9]|[3-9][0-9])$ ]]; then
+			echo "$java"
+			return
+		fi
+	done
+}
+
 install_packages() {
-	local missing=()
+	local missing=() java
 	command -v curl >/dev/null || missing+=(curl)
 	command -v jq >/dev/null || missing+=(jq)
-	[[ -x /usr/bin/java ]] || missing+=(openjdk-21-jre-headless)
+	java=$(find_java)
+	[[ -n $java ]] || missing+=(openjdk-21-jre-headless)
 	if ((${#missing[@]})); then
 		command -v apt-get >/dev/null || die "please install: ${missing[*]}"
 		say "installing ${missing[*]}"
 		apt-get update -q
 		DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends "${missing[@]}"
+		java=$(find_java)
 	fi
-	local major
-	major=$(/usr/bin/java -XshowSettings:properties -version 2>&1 | sed -n 's/.*java.specification.version = //p')
-	[[ $major =~ ^(2[1-9]|[3-9][0-9])$ ]] || die "Harvey needs Java 21, but /usr/bin/java is $major"
+	[[ -n $java ]] || die "Harvey needs Java 21 or newer. If you have it: sudo JAVA_HOME=/path/to/jdk bash $0 install"
+	say "using $java"
+	mkdir -p "$APP"
+	ln -sfn "$java" "$APP/java"
 }
 
 cmd_install() {

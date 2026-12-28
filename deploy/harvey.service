@@ -12,7 +12,8 @@ User=harvey
 WorkingDirectory=/var/lib/harvey
 # optional, for example JAVA_TOOL_OPTIONS=-Xmx512m
 EnvironmentFile=-/etc/harvey/harvey.env
-ExecStart=/usr/bin/java -XX:+ExitOnOutOfMemoryError -jar /opt/harvey/current/harvey.jar
+# a link to the Java that was found during the installation
+ExecStart=/opt/harvey/java -XX:+ExitOnOutOfMemoryError -jar /opt/harvey/current/harvey.jar
 # restarts after a crash, but not after the command !shutdown
 Restart=on-failure
 RestartSec=30

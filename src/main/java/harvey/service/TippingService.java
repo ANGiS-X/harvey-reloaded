@@ -89,8 +89,8 @@ public class TippingService {
 	}
 
 	/** @param shares how many users can get something, what cannot be divided stays with the sender */
-	public synchronized Result startDrop(String id, String channel, String sender, Chain chain, long total, int shares,
-			long now) throws Exception {
+	public synchronized Result startDrop(String id, String operationId, String channel, String sender, Chain chain, long total,
+			int shares, long now) throws Exception {
 		if(shares < 1 || shares > MAX_DROP_SHARES)
 			return Result.failed(Status.INVALID_AMOUNT);
 		Status problem = checkAmount(chain, total);
@@ -101,7 +101,7 @@ public class TippingService {
 			return Result.failed(Status.TOO_SMALL);
 		if(db.getDrop(id) != null)
 			return Result.failed(Status.ALREADY_BOOKED);
-		if(!db.startDrop(id, channel, sender, chain.getTicker(), amountEach, shares, now + DROP_MILLIS))
+		if(!db.startDrop(id, operationId, channel, sender, chain.getTicker(), amountEach, shares, now + DROP_MILLIS))
 			return Result.failed(Status.NOT_ENOUGH_BALANCE);
 		return new Result(Status.BOOKED, amountEach, amountEach * shares, List.of());
 	}

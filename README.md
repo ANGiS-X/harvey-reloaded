@@ -28,6 +28,7 @@ bal - your balances
 deposit - how to deposit, like /deposit TRT
 withdraw - to your own wallet, like /withdraw ADDRESS 10 SIGNA
 tip - reply to a message with /tip 10 TRT
+drop - for the first who click, like /drop 100 TRT 5
 history - your latest transactions
 ask - questions about Signum and Harvey
 swap - token prices

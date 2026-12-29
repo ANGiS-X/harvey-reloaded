@@ -11,6 +11,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -19,18 +20,24 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 import org.telegram.telegrambots.meta.api.objects.Message;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.api.objects.User;
 
 import harvey.Database;
+import harvey.FakeChain;
 import harvey.command.Command;
 import harvey.command.Commands;
+import harvey.command.Drops;
 import harvey.command.Request;
+import harvey.service.TippingService;
+import harvey.service.WalletService;
 
 class TelegramUpdatesTest {
 
 	private static final long GROUP = -100123;
+	private static final String DROP = "t:-100123:7";
 	private static final User ALICE = user(1, "alice", false);
 
 	@TempDir
@@ -43,12 +50,19 @@ class TelegramUpdatesTest {
 	private final List<String> errors = new ArrayList<>();
 	private Instant now = Instant.ofEpochSecond(1462015105);
 	private Database db;
+	private Drops drops;
 	private TelegramUpdates updates;
 	private int nextUpdate = 1000;
 
 	@BeforeEach
 	void open() throws Exception {
 		db = new Database(dir.toString());
+		db.changeBalance("t.1", "TRT", 100);
+		FakeChain trt = new FakeChain(db, "TRT");
+		drops = new Drops(new TippingService(db, trt, "9", 0), new WalletService(db, Map.of("TRT", trt), 5), () -> 1000);
+		drops.addBoard("t:", new TelegramDropBoard(messenger, api, new TelegramMarkup(Set.of("bal"), id -> null), sender));
+		assertEquals(TippingService.Status.BOOKED,
+				drops.start(DROP, "t:-100123:1:7:drop", "-100123", "t.1", trt, 40, 2).status());
 		updates = create();
 	}
 
@@ -64,7 +78,7 @@ class TelegramUpdatesTest {
 					requests.add(request);
 					throw new IllegalStateException("broken");
 				}, "fail")));
-		return new TelegramUpdates(db, api, messenger, commands, new TipReceivers(db, api::getUsername), "HarveyBot",
+		return new TelegramUpdates(db, api, messenger, commands, drops, new TipReceivers(db, api::getUsername), "HarveyBot",
 				(where, e) -> errors.add(where + ": " + e.getMessage()), () -> now);
 	}
 
@@ -109,8 +123,7 @@ class TelegramUpdatesTest {
 	void startShowsTheHelp() throws Exception {
 		handle(message(1, ALICE, "/start hi"));
 		sender.submit(() -> {}).get();
-		assertEquals(1, api.sent.size());
-		assertEquals("1: <b>How can I help you?</b>", api.sent.get(0).split("\n")[0]);
+		assertEquals("1: <b>How can I help you?</b>", api.sent.get(1).split("\n")[0]);
 	}
 
 	@Test
@@ -187,5 +200,40 @@ class TelegramUpdatesTest {
 		assertEquals("t.3", db.findTelegramUser("carol"));
 		assertEquals("Name3", db.getTelegramName("t.3"));
 		assertNull(db.findTelegramUser("alice"));
+	}
+
+	private void click(User user, long chat, String data) {
+		CallbackQuery click = new CallbackQuery();
+		click.setId("c");
+		click.setFrom(user);
+		click.setMessage(message(chat, user(9, "HarveyBot", true), "Drop!"));
+		click.setData(data);
+		Update update = new Update();
+		update.setUpdateId(nextUpdate++);
+		update.setCallbackQuery(click);
+		updates.handle(update);
+	}
+
+	@Test
+	void aClickGivesOneShare() throws Exception {
+		User bob = user(2, "bob", false);
+		click(bob, GROUP, "drop:" + DROP);
+		click(bob, GROUP, "drop:" + DROP);
+		assertEquals(List.of("c: You got 20 TRT! Check it with /bal, or tip someone.",
+				"c: You already got your share of this drop."), api.answers);
+		assertEquals(20, db.getBalance("t.2", "TRT"));
+		assertEquals("Name2", db.getTelegramName("t.2"));
+	}
+
+	@Test
+	void ignoresClicksThatDoNotBelongToTheDrop() throws Exception {
+		click(user(5, "bot", true), GROUP, "drop:" + DROP);
+		assertEquals(List.of(), api.answers);
+		User bob = user(2, "bob", false);
+		click(bob, GROUP, "other");
+		click(bob, 2, "drop:" + DROP);
+		click(bob, GROUP, "drop:175928847299117063");
+		assertEquals(List.of("c: null", "c: null", "c: null"), api.answers);
+		assertEquals(0, db.getBalance("t.2", "TRT"));
 	}
 }

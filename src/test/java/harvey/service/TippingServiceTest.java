@@ -123,18 +123,18 @@ class TippingServiceTest {
 
 	@Test
 	void dropKeepsTheRest() throws Exception {
-		assertEquals(Status.INVALID_AMOUNT, service.startDrop("7", "9", ALICE, trt, 100, 51, 0).status());
-		assertEquals(Status.INVALID_AMOUNT, service.startDrop("7", "9", ALICE, trt, 100, 0, 0).status());
-		assertEquals(Status.TOO_SMALL, service.startDrop("7", "9", ALICE, trt, 2, 3, 0).status());
-		assertEquals(Status.ABOVE_LIMIT, service.startDrop("7", "9", ALICE, trt, 1001, 3, 0).status());
-		assertEquals(Status.NOT_ENOUGH_BALANCE, service.startDrop("7", "9", ALICE, trt, 101, 1, 0).status());
-		assertEquals(Status.BOOKED, service.startDrop("7", "9", ALICE, trt, 100, 3, 0).status());
+		assertEquals(Status.INVALID_AMOUNT, service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 100, 51, 0).status());
+		assertEquals(Status.INVALID_AMOUNT, service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 100, 0, 0).status());
+		assertEquals(Status.TOO_SMALL, service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 2, 3, 0).status());
+		assertEquals(Status.ABOVE_LIMIT, service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 1001, 3, 0).status());
+		assertEquals(Status.NOT_ENOUGH_BALANCE, service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 101, 1, 0).status());
+		assertEquals(Status.BOOKED, service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 100, 3, 0).status());
 		assertBalances(1, 0, 0);
 	}
 
 	@Test
 	void expiredDropGoesBack() throws Exception {
-		service.startDrop("7", "9", ALICE, trt, 100, 3, 5);
+		service.startDrop("7", "discord:9:7:drop", "9", ALICE, trt, 100, 3, 5);
 		assertEquals(Drop.Claim.RECEIVED, service.claimDrop("7", BOB, 6));
 		assertTrue(service.closeExpiredDrops(4 + TippingService.DROP_MILLIS).isEmpty());
 		List<Drop> closed = service.closeExpiredDrops(5 + TippingService.DROP_MILLIS);

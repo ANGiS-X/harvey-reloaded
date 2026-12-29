@@ -19,6 +19,7 @@ import harvey.Messenger;
 class TelegramMessenger implements Messenger {
 
 	private static final int MAX_TRIES = 5;
+	private static final int MAX_POPUP = 200;
 	private static final int TOO_MANY_REQUESTS = 429;
 
 	private static final Logger log = LoggerFactory.getLogger(TelegramMessenger.class);
@@ -53,6 +54,12 @@ class TelegramMessenger implements Messenger {
 		CompletableFuture<Integer> sent = new CompletableFuture<>();
 		run(() -> sendPart(chat, replyTo, markup.render(message), 0, 1, buttonText, buttonData, sent), 0, sent);
 		return sent;
+	}
+
+	/** @return at most 200 characters, for the answer to a click */
+	String toPlain(String text) {
+		String plain = markup.toPlain(text);
+		return plain.substring(0, Math.min(MAX_POPUP, plain.length()));
 	}
 
 	private void run(Runnable work, long seconds, CompletableFuture<?> result) {

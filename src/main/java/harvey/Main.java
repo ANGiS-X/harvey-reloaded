@@ -95,6 +95,8 @@ public class Main {
 		AdminService adminService = new AdminService(db, wallet, botId, databaseFolder);
 		Drops drops = new Drops(tipping, wallet, System::currentTimeMillis);
 		drops.addBoard("", new DiscordDropBoard(jda));
+		if(telegram != null)
+			drops.addBoard("t:", telegram.getDropBoard());
 
 		BiConsumer<String, Exception> errors = (where, e) -> reportError(where, e, monitor, messenger, admin);
 
@@ -118,13 +120,13 @@ public class Main {
 		if(telegram != null) {
 			PlatformInfo telegramInfo = telegram.getInfo();
 			List<Command> telegramCommands = new ArrayList<>(WalletCommands.create(telegramInfo, wallet));
-			telegramCommands.addAll(TippingCommands.create(tipping, wallet, null, null, System::currentTimeMillis));
+			telegramCommands.addAll(TippingCommands.create(tipping, wallet, drops, null, System::currentTimeMillis));
 			String telegramAdmin = conf.getProperty("t.admin", "").trim();
 			telegramCommands.addAll(InfoCommands.create(telegramInfo, wallet, swapInfo, stakingInfo,
 					loadFaq(conf, withdrawFee, telegramAdmin.isEmpty() ? "the operator of this bot" : telegramAdmin),
 					clef, textModel, askLimit));
 			try {
-				telegram.start(new Commands(telegramCommands), errors);
+				telegram.start(new Commands(telegramCommands), drops, errors);
 			}
 			catch (Exception e) {
 				// Discord works without it

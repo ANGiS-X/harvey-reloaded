@@ -16,6 +16,8 @@ import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 import harvey.Database;
 import harvey.Messenger;
 import harvey.command.Commands;
+import harvey.command.DropBoard;
+import harvey.command.Drops;
 import harvey.command.PlatformInfo;
 
 /** Harvey on Telegram. */
@@ -31,6 +33,7 @@ public class TelegramBot {
 	private final String username;
 	private final TelegramClient client;
 	private final TelegramMessenger messenger;
+	private final DropBoard dropBoard;
 	private volatile boolean isStarted;
 
 	private TelegramBot(String username, String token, Database db) {
@@ -44,6 +47,7 @@ public class TelegramBot {
 			return thread;
 		});
 		messenger = new TelegramMessenger(client, markup, sender);
+		dropBoard = new TelegramDropBoard(messenger, client, markup, sender);
 	}
 
 	/** @return null if Telegram is not set up */
@@ -71,6 +75,10 @@ public class TelegramBot {
 		return messenger;
 	}
 
+	public DropBoard getDropBoard() {
+		return dropBoard;
+	}
+
 	public PlatformInfo getInfo() {
 		return new PlatformInfo("Telegram", "@" + username, null, true,
 				"Please [open our private chat](https://t.me/" + username + "?start=hi), press Start and try again.");
@@ -81,9 +89,9 @@ public class TelegramBot {
 	 *
 	 * @param errors is told where something unexpected happened
 	 */
-	public void start(Commands commands, BiConsumer<String, Exception> errors) throws Exception {
-		TelegramUpdates updates = new TelegramUpdates(db, client, messenger, commands, new TipReceivers(db, client::getUsername),
-				username, errors, Instant::now);
+	public void start(Commands commands, Drops drops, BiConsumer<String, Exception> errors) throws Exception {
+		TelegramUpdates updates = new TelegramUpdates(db, client, messenger, commands, drops,
+				new TipReceivers(db, client::getUsername), username, errors, Instant::now);
 		client.setListener(updates::handle);
 		new TelegramBotsApi(DefaultBotSession.class).registerBot(client);
 		isStarted = true;

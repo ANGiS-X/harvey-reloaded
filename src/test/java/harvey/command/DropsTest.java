@@ -59,7 +59,7 @@ class DropsTest {
 	}
 
 	private void start(String id) throws Exception {
-		assertEquals(TippingService.Status.BOOKED, drops.start(id, "9", "1", trt, 40, 2).status());
+		assertEquals(TippingService.Status.BOOKED, drops.start(id, "op:" + id, "9", "1", trt, 40, 2).status());
 	}
 
 	@Test

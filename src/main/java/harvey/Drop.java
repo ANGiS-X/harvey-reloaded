@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 /**
  * Coins for the first users that click a button.
  *
- * @param id the Discord message with the command
+ * @param id of the message with the command
  * @param message the message with the button, null if not sent yet
  * @param expires time in milliseconds after which the rest goes back to the sender
  * @param receivers users that got a share, in the order of their clicks

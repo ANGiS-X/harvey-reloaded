@@ -229,7 +229,8 @@ public class TippingCommands {
 		long amount = parseAmount(request, reply, chain);
 		if(amount == 0)
 			return;
-		Status status = drops.start(request.messageId(), request.room(), request.user(), chain, amount, shares).status();
+		Status status = drops.start(request.messageId(), request.operationId("drop"), request.room(), request.user(), chain,
+				amount, shares).status();
 		if(status == Status.TOO_SMALL)
 			answer(request, reply, "this is not enough for " + shares + " users");
 		else if(status != Status.BOOKED)

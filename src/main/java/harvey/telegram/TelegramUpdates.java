@@ -12,14 +12,17 @@ import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 import org.telegram.telegrambots.meta.api.objects.Message;
 import org.telegram.telegrambots.meta.api.objects.MessageEntity;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.api.objects.User;
+import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 import harvey.Database;
 import harvey.MessageRouter;
 import harvey.command.Commands;
+import harvey.command.Drops;
 import harvey.command.Request;
 
 /** Turns what Telegram sends into requests, each at most once. */
@@ -38,18 +41,20 @@ class TelegramUpdates {
 	private final TelegramApi api;
 	private final TelegramMessenger messenger;
 	private final Commands commands;
+	private final Drops drops;
 	private final TipReceivers receivers;
 	private final String botName;
 	private final BiConsumer<String, Exception> errors;
 	private final Supplier<Instant> clock;
 
 	/** @param errors is told where something unexpected happened */
-	TelegramUpdates(Database db, TelegramApi api, TelegramMessenger messenger, Commands commands, TipReceivers receivers,
-			String botName, BiConsumer<String, Exception> errors, Supplier<Instant> clock) {
+	TelegramUpdates(Database db, TelegramApi api, TelegramMessenger messenger, Commands commands, Drops drops,
+			TipReceivers receivers, String botName, BiConsumer<String, Exception> errors, Supplier<Instant> clock) {
 		this.db = db;
 		this.api = api;
 		this.messenger = messenger;
 		this.commands = commands;
+		this.drops = drops;
 		this.receivers = receivers;
 		this.botName = botName;
 		this.errors = errors;
@@ -60,6 +65,10 @@ class TelegramUpdates {
 	void handle(Update update) {
 		String where = "Telegram update";
 		try {
+			if(update.getCallbackQuery() != null) {
+				click(update.getCallbackQuery());
+				return;
+			}
 			Message message = update.getMessage();
 			if(message == null || message.getFrom() == null || message.getFrom().getIsBot())
 				return;
@@ -83,6 +92,24 @@ class TelegramUpdates {
 		}
 		catch (Exception e) {
 			errors.accept(where, e);
+		}
+	}
+
+	private void click(CallbackQuery click) throws Exception {
+		if(click.getFrom().getIsBot())
+			return;
+		String answer = null;
+		String data = click.getData() == null ? "" : click.getData();
+		// only for drops of this chat, nobody else can see them
+		if(click.getMessage() != null && data.startsWith(Drops.BUTTON + "t:" + click.getMessage().getChatId() + ":"))
+			answer = messenger.toPlain(drops.click(data.substring(Drops.BUTTON.length()), remember(click.getFrom()),
+					click.getMessage().getMessageId().toString()));
+		try {
+			api.answerClick(click.getId(), answer);
+		}
+		catch (TelegramApiException e) {
+			// Telegram refuses it if the click is too old
+			log.warn("could not answer a click: {}", e.getMessage());
 		}
 	}
 

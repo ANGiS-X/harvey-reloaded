@@ -36,7 +36,7 @@ fees - withdrawal fees
 terms - my terms and conditions
 ```
 
-Leave the privacy mode of the bot on, then it only sees commands and answers to its own messages. `!rain`, welcome tips and the admin commands are only on Discord.
+Leave the privacy mode of the bot on, then it only sees commands and answers to its own messages. If there are several bots in a group, Telegram may deliver only commands like `/tip@YourHarveyBot`, which is what the command menu inserts. `!rain`, welcome tips and the admin commands are only on Discord.
 
 Users have to press **Start** in the private chat once, before Harvey can write to them. To tip, reply to a message of the user. `/tip 10 TRT @name` works if Harvey has seen this user before.
 

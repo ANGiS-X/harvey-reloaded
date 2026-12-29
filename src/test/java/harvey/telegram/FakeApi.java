@@ -20,6 +20,8 @@ class FakeApi implements TelegramApi {
 	/** Thrown by the next calls */
 	final Deque<TelegramApiException> problems = new ArrayDeque<>();
 	int nextMessage = 100;
+	/** How long the next edit takes */
+	volatile long slowEditMillis;
 
 	static TelegramApiException error(int code, Integer retryAfter) {
 		try {
@@ -48,6 +50,8 @@ class FakeApi implements TelegramApi {
 	@Override
 	public void edit(String chat, int message, String html, String buttonText, String buttonData) throws TelegramApiException {
 		fail();
+		java.util.concurrent.locks.LockSupport.parkNanos(slowEditMillis * 1_000_000);
+		slowEditMillis = 0;
 		editTimes.add(System.nanoTime() / 1_000_000);
 		edits.add(chat + " " + message + ": " + html + (buttonData == null ? "" : " [" + buttonData + "]"));
 	}
@@ -64,9 +68,5 @@ class FakeApi implements TelegramApi {
 	@Override
 	public String getUsername(long chat, long user) {
 		return null;
-	}
-
-	@Override
-	public void ping() {
 	}
 }

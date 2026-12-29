@@ -83,6 +83,14 @@ class TipReceiversTest {
 	}
 
 	@Test
+	void namesThatTelegramDoesNotKnow() {
+		Message message = message(GROUP, user(1, null, false), "/tip@HarveyBot 1 TRT @\u0416\u043e\u0440\u0430");
+		assertEquals(unclear("@\u0416\u043e\u0440\u0430"), find(replyTo(message, user(3, null, false)), null));
+		message = withMention(message(GROUP, user(1, null, false), "/tip 1 TRT @bob @x"), "@bob", null);
+		assertEquals(new Result(List.of("t.2"), List.of("@x")), find(message, (chat, user) -> "bob"));
+	}
+
+	@Test
 	void nameMovedToSomebodyElse() {
 		assertEquals(unclear("@bob"), find(tip("@bob"), (chat, user) -> "robert"));
 		assertEquals(unclear("@bob"), find(tip("@bob"), (chat, user) -> ""));

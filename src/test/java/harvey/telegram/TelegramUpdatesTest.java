@@ -72,13 +72,17 @@ class TelegramUpdatesTest {
 	}
 
 	private TelegramUpdates create() {
+		return create("555");
+	}
+
+	private TelegramUpdates create(String botId) {
 		Commands commands = new Commands(List.of(
 				Command.of(null, (request, reply) -> requests.add(request), "bal", "tip", "ask"),
 				Command.of(null, (request, reply) -> {
 					requests.add(request);
 					throw new IllegalStateException("broken");
 				}, "fail")));
-		return new TelegramUpdates(db, api, messenger, commands, drops, new TipReceivers(db, api::getUsername), "HarveyBot",
+		return new TelegramUpdates(db, api, messenger, commands, drops, new TipReceivers(db, api::getUsername), "HarveyBot", botId,
 				(where, e) -> errors.add(where + ": " + e.getMessage()), () -> now);
 	}
 
@@ -133,6 +137,14 @@ class TelegramUpdatesTest {
 		updates = create();
 		handle(5, message(GROUP, ALICE, "/bal"));
 		assertRequests(1);
+	}
+
+	@Test
+	void anotherBotHasItsOwnNumbers() {
+		handle(1000, message(GROUP, ALICE, "/bal"));
+		updates = create("666");
+		handle(5, message(GROUP, ALICE, "/bal"));
+		assertRequests(2);
 	}
 
 	@Test

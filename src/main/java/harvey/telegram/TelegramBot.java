@@ -9,9 +9,6 @@ import java.util.function.BiConsumer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.telegram.telegrambots.meta.TelegramBotsApi;
-import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
-import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 
 import harvey.Database;
 import harvey.Messenger;
@@ -34,11 +31,14 @@ public class TelegramBot {
 	private final TelegramClient client;
 	private final TelegramMessenger messenger;
 	private final DropBoard dropBoard;
-	private volatile boolean isStarted;
+	private final String botId;
+	private volatile TelegramPolling polling;
 
 	private TelegramBot(String username, String token, Database db) {
 		this.db = db;
 		this.username = username;
+		// a token is like ID:SECRET
+		botId = token.split(":")[0];
 		client = new TelegramClient(username, token);
 		TelegramMarkup markup = new TelegramMarkup(COMMANDS, this::findName);
 		ScheduledExecutorService sender = Executors.newSingleThreadScheduledExecutor(work -> {
@@ -85,29 +85,20 @@ public class TelegramBot {
 	}
 
 	/**
-	 * Starts to listen.
+	 * Starts to listen in the background, and tries again if Telegram is not available.
 	 *
 	 * @param errors is told where something unexpected happened
 	 */
-	public void start(Commands commands, Drops drops, BiConsumer<String, Exception> errors) throws Exception {
+	public void start(Commands commands, Drops drops, BiConsumer<String, Exception> errors) {
 		TelegramUpdates updates = new TelegramUpdates(db, client, messenger, commands, drops,
-				new TipReceivers(db, client::getUsername), username, errors, Instant::now);
-		client.setListener(updates::handle);
-		new TelegramBotsApi(DefaultBotSession.class).registerBot(client);
-		isStarted = true;
+				new TipReceivers(db, client::getUsername), username, botId, errors, Instant::now);
+		polling = new TelegramPolling(client::getUpdates, updates::handle, Instant::now);
+		new Thread(polling, "Telegram updates").start();
 		log.info("listening on Telegram as @{}", username);
 	}
 
 	/** @return null if all is fine */
 	public String findConnectionProblem() {
-		if(!isStarted)
-			return "The Telegram bot could not be started, see the log. Restart Harvey to try again.";
-		try {
-			client.ping();
-			return null;
-		}
-		catch (TelegramApiException e) {
-			return "Telegram cannot be reached: " + e.getMessage();
-		}
+		return polling == null ? "The Telegram bot was not started." : polling.findProblem();
 	}
 }

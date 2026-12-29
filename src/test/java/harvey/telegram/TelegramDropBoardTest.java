@@ -51,6 +51,7 @@ class TelegramDropBoardTest {
 	@Test
 	void showsManyClicksWithFewEdits() throws Exception {
 		assertEquals(4000, PAUSE);
+		api.slowEditMillis = 500;
 		update(1, true);
 		waitForEdits(1);
 		for (int i = 2; i <= 5; i++)

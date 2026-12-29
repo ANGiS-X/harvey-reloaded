@@ -78,7 +78,8 @@ public class Main {
 		JDA jda = discord.getJda();
 		TelegramBot telegram = TelegramBot.create(conf, db);
 		Messenger messenger = new MessageRouter(new DiscordMessenger(jda), telegram == null ? null : telegram.getMessenger());
-		String botId = getBotId(conf, () -> jda.getSelfUser().getId());
+		String discordId = jda.getSelfUser().getId();
+		String botId = getBotId(conf, () -> discordId);
 
 		Map<String, Chain> chains = new LinkedHashMap<>();
 		SignumChain signum = new SignumChain(conf, db, messenger, botId, monitor::addNotice);
@@ -91,8 +92,9 @@ public class Main {
 		log.info("List of coins: {}", chains.keySet());
 
 		WalletService wallet = new WalletService(db, chains, withdrawFee);
-		TippingService tipping = new TippingService(db, signum, botId, Long.parseLong(conf.getProperty("welcomeTip", "0")));
-		AdminService adminService = new AdminService(db, wallet, botId, databaseFolder);
+		// welcome tips and the excess belong to the account that !bot uses, only the fees may go to another one
+		TippingService tipping = new TippingService(db, signum, discordId, Long.parseLong(conf.getProperty("welcomeTip", "0")));
+		AdminService adminService = new AdminService(db, wallet, discordId, databaseFolder);
 		Drops drops = new Drops(tipping, wallet, System::currentTimeMillis);
 		drops.addBoard("", new DiscordDropBoard(jda));
 		if(telegram != null)
@@ -125,13 +127,7 @@ public class Main {
 			telegramCommands.addAll(InfoCommands.create(telegramInfo, wallet, swapInfo, stakingInfo,
 					loadFaq(conf, withdrawFee, telegramAdmin.isEmpty() ? "the operator of this bot" : telegramAdmin),
 					clef, textModel, askLimit));
-			try {
-				telegram.start(new Commands(telegramCommands), drops, errors);
-			}
-			catch (Exception e) {
-				// Discord works without it
-				errors.accept("Telegram start", e);
-			}
+			telegram.start(new Commands(telegramCommands), drops, errors);
 			monitor.addCheck("Telegram connection", 10, telegram::findConnectionProblem);
 		}
 		monitor.start();

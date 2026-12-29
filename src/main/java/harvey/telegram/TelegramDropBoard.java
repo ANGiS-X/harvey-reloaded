@@ -20,6 +20,7 @@ class TelegramDropBoard implements DropBoard {
 
 	/** Between two edits of a drop, Telegram accepts about 20 messages a minute in a group */
 	static final long PAUSE_MILLIS = 4000;
+	private static final int MAX_TRIES = 5;
 
 	private static final Logger log = LoggerFactory.getLogger(TelegramDropBoard.class);
 
@@ -28,6 +29,7 @@ class TelegramDropBoard implements DropBoard {
 		Message message;
 		boolean isScheduled;
 		long lastEdit;
+		int problems;
 	}
 
 	private final TelegramMessenger messenger;
@@ -77,30 +79,40 @@ class TelegramDropBoard implements DropBoard {
 		Drop drop;
 		Message message;
 		synchronized(this) {
-			state.isScheduled = false;
-			state.lastEdit = now();
 			drop = state.drop;
 			message = state.message;
 		}
+		long pause = 0;
 		try {
 			api.edit(drop.channel(), Integer.parseInt(drop.message()), markup.render(message).get(0),
 					drop.isOpen() ? Drops.BUTTON_TEXT : null, drop.isOpen() ? Drops.BUTTON + drop.id() : null);
 		}
 		catch (TelegramApiException e) {
-			long pause = TelegramMessenger.getPause(e);
-			if(pause > 0) {
-				schedule(state, TimeUnit.SECONDS.toMillis(pause));
-				return;
-			}
-			log.warn("could not update drop {}: {}", drop.id(), e.getMessage());
+			if(++state.problems < MAX_TRIES)
+				pause = TelegramMessenger.getPause(e, state.problems);
+			if(pause == 0)
+				log.warn("could not update drop {}: {}", drop.id(), e.getMessage());
 		}
 		catch (RuntimeException e) {
 			log.warn("could not update drop {}: {}", drop.id(), e.toString());
 		}
-		if(!drop.isOpen()) {
-			synchronized(this) {
-				states.remove(drop.id());
-			}
+		finish(state, drop, pause);
+	}
+
+	/** @param retrySeconds 0 if the edit does not have to be repeated */
+	private synchronized void finish(State state, Drop shown, long retrySeconds) {
+		// the pause starts now, because an edit can take a while
+		state.isScheduled = false;
+		state.lastEdit = now();
+		if(retrySeconds > 0) {
+			schedule(state, TimeUnit.SECONDS.toMillis(retrySeconds));
+			return;
 		}
+		state.problems = 0;
+		if(state.drop != shown)
+			// changed in the meantime
+			schedule(state, PAUSE_MILLIS);
+		else if(!shown.isOpen())
+			states.remove(shown.id());
 	}
 }

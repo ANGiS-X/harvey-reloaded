@@ -2,6 +2,8 @@ package harvey.telegram;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +19,8 @@ class TipReceivers {
 
 	/** Sends the posts of a channel to its group */
 	private static final long CHANNEL_POSTS = 777000;
+
+	private static final Pattern NAME = Pattern.compile("(?<!\\S)@\\S+");
 
 	private static final Logger log = LoggerFactory.getLogger(TipReceivers.class);
 
@@ -49,11 +53,23 @@ class TipReceivers {
 					addName(message.getChatId(), text, result);
 			}
 		}
+		addUnknownNames(message, result);
 		Message original = message.getReplyToMessage();
 		if(result.users.isEmpty() && result.unclear.isEmpty() && original != null && original.getFrom() != null
 				&& hasContent(original))
 			add(original.getFrom(), original.getFrom().getFirstName(), result);
 		return result;
+	}
+
+	/** Telegram does not mark names that cannot exist, but somebody was meant by them. */
+	private static void addUnknownNames(Message message, Result result) {
+		Matcher name = NAME.matcher(message.getText());
+		while(name.find()) {
+			int start = name.start();
+			if(message.getEntities() == null || message.getEntities().stream().noneMatch(entity ->
+					entity.getOffset() <= start && start < entity.getOffset() + entity.getLength()))
+				result.unclear.add(name.group());
+		}
 	}
 
 	/** In groups with topics, each message seems to be a reply to the notice that the topic was created. */

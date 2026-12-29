@@ -28,7 +28,8 @@ import harvey.command.Request;
 /** Turns what Telegram sends into requests, each at most once. */
 class TelegramUpdates {
 
-	private static final String LAST_UPDATE = "telegram.lastUpdate";
+	/** The ID of the bot follows, because each one has its own numbers */
+	private static final String LAST_UPDATE = "telegram.lastUpdate:";
 	/** After a week without updates Telegram continues with a random number. It repeats updates for a day at most. */
 	private static final Duration NUMBERS_VALID = Duration.ofDays(6);
 	/** Nobody expects that something happens long after the command, for example if the bot was down */
@@ -44,12 +45,13 @@ class TelegramUpdates {
 	private final Drops drops;
 	private final TipReceivers receivers;
 	private final String botName;
+	private final String lastUpdateName;
 	private final BiConsumer<String, Exception> errors;
 	private final Supplier<Instant> clock;
 
 	/** @param errors is told where something unexpected happened */
 	TelegramUpdates(Database db, TelegramApi api, TelegramMessenger messenger, Commands commands, Drops drops,
-			TipReceivers receivers, String botName, BiConsumer<String, Exception> errors, Supplier<Instant> clock) {
+			TipReceivers receivers, String botName, String botId, BiConsumer<String, Exception> errors, Supplier<Instant> clock) {
 		this.db = db;
 		this.api = api;
 		this.messenger = messenger;
@@ -57,6 +59,7 @@ class TelegramUpdates {
 		this.drops = drops;
 		this.receivers = receivers;
 		this.botName = botName;
+		lastUpdateName = LAST_UPDATE + botId;
 		this.errors = errors;
 		this.clock = clock;
 	}
@@ -130,7 +133,7 @@ class TelegramUpdates {
 	/** Stores the number before the command runs, so that a crash can lose a command but never repeat it. */
 	private boolean isNew(int number) throws Exception {
 		long now = clock.get().getEpochSecond();
-		String last = db.getMisc(LAST_UPDATE);
+		String last = db.getMisc(lastUpdateName);
 		if(last != null) {
 			String[] parts = last.split(":");
 			if(number <= Long.parseLong(parts[0]) && now - Long.parseLong(parts[1]) < NUMBERS_VALID.toSeconds()) {
@@ -138,7 +141,7 @@ class TelegramUpdates {
 				return false;
 			}
 		}
-		db.setMisc(LAST_UPDATE, number + ":" + now);
+		db.setMisc(lastUpdateName, number + ":" + now);
 		return true;
 	}
 

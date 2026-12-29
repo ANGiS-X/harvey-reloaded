@@ -22,7 +22,4 @@ interface TelegramApi {
 
 	/** @return the current username, empty if there is none, null if the user is not in this chat */
 	String getUsername(long chat, long user) throws TelegramApiException;
-
-	/** Fails if Telegram cannot be reached or does not accept the token */
-	void ping() throws TelegramApiException;
 }

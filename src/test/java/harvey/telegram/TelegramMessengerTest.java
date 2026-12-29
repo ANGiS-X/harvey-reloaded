@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletionException;
@@ -13,6 +14,9 @@ import java.util.concurrent.ScheduledExecutorService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
+import org.telegram.telegrambots.meta.exceptions.TelegramApiRequestException;
 
 import harvey.Message;
 
@@ -46,6 +50,29 @@ class TelegramMessengerTest {
 		assertTrue(messenger.send("t.123", Message.text("hi")).join());
 		assertTrue(System.nanoTime() - start >= 1_000_000_000L);
 		assertEquals(List.of("123: hi"), api.sent);
+	}
+
+	@Test
+	void triesAgainAfterConnectionProblems() {
+		api.problems.add(new TelegramApiException("timeout", new IOException("timeout")));
+		assertTrue(messenger.send("t.123", Message.text("hi")).join());
+		assertEquals(List.of("123: hi"), api.sent);
+	}
+
+	@Test
+	void neverShowsAButtonTwice() {
+		// it may have arrived, and the coins of the drop are returned now
+		api.problems.add(new TelegramApiException("timeout", new IOException("timeout")));
+		Assertions.assertThrows(CompletionException.class, () -> messenger.sendTo("-5", 7, Message.text("x"), "Go", "x:1").join());
+		assertEquals(List.of(), api.sent);
+	}
+
+	@Test
+	void repeatsOnlyWhatMayWorkLater() {
+		assertEquals(4, TelegramMessenger.getPause(FakeApi.error(502, null), 2));
+		assertEquals(0, TelegramMessenger.getPause(FakeApi.error(400, null), 1));
+		// sent, but the answer could not be read
+		assertEquals(0, TelegramMessenger.getPause(new TelegramApiRequestException("Unable to deserialize response"), 1));
 	}
 
 	@Test

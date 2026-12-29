@@ -89,7 +89,8 @@ class TelegramMessenger implements Messenger {
 				sendPart(chat, replyTo, parts, index + 1, 1, buttonText, buttonData, sent);
 		}
 		catch (TelegramApiException e) {
-			long pause = getPause(e);
+			// it may have arrived, which is fine for a text but not for a button
+			long pause = buttonData != null && !isTooFast(e) ? 0 : getPause(e, tries);
 			if(pause == 0 || tries == MAX_TRIES)
 				sent.completeExceptionally(e);
 			else
@@ -97,14 +98,25 @@ class TelegramMessenger implements Messenger {
 		}
 	}
 
-	/** @return seconds after which Telegram accepts the request, 0 if it was refused for another reason */
-	static long getPause(TelegramApiException e) {
+	/**
+	 * @param tries how often it was tried already
+	 * @return seconds after which it may work, 0 if Telegram refused it or if it arrived
+	 */
+	static long getPause(TelegramApiException e, int tries) {
+		long pause = 1L << tries;
 		if(!(e instanceof TelegramApiRequestException))
-			return 0;
+			// no connection
+			return pause;
 		TelegramApiRequestException refused = (TelegramApiRequestException) e;
-		if(refused.getErrorCode() == null || refused.getErrorCode() != TOO_MANY_REQUESTS)
-			return 0;
-		return refused.getParameters() == null || refused.getParameters().getRetryAfter() == null ? 1
-				: Math.max(1, refused.getParameters().getRetryAfter());
+		int code = refused.getErrorCode() == null ? 0 : refused.getErrorCode();
+		if(code == TOO_MANY_REQUESTS)
+			return refused.getParameters() == null || refused.getParameters().getRetryAfter() == null ? pause
+					: Math.max(1, refused.getParameters().getRetryAfter());
+		return code >= 500 ? pause : 0;
+	}
+
+	private static boolean isTooFast(TelegramApiException e) {
+		return e instanceof TelegramApiRequestException
+				&& Integer.valueOf(TOO_MANY_REQUESTS).equals(((TelegramApiRequestException) e).getErrorCode());
 	}
 }

@@ -18,6 +18,7 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import javax.annotation.Nonnull;
@@ -26,12 +27,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import harvey.Markets.Price;
-import harvey.chain.BinanceChain;
 import harvey.chain.SignumChain;
 import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
 import harvey.chain.SignumTestnetChain;
-import harvey.telegram.TelegramBot;
+import harvey.discord.DiscordMessenger;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -92,6 +92,8 @@ public class DiscordBot extends ListenerAdapter {
 	Database db;
 
 	Monitor monitor;
+
+	Messenger messenger;
 
 	SignumChain signum;
 
@@ -156,42 +158,22 @@ public class DiscordBot extends ListenerAdapter {
 		textModel = TextModel.create(conf);
 		askLimit = new AskLimit(Integer.parseInt(conf.getProperty("ai.maxPerUser", "20").trim()), Instant::now);
 		// markets = Markets.getInstance();
-		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
+		messenger = new MessageRouter(new DiscordMessenger(jda), null);
+		String botId = getBotId(conf, () -> jda.getSelfUser().getId());
 
-		signum = new SignumChain(conf, db, jda, tbot, monitor::addNotice);
+		signum = new SignumChain(conf, db, messenger, botId, monitor::addNotice);
 		chains.put(signum.getTicker(), signum);
 
 		for (Chain token : signum.getTokenChains())
 			chains.put(token.getTicker(), token);
 
-//		BitcoinChain litecoin = new LitecoinChain(conf, db, jda, tbot);
-//		chains.put(litecoin.getTicker(), litecoin);
-
-//		DogecoinChain doge = new DogecoinChain(conf, db, jda, tbot);
-//		chains.put(doge.getTicker(), doge);
-
-//		BinanceChain bc = new BinanceChain(conf, db, jda, tbot);
-//		chains.put(bc.getTicker(), bc);
-
-		SignumTestnetChain tsignum = new SignumTestnetChain(signum, conf, db, jda, tbot);
+		SignumTestnetChain tsignum = new SignumTestnetChain(signum, conf, db, messenger, botId);
 		chains.put(tsignum.getTicker(), tsignum);
-
-//		EthereumChain ethereum = new EthereumChain(conf, db, jda, tbot);
-//		chains.put(ethereum.getTicker(), ethereum);
-//
-//		WEENUSChain weenus = new WEENUSChain(ethereum);
-//		chains.put(weenus.getTicker(), weenus);
-
-//		BitcoinChain bitcoin = new BitcoinChain(conf, db, jda, tbot);
-//		chains.put(bitcoin.getTicker(), bitcoin);
 
 		log.info("List of coins:");
 		for (String key : chains.keySet()) {
 			log.info(key);
 		}
-
-		if(tbot!=null)
-			tbot.setChains(chains);
 
 		List<Chain> signumChains = new ArrayList<>(chains.values());
 		signumChains.remove(tsignum);
@@ -203,6 +185,12 @@ public class DiscordBot extends ListenerAdapter {
 		monitor.reportStart(db);
 		// deploy/harvey.sh waits for this line
 		log.info("Harvey {} is running", DiscordBot.class.getPackage().getImplementationVersion());
+	}
+
+	/** @return the account that gets the fees */
+	static String getBotId(Properties conf, Supplier<String> discordId) {
+		String botId = conf.getProperty("botId");
+		return botId == null || botId.isEmpty() ? discordId.get() : botId;
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -358,7 +346,7 @@ public class DiscordBot extends ListenerAdapter {
 					return;
 
 				// Send a DM with the deposit details
-				chain.showDepositMessage(author.getId(), args);
+				messenger.send(author.getId(), chain.getDepositMessage(author.getId()));
 
 				if(!event.isFromType(ChannelType.PRIVATE)) {
 					event.getChannel().sendMessage(author.getAsMention() + " I've just sent you a DM with instructions.").queue();

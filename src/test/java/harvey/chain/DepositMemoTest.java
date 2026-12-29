@@ -1,10 +1,11 @@
 package harvey.chain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
-import java.util.LinkedHashMap;
 import java.util.Properties;
+import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,10 +13,12 @@ import org.junit.jupiter.api.io.TempDir;
 
 import harvey.Chain;
 import harvey.Database;
-import harvey.TelegramBotInterface;
+import harvey.Messenger;
 
 /** Users may have stored their memo, so it must never change. */
 class DepositMemoTest {
+
+	private static final Messenger NOBODY = (user, message) -> CompletableFuture.completedFuture(false);
 
 	@TempDir
 	Path dir;
@@ -30,23 +33,12 @@ class DepositMemoTest {
 		conf.setProperty("SIGNUM.passphrase", "one");
 		conf.setProperty("SIGNUM_TESTNET.passphrase", "two");
 		db = new Database(dir.toString());
-		TelegramBotInterface bot = new TelegramBotInterface() {
-			public boolean validUser(String user) {
-				return true;
-			}
-
-			public void sendMessage(String user, String title, String msg, String footer) {
-			}
-
-			public void setChains(LinkedHashMap<String, Chain> chains) {
-			}
-		};
-		signum = new SignumChain(conf, db, null, bot);
-		testnet = new SignumTestnetChain(signum, conf, db, null, bot);
+		signum = new SignumChain(conf, db, NOBODY, "9", text -> {});
+		testnet = new SignumTestnetChain(signum, conf, db, NOBODY, "9");
 	}
 
 	private void assertMemo(String memo, Chain chain, String user) throws Exception {
-		chain.showDepositMessage(user, new String[0]);
+		assertTrue(chain.getDepositMessage(user).text().contains(memo));
 		assertEquals(memo, db.getAddress(user, chain.getTicker()));
 	}
 

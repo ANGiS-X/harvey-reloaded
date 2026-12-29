@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import org.apache.commons.codec.binary.Hex;
 import org.junit.jupiter.api.BeforeEach;
@@ -69,7 +70,7 @@ class UnmatchedDepositsTest {
 
 	private UnmatchedDeposits create(long now) throws Exception {
 		withdrawals = new SignumWithdrawals(db, SIGNUM, Arrays.asList(node),
-				(user, title, msg, footer) -> notices.add(user + ": " + title));
+				(user, message) -> CompletableFuture.completedFuture(notices.add(user + ": " + message.title())));
 		return new UnmatchedDeposits(db, withdrawals, new UnmatchedDeposits.Payer() {
 			@Override
 			public byte[] sign(long recipient, long amount, String message) throws Exception {

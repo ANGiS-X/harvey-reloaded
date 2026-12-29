@@ -13,6 +13,8 @@ import org.slf4j.LoggerFactory;
 import harvey.Database;
 import harvey.Database.Booking;
 import harvey.Database.Withdrawal;
+import harvey.Message;
+import harvey.Messenger;
 import signumj.entity.SignumID;
 import signumj.entity.response.http.BRSError;
 import signumj.service.NodeService;
@@ -52,10 +54,6 @@ class SignumWithdrawals {
 		long getChainTime() throws Exception;
 	}
 
-	interface Messenger {
-		void send(String user, String title, String msg, String footer);
-	}
-
 	private final Database db;
 	private final String chain;
 	private final List<Node> nodes;
@@ -88,15 +86,15 @@ class SignumWithdrawals {
 
 		// from here on the withdrawal is stored and must not be reported as failed
 		if(broadcast(txid, signedTx)) {
-			messenger.send(user, "Withdraw has been broadcast!",
-					"Transaction ID of your withdrawal:\n`" + txid + "`",
-					"Check your balance with the !bal command.");
+			messenger.send(user, Message.of("Withdraw has been broadcast!",
+					"Transaction ID of your withdrawal:\n`" + txid + "`")
+					.withFooter("Check your balance with the !bal command."));
 		}
 		else {
-			messenger.send(user, "Withdraw is being processed",
+			messenger.send(user, Message.of("Withdraw is being processed",
 					"The network did not accept your withdrawal yet, I will keep trying."
-					+ " Transaction ID:\n`" + txid + "`",
-					"If it does not go through within a few hours you get an automatic refund.");
+					+ " Transaction ID:\n`" + txid + "`")
+					.withFooter("If it does not go through within a few hours you get an automatic refund."));
 		}
 	}
 
@@ -175,10 +173,10 @@ class SignumWithdrawals {
 		if(answers > 0 && gone == answers) {
 			if(db.refundWithdrawal(withdrawal.txid)) {
 				log.warn("withdrawal {} of user {} expired and was refunded", withdrawal.txid, withdrawal.user);
-				messenger.send(withdrawal.user, "Withdraw refunded",
+				messenger.send(withdrawal.user, Message.of("Withdraw refunded",
 						"The network did not accept your withdrawal, so I put the amount back into your balance."
-						+ " Transaction ID:\n`" + withdrawal.txid + "`",
-						"Check your balance with the !bal command.");
+						+ " Transaction ID:\n`" + withdrawal.txid + "`")
+						.withFooter("Check your balance with the !bal command."));
 			}
 			return;
 		}

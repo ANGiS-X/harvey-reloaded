@@ -5,6 +5,7 @@ import java.util.Map;
 
 import signumj.entity.SignumValue;
 import harvey.Chain;
+import harvey.Message;
 import harvey.chain.SignumChain.Token;
 
 /** A token on the Signum blockchain, see SignumTokens for the list. */
@@ -57,8 +58,8 @@ public class SignumTokenChain implements Chain {
 	}
 
 	@Override
-	public void showDepositMessage(String user, String[] args) {
-		signum.showDepositMessage(user, ticker, ticker);
+	public Message getDepositMessage(String user) throws Exception {
+		return signum.getDepositMessage(user, ticker, ticker);
 	}
 
 	@Override

@@ -6,13 +6,13 @@ import java.util.List;
 import harvey.Database.Transaction;
 
 /** Describes the latest transactions of a user. */
-class History {
+public class History {
 
 	/** Entries to look at, more than shown because some are for coins that are not supported anymore */
 	private static final int SEARCHED = 200;
 	private static final long DISCORD_EPOCH = 1420070400000L;
 
-	interface Formatter {
+	public interface Formatter {
 		/** @return the amount with its coin, null if the coin is not supported anymore */
 		String format(String ticker, long amount);
 	}
@@ -20,13 +20,13 @@ class History {
 	private final Database db;
 	private final Formatter formatter;
 
-	History(Database db, Formatter formatter) {
+	public History(Database db, Formatter formatter) {
 		this.db = db;
 		this.formatter = formatter;
 	}
 
 	/** @return a line for each transaction, the latest first */
-	List<String> describe(String user, int limit) throws Exception {
+	public List<String> describe(String user, int limit) throws Exception {
 		List<String> lines = new ArrayList<>();
 		for (Transaction transaction : db.getTransactions(user, SEARCHED)) {
 			if(lines.size() == limit)

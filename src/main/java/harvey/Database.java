@@ -433,7 +433,7 @@ public class Database {
 	}
 
 	/** @return null if there is no such drop */
-	synchronized Drop getDrop(String id) throws SQLException {
+	public synchronized Drop getDrop(String id) throws SQLException {
 		List<String> receivers = query(res -> res.getString(1),
 				"SELECT user FROM dropclaims WHERE dropid=? ORDER BY place", id);
 		return queryFirst(null, res -> new Drop(id, res.getString(1), res.getString(2), res.getString(3), res.getString(4),
@@ -442,7 +442,7 @@ public class Database {
 	}
 
 	/** Gives the user a share, but only one and not from an own drop. */
-	synchronized Drop.Claim claimDrop(String id, String user, long now) throws Exception {
+	public synchronized Drop.Claim claimDrop(String id, String user, long now) throws Exception {
 		Drop drop = getDrop(id);
 		if(drop != null && drop.receivers().contains(user))
 			return Drop.Claim.ALREADY_RECEIVED;

@@ -12,15 +12,15 @@ import java.util.stream.Collectors;
  * @param expires time in milliseconds after which the rest goes back to the sender
  * @param receivers users that got a share, in the order of their clicks
  */
-record Drop(String id, String channel, String message, String sender, String ticker, long amountEach, int shares,
+public record Drop(String id, String channel, String message, String sender, String ticker, long amountEach, int shares,
 		long expires, boolean isOpen, List<String> receivers) {
 
-	enum Claim {
+	public enum Claim {
 		RECEIVED, ALREADY_RECEIVED, OWN_DROP, OVER
 	}
 
 	/** @param formatter makes a text from a ticker and an amount */
-	String describe(BiFunction<String, Long, String> formatter) {
+	public String describe(BiFunction<String, Long, String> formatter) {
 		int left = shares - receivers.size();
 		String text = "<@" + sender + "> drops **" + formatter.apply(ticker, amountEach * shares) + "**!\n"
 				+ "The first " + shares + " who click get **" + formatter.apply(ticker, amountEach) + "** each.\n\n";

@@ -486,7 +486,7 @@ public class DiscordBot extends ListenerAdapter {
 				event.getChannel().sendMessageEmbeds(builder.build()).queue();
 			}
 			else if(content.equals("!ask") || content.startsWith("!ask ")) {
-				String question = Faq.getQuestion(event.getMessage().getContentRaw());
+				String question = Faq.withoutMentions(event.getMessage().getContentRaw().trim().replaceFirst("^(!bot\\s+)?!ask", "")).trim();
 				AskLimit.Result limit = clef != null && faq.isFreeQuestion(question)
 						? askLimit.use(event.getAuthor().getId()) : new AskLimit.Result(false, null);
 				if(limit.allowed())

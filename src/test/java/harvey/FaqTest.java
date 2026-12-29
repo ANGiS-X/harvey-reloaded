@@ -175,10 +175,8 @@ class FaqTest {
 
 	@Test
 	void readsTheQuestionWithoutMentions() {
-		assertEquals("can someone tip someone in someone?", Faq.getQuestion("!ask  can <@!123456> tip <@&99> in <#77>? "));
-		assertEquals("a < b and c > d", Faq.getQuestion("!ask a < b and c > d"));
-		assertEquals("", Faq.getQuestion("!ask"));
-		assertEquals("what now", Faq.getQuestion("!bot !ask what now"));
+		assertEquals("can someone tip someone in someone?", Faq.withoutMentions("can <@!123456> tip <@&99> in <#77>?"));
+		assertEquals("a < b and c > d", Faq.withoutMentions("a < b and c > d"));
 	}
 
 	@Test

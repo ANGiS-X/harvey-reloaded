@@ -73,7 +73,7 @@ public class History {
 
 	private String getSender(String txid) throws Exception {
 		String sender = db.getSender(txid);
-		return sender != null && sender.matches("\\d+") ? " from <@" + sender + ">" : "";
+		return sender != null && sender.matches("(t\\.)?\\d+") ? " from <@" + sender + ">" : "";
 	}
 
 	/** @return the day, shown by Discord in the language and time zone of the user */

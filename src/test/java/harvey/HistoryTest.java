@@ -45,6 +45,13 @@ class HistoryTest {
 	}
 
 	@Test
+	void showsATipOnTelegram() throws Exception {
+		db.changeBalance("t.111", "TRT", 100);
+		db.transfer("t.111", "TRT", "t:-1:1462015105:7:tip", 30, Arrays.asList("t.222"));
+		assertHistory("t.222", "**+30 TRT** tip from <@t.111>, " + TIME);
+	}
+
+	@Test
 	void explainsEveryKindOfTransaction() throws Exception {
 		db.book("12345", new Booking(ALICE, "SIGNUM", 50));
 		db.book("67890", new Booking(ALICE, "SIGNUM", -20));

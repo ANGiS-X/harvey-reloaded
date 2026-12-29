@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 import org.slf4j.Logger;
@@ -34,6 +35,7 @@ import harvey.discord.DiscordMessenger;
 import harvey.service.AdminService;
 import harvey.service.TippingService;
 import harvey.service.WalletService;
+import harvey.telegram.TelegramBot;
 import net.dv8tion.jda.api.JDA;
 
 /** Reads the settings, connects everything and starts it. */
@@ -74,7 +76,8 @@ public class Main {
 		// needed by the chains, which start to listen at once
 		DiscordBot discord = new DiscordBot(conf.getProperty("token"), admin, conf.getProperty("mainServer"));
 		JDA jda = discord.getJda();
-		Messenger messenger = new MessageRouter(new DiscordMessenger(jda), null);
+		TelegramBot telegram = TelegramBot.create(conf, db);
+		Messenger messenger = new MessageRouter(new DiscordMessenger(jda), telegram == null ? null : telegram.getMessenger());
 		String botId = getBotId(conf, () -> jda.getSelfUser().getId());
 
 		Map<String, Chain> chains = new LinkedHashMap<>();
@@ -93,6 +96,8 @@ public class Main {
 		Drops drops = new Drops(tipping, wallet, System::currentTimeMillis);
 		drops.addBoard("", new DiscordDropBoard(jda));
 
+		BiConsumer<String, Exception> errors = (where, e) -> reportError(where, e, monitor, messenger, admin);
+
 		SwapInfo swapInfo = new SwapInfo(conf);
 		StakingInfo stakingInfo = new StakingInfo(conf);
 		Clef clef = Clef.create(conf);
@@ -107,9 +112,26 @@ public class Main {
 				clef, textModel, askLimit));
 		commands.addAll(AdminCommands.create(adminService, wallet, () -> System.exit(0), discord::getUserName));
 		discord.start(new Commands(commands), drops, tipping, wallet,
-				(where, e) -> reportError(where, e, monitor, messenger, admin));
+				errors);
 
 		HealthChecks.addTo(monitor, conf, db, jda, signum, signumChains);
+		if(telegram != null) {
+			PlatformInfo telegramInfo = telegram.getInfo();
+			List<Command> telegramCommands = new ArrayList<>(WalletCommands.create(telegramInfo, wallet));
+			telegramCommands.addAll(TippingCommands.create(tipping, wallet, null, null, System::currentTimeMillis));
+			String telegramAdmin = conf.getProperty("t.admin", "").trim();
+			telegramCommands.addAll(InfoCommands.create(telegramInfo, wallet, swapInfo, stakingInfo,
+					loadFaq(conf, withdrawFee, telegramAdmin.isEmpty() ? "the operator of this bot" : telegramAdmin),
+					clef, textModel, askLimit));
+			try {
+				telegram.start(new Commands(telegramCommands), errors);
+			}
+			catch (Exception e) {
+				// Discord works without it
+				errors.accept("Telegram start", e);
+			}
+			monitor.addCheck("Telegram connection", 10, telegram::findConnectionProblem);
+		}
 		monitor.start();
 
 		// also returns the rest of drops that expired while the bot was down

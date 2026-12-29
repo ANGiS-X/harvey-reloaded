@@ -61,6 +61,8 @@ public class Database {
 	/** Holds the coins of open drops, so that they still count as owed */
 	private static final String DROP_USER = "DROP";
 
+	private static final int MAX_NAME = 256;
+
 	private Connection conn;
 	
 	private Logger log = LoggerFactory.getLogger(Database.class);
@@ -114,6 +116,11 @@ public class Database {
 				+ "   place           INT,"
 				+ "   PRIMARY KEY (dropid, user))";
 
+		String createTelegramUsers = "CREATE TABLE IF NOT EXISTS telegramusers "
+				+ "  (id              VARCHAR(64) PRIMARY KEY,"
+				+ "   username        VARCHAR(64),"
+				+ "   name            VARCHAR(256))";
+
 		try (Statement stmt = conn.createStatement()) {
 			// write commits out immediately instead of up to half a second later
 			stmt.execute("SET WRITE_DELAY 0");
@@ -125,6 +132,7 @@ public class Database {
 			stmt.execute(createMisc);
 			stmt.execute(createDrops);
 			stmt.execute(createDropClaims);
+			stmt.execute(createTelegramUsers);
 			stmt.execute("CREATE INDEX IF NOT EXISTS transactions_txid ON transactions(txid)");
 		}
 		
@@ -522,6 +530,30 @@ public class Database {
 			update("INSERT INTO misc (name, value) VALUES(?, ?)", name, value);
 
 		log.info("set misc {} {}", name, value);
+	}
+
+	/**
+	 * Remembers how a Telegram user is called now.
+	 *
+	 * @param username may be null, belongs to nobody else from now on
+	 */
+	public synchronized void setTelegramUser(String id, String username, String name) throws Exception {
+		String shortName = name.substring(0, Math.min(MAX_NAME, name.length()));
+		atomically(() -> {
+			if(username != null)
+				update("UPDATE telegramusers SET username=NULL WHERE LOWER(username)=LOWER(?) AND id<>?", username, id);
+			update("MERGE INTO telegramusers (id, username, name) KEY(id) VALUES(?, ?, ?)", id, username, shortName);
+		});
+	}
+
+	/** @return the ID of the last user we saw with this username, null if there is none */
+	public synchronized String findTelegramUser(String username) throws SQLException {
+		return queryFirst(null, res -> res.getString(1), "SELECT id FROM telegramusers WHERE LOWER(username)=LOWER(?)", username);
+	}
+
+	/** @return null if we never saw this user */
+	public synchronized String getTelegramName(String id) throws SQLException {
+		return queryFirst(null, res -> res.getString(1), "SELECT name FROM telegramusers WHERE id=?", id);
 	}
 
 	public synchronized long getBalance(String user, String ticker) throws SQLException {

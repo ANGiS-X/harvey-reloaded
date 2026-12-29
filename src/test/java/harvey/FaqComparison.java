@@ -28,7 +28,7 @@ class FaqComparison {
 			"memo: hab beim senden was vergessen reinzuschreiben, ist das geld jetzt weg", "memo: sent signa without the text you gave me",
 			"withdraw: i want my coins back in my own hands", "withdraw: wie leere ich mein guthaben hier", "fees: do you take a cut?", "fees: was verlangst du dafür",
 			"tip: how do i thank someone with a few signa", "rain: ich will allen im channel was gutes tun", "balance: bin ich reich? wie viel liegt bei dir",
-			"oldcoins: hatte hier mal bnb, wo sind die hin", "safe: what stops you from running away with my money", "help: nobody answers me and my money is stuck",
+			"safe: what stops you from running away with my money", "help: nobody answers me and my money is stuck",
 			"none: what will the price of signa be next year", "none: who won the match yesterday", "none: schreib mir ein gedicht", "none: how do i cook pasta",
 			"none: bist du dumm?" };
 

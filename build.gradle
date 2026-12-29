@@ -11,7 +11,7 @@ java {
 }
 
 application {
-    mainClass = 'harvey.DiscordBot'
+    mainClass = 'harvey.Main'
 }
 
 repositories {

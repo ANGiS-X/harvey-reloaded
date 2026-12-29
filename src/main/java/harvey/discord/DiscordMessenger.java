@@ -9,7 +9,9 @@ import harvey.Message;
 import harvey.Messenger;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
+import net.dv8tion.jda.api.entities.MessageChannel;
 import net.dv8tion.jda.api.entities.MessageEmbed;
+import net.dv8tion.jda.api.requests.restaction.MessageAction;
 
 /** Sends direct messages on Discord. */
 public class DiscordMessenger implements Messenger {
@@ -32,8 +34,7 @@ public class DiscordMessenger implements Messenger {
 			}
 			jda.retrieveUserById(user)
 					.flatMap(found -> found.openPrivateChannel())
-					.flatMap(channel -> message.isPlain() ? channel.sendMessage(message.text())
-							: channel.sendMessageEmbeds(toEmbed(message)))
+					.flatMap(channel -> prepare(channel, message))
 					.queue(done -> sent.complete(true), e -> fail(user, e, sent));
 		}
 		catch (RuntimeException e) {
@@ -45,6 +46,10 @@ public class DiscordMessenger implements Messenger {
 	private static void fail(String user, Throwable e, CompletableFuture<Boolean> sent) {
 		log.warn("could not message user {}: {}", user, e.getMessage());
 		sent.complete(false);
+	}
+
+	static MessageAction prepare(MessageChannel channel, Message message) {
+		return message.isPlain() ? channel.sendMessage(message.text()) : channel.sendMessageEmbeds(toEmbed(message));
 	}
 
 	public static MessageEmbed toEmbed(Message message) {

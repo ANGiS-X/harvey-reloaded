@@ -41,7 +41,7 @@ import signumj.util.SignumUtils;
 import harvey.Chain;
 import harvey.Database;
 import harvey.Database.Booking;
-import harvey.DiscordBot;
+import harvey.Main;
 import harvey.Message;
 import harvey.Messenger;
 import io.reactivex.Single;
@@ -101,7 +101,7 @@ public class SignumChain extends TimerTask implements Chain {
 	}
 
 	public static void main(String[] args) throws Exception {
-		FileInputStream input = new FileInputStream(DiscordBot.DEF_CONF_FILE);
+		FileInputStream input = new FileInputStream(Main.CONFIG_FILE);
 		Properties conf = new Properties();
 		conf.load(input);
 

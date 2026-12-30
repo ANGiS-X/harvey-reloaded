@@ -37,22 +37,22 @@ class JokesTest {
 
 	@Test
 	void tellsAJokeInTheLanguage() {
-		assertTrue(jokes.getAll("de").contains(jokes.answer("!joke de")));
-		assertTrue(jokes.getAll("yue").contains(jokes.answer("!joke  Kantonese")));
+		assertTrue(jokes.getAll("de").contains(jokes.tell("de")));
+		assertTrue(jokes.getAll("yue").contains(jokes.tell("Kantonese")));
 	}
 
 	@Test
-	void isEnglishWithoutOrWithAnUnknownLanguage() {
-		assertTrue(jokes.getAll("en").contains(jokes.answer("!joke")));
-		assertTrue(jokes.getAll("en").contains(jokes.answer("!joke tlh")));
-		assertTrue(jokes.getAll("en").contains(jokes.answer("!joke ../faq")));
+	void isEnglishIfTheLanguageIsUnknown() {
+		assertTrue(jokes.getAll("en").contains(jokes.tell("")));
+		assertTrue(jokes.getAll("en").contains(jokes.tell("tlh")));
+		assertTrue(jokes.getAll("en").contains(jokes.tell("../faq")));
 	}
 
 	@Test
 	void drawsDifferentJokes() {
 		Set<String> drawn = new HashSet<>();
 		for (int i = 0; i < 50; i++)
-			drawn.add(jokes.answer("!joke"));
+			drawn.add(jokes.tell(""));
 		assertTrue(drawn.size() > 30, "only " + drawn.size());
 	}
 

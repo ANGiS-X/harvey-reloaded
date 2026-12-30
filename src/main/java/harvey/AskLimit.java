@@ -8,10 +8,10 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /** Limits how many questions a user can ask the AI models in a day, so that one user cannot use up all of them. */
-class AskLimit {
+public class AskLimit {
 
 	/** @param note tells the user about the limit, null if there is nothing to say yet */
-	record Result(boolean allowed, String note) {
+	public record Result(boolean allowed, String note) {
 	}
 
 	private static final double WARN_AT = 0.8;
@@ -21,13 +21,13 @@ class AskLimit {
 	private final Map<String, Integer> used = new HashMap<>();
 	private LocalDate day;
 
-	AskLimit(int maxPerUser, Supplier<Instant> clock) {
+	public AskLimit(int maxPerUser, Supplier<Instant> clock) {
 		this.maxPerUser = maxPerUser;
 		this.clock = clock;
 	}
 
 	/** Counts a question */
-	synchronized Result use(String userId) {
+	public synchronized Result use(String userId) {
 		// the same time as the free allocation of Cloudflare
 		LocalDate today = LocalDate.ofInstant(clock.get(), ZoneOffset.UTC);
 		if(!today.equals(day)) {

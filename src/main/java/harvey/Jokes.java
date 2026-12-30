@@ -13,10 +13,10 @@ import java.util.random.RandomGenerator;
  * Jokes about Signum. There is a file for each language in the folder jokes of the resources,
  * with a joke in each line. The same line of every file is the same joke.
  */
-class Jokes {
+public class Jokes {
 
 	static final String DEFAULT_LANGUAGE = "en";
-	static final List<String> LANGUAGES = List.of("en", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ro",
+	public static final List<String> LANGUAGES = List.of("en", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ro",
 			"ru", "tr", "uk", "vi", "yue", "zh");
 
 	/** What people may write instead of the language tag */
@@ -26,7 +26,7 @@ class Jokes {
 	private final Map<String, List<String>> jokes = new HashMap<>();
 	private final RandomGenerator random;
 
-	Jokes(RandomGenerator random) {
+	public Jokes(RandomGenerator random) {
 		this.random = random;
 		for (String language : LANGUAGES)
 			jokes.put(language, load(language));
@@ -59,10 +59,9 @@ class Jokes {
 		return jokes.get(language);
 	}
 
-	/** @param command like "!joke" or "!joke de" */
-	String answer(String command) {
-		String[] args = command.trim().split("\\s+");
-		List<String> list = getAll(args.length > 1 ? getLanguage(args[1]) : DEFAULT_LANGUAGE);
+	/** @param tag see {@link #getLanguage(String)} */
+	public String tell(String tag) {
+		List<String> list = getAll(getLanguage(tag));
 		return list.get(random.nextInt(list.size()));
 	}
 }

@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import org.apache.commons.codec.binary.Hex;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,7 +74,7 @@ class SignumWithdrawalsTest {
 		db = new Database(dir.toString());
 		db.changeBalance("alice", SIGNUM, 100);
 		withdrawals = new SignumWithdrawals(db, SIGNUM, Arrays.asList(node, other),
-				(user, title, msg, footer) -> messages.add(user + ": " + title));
+				(user, message) -> CompletableFuture.completedFuture(messages.add(user + ": " + message.title())));
 	}
 
 	private void withdraw() throws Exception {
@@ -142,7 +143,7 @@ class SignumWithdrawalsTest {
 		node.accepts = other.accepts = false;
 		withdraw();
 		node.accepts = true;
-		new SignumWithdrawals(new Database(dir.toString()), SIGNUM, Arrays.asList(node), (u, t, m, f) -> {}).process();
+		new SignumWithdrawals(new Database(dir.toString()), SIGNUM, Arrays.asList(node), (user, message) -> CompletableFuture.completedFuture(true)).process();
 		assertArrayEquals(tx, node.received.get(0));
 	}
 

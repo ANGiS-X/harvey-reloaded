@@ -12,7 +12,7 @@ cp config-sample.properties config.properties   # and fill it in
 java -jar build/libs/harvey.jar
 ```
 
-`config.properties` and the database `db_prod` are read from the current folder. `./gradlew test` runs the tests.
+`config.properties` and the database `db` are read from the current folder. `./gradlew test` runs the tests.
 
 ## Telegram
 

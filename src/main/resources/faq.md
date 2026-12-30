@@ -193,7 +193,78 @@ Sobald sie Trinkgeld als Listing-Gebühr akzeptieren. 😄
 Große Börsen kosten großes Geld, und wir sind ein Community-Coin: keine Investoren, keine Marketingabteilung, nur wir und ein Bot namens Harvey. Für Listings haben wir schon genug Geld verbrannt, siehe `!ask exchanges`.
 
 Was uns wirklich dorthin bringt, sind **Killer-Apps**, die Leute benutzen wollen. Du hast eine Idee? Probier `!ask build`. Du baust sie, und dann kann Binance uns fragen: „Wann Signum?“
-+ build, exchanges
++ moon, build, exchanges
+
+## moon: 🌙 When moon?
+= when the price of SIGNA rises, moon, pump, price predictions, why the price is low. Not the prices of tokens
+? when moon, wen moon, to the moon, mooning, when pump, pump it, price prediction, price of signa, why is the price so low, will signa go up, when does the price rise, when bull run, all time high ath, number go up
+? wann mond, zum mond, wann pump, wann steigt der kurs, kursprognose, warum ist der preis so niedrig, wird signa steigen, wann geht es hoch, wann bullenmarkt, signa kurs
+Let me check with mission control:
+
+- **Rocket:** built. It runs on hard disks, so no loud engines
+- **Fuel:** mostly coffee and community spirit
+- **Launch date:** somewhere between "soon" and "when it's ready"
+- **Crew:** still boarding, and you are blocking the door
+
+To be honest, nobody knows where the price goes, and I'm a tipping bot, not an oracle. Whoever promises you a moon date wants to sell you the ticket.
+
+What helps more than asking: use it, tip someone, or build something with `!ask build`
+### de: 🌙 Wann Mond?
+Ich frage kurz bei der Bodenstation nach:
+
+- **Rakete:** steht bereit. Sie läuft mit Festplatten, also ganz ohne Triebwerkslärm
+- **Treibstoff:** hauptsächlich Kaffee und Gemeinschaftsgeist
+- **Starttermin:** irgendwo zwischen „bald“ und „wenn sie fertig ist“
+- **Crew:** steigt noch ein, und du stehst in der Tür
+
+Mal ehrlich: Niemand weiß, wohin der Kurs geht, und ich bin ein Trinkgeld-Bot, kein Orakel. Wer dir ein Datum für den Mond verspricht, will dir das Ticket verkaufen.
+
+Was mehr hilft als fragen: benutzen, Trinkgeld geben oder etwas bauen, siehe `!ask build`
++ lambo, binance, build
+
+## lambo: 🏎️ When Lambo?
+= getting rich with SIGNA, Lamborghini, becoming a millionaire
+? when lambo, wen lambo, lamborghini, will i get rich, how to get rich, become a millionaire, financial freedom, quit my job, retire early
+? wann lambo, lamborghini, wann werde ich reich, wie werde ich reich, millionär werden, finanzielle freiheit, job kündigen, früher in rente
+Good news: your Lambo is ready. It is 1:64 scale and fits in your pocket.
+
+For the big one, here is my plan:
+1. Collect tips
+2. ???
+3. Lambo
+
+I'm stuck at step 2, so please keep your job for now. And the trunk is far too small for mining disks anyway.
+
+⚠️ Seriously: never put in money that you can't afford to lose.
+### de: 🏎️ Wann Lambo?
+Gute Nachricht: Dein Lambo ist fertig. Maßstab 1:64, passt in jede Hosentasche.
+
+Für den großen habe ich diesen Plan:
+1. Trinkgeld sammeln
+2. ???
+3. Lambo
+
+Ich hänge bei Schritt 2 fest, also behalte deinen Job lieber noch. Und für Mining-Festplatten ist der Kofferraum sowieso viel zu klein.
+
+⚠️ Im Ernst: Steck nie Geld hinein, dessen Verlust du dir nicht leisten kannst.
++ moon, mining, tip
+
+## dead: 🧟 Is Signum dead?
+= whether the project is dead, abandoned or still alive
+? is signum dead, dead project, dead coin, is this project still alive, abandoned, is anybody still here, still active, rip signum
+? ist signum tot, totes projekt, toter coin, lebt das projekt noch, eingeschlafen, ist hier noch jemand, noch aktiv
+If so, nobody told the blockchain. It has been running since 2014 and still makes a new block about every 4 minutes. That is a pretty good pulse.
+
+We are small, we are stubborn, and we have outlived a few exchanges that were much bigger than us, see `!ask exchanges`.
+
+Not convinced? Say hello here. If somebody answers, we are alive. If only I answer, please try again after breakfast.
+### de: 🧟 Ist Signum tot?
+Falls ja, hat es der Blockchain niemand gesagt. Sie läuft seit 2014 und macht immer noch ungefähr alle 4 Minuten einen neuen Block. Das ist ein ziemlich guter Puls.
+
+Wir sind klein, wir sind stur, und wir haben schon ein paar Börsen überlebt, die viel größer waren als wir, siehe `!ask exchanges`.
+
+Nicht überzeugt? Sag hier mal Hallo. Wenn jemand antwortet, leben wir. Wenn nur ich antworte, versuch es bitte nach dem Frühstück noch einmal.
++ special, build
 
 ## swap: 🔄 How do I swap tokens?
 = exchanging SIGNA and Signum tokens like TRT, token prices, SignumSwap

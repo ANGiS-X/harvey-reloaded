@@ -146,7 +146,7 @@ class FaqTest {
 	@Test
 	void topicsAboutMoneyAreNeverRewritten() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String topic : "deposit waiting memo withdraw fees safe help binance wallets".split(" ")) {
+		for (String topic : "deposit waiting memo withdraw fees safe help binance moon lambo dead wallets".split(" ")) {
 			Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), "de"),
 					(question, facts) -> { throw new AssertionError(topic); }).join();
 			assertFalse(reply.generated());
@@ -231,6 +231,18 @@ class FaqTest {
 		assertTrue(included.answer("aliases more").text().contains("https://www.signumswap.com/alias/marketplace"));
 	}
 
+	@Test
+	void hasFunWithTheUsualQuestions() throws Exception {
+		Faq included = Faq.load(null, VALUES);
+		for (String line : new String[] { "moon: when moon", "moon: wen moon?", "moon: to the moon", "moon: when pump", "moon: why is the price so low",
+				"moon: price prediction", "moon: wann mond", "moon: wann steigt der kurs", "moon: will signa go up", "lambo: when lambo", "lambo: wen lambo",
+				"lambo: will i get rich", "lambo: wann werde ich reich", "dead: is signum dead", "dead: dead project?", "dead: ist signum tot",
+				"binance: when binance", "binance: wann coinbase", "swap: token price", "swap: was kostet trt", "mining: is mining profitable" }) {
+			String[] parts = line.split(": ", 2);
+			assertEquals(parts[0], included.findTopic(parts[1]), parts[1]);
+		}
+	}
+
 	private static double measure(String name, String... lines) throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		int right = 0;
@@ -300,7 +312,7 @@ class FaqTest {
 	@Test
 	void doesNotAnswerOtherThings() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String text : new String[] { "what is the weather tomorrow", "wer wird weltmeister", "tell me a joke", "???", "to the moon",
+		for (String text : new String[] { "what is the weather tomorrow", "wer wird weltmeister", "tell me a joke", "???",
 				"wie spät ist es", "best pizza in town" })
 			assertNull(included.findTopic(text), text);
 	}
@@ -320,7 +332,7 @@ class FaqTest {
 	@Test
 	void everyAnswerIsEasyToRead() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
+		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance moon lambo dead swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
 				.split(" ")) {
 			assertEquals(topic, included.findTopic(topic));
 			for (String language : new String[] { "en", "de" }) {

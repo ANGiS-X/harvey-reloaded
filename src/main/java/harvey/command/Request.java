@@ -25,4 +25,8 @@ public record Request(String user, String community, String room, boolean isPriv
 	public String mention() {
 		return "<@" + user + ">";
 	}
+
+	public Request withArgs(List<String> args) {
+		return new Request(user, community, room, isPrivate, isAdmin, messageId, operationPrefix, command, args, rawText, mentioned, unclear);
+	}
 }

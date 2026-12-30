@@ -5,6 +5,7 @@ import static harvey.telegram.Updates.user;
 import static harvey.telegram.Updates.withMention;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
 import java.time.Duration;
@@ -78,6 +79,7 @@ class TelegramUpdatesTest {
 	private TelegramUpdates create(String botId) {
 		Commands commands = new Commands(List.of(
 				Command.of(null, (request, reply) -> requests.add(request), "bal", "tip", "ask"),
+				Command.forEveryone(null, (request, reply) -> requests.add(request), "joke"),
 				Command.of(null, (request, reply) -> {
 					requests.add(request);
 					throw new IllegalStateException("broken");
@@ -121,6 +123,44 @@ class TelegramUpdatesTest {
 		updates.handle(edited);
 		assertRequests(0);
 		assertEquals(List.of(), errors);
+	}
+
+	/** Telegram sends messages of anonymous admins like this */
+	private static Message anonymous(String text) {
+		Message message = message(GROUP, user(1087968824, "GroupAnonymousBot", true), text);
+		message.setSenderChat(message.getChat());
+		return message;
+	}
+
+	@Test
+	void answersAnonymousAdminsIfNoAccountIsNeeded() throws Exception {
+		handle(anonymous("/joke@HarveyBot de"));
+		assertRequests(1);
+		assertEquals("t." + GROUP, requests.get(0).user());
+		assertEquals(List.of("de"), requests.get(0).args());
+		assertNull(db.findTelegramUser("GroupAnonymousBot"));
+	}
+
+	@Test
+	void showsTheHelpToAnonymousAdminsInTheGroup() throws Exception {
+		handle(anonymous("/help"));
+		sender.submit(() -> {}).get();
+		assertEquals(2, api.sent.size());
+		assertEquals(GROUP + " >7: <b>🤖 How can I help you?</b>", api.sent.get(1).split("\n")[0]);
+	}
+
+	@Test
+	void explainsWhyAnonymousAdminsHaveNoAccount() throws Exception {
+		handle(anonymous("/tip 10 TRT"));
+		handle(anonymous("/bal"));
+		sender.submit(() -> {}).get();
+		assertRequests(0);
+		assertEquals(3, api.sent.size());
+		assertTrue(api.sent.get(1).startsWith(GROUP + " >7: ") && api.sent.get(1).contains("Remain Anonymous"), api.sent.get(1));
+		handle(anonymous("hello"));
+		handle(anonymous("/bal@OtherBot"));
+		sender.submit(() -> {}).get();
+		assertEquals(3, api.sent.size());
 	}
 
 	@Test

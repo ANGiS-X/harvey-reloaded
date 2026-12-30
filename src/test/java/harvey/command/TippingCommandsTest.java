@@ -80,6 +80,12 @@ class TippingCommandsTest {
 	}
 
 	@Test
+	void needAnAccount() {
+		for (String name : new String[] { "tip", "rain", "drop" })
+			assertTrue(commands.needsAccount(name), name);
+	}
+
+	@Test
 	void explainsWrongTips() throws Exception {
 		assertTrue(handle("tip 30 TRT").contains("invalid tip command"));
 		assertEquals("<@1> you need to mention the members you want to tip", handle("tip 30 TRT bob"));

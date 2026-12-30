@@ -127,7 +127,7 @@ class TelegramUpdatesTest {
 	void startShowsTheHelp() throws Exception {
 		handle(message(1, ALICE, "/start hi"));
 		sender.submit(() -> {}).get();
-		assertEquals("1: <b>How can I help you?</b>", api.sent.get(1).split("\n")[0]);
+		assertEquals("1: <b>🤖 How can I help you?</b>", api.sent.get(1).split("\n")[0]);
 	}
 
 	@Test

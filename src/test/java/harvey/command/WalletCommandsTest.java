@@ -75,7 +75,7 @@ class WalletCommandsTest {
 	@Test
 	void showsTheBalanceInTheRoomIfAsked() throws Exception {
 		handle("balance here");
-		assertEquals(List.of(new Message.Field("TRT", "**4711**", false)), reply.here.get(0).fields());
+		assertEquals(Message.of("💰 Your balance", "<@1>\n**TRT:** 4711").withFooter("Use !help to see how to tip or withdraw."), reply.here.get(0));
 		assertEquals(List.of(), reply.privately);
 	}
 

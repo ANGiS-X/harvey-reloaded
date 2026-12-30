@@ -52,16 +52,14 @@ public class Faq {
 
 	/**
 	 * @param topic null if there is no clear one
+	 * @param title null if there is none in the language of the text
 	 * @param generated true if a {@link Writer} has written the text
 	 */
-	public record Reply(String topic, String text, boolean generated) {
-		Reply(String topic, String text) {
-			this(topic, text, false);
-		}
+	public record Reply(String topic, String title, String text, boolean generated) {
 	}
 
 	static final String NONE = "none";
-	static final String UNCLEAR = "I'm not sure what you mean. Is it one of these?\n";
+	static final String UNCLEAR = "🤔 I'm not sure what you mean";
 
 	private static final Logger log = LoggerFactory.getLogger(Faq.class);
 
@@ -96,25 +94,28 @@ public class Faq {
 			+ " kann kannst koennen man will wird werden zu von im in an geht wieder ganz eigentlich am auf fuer mit und oder wenn dies hier da wie was wann warum wer"
 			+ " welche bitte hallo habe hab hat haben denn mal so nur noch auch etwas was gibt es damit am besten wen moechte muss tun").split(" ")));
 
-	private record Translation(String question, StringBuilder answer) {
+	/** @param more the long text, empty if there is only the answer */
+	private record Text(String question, StringBuilder answer, StringBuilder more) {
+		Text(String question) {
+			this(question, new StringBuilder(), new StringBuilder());
+		}
 	}
 
 	private static class Entry {
 		final String topic;
-		final String question;
+		final Text original;
 		final String group;
 		String description = "";
 		final List<String> related = new ArrayList<>();
-		final StringBuilder answer = new StringBuilder();
 		/** For each language. With any of them, the topic is never given to a {@link Writer} */
-		final Map<String, Translation> translations = new HashMap<>();
+		final Map<String, Text> translations = new HashMap<>();
 		final List<Set<String>> examples = new ArrayList<>();
 		final Set<String> words = new HashSet<>();
 
 		Entry(String group, String topic, String question) {
 			this.group = group;
 			this.topic = topic;
-			this.question = question;
+			original = new Text(question);
 			examples.add(getWords(topic));
 			examples.add(getWords(question));
 		}
@@ -139,7 +140,8 @@ public class Faq {
 	/** @param values for the placeholders, without the braces */
 	Faq(String text, Map<String, String> values) {
 		Entry entry = null;
-		StringBuilder answer = null;
+		Text current = null;
+		boolean isMore = false;
 		String group = null;
 		for (String line : text.split("\r?\n")) {
 			// everything before the first group is a comment
@@ -152,7 +154,8 @@ public class Faq {
 				if(parts.length != 2)
 					throw new IllegalArgumentException("FAQ: '" + line + "' is not like '## topic: Question'");
 				entry = new Entry(group, parts[0].trim().toLowerCase(Locale.ENGLISH), parts[1].trim());
-				answer = entry.answer;
+				current = entry.original;
+				isMore = false;
 				if(entries.put(entry.topic, entry) != null)
 					throw new IllegalArgumentException("FAQ: the topic " + entry.topic + " is there twice");
 			}
@@ -160,8 +163,9 @@ public class Faq {
 				String[] parts = line.substring(4).split(":", 2);
 				if(parts.length != 2)
 					throw new IllegalArgumentException("FAQ: '" + line + "' is not like '### de: Question'");
-				answer = new StringBuilder();
-				entry.translations.put(parts[0].trim(), new Translation(parts[1].trim(), answer));
+				current = new Text(parts[1].trim());
+				isMore = false;
+				entry.translations.put(parts[0].trim(), current);
 			}
 			else if(entry != null && line.startsWith("? ")) {
 				for (String example : line.substring(2).split(","))
@@ -171,8 +175,10 @@ public class Faq {
 				entry.description = line.substring(2).trim();
 			else if(entry != null && line.startsWith("+ "))
 				entry.related.addAll(Arrays.asList(line.substring(2).trim().split("\\s*,\\s*")));
+			else if(entry != null && line.trim().equals("---"))
+				isMore = true;
 			else if(entry != null)
-				answer.append(fill(line, values)).append('\n');
+				(isMore ? current.more : current.answer).append(fill(line, values)).append('\n');
 		}
 		if(entries.isEmpty())
 			throw new IllegalArgumentException("FAQ: there are no questions");
@@ -284,10 +290,22 @@ public class Faq {
 				.toList();
 	}
 
+	/** @return the topic for an input like "aliases" or "aliases more", null for anything else */
+	private String getExactTopic(String input) {
+		String topic = input.trim().toLowerCase(Locale.ENGLISH);
+		if(isMore(input))
+			topic = topic.split("\\s+")[0];
+		return entries.containsKey(topic) ? topic : null;
+	}
+
+	private static boolean isMore(String input) {
+		return input.trim().toLowerCase(Locale.ENGLISH).matches("\\S+\\s+(more|mehr)");
+	}
+
 	/** @return the topic that is shown for the input, null if there is no clear one */
 	String findTopic(String input) {
-		String topic = input.trim().toLowerCase(Locale.ENGLISH);
-		if(entries.containsKey(topic))
+		String topic = getExactTopic(input);
+		if(topic != null)
 			return topic;
 		List<Match> matches = search(input);
 		if(matches.isEmpty())
@@ -298,10 +316,10 @@ public class Faq {
 	}
 
 	/** @param input a topic or question, empty for the list of topics */
-	String answer(String input) {
+	Reply answer(String input) {
 		String topic = findTopic(input);
 		if(topic != null)
-			return describe(topic, "en");
+			return describe(topic, "en", getExactTopic(input) != null && isMore(input));
 		return suggest(search(input).stream().map(Match::entry).toList());
 	}
 
@@ -312,14 +330,13 @@ public class Faq {
 
 	/** @return false for a topic or the list of topics, which need no rating */
 	public boolean isFreeQuestion(String input) {
-		String question = input.trim().toLowerCase(Locale.ENGLISH);
-		return !question.isEmpty() && !entries.containsKey(question);
+		return !input.isBlank() && getExactTopic(input) == null;
 	}
 
 	/** @return what each topic is about */
 	Map<String, String> getTopics() {
 		Map<String, String> topics = new LinkedHashMap<>();
-		entries.values().forEach(entry -> topics.put(entry.topic, (entry.question + " " + entry.description).trim()));
+		entries.values().forEach(entry -> topics.put(entry.topic, (withoutEmoji(entry.original.question) + " " + entry.description).trim()));
 		return topics;
 	}
 
@@ -329,7 +346,7 @@ public class Faq {
 	 *               fails, or if its answer contains something that is not in the file
 	 */
 	public CompletableFuture<Reply> reply(String input, Rater rater, Writer writer) {
-		Reply local = new Reply(findTopic(input), answer(input));
+		Reply local = answer(input);
 		String question = input.trim();
 		if(rater == null || !isFreeQuestion(input))
 			return CompletableFuture.completedFuture(local);
@@ -361,7 +378,8 @@ public class Faq {
 		Entry entry = original.topic == null ? null : entries.get(original.topic);
 		if(entry == null || writer == null || !entry.translations.isEmpty())
 			return CompletableFuture.completedFuture(original);
-		String facts = entry.question + "\n" + entry.answer.toString().trim();
+		Text source = entry.original;
+		String facts = (withoutEmoji(source.question) + "\n" + source.answer + source.more).trim();
 		CompletableFuture<String> text;
 		try {
 			text = writer.write(question, facts);
@@ -373,7 +391,7 @@ public class Faq {
 			String problem = AnswerCheck.findProblem(answer, facts);
 			if(problem != null)
 				throw new IllegalStateException("the answer was refused, " + problem);
-			return new Reply(entry.topic, answer + listRelated(entry, result.language), true);
+			return new Reply(entry.topic, null, format(answer) + listMore(entry, !source.more.isEmpty(), result.language), true);
 		}).exceptionally(e -> {
 			log.warn("using the original text for !ask {}: {}", entry.topic, e.getMessage());
 			return original;
@@ -387,41 +405,53 @@ public class Faq {
 				.sorted(Comparator.comparingDouble((Entry entry) -> rating.get(entry.topic)).reversed())
 				.toList();
 		if(!likely.isEmpty() && rating.get(likely.get(0).topic) >= SURE_RATING)
-			return new Reply(likely.get(0).topic, describe(likely.get(0).topic, result.language));
-		return new Reply(null, suggest(rating.getOrDefault(NONE, 0.0) >= SURE_RATING ? List.of() : likely));
+			return describe(likely.get(0).topic, result.language, false);
+		return suggest(rating.getOrDefault(NONE, 0.0) >= SURE_RATING ? List.of() : likely);
 	}
 
-	/** @param language English is used if there is no translation */
-	private String describe(String topic, String language) {
+	/**
+	 * @param language English is used if there is no translation
+	 * @param isLong true for the long text, if there is one
+	 */
+	private Reply describe(String topic, String language, boolean isLong) {
 		Entry entry = entries.get(topic);
-		Translation text = entry.translations.getOrDefault(language, new Translation(entry.question, entry.answer));
-		return "**" + text.question + "**\n" + text.answer.toString().trim() + listRelated(entry, language);
+		Text text = entry.translations.getOrDefault(language, entry.original);
+		boolean hasMore = !text.more.isEmpty();
+		return new Reply(topic, text.question, format((isLong && hasMore ? text.more : text.answer).toString())
+				+ listMore(entry, hasMore && !isLong, language), false);
 	}
 
-	private static String listRelated(Entry entry, String language) {
-		if(entry.related.isEmpty())
-			return "";
-		return "\n\n" + (language.equals("de") ? "Mehr dazu" : "Related") + ": "
-				+ entry.related.stream().map(other -> "`!ask " + other + "`").collect(Collectors.joining(" "));
+	/** Lists look the same on all platforms. */
+	private static String format(String text) {
+		return text.trim().replaceAll("(?m)^[-*] ", "• ");
+	}
+
+	private static String withoutEmoji(String question) {
+		return question.replaceFirst("^[^\\p{L}\\p{N}]+", "");
+	}
+
+	private static String listMore(Entry entry, boolean hasMore, String language) {
+		boolean isGerman = language.equals("de");
+		List<String> lines = new ArrayList<>();
+		if(hasMore)
+			lines.add("📖 " + (isGerman ? "Mehr" : "More") + ": `!ask " + entry.topic + " more`");
+		if(!entry.related.isEmpty())
+			lines.add("🔗 " + (isGerman ? "Mehr dazu" : "Related") + ": "
+					+ entry.related.stream().map(other -> "`!ask " + other + "`").collect(Collectors.joining(" · ")));
+		return lines.isEmpty() ? "" : "\n\n" + String.join("\n", lines);
 	}
 
 	/** @param similar the best ones first, the list of all topics is shown if it is empty */
-	private String suggest(List<Entry> similar) {
+	private Reply suggest(List<Entry> similar) {
 		if(!similar.isEmpty())
-			return UNCLEAR + list(similar.subList(0, Math.min(MAX_SUGGESTIONS, similar.size())));
-		return "Ask me in your own words, for example `!ask I have an idea for an app, where do I start?`\n" + list(entries.values())
-				+ "\nOr choose a topic, like `!ask " + entries.keySet().iterator().next() + "`";
-	}
+			return new Reply(null, UNCLEAR, "Is it one of these?\n" + similar.stream().limit(MAX_SUGGESTIONS)
+					.map(entry -> "\n• **" + entry.topic + "**: " + withoutEmoji(entry.original.question)).collect(Collectors.joining())
+					+ "\n\nChoose one with `!ask " + similar.get(0).topic + "`", false);
 
-	private static String list(Iterable<Entry> entries) {
-		StringBuilder text = new StringBuilder();
-		String group = null;
-		for (Entry entry : entries) {
-			if(!entry.group.equals(group))
-				text.append("\n__").append(entry.group).append("__\n");
-			group = entry.group;
-			text.append("**").append(entry.topic).append("**: ").append(entry.question).append('\n');
-		}
-		return text.toString();
+		Map<String, List<String>> groups = new LinkedHashMap<>();
+		entries.values().forEach(entry -> groups.computeIfAbsent(entry.group, group -> new ArrayList<>()).add("`" + entry.topic + "`"));
+		StringBuilder text = new StringBuilder("In your own words, like `!ask I have an idea for an app, where do I start?`\n");
+		groups.forEach((group, topics) -> text.append("\n**").append(group).append(":** ").append(String.join(" · ", topics)).append('\n'));
+		return new Reply(null, "💬 Ask me anything", text + "\nOr choose a topic, like `!ask " + entries.keySet().iterator().next() + "`", false);
 	}
 }

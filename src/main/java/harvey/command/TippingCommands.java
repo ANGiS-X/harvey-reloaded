@@ -51,13 +51,11 @@ public class TippingCommands {
 		TippingCommands commands = new TippingCommands(tipping, wallet, drops, activeUsers, clock);
 		List<Command> all = new ArrayList<>();
 		all.add(Command.of(new Help("!tip AMOUNT TICKER @user1 [@user2 ...]",
-				"tips each mentioned user with the given amount", false), commands::tip, "tip"));
+				"everyone you mention gets this amount"), commands::tip, "tip"));
 		if(activeUsers != null)
-			all.add(Command.of(new Help("!rain AMOUNT TICKER [MESSAGES]", "distribute the given amount among active users of"
-					+ " a channel in the past 100 messages or the given number of messages", false), commands::rain, "rain"));
+			all.add(Command.of(new Help("!rain AMOUNT TICKER [MESSAGES]", "split among those who wrote recently"), commands::rain, "rain"));
 		if(drops != null)
-			all.add(Command.of(new Help("!drop AMOUNT TICKER USERS", "shares the given amount among the first users that"
-					+ " click a button, the rest comes back after an hour", false), commands::drop, "drop"));
+			all.add(Command.of(new Help("!drop AMOUNT TICKER USERS", "split among the first who click"), commands::drop, "drop"));
 		return all;
 	}
 
@@ -90,7 +88,7 @@ public class TippingCommands {
 		List<String> args = request.args();
 		boolean isForNobody = request.mentioned().isEmpty() && request.unclear().isEmpty();
 		if(args.size() < 2 || args.size() < 3 && isForNobody) {
-			answer(request, reply, "invalid tip command, try something like:\n`!tip 10 SIGNA @shefas @jjos`");
+			answer(request, reply, "invalid tip command, try something like:\n`!tip 10 SIGNA @user`");
 			return;
 		}
 		Chain chain = WalletCommands.findChain(args.get(1), wallet, request, reply);
@@ -117,7 +115,7 @@ public class TippingCommands {
 		String text = request.mention() + " has tipped **" + chain.format(result.amountEach()) + " " + ticker + "**";
 		for (String receiver : result.receivers())
 			text += " <@" + receiver + ">";
-		reply.here(Message.of("New tip!", text).withFooter(FOOTER));
+		reply.here(Message.of("💸 New tip!", text).withFooter(FOOTER));
 	}
 
 	private void rain(Request request, Reply reply) throws Exception {
@@ -180,7 +178,7 @@ public class TippingCommands {
 			explain(request, reply, result.status(), "tip", chain.getTickerDisplay());
 			return;
 		}
-		reply.here(Message.of("It is raining " + chain.getTickerDisplay() + "!", request.mention() + " made rain **"
+		reply.here(Message.of("🌧️ It is raining " + chain.getTickerDisplay() + "!", request.mention() + " made rain **"
 				+ chain.format(result.total()) + " " + chain.getTickerDisplay() + "** distributed among the members listed"
 				+ " below (active in the past " + messages + " messages) ").withFooter(FOOTER));
 

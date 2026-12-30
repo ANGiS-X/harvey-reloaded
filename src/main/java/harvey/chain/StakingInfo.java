@@ -158,10 +158,10 @@ public class StakingInfo {
 	}
 
 	private static String describePool(Pool pool, String command) {
-		return "The pool pays about **" + format(pool.perDay) + " SIGNA** a day to everyone who stakes " + pool.token + ".\n"
-				+ "Staked so far: " + format(pool.staked) + " " + pool.token + "\n"
-				+ "You need at least " + format(pool.minimum) + " " + pool.token + ", and "
-				+ format(pool.activation) + " SIGNA for the contract.\n"
+		return "The pool pays about **" + format(pool.perDay) + " SIGNA** a day to everyone who stakes " + pool.token + ".\n\n"
+				+ "• **Staked so far:** " + format(pool.staked) + " " + pool.token + "\n"
+				+ "• **You need:** at least " + format(pool.minimum) + " " + pool.token + ", and "
+				+ format(pool.activation) + " SIGNA for the contract\n\n"
 				+ describeRisk(pool) + "\n"
 				+ "See what you would get: " + getExample(pool, command) + "\n"
 				+ "Stake with your own wallet: " + LINK + pool.id;

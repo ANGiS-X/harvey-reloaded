@@ -53,7 +53,7 @@ public class AdminCommands {
 	}
 
 	private static Command create(String syntax, String text, Action action, String name) {
-		return Command.forAdmin(new Help(syntax, "(admin only) " + text, true), action, name);
+		return Command.forAdmin(new Help(syntax, text), action, name);
 	}
 
 	private Message show(String title, Map<Chain, Long> amounts, String footer) {

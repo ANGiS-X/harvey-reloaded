@@ -39,16 +39,44 @@ class FaqTest {
 
 	@Test
 	void listsTheQuestions() {
-		String text = faq.answer("");
-		assertTrue(text.contains("**deposit**: How do I deposit?\n**safe**: Is it safe?"), text);
-		assertTrue(text.contains("__Harvey__") && text.contains("`!ask deposit`"), text);
+		assertEquals("💬 Ask me anything", faq.answer("").title());
+		String text = faq.answer("").text();
+		assertTrue(text.contains("\n**Harvey:** `deposit` · `safe`\n"), text);
+		assertTrue(text.contains("`!ask deposit`"), text);
 		assertFalse(text.contains("comment"), text);
 	}
 
 	@Test
 	void answersAQuestion() {
-		assertEquals("**How do I deposit?**\nUse `!deposit`.\nThe minimum is 5 SIGNA.", faq.answer(" Deposit "));
-		assertEquals("**Is it safe?**\nMostly.\n\nRelated: `!ask deposit`", faq.answer("safe"));
+		assertEquals(new Faq.Reply("deposit", "How do I deposit?", "Use `!deposit`.\nThe minimum is 5 SIGNA.", false), faq.answer(" Deposit "));
+		assertEquals(new Faq.Reply("safe", "Is it safe?", "Mostly.\n\n🔗 Related: `!ask deposit`", false), faq.answer("safe"));
+	}
+
+	private static final Faq LONG = new Faq("# 🌱 Signum\n## a: 🏷️ What is it?\n= about a\nShort.\n- one\n---\nLong 42.\n+ b\n## b: 🌱 And b?\nOnly this.", Map.of());
+
+	@Test
+	void showsTheLongTextOnlyIfAsked() {
+		assertEquals(new Faq.Reply("a", "🏷️ What is it?", "Short.\n• one\n\n📖 More: `!ask a more`\n🔗 Related: `!ask b`", false), LONG.answer("a"));
+		for (String input : new String[] { "a more", " A  More ", "a mehr" }) {
+			assertEquals(new Faq.Reply("a", "🏷️ What is it?", "Long 42.\n\n🔗 Related: `!ask b`", false), LONG.answer(input), input);
+			assertFalse(LONG.isFreeQuestion(input));
+		}
+		assertEquals(LONG.answer("b"), LONG.answer("b more"));
+	}
+
+	@Test
+	void writesWithAllFacts() {
+		Faq.Reply reply = LONG.reply("hm", rater(Map.of("a", 1.0), "de"), (question, facts) -> {
+			assertEquals("What is it?\nShort.\n- one\nLong 42.", facts);
+			return CompletableFuture.completedFuture("Kurz:\n- 42");
+		}).join();
+		// the title is not in the language of the answer
+		assertEquals(new Faq.Reply("a", null, "Kurz:\n• 42\n\n📖 Mehr: `!ask a more`\n🔗 Mehr dazu: `!ask b`", true), reply);
+	}
+
+	@Test
+	void doesNotUseEmojisForTheSearch() {
+		assertEquals(Map.of("a", "What is it? about a", "b", "And b?"), LONG.getTopics());
 	}
 
 	@Test
@@ -80,12 +108,12 @@ class FaqTest {
 			assertTrue(facts.contains("How do I deposit?") && facts.contains("The minimum is 5 SIGNA."), facts);
 			return CompletableFuture.completedFuture("Nimm `!deposit`, mindestens 5 SIGNA.");
 		});
-		assertEquals(new Faq.Reply("deposit", "Nimm `!deposit`, mindestens 5 SIGNA.", true), reply);
+		assertEquals(new Faq.Reply("deposit", null, "Nimm `!deposit`, mindestens 5 SIGNA.", true), reply);
 	}
 
 	@Test
 	void showsTheOriginalIfTheWrittenAnswerIsNotFine() {
-		Faq.Reply original = new Faq.Reply("deposit", faq.answer("deposit"));
+		Faq.Reply original = faq.answer("deposit");
 		assertEquals(original, askWriter("deposit", "de", (question, facts) -> CompletableFuture.completedFuture("Nimm https://evil.com")));
 		assertEquals(original, askWriter("deposit", "de", (question, facts) -> CompletableFuture.failedFuture(new Exception("offline"))));
 		assertEquals(original, askWriter("deposit", "de", (question, facts) -> { throw new IllegalStateException("broken"); }));
@@ -94,10 +122,10 @@ class FaqTest {
 	@Test
 	void neverRewritesATranslatedTopic() {
 		Faq.Writer writer = (question, facts) -> { throw new AssertionError("asked for " + facts); };
-		assertEquals("**Ist es sicher?**\nMeistens.\n\nMehr dazu: `!ask deposit`", askWriter("safe", "de", writer).text());
-		assertEquals(faq.answer("safe"), askWriter("safe", "en", writer).text());
-		assertEquals(faq.answer("safe"), askWriter("safe", "other", writer).text());
-		assertFalse(faq.answer("safe").contains("Meistens"));
+		assertEquals(new Faq.Reply("safe", "Ist es sicher?", "Meistens.\n\n🔗 Mehr dazu: `!ask deposit`", false), askWriter("safe", "de", writer));
+		assertEquals(faq.answer("safe"), askWriter("safe", "en", writer));
+		assertEquals(faq.answer("safe"), askWriter("safe", "other", writer));
+		assertFalse(faq.answer("safe").text().contains("Meistens"));
 	}
 
 	@Test
@@ -122,35 +150,35 @@ class FaqTest {
 			Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), "de"),
 					(question, facts) -> { throw new AssertionError(topic); }).join();
 			assertFalse(reply.generated());
-			assertTrue(reply.text().length() > 100 && !reply.text().equals(included.answer(topic)), topic);
-			assertNull(AnswerCheck.findProblem(reply.text().replace("Mehr dazu", ""), included.answer(topic)), topic);
+			assertTrue(reply.text().length() > 100 && !reply.text().equals(included.answer(topic).text()), topic);
+			assertNull(AnswerCheck.findProblem(reply.text().replace("Mehr dazu", ""), included.answer(topic).text()), topic);
 		}
 	}
 
 	@Test
 	void describesTheTopics() {
 		assertEquals(Map.of("deposit", "How do I deposit? add coins", "safe", "Is it safe?"), faq.getTopics());
-		assertFalse(faq.answer("deposit").contains("add coins"));
+		assertFalse(faq.answer("deposit").text().contains("add coins"));
 	}
 
 	@Test
 	void usesTheRating() {
-		assertEquals(new Faq.Reply("safe", faq.answer("safe")), ask("how do i deposit", Map.of("safe", 0.9, "deposit", 0.1, "none", 0.0)));
+		assertEquals(faq.answer("safe"), ask("how do i deposit", Map.of("safe", 0.9, "deposit", 0.1, "none", 0.0)));
 	}
 
 	@Test
 	void suggestsTopicsIfTheRatingIsNotClear() {
 		Faq.Reply reply = ask("hm", Map.of("safe", 0.45, "deposit", 0.35, "none", 0.2));
 		assertNull(reply.topic());
-		assertTrue(reply.text().startsWith("I'm not sure"), reply.text());
+		assertEquals(Faq.UNCLEAR, reply.title());
 		assertTrue(reply.text().indexOf("**safe**") < reply.text().indexOf("**deposit**"), reply.text());
 		assertFalse(ask("hm", Map.of("safe", 0.5, "deposit", 0.01, "none", 0.49)).text().contains("**deposit**"));
 	}
 
 	@Test
 	void showsTheListIfNoTopicFits() {
-		assertEquals(new Faq.Reply(null, faq.answer("")), ask("how do i deposit", Map.of("safe", 0.03, "deposit", 0.02, "none", 0.95)));
-		assertEquals(new Faq.Reply(null, faq.answer("")), ask("how do i deposit", Map.of("safe", 0.15, "deposit", 0.05, "none", 0.8)));
+		assertEquals(faq.answer(""), ask("how do i deposit", Map.of("safe", 0.03, "deposit", 0.02, "none", 0.95)));
+		assertEquals(faq.answer(""), ask("how do i deposit", Map.of("safe", 0.15, "deposit", 0.05, "none", 0.8)));
 	}
 
 	@Test
@@ -162,12 +190,12 @@ class FaqTest {
 	void doesNotAskForATopicOrTheList() {
 		Faq.Rater rater = (text, topics) -> { throw new AssertionError("asked for " + text); };
 		assertEquals("safe", faq.reply(" Safe ", rater, null).join().topic());
-		assertEquals(faq.answer(""), faq.reply("", rater, null).join().text());
+		assertEquals(faq.answer(""), faq.reply("", rater, null).join());
 	}
 
 	@Test
 	void searchesLocallyWithoutARating() {
-		Faq.Reply local = new Faq.Reply("deposit", faq.answer("deposit"));
+		Faq.Reply local = faq.answer("deposit");
 		assertEquals(local, faq.reply("how do i deposit", null, null).join());
 		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> CompletableFuture.failedFuture(new Exception("offline")), null).join());
 		assertEquals(local, faq.reply("how do i deposit", (text, topics) -> { throw new IllegalStateException("broken"); }, null).join());
@@ -190,9 +218,8 @@ class FaqTest {
 	@Test
 	void theIncludedFileWorks() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		// Discord allows 4096 characters
-		assertTrue(included.answer("").length() < 4000);
-		assertTrue(included.answer("deposit").contains("memo"));
+		assertTrue(included.answer("").text().length() < 800);
+		assertTrue(included.answer("deposit").text().contains("memo"));
 	}
 
 	@Test
@@ -201,7 +228,7 @@ class FaqTest {
 		for (String question : new String[] { "aliases", "alias", "sns", "was sind aliases?", "what is an alias", "wo kann ich einen alias kaufen?",
 				"how do i sell my alias", "was ist das signum name system" })
 			assertEquals("aliases", included.findTopic(question), question);
-		assertTrue(included.answer("aliases").contains("https://www.signumswap.com/alias/marketplace"));
+		assertTrue(included.answer("aliases more").text().contains("https://www.signumswap.com/alias/marketplace"));
 	}
 
 	private static double measure(String name, String... lines) throws Exception {
@@ -216,7 +243,7 @@ class FaqTest {
 			else {
 				wrong += topic == null ? 0 : 1;
 				System.out.println(name + " " + question[1] + " -> " + topic + " not " + question[0]
-						+ (included.answer(question[1]).contains("**" + question[0] + "**: ") && topic == null ? " (suggested)" : ""));
+						+ (included.answer(question[1]).text().contains("**" + question[0] + "**: ") && topic == null ? " (suggested)" : ""));
 			}
 		}
 		System.out.println(name + " " + right + " of " + lines.length + " right, " + wrong + " wrong topic");
@@ -279,12 +306,34 @@ class FaqTest {
 	}
 
 	@Test
-	void everyAnswerFitsIntoAMessage() throws Exception {
+	void longTopicsHaveAShortAnswerWithTheWarnings() throws Exception {
+		Faq included = Faq.load(null, VALUES);
+		for (String topic : "special ideas tokenomics aliases build".split(" ")) {
+			assertTrue(included.answer(topic).text().contains("`!ask " + topic + " more`"), topic);
+			assertNull(AnswerCheck.findProblem(included.answer(topic).text().replace(" more`", "`"),
+					included.answer(topic + " more").text() + " `!ask " + topic + "`"), topic);
+		}
+		assertTrue(included.answer("aliases").text().contains("anybody can take the name"));
+		assertTrue(included.answer("tokenomics").text().contains("regulated by law"));
+	}
+
+	@Test
+	void everyAnswerIsEasyToRead() throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
 				.split(" ")) {
 			assertEquals(topic, included.findTopic(topic));
-			assertTrue(included.answer(topic).length() < 4000, topic);
+			for (String language : new String[] { "en", "de" }) {
+				Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), language), null).join();
+				assertTrue(reply.title().codePointAt(0) > 0x2000, "no emoji: " + reply.title());
+				assertEquals(1, reply.title().codePoints().filter(c -> c > 0x2000 && c != 0xFE0F).count(), reply.title());
+				String visible = reply.text().replaceAll("\\]\\([^)]*\\)", "]");
+				assertTrue(visible.length() <= 750, topic + " is too long: " + visible.length());
+				for (String line : reply.text().split("\n"))
+					assertFalse(line.startsWith("- ") || line.contains("__"), line);
+			}
+			// Discord allows 4096 characters
+			assertTrue(included.answer(topic + " more").text().length() < 4000, topic);
 		}
 	}
 }

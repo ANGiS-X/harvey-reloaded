@@ -172,7 +172,7 @@ public class SwapInfo {
 				+ "The contract also takes " + format(swap.pool.activation) + " SIGNA for each swap, plus the network fee.\n";
 		if(impact > BIG_IMPACT)
 			text += "⚠️ This is " + Math.round(impact * 100) + " % worse than the current price, because the pool is small.\n";
-		return text + "\nNothing was swapped. To do it, `withdraw` to your own wallet and go to " + LINK + swap.pool.id;
+		return text + "\nNothing was swapped. To do it, `!withdraw` to your own wallet and go to " + LINK + swap.pool.id;
 	}
 
 	private static String format(double value) {

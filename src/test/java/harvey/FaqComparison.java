@@ -81,7 +81,7 @@ class FaqComparison {
 					continue;
 				}
 				String topic = reply.topic();
-				boolean isSuggested = topic == null && reply.text().startsWith(Faq.UNCLEAR) && reply.text().contains("**" + line[0] + "**: ");
+				boolean isSuggested = topic == null && Faq.UNCLEAR.equals(reply.title()) && reply.text().contains("**" + line[0] + "**: ");
 				if(line[0].equals(Faq.NONE) ? topic == null : line[0].equals(topic))
 					right++;
 				else {

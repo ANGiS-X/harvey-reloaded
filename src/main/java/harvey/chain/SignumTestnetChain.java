@@ -34,13 +34,10 @@ import signumj.service.NodeService;
 import harvey.Chain;
 import harvey.Database;
 import harvey.Database.Booking;
-import harvey.DiscordBot;
-import harvey.Notifier;
-import harvey.TelegramBotInterface;
+import harvey.Main;
+import harvey.Message;
+import harvey.Messenger;
 import io.reactivex.Single;
-import net.dv8tion.jda.api.EmbedBuilder;
-import net.dv8tion.jda.api.JDA;
-import net.dv8tion.jda.api.entities.User;
 
 public class SignumTestnetChain extends TimerTask implements Chain {
 
@@ -54,9 +51,8 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	private SignumWithdrawals withdrawals;
 	private PendingPayments pendingPayments;
 
-	private JDA jda;
-	private TelegramBotInterface tbot;
-
+	private Messenger messenger;
+	/** gets the fees */
 	private String botId;
 
 	private NodeService NS;
@@ -89,25 +85,21 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	}
 
 	public static void main(String[] args) throws Exception {
-		FileInputStream input = new FileInputStream(DiscordBot.DEF_CONF_FILE);
+		FileInputStream input = new FileInputStream(Main.CONFIG_FILE);
 		Properties conf = new Properties();
 		conf.load(input);
 
-		SignumChain mainnet = new SignumChain(conf, null, null, null);
+		SignumChain mainnet = new SignumChain(conf, null, null, null, text -> {});
 
 		SignumTestnetChain signum = new SignumTestnetChain(mainnet, conf, null, null, null);
 
 		signum.run();
 	}
 
-	public SignumTestnetChain(SignumChain mainnet, Properties conf, Database db, JDA jda, TelegramBotInterface tbot) {
+	public SignumTestnetChain(SignumChain mainnet, Properties conf, Database db, Messenger messenger, String botId) {
 		this.db = db;
-		this.jda = jda;
-		this.tbot = tbot;
-
-		botId = conf.getProperty("botId");
-		if((botId == null || botId.isEmpty()) && jda != null)
-			botId = jda.getSelfUser().getId();
+		this.messenger = messenger;
+		this.botId = botId;
 
 		passphrase = conf.getProperty("SIGNUM_TESTNET.passphrase");
 		String node = conf.getProperty("SIGNUM_TESTNET.node");
@@ -127,8 +119,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		else {
 		    NS = NodeService.getUseBestInstance(true, "harvey-bot", node.split(";"));
 			if(db != null) {
-				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")),
-						new Notifier(jda, tbot)::send);
+				withdrawals = new SignumWithdrawals(db, getTicker(), SignumWithdrawals.connect(node.split(";")), messenger);
 			}
 
 			Timer timer = new Timer("Signum testnet timer");
@@ -159,64 +150,38 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 	}
 
 	@Override
-	public void showDepositMessage(String user, String[] args) {
-		showDepositMessage(user, getTicker(), getTicker());
+	public Message getDepositMessage(String user) throws Exception {
+		return getDepositMessage(user, getTicker(), getTicker());
 	}
 
-	public void showDepositMessage(String user, String ticker, String displayTicker) {
-		try {
-			String depositAddress = db.getAddress(user, ticker);
-			int addressSeed = 0;
-			while(depositAddress == null) {
-				if(digest == null)
-					digest = MessageDigest.getInstance("SHA-256");
+	synchronized Message getDepositMessage(String user, String ticker, String displayTicker) throws Exception {
+		String depositAddress = db.getAddress(user, ticker);
+		int addressSeed = 0;
+		while(depositAddress == null) {
+			if(digest == null)
+				digest = MessageDigest.getInstance("SHA-256");
 
-				// create a new one
-				byte[] hash = digest.digest((user+ticker+addressSeed).getBytes(StandardCharsets.UTF_8));
-				depositAddress = Hex.encodeHexString(hash).substring(32);
+			// create a new one
+			byte[] hash = digest.digest((user+ticker+addressSeed).getBytes(StandardCharsets.UTF_8));
+			depositAddress = Hex.encodeHexString(hash).substring(32);
 
-				if(db.getUser(depositAddress, getTicker())!=null) {
-					// only if this is not already associated to another user,
-					// probably not needed but better safe than sorry
-					depositAddress = null;
-					addressSeed++;
-					continue;
-				}
-				db.setAddress(user, ticker, depositAddress);
+			if(db.getUser(depositAddress, getTicker())!=null) {
+				// only if this is not already associated to another user,
+				// probably not needed but better safe than sorry
+				depositAddress = null;
+				addressSeed++;
+				continue;
 			}
-			log.info("show deposit, user: {}, ticker: {}, displayTicker: {}, address: {}", user, ticker, displayTicker, address);
-
-			String title = "Deposit instructions";
-			String msg = "Please deposit TESTNET **" + displayTicker + "** to\n`TS-" + address.getRawAddress() + "`"
-					+ "\nWith the **following memo message** (either encrypted or plain text)\n`" + depositAddress + "`";
-			String footer = "If you forget the message your deposit will not be routed to your account, "
-					+ "your deposit will be available after " + nconfs + " confirmations.";
-
-			if(tbot!=null && tbot.validUser(user)) {
-				// telegram version
-				tbot.sendMessage(user, title, msg, footer);
-			}
-			else {
-				EmbedBuilder builder = new EmbedBuilder();
-
-				builder.setTitle(title);
-
-				builder.setDescription(msg);
-
-				builder.setFooter(footer);
-
-				User jdaUser = jda.retrieveUserById(user).complete();
-				if(jdaUser != null)
-					jdaUser.openPrivateChannel().flatMap(channel ->
-					channel.sendMessageEmbeds(builder.build())).queue();
-				else
-					log.error("Could not get the jda user for id {}", user);
-			}
+			db.setAddress(user, ticker, depositAddress);
 		}
-		catch (Exception e) {
-			e.printStackTrace();
-			log.error(e.getMessage());
-		}
+		log.info("show deposit, user: {}, ticker: {}, displayTicker: {}, address: {}", user, ticker, displayTicker, address);
+
+		String title = "Deposit instructions";
+		String msg = "Please deposit TESTNET **" + displayTicker + "** to\n`TS-" + address.getRawAddress() + "`"
+				+ "\nWith the **following memo message** (either encrypted or plain text)\n`" + depositAddress + "`";
+		String footer = "If you forget the message your deposit will not be routed to your account, "
+				+ "your deposit will be available after " + nconfs + " confirmations.";
+		return Message.of(title, msg).withFooter(footer);
 	}
 
 	@Override
@@ -505,23 +470,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 											"was detected, it will be available after " + nconfs + " confirmations.");
 							String footer = "Txid: " + txid + ". Check your balance with the !bal command.";
 
-							if(tbot!=null && tbot.validUser(user)) {
-								tbot.sendMessage(user, title, desc, footer);
-							}
-							else {
-								if(jda!=null) {
-									User userJDA = jda.retrieveUserById(user).complete();
-									if(userJDA != null && !userJDA.getId().equals(jda.getSelfUser().getId())) {
-										EmbedBuilder builder = new EmbedBuilder();
-										builder.setTitle(title);
-										builder.setDescription(desc);
-										builder.setFooter(footer);
-
-										userJDA.openPrivateChannel().flatMap(channel ->
-										channel.sendMessageEmbeds(builder.build())).queue();
-									}
-								}
-							}
+							messenger.send(user, Message.of(title, desc).withFooter(footer));
 						}
 						if(!confirmed && !pendingTxs.contains(txid)) {
 							log.info("transaction {} identified for address {}", txid, userAddress);

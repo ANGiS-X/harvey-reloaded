@@ -1,6 +1,6 @@
 # Harvey
 
-A tipping bot for the Signum community on Discord. It holds the coins of its users in a hot wallet.
+A tipping bot for the Signum community on Discord and Telegram. It holds the coins of its users in a hot wallet.
 
 ## Run it locally
 
@@ -13,6 +13,34 @@ java -jar build/libs/harvey.jar
 ```
 
 `config.properties` and the database `db_prod` are read from the current folder. `./gradlew test` runs the tests.
+
+## Telegram
+
+Harvey can also run on Telegram, next to Discord and with the same wallet. Users have separate balances on both.
+
+1. Write to [@BotFather](https://t.me/BotFather), send `/newbot` and choose a name.
+2. Set `t.username` and `t.token` in `config.properties`, optionally `t.admin`, and restart Harvey.
+3. Send `/setcommands` to @BotFather and paste this list:
+
+```
+help - what I can do
+bal - your balances
+deposit - how to deposit, like /deposit TRT
+withdraw - to your own wallet, like /withdraw ADDRESS 10 SIGNA
+tip - reply to a message with /tip 10 TRT
+drop - for the first who click, like /drop 100 TRT 5
+history - your latest transactions
+ask - questions about Signum and Harvey
+joke - a joke about Signum, like /joke de
+swap - token prices
+staking - what staking brings
+fees - withdrawal fees
+terms - my terms and conditions
+```
+
+Leave the privacy mode of the bot on, then it only sees commands and answers to its own messages. If there are several bots in a group, Telegram may deliver only commands like `/tip@YourHarveyBot`, which is what the command menu inserts. `!rain`, welcome tips and the admin commands are only on Discord.
+
+Users have to press **Start** in the private chat once, before Harvey can write to them. To tip, reply to a message of the user. `/tip 10 TRT @name` works if Harvey has seen this user before.
 
 ## Make a release
 

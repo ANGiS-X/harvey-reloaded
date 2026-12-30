@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -25,6 +28,7 @@ import harvey.Drop.Claim;
 class DropTest {
 
 	private static final String ID = "175928847299117063";
+	private static final String TXID = "discord:9:" + ID + ":drop";
 	private static final String ALICE = "111";
 	private static final String BOB = "222";
 	private static final String CAROL = "333";
@@ -42,7 +46,7 @@ class DropTest {
 	}
 
 	private boolean start(long amountEach, int shares) throws Exception {
-		return db.startDrop(ID, "9", ALICE, "TRT", amountEach, shares, END);
+		return db.startDrop(ID, TXID, "9", ALICE, "TRT", amountEach, shares, END);
 	}
 
 	private void assertBalances(long alice, long bob, long carol) throws Exception {
@@ -166,5 +170,31 @@ class DropTest {
 		String text = db.getDrop(ID).describe((ticker, amount) -> amount + " " + ticker);
 		for (String part : parts)
 			assertTrue(text.contains(part), text);
+	}
+
+	@Test
+	void booksWithTheGivenOperation() throws Exception {
+		String txid = "t:-1:1462015105:7:drop";
+		db.startDrop("t:-1:7", txid, "-1", ALICE, "TRT", 20, 2, END);
+		db.claimDrop("t:-1:7", BOB, 1);
+		db.closeDrop("t:-1:7");
+		assertTrue(db.isTransactionRecorded("TRT", txid));
+		assertTrue(db.isTransactionRecorded("TRT", txid + "back"));
+		assertFalse(db.isTransactionRecorded("TRT", "discord:-1:t:-1:7:drop"));
+		assertBalances(80, 20, 0);
+	}
+
+	@Test
+	void closesDropsFromBeforeTheUpdate(@TempDir Path old) throws Exception {
+		try (Connection conn = DriverManager.getConnection("jdbc:h2:" + old + "/db", "bot", ""); Statement stmt = conn.createStatement()) {
+			stmt.execute("CREATE TABLE drops (id VARCHAR(32) PRIMARY KEY, channel VARCHAR(32), message VARCHAR(32), sender VARCHAR(64),"
+					+ " ticker VARCHAR(10), amount LONG, shares INT, expires LONG, isopen BOOLEAN)");
+			stmt.execute("INSERT INTO drops VALUES('" + ID + "', '9', '5', '" + ALICE + "', 'TRT', 20, 2, 1000, TRUE)");
+		}
+		Database updated = new Database(old.toString());
+		updated.changeBalance("DROP", "TRT", 40);
+		assertTrue(updated.closeDrop(ID));
+		assertEquals(40, updated.getBalance(ALICE, "TRT"));
+		assertTrue(updated.isTransactionRecorded("TRT", TXID + "back"));
 	}
 }

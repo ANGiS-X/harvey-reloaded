@@ -61,6 +61,8 @@ public class Database {
 	/** Holds the coins of open drops, so that they still count as owed */
 	private static final String DROP_USER = "DROP";
 
+	private static final int MAX_NAME = 256;
+
 	private Connection conn;
 	
 	private Logger log = LoggerFactory.getLogger(Database.class);
@@ -106,13 +108,19 @@ public class Database {
 				+ "   amount          LONG,"
 				+ "   shares          INT,"
 				+ "   expires         LONG,"
-				+ "   isopen          BOOLEAN)";
+				+ "   isopen          BOOLEAN,"
+				+ "   txid            VARCHAR(256))";
 
 		String createDropClaims = "CREATE TABLE IF NOT EXISTS dropclaims "
 				+ "  (dropid          VARCHAR(32),"
 				+ "   user            VARCHAR(64),"
 				+ "   place           INT,"
 				+ "   PRIMARY KEY (dropid, user))";
+
+		String createTelegramUsers = "CREATE TABLE IF NOT EXISTS telegramusers "
+				+ "  (id              VARCHAR(64) PRIMARY KEY,"
+				+ "   username        VARCHAR(64),"
+				+ "   name            VARCHAR(256))";
 
 		try (Statement stmt = conn.createStatement()) {
 			// write commits out immediately instead of up to half a second later
@@ -125,6 +133,7 @@ public class Database {
 			stmt.execute(createMisc);
 			stmt.execute(createDrops);
 			stmt.execute(createDropClaims);
+			stmt.execute(createTelegramUsers);
 			stmt.execute("CREATE INDEX IF NOT EXISTS transactions_txid ON transactions(txid)");
 		}
 		
@@ -146,6 +155,10 @@ public class Database {
 			// numbers the existing rows in the order they were added, which an update would change
 			update("ALTER TABLE transactions ADD COLUMN id IDENTITY");
 		}
+
+		if(!queryFirst(false, res -> true, "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS"
+				+ " WHERE TABLE_NAME='DROPS' AND COLUMN_NAME='TXID'"))
+			update("ALTER TABLE drops ADD COLUMN txid VARCHAR(256)");
 
 		renameTicker(path, "BURST", "SIGNUM");
 
@@ -404,9 +417,10 @@ public class Database {
 	/**
 	 * Takes the coins from the sender and keeps them until they are claimed or the drop is closed.
 	 *
+	 * @param operationId what the bookings are called
 	 * @return false if the sender does not have enough balance
 	 */
-	public synchronized boolean startDrop(String id, String channel, String sender, String ticker, long amountEach,
+	public synchronized boolean startDrop(String id, String operationId, String channel, String sender, String ticker, long amountEach,
 			int shares, long expires) throws Exception {
 		if(amountEach <= 0 || shares <= 0)
 			throw new IllegalArgumentException("invalid drop of " + shares + " x " + amountEach);
@@ -414,26 +428,28 @@ public class Database {
 		if(getBalance(sender, ticker) < total)
 			return false;
 		atomically(() -> {
-			update("INSERT INTO drops (id, channel, sender, ticker, amount, shares, expires, isopen)"
-					+ " VALUES(?, ?, ?, ?, ?, ?, ?, TRUE)", id, channel, sender, ticker, amountEach, shares, expires);
-			bookAll(getDropTxid(channel, id), Arrays.asList(
+			update("INSERT INTO drops (id, txid, channel, sender, ticker, amount, shares, expires, isopen)"
+					+ " VALUES(?, ?, ?, ?, ?, ?, ?, ?, TRUE)", id, operationId, channel, sender, ticker, amountEach, shares, expires);
+			bookAll(operationId, Arrays.asList(
 					new Booking(sender, ticker, -total), new Booking(DROP_USER, ticker, total)));
 		});
 		log.info("{} drops {} x {} {}, {}", sender, shares, amountEach, ticker, id);
 		return true;
 	}
 
-	private static String getDropTxid(String channel, String id) {
-		return "discord:" + channel + ":" + id + ":drop";
+	private String getDropTxid(String id) throws SQLException {
+		// drops from before the column was added have none
+		return queryFirst(null, res -> res.getString(1) != null ? res.getString(1)
+				: "discord:" + res.getString(2) + ":" + id + ":drop", "SELECT txid, channel FROM drops WHERE id=?", id);
 	}
 
-	/** @param message the Discord message with the button */
+	/** @param message the message with the button */
 	public synchronized void setDropMessage(String id, String message) throws SQLException {
 		update("UPDATE drops SET message=? WHERE id=?", message, id);
 	}
 
 	/** @return null if there is no such drop */
-	synchronized Drop getDrop(String id) throws SQLException {
+	public synchronized Drop getDrop(String id) throws SQLException {
 		List<String> receivers = query(res -> res.getString(1),
 				"SELECT user FROM dropclaims WHERE dropid=? ORDER BY place", id);
 		return queryFirst(null, res -> new Drop(id, res.getString(1), res.getString(2), res.getString(3), res.getString(4),
@@ -442,7 +458,7 @@ public class Database {
 	}
 
 	/** Gives the user a share, but only one and not from an own drop. */
-	synchronized Drop.Claim claimDrop(String id, String user, long now) throws Exception {
+	public synchronized Drop.Claim claimDrop(String id, String user, long now) throws Exception {
 		Drop drop = getDrop(id);
 		if(drop != null && drop.receivers().contains(user))
 			return Drop.Claim.ALREADY_RECEIVED;
@@ -454,7 +470,7 @@ public class Database {
 		int place = drop.receivers().size() + 1;
 		atomically(() -> {
 			update("INSERT INTO dropclaims (dropid, user, place) VALUES(?, ?, ?)", id, user, place);
-			bookAll(getDropTxid(drop.channel(), id), Arrays.asList(
+			bookAll(getDropTxid(id), Arrays.asList(
 					new Booking(DROP_USER, drop.ticker(), -drop.amountEach()), new Booking(user, drop.ticker(), drop.amountEach())));
 			if(place == drop.shares())
 				update("UPDATE drops SET isopen=FALSE WHERE id=?", id);
@@ -475,7 +491,7 @@ public class Database {
 		long rest = drop.amountEach() * (drop.shares() - drop.receivers().size());
 		atomically(() -> {
 			update("UPDATE drops SET isopen=FALSE WHERE id=?", id);
-			bookAll(getDropTxid(drop.channel(), id) + "back", Arrays.asList(
+			bookAll(getDropTxid(id) + "back", Arrays.asList(
 					new Booking(DROP_USER, drop.ticker(), -rest), new Booking(drop.sender(), drop.ticker(), rest)));
 		});
 		log.info("drop {} closed, {} {} went back to {}", id, rest, drop.ticker(), drop.sender());
@@ -522,6 +538,30 @@ public class Database {
 			update("INSERT INTO misc (name, value) VALUES(?, ?)", name, value);
 
 		log.info("set misc {} {}", name, value);
+	}
+
+	/**
+	 * Remembers how a Telegram user is called now.
+	 *
+	 * @param username may be null, belongs to nobody else from now on
+	 */
+	public synchronized void setTelegramUser(String id, String username, String name) throws Exception {
+		String shortName = name.substring(0, Math.min(MAX_NAME, name.length()));
+		atomically(() -> {
+			if(username != null)
+				update("UPDATE telegramusers SET username=NULL WHERE LOWER(username)=LOWER(?) AND id<>?", username, id);
+			update("MERGE INTO telegramusers (id, username, name) KEY(id) VALUES(?, ?, ?)", id, username, shortName);
+		});
+	}
+
+	/** @return the ID of the last user we saw with this username, null if there is none */
+	public synchronized String findTelegramUser(String username) throws SQLException {
+		return queryFirst(null, res -> res.getString(1), "SELECT id FROM telegramusers WHERE LOWER(username)=LOWER(?)", username);
+	}
+
+	/** @return null if we never saw this user */
+	public synchronized String getTelegramName(String id) throws SQLException {
+		return queryFirst(null, res -> res.getString(1), "SELECT name FROM telegramusers WHERE id=?", id);
 	}
 
 	public synchronized long getBalance(String user, String ticker) throws SQLException {

@@ -24,4 +24,4 @@ jobs:
           java-version: 21
           cache: gradle
       - run: ./gradlew --no-daemon test shadowJar
-      - run: shellcheck deploy/harvey.sh
+      - run: shellcheck deploy/*.sh

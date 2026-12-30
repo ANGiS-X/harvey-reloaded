@@ -36,6 +36,9 @@ class TelegramUpdates {
 	private static final Duration MAX_AGE = Duration.ofMinutes(10);
 	private static final Pattern COMMAND = Pattern.compile("/(?<name>\\w+)(?:@(?<bot>\\w+))?(?:\\s+(?<rest>.*))?", Pattern.DOTALL);
 
+	private static final String ANONYMOUS = "🎭 You are writing as an anonymous admin, so I can't see whose balance to use."
+			+ " Turn off **Remain Anonymous** in your admin rights, or write to me in our private chat.";
+
 	private static final Logger log = LoggerFactory.getLogger(TelegramUpdates.class);
 
 	private final Database db;
@@ -73,9 +76,13 @@ class TelegramUpdates {
 				return;
 			}
 			Message message = update.getMessage();
-			if(message == null || message.getFrom() == null || message.getFrom().getIsBot())
+			if(message == null || message.getFrom() == null)
 				return;
-			String user = remember(message.getFrom());
+			// anonymous admins write as the group, with a bot of Telegram as sender. Nobody knows who they are
+			boolean isAnonymous = message.getFrom().getIsBot() && message.getSenderChat() != null;
+			if(message.getFrom().getIsBot() && !isAnonymous)
+				return;
+			String user = isAnonymous ? MessageRouter.TELEGRAM_PREFIX + message.getSenderChat().getId() : remember(message.getFrom());
 			if(!message.hasText())
 				return;
 			Matcher command = COMMAND.matcher(message.getText());
@@ -90,8 +97,15 @@ class TelegramUpdates {
 			if(isOld(message) || !isNew(update.getUpdateId()))
 				return;
 			boolean isPrivate = message.isUserMessage();
-			commands.handle(createRequest(message, user, name, command, isPrivate), new TelegramReply(api, messenger,
-					message.getChatId().toString(), isPrivate ? null : message.getMessageId(), user));
+			TelegramReply reply = new TelegramReply(api, messenger, message.getChatId().toString(),
+					isPrivate ? null : message.getMessageId(), user);
+			if(isAnonymous && commands.needsAccount(name)) {
+				reply.here(harvey.Message.text(ANONYMOUS));
+				return;
+			}
+			Request request = createRequest(message, user, name, command, isPrivate);
+			// there is no private chat with them
+			commands.handle(isAnonymous && name.equals("help") ? request.withArgs(List.of("here")) : request, reply);
 		}
 		catch (Exception e) {
 			errors.accept(where, e);

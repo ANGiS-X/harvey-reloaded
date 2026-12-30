@@ -87,6 +87,12 @@ class WalletCommandsTest {
 	}
 
 	@Test
+	void needAnAccount() {
+		for (String name : new String[] { "bal", "balance", "deposit", "withdraw", "history" })
+			assertTrue(commands.needsAccount(name), name);
+	}
+
+	@Test
 	void explainsAnEmptyBalance() throws Exception {
 		commands.handle(new Request("2", "8", "9", true, false, "1", "x", "bal", List.of(), "", List.of(), List.of()), reply);
 		assertEquals("<@2> you don't have any balance right now", reply.text());

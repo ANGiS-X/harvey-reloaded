@@ -29,21 +29,21 @@ public class InfoCommands {
 	public static List<Command> create(PlatformInfo platform, WalletService wallet, SwapInfo swap, StakingInfo staking,
 			Faq faq, Faq.Rater rater, Faq.Writer writer, AskLimit askLimit, Jokes jokes) {
 		List<Command> commands = new ArrayList<>(List.of(
-				Command.of(new Help("!ask [QUESTION]", "anything about Signum and me, in your own words"),
+				Command.forEveryone(new Help("!ask [QUESTION]", "anything about Signum and me, in your own words"),
 						(request, reply) -> ask(request, reply, faq, rater, writer, askLimit), "ask"),
-				Command.of(new Help("!joke [LANGUAGE]", "a joke about Signum, `!joke de` tells it in German. I know " + Jokes.LANGUAGES.size() + " languages"),
+				Command.forEveryone(new Help("!joke [LANGUAGE]", "a joke about Signum, `!joke de` tells it in German. I know " + Jokes.LANGUAGES.size() + " languages"),
 						(request, reply) -> reply.here(Message.text(jokes.tell(request.args().isEmpty() ? "" : request.args().get(0)))),
 						"joke"),
-				Command.of(new Help("!swap", "token prices, and where to swap"),
+				Command.forEveryone(new Help("!swap", "token prices, and where to swap"),
 						(request, reply) -> show(request, reply, "📈 Token prices", swap::answer), "swap"),
-				Command.of(new Help("!staking [AMOUNT] [TICKER]", "what staking brings"),
+				Command.forEveryone(new Help("!staking [AMOUNT] [TICKER]", "what staking brings"),
 						(request, reply) -> show(request, reply, "🌾 Staking", staking::answer), "staking"),
-				Command.of(new Help("!fees", "what a withdrawal costs"),
+				Command.forEveryone(new Help("!fees", "what a withdrawal costs"),
 						(request, reply) -> showFees(request, reply, wallet), "fees"),
-				Command.of(new Help("!terms", "my terms and conditions"),
+				Command.forEveryone(new Help("!terms", "my terms and conditions"),
 						(request, reply) -> reply.here(getTerms(platform, rater != null)), "terms")));
 		if(platform.inviteLink() != null)
-			commands.add(Command.of(new Help("!invite", "get me on your own server"),
+			commands.add(Command.forEveryone(new Help("!invite", "get me on your own server"),
 					(request, reply) -> reply.here(Message.of("👋 Invite me to your server",
 							"[Click or tap here](" + platform.inviteLink() + "). If that doesn't work, please try this instead: "
 							+ platform.inviteLink()).withFooter("You need to be a server administrator to add me.")), "invite"));

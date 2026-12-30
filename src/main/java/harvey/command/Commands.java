@@ -34,7 +34,7 @@ public class Commands {
 	/** The command help is added here. */
 	public Commands(List<Command> commands) {
 		this.commands = new ArrayList<>(commands);
-		this.commands.add(Command.of(new Command.Help("!help [here]",
+		this.commands.add(Command.forEveryone(new Command.Help("!help [here]",
 				"this list, with `here` in the channel"), this::showHelp, "help"));
 		for (Command command : this.commands) {
 			for (String name : command.names()) {
@@ -46,6 +46,11 @@ public class Commands {
 
 	public Set<String> getNames() {
 		return Collections.unmodifiableSet(byName.keySet());
+	}
+
+	/** @return false for a command that works without knowing who asks */
+	public boolean needsAccount(String name) {
+		return byName.get(name).needsAccount();
 	}
 
 	/** @return false if there is no such command */

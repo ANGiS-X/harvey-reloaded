@@ -96,6 +96,13 @@ class InfoCommandsTest {
 	}
 
 	@Test
+	void needNoAccount() {
+		Commands commands = create("https://x.io/i", null, 5);
+		for (String name : commands.getNames())
+			assertFalse(commands.needsAccount(name), name);
+	}
+
+	@Test
 	void theHelpFitsIntoDiscord() throws Exception {
 		Message help = ask(create("https://x.io/i", null, 5), "help here");
 		for (Message.Field field : help.fields())

@@ -23,13 +23,23 @@ public interface Command {
 		return false;
 	}
 
+	/** @return false if it works without knowing who asks */
+	default boolean needsAccount() {
+		return true;
+	}
+
 	void execute(Request request, Reply reply) throws Exception;
 
 	static Command of(Help help, Action action, String... names) {
-		return new SimpleCommand(List.of(names), help, false, action);
+		return new SimpleCommand(List.of(names), help, false, true, action);
+	}
+
+	/** For commands that have nothing to do with the coins of the user */
+	static Command forEveryone(Help help, Action action, String... names) {
+		return new SimpleCommand(List.of(names), help, false, false, action);
 	}
 
 	static Command forAdmin(Help help, Action action, String... names) {
-		return new SimpleCommand(List.of(names), help, true, action);
+		return new SimpleCommand(List.of(names), help, true, true, action);
 	}
 }

@@ -7,6 +7,7 @@ Questions and answers for !ask. Copy this file and set faq.file in the config to
     ### de: Question      starts a translation. With any translation, the entry is shown as it is and never rewritten by AI.
                           Use that for everything about money and safety
     ---                   what follows is only shown for "!ask topic more". Repeat the important warnings in the short text
+    ***                   starts another version of the answer, one of them is shown at random. Repeat the warnings in each
     + topic, topic        related entries
     {name}                is replaced with the current setting
 
@@ -187,12 +188,40 @@ Right after they accept tips as a listing fee. 😄
 Big exchanges cost big money, and we are a community coin: no VC, no marketing department, just us and a bot called Harvey. We have already burned enough money on listings, see `!ask exchanges`.
 
 What really gets us there are **killer apps** that people want to use. Got an idea? Try `!ask build`. You build it, and Binance can ask us "when Signum?"
+***
+The meeting went like this:
+
+- **Binance:** "What is your marketing budget?"
+- **We:** "A bot."
+- **Binance:** "And your investors?"
+- **We:** "They mine on old hard disks."
+- **Binance:** "We'll call you."
+
+We are still waiting by the phone. Until then, `!ask exchanges` shows where SIGNA is traded. And **killer apps** would make them call back faster, see `!ask build`.
+***
+My calendar says: right after the next block. If not that one, then the one after it. A new one comes about every 4 minutes, so please keep refreshing.
+
+The honest version: big listings cost more than our community has, and listings alone never made a project great. **Apps that people love** do. Build one with `!ask build`, and let them ask for us.
 ### de: 🚀 Wann kommt Binance?
 Sobald sie Trinkgeld als Listing-Gebühr akzeptieren. 😄
 
 Große Börsen kosten großes Geld, und wir sind ein Community-Coin: keine Investoren, keine Marketingabteilung, nur wir und ein Bot namens Harvey. Für Listings haben wir schon genug Geld verbrannt, siehe `!ask exchanges`.
 
 Was uns wirklich dorthin bringt, sind **Killer-Apps**, die Leute benutzen wollen. Du hast eine Idee? Probier `!ask build`. Du baust sie, und dann kann Binance uns fragen: „Wann Signum?“
+***
+Das Gespräch lief ungefähr so:
+
+- **Binance:** „Wie hoch ist euer Marketingbudget?“
+- **Wir:** „Ein Bot.“
+- **Binance:** „Und eure Investoren?“
+- **Wir:** „Die minen auf alten Festplatten.“
+- **Binance:** „Wir rufen euch an.“
+
+Wir sitzen immer noch neben dem Telefon. Bis dahin zeigt `!ask exchanges`, wo SIGNA gehandelt wird. Und mit **Killer-Apps** rufen sie bestimmt schneller zurück, siehe `!ask build`.
+***
+In meinem Kalender steht: direkt nach dem nächsten Block. Wenn nicht nach dem, dann nach dem danach. Ungefähr alle 4 Minuten kommt ein neuer, also immer schön aktualisieren.
+
+Die ehrliche Version: Große Listings kosten mehr, als unsere Community hat, und ein Listing allein hat noch kein Projekt groß gemacht. **Apps, die Leute lieben,** schon. Bau eine mit `!ask build`, dann fragen sie nach uns.
 + moon, build, exchanges
 
 ## moon: 🌙 When moon?
@@ -209,6 +238,20 @@ Let me check with mission control:
 To be honest, nobody knows where the price goes, and I'm a tipping bot, not an oracle. Whoever promises you a moon date wants to sell you the ticket.
 
 What helps more than asking: use it, tip someone, or build something with `!ask build`
+***
+I looked it up. The moon is up there, SIGNA is down here, and in between is a lot of space for patience.
+
+**Today's forecast:** sideways, with a chance of memes. Tomorrow: the same, but with more coffee.
+
+Nobody knows where the price goes, not even the person with the 14 colorful lines in the chart. If you want to make a difference, build something that people use: `!ask build`
+***
+🎱 I shook my magic 8-ball for you:
+
+1. "Ask again later"
+2. "Reply hazy, too many charts"
+3. "Have you tried building something?"
+
+I like the third one, see `!ask build`. Nobody knows the real answer, and I don't make price predictions. I once predicted that a user would say thanks for a tip, and even that went wrong.
 ### de: 🌙 Wann Mond?
 Ich frage kurz bei der Bodenstation nach:
 
@@ -220,6 +263,20 @@ Ich frage kurz bei der Bodenstation nach:
 Mal ehrlich: Niemand weiß, wohin der Kurs geht, und ich bin ein Trinkgeld-Bot, kein Orakel. Wer dir ein Datum für den Mond verspricht, will dir das Ticket verkaufen.
 
 Was mehr hilft als fragen: benutzen, Trinkgeld geben oder etwas bauen, siehe `!ask build`
+***
+Ich habe nachgesehen. Der Mond ist da oben, SIGNA ist hier unten, und dazwischen ist sehr viel Platz für Geduld.
+
+**Die Vorhersage für heute:** seitwärts, vereinzelt Memes. Morgen genauso, nur mit mehr Kaffee.
+
+Niemand weiß, wohin der Kurs geht, auch nicht die Person mit den 14 bunten Linien im Chart. Wenn du etwas bewegen willst, bau etwas, das Leute benutzen: `!ask build`
+***
+🎱 Ich habe meine magische Kugel für dich geschüttelt:
+
+1. „Frag später noch einmal“
+2. „Unklar, zu viele Charts“
+3. „Hast du schon mal versucht, etwas zu bauen?“
+
+Die dritte gefällt mir, siehe `!ask build`. Die echte Antwort? Niemand weiß sie, und Kursprognosen mache ich nicht. Ich habe mal vorhergesagt, dass sich jemand für ein Trinkgeld bedankt, und selbst das ging schief.
 + lambo, binance, build
 
 ## lambo: 🏎️ When Lambo?
@@ -236,6 +293,21 @@ For the big one, here is my plan:
 I'm stuck at step 2, so please keep your job for now. And the trunk is far too small for mining disks anyway.
 
 ⚠️ Seriously: never put in money that you can't afford to lose.
+***
+I asked the dealer whether they accept tips from a bot. They asked me to leave the showroom.
+
+What your balance is probably good for today:
+- **Tires:** no
+- **Key ring:** maybe
+- **Making somebody's day with a tip:** absolutely
+
+⚠️ Seriously: never put in money that you can't afford to lose.
+***
+Have you thought about a bicycle? It is **green** like our blockchain, needs hardly any energy, and you always find a parking spot. You can even paint a bull on it.
+
+If you still want the Lambo: work, patience and luck, in that order. I can only offer tips. 😄
+
+⚠️ Seriously: never put in money that you can't afford to lose.
 ### de: 🏎️ Wann Lambo?
 Gute Nachricht: Dein Lambo ist fertig. Maßstab 1:64, passt in jede Hosentasche.
 
@@ -245,6 +317,21 @@ Für den großen habe ich diesen Plan:
 3. Lambo
 
 Ich hänge bei Schritt 2 fest, also behalte deinen Job lieber noch. Und für Mining-Festplatten ist der Kofferraum sowieso viel zu klein.
+
+⚠️ Im Ernst: Steck nie Geld hinein, dessen Verlust du dir nicht leisten kannst.
+***
+Ich habe beim Händler gefragt, ob er Trinkgeld von einem Bot annimmt. Er hat mich gebeten, den Verkaufsraum zu verlassen.
+
+Wofür dein Guthaben heute vermutlich reicht:
+- **Reifen:** nein
+- **Schlüsselanhänger:** vielleicht
+- **Jemandem mit einem Trinkgeld den Tag verschönern:** auf jeden Fall
+
+⚠️ Im Ernst: Steck nie Geld hinein, dessen Verlust du dir nicht leisten kannst.
+***
+Hast du schon mal über ein Fahrrad nachgedacht? Es ist **grün** wie unsere Blockchain, braucht kaum Energie, und einen Parkplatz findest du auch immer. Du kannst sogar einen Stier draufmalen.
+
+Falls es doch der Lambo sein soll: Arbeit, Geduld und Glück, in dieser Reihenfolge. Ich kann nur Trinkgeld anbieten. 😄
 
 ⚠️ Im Ernst: Steck nie Geld hinein, dessen Verlust du dir nicht leisten kannst.
 + moon, mining, tip
@@ -258,12 +345,38 @@ If so, nobody told the blockchain. It has been running since 2014 and still make
 We are small, we are stubborn, and we have outlived a few exchanges that were much bigger than us, see `!ask exchanges`.
 
 Not convinced? Say hello here. If somebody answers, we are alive. If only I answer, please try again after breakfast.
+***
+**Medical report**
+
+- **Patient:** Signum, born in 2014
+- **Pulse:** one block about every 4 minutes
+- **Diet:** hard disks, very little electricity
+- **Diagnosis:** stubborn, no cure known
+
+The patient is up and asks what you would like to build, see `!ask build`.
+***
+We have been declared dead so often that we could sell tickets for it, as tokens of course: `!ask tokenomics`
+
+Quiet is not dead. Some of us just prefer writing code to writing in capital letters. Since 2014, the blocks keep coming, with or without hype.
 ### de: 🧟 Ist Signum tot?
 Falls ja, hat es der Blockchain niemand gesagt. Sie läuft seit 2014 und macht immer noch ungefähr alle 4 Minuten einen neuen Block. Das ist ein ziemlich guter Puls.
 
 Wir sind klein, wir sind stur, und wir haben schon ein paar Börsen überlebt, die viel größer waren als wir, siehe `!ask exchanges`.
 
 Nicht überzeugt? Sag hier mal Hallo. Wenn jemand antwortet, leben wir. Wenn nur ich antworte, versuch es bitte nach dem Frühstück noch einmal.
+***
+**Ärztlicher Bericht**
+
+- **Patient:** Signum, geboren 2014
+- **Puls:** ungefähr alle 4 Minuten ein Block
+- **Ernährung:** Festplatten, sehr wenig Strom
+- **Diagnose:** stur, unheilbar
+
+Der Patient ist wach und fragt, was du gern bauen möchtest, siehe `!ask build`.
+***
+Wir wurden schon so oft für tot erklärt, dass wir Eintrittskarten dafür verkaufen könnten, natürlich als Token: `!ask tokenomics`
+
+Leise ist nicht tot. Manche von uns schreiben einfach lieber Code als Großbuchstaben. Seit 2014 kommt ein Block nach dem anderen, mit oder ohne Hype.
 + special, build
 
 ## swap: 🔄 How do I swap tokens?

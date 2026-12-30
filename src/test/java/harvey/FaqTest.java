@@ -6,7 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.Test;
@@ -62,6 +65,62 @@ class FaqTest {
 			assertFalse(LONG.isFreeQuestion(input));
 		}
 		assertEquals(LONG.answer("b"), LONG.answer("b more"));
+	}
+
+	/** Always takes the version with this number, or the last one */
+	private static Random always(int version) {
+		return new Random() {
+			@Override
+			public int nextInt(int bound) {
+				return Math.min(version, bound - 1);
+			}
+		};
+	}
+
+	private static final String VERSIONS = "# Fun\n## a: Why?\nOne.\n***\nTwo.\n***\nThree.\n### de: Warum?\nEins.\n***\nZwei.";
+
+	@Test
+	void picksOneOfTheVersions() {
+		String[] english = { "One.", "Two.", "Three.", "Three." };
+		String[] german = { "Eins.", "Zwei.", "Zwei.", "Zwei." };
+		for (int i = 0; i < english.length; i++) {
+			assertEquals(english[i], new Faq(VERSIONS, Map.of(), always(i)).answer("a").text());
+			assertEquals(german[i], new Faq(VERSIONS, Map.of(), always(i)).reply("hm", rater(Map.of("a", 1.0), "de"), null).join().text());
+		}
+	}
+
+	@Test
+	void neverShowsTheSameVersionTwiceInARow() {
+		Faq versions = new Faq(VERSIONS, Map.of(), new Random(1));
+		Set<String> seen = new HashSet<>();
+		for (boolean isRated : new boolean[] { false, true }) {
+			String last = "";
+			for (int i = 0; i < 50; i++) {
+				String text = isRated ? versions.reply("hm", rater(Map.of("a", 1.0), "en"), null).join().text() : versions.answer("a").text();
+				assertFalse(text.equals(last), text);
+				seen.add(text);
+				last = text;
+			}
+		}
+		assertEquals(Set.of("One.", "Two.", "Three."), seen);
+	}
+
+	@Test
+	void theFunTopicsHaveSeveralVersionsWithTheWarnings() throws Exception {
+		for (String topic : new String[] { "binance", "moon", "lambo", "dead" }) {
+			for (String language : new String[] { "en", "de" }) {
+				Set<String> texts = new HashSet<>();
+				for (int i = 0; i < 3; i++)
+					texts.add(Faq.load(null, VALUES, always(i)).reply("hm", rater(Map.of(topic, 1.0), language), null).join().text());
+				assertEquals(3, texts.size(), topic + " " + language);
+				for (String text : texts) {
+					if(topic.equals("moon"))
+						assertTrue(text.contains(language.equals("en") ? "obody knows" : "iemand weiß"), text);
+					if(topic.equals("lambo"))
+						assertTrue(text.contains("⚠️"), text);
+				}
+			}
+		}
 	}
 
 	@Test
@@ -145,13 +204,17 @@ class FaqTest {
 
 	@Test
 	void topicsAboutMoneyAreNeverRewritten() throws Exception {
-		Faq included = Faq.load(null, VALUES);
-		for (String topic : "deposit waiting memo withdraw fees safe help binance moon lambo dead wallets".split(" ")) {
-			Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), "de"),
-					(question, facts) -> { throw new AssertionError(topic); }).join();
-			assertFalse(reply.generated());
-			assertTrue(reply.text().length() > 100 && !reply.text().equals(included.answer(topic).text()), topic);
-			assertNull(AnswerCheck.findProblem(reply.text().replace("Mehr dazu", ""), included.answer(topic).text()), topic);
+		for (int version = 0; version < 3; version++) {
+			Faq included = Faq.load(null, VALUES, always(version));
+			for (String topic : "deposit waiting memo withdraw fees safe help binance moon lambo dead wallets".split(" ")) {
+				Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), "de"),
+						(question, facts) -> { throw new AssertionError(topic); }).join();
+				// each call shows another version
+				String english = included.answer(topic).text();
+				assertFalse(reply.generated());
+				assertTrue(reply.text().length() > 100 && !reply.text().equals(english), topic);
+				assertNull(AnswerCheck.findProblem(reply.text().replace("Mehr dazu", ""), english), topic);
+			}
 		}
 	}
 
@@ -331,21 +394,23 @@ class FaqTest {
 
 	@Test
 	void everyAnswerIsEasyToRead() throws Exception {
-		Faq included = Faq.load(null, VALUES);
-		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance moon lambo dead swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
-				.split(" ")) {
-			assertEquals(topic, included.findTopic(topic));
-			for (String language : new String[] { "en", "de" }) {
-				Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), language), null).join();
-				assertTrue(reply.title().codePointAt(0) > 0x2000, "no emoji: " + reply.title());
-				assertEquals(1, reply.title().codePoints().filter(c -> c > 0x2000 && c != 0xFE0F).count(), reply.title());
-				String visible = reply.text().replaceAll("\\]\\([^)]*\\)", "]");
-				assertTrue(visible.length() <= 750, topic + " is too long: " + visible.length());
-				for (String line : reply.text().split("\n"))
-					assertFalse(line.startsWith("- ") || line.contains("__"), line);
+		for (int version = 0; version < 3; version++) {
+			Faq included = Faq.load(null, VALUES, always(version));
+			for (String topic : "new special ideas tokenomics aliases wallets exchanges binance moon lambo dead swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
+					.split(" ")) {
+				assertEquals(topic, included.findTopic(topic));
+				for (String language : new String[] { "en", "de" }) {
+					Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), language), null).join();
+					assertTrue(reply.title().codePointAt(0) > 0x2000, "no emoji: " + reply.title());
+					assertEquals(1, reply.title().codePoints().filter(c -> c > 0x2000 && c != 0xFE0F).count(), reply.title());
+					String visible = reply.text().replaceAll("\\]\\([^)]*\\)", "]");
+					assertTrue(visible.length() <= 750, topic + " is too long: " + visible.length());
+					for (String line : reply.text().split("\n"))
+						assertFalse(line.startsWith("- ") || line.contains("__"), line);
+				}
+				// Discord allows 4096 characters
+				assertTrue(included.answer(topic + " more").text().length() < 4000, topic);
 			}
-			// Discord allows 4096 characters
-			assertTrue(included.answer(topic + " more").text().length() < 4000, topic);
 		}
 	}
 }

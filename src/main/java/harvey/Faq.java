@@ -16,6 +16,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
@@ -94,10 +95,27 @@ public class Faq {
 			+ " kann kannst koennen man will wird werden zu von im in an geht wieder ganz eigentlich am auf fuer mit und oder wenn dies hier da wie was wann warum wer"
 			+ " welche bitte hallo habe hab hat haben denn mal so nur noch auch etwas was gibt es damit am besten wen moechte muss tun").split(" ")));
 
-	/** @param more the long text, empty if there is only the answer */
-	private record Text(String question, StringBuilder answer, StringBuilder more) {
+	private static class Text {
+		final String question;
+		/** The answer in one or several versions, one of them is shown */
+		final List<StringBuilder> versions = new ArrayList<>(List.of(new StringBuilder()));
+		/** The long text, empty if there is only the answer */
+		final StringBuilder more = new StringBuilder();
+		private int last = -1;
+
 		Text(String question) {
-			this(question, new StringBuilder(), new StringBuilder());
+			this.question = question;
+		}
+
+		/** @return a random version, but not the same as the last time */
+		synchronized String pick(Random random) {
+			if(versions.size() == 1)
+				return versions.get(0).toString();
+			int version = random.nextInt(last < 0 ? versions.size() : versions.size() - 1);
+			if(last >= 0 && version >= last)
+				version++;
+			last = version;
+			return versions.get(version).toString();
 		}
 	}
 
@@ -127,18 +145,28 @@ public class Faq {
 	private final Map<String, Entry> entries = new LinkedHashMap<>();
 	private final Map<String, Double> weights = new HashMap<>();
 	private final double unknownWeight;
+	private final Random random;
 
 	/** @param file null for the included questions */
 	public static Faq load(String file, Map<String, String> values) throws IOException {
+		return load(file, values, new Random());
+	}
+
+	static Faq load(String file, Map<String, String> values, Random random) throws IOException {
 		if(file != null)
-			return new Faq(Files.readString(Path.of(file)), values);
+			return new Faq(Files.readString(Path.of(file)), values, random);
 		try (InputStream input = Faq.class.getResourceAsStream("/faq.md")) {
-			return new Faq(new String(input.readAllBytes(), StandardCharsets.UTF_8), values);
+			return new Faq(new String(input.readAllBytes(), StandardCharsets.UTF_8), values, random);
 		}
 	}
 
-	/** @param values for the placeholders, without the braces */
 	Faq(String text, Map<String, String> values) {
+		this(text, values, new Random());
+	}
+
+	/** @param values for the placeholders, without the braces */
+	Faq(String text, Map<String, String> values, Random random) {
+		this.random = random;
 		Entry entry = null;
 		Text current = null;
 		boolean isMore = false;
@@ -177,8 +205,10 @@ public class Faq {
 				entry.related.addAll(Arrays.asList(line.substring(2).trim().split("\\s*,\\s*")));
 			else if(entry != null && line.trim().equals("---"))
 				isMore = true;
+			else if(entry != null && !isMore && line.trim().equals("***"))
+				current.versions.add(new StringBuilder());
 			else if(entry != null)
-				(isMore ? current.more : current.answer).append(fill(line, values)).append('\n');
+				(isMore ? current.more : current.versions.get(current.versions.size() - 1)).append(fill(line, values)).append('\n');
 		}
 		if(entries.isEmpty())
 			throw new IllegalArgumentException("FAQ: there are no questions");
@@ -346,10 +376,9 @@ public class Faq {
 	 *               fails, or if its answer contains something that is not in the file
 	 */
 	public CompletableFuture<Reply> reply(String input, Rater rater, Writer writer) {
-		Reply local = answer(input);
 		String question = input.trim();
 		if(rater == null || !isFreeQuestion(input))
-			return CompletableFuture.completedFuture(local);
+			return CompletableFuture.completedFuture(answer(input));
 		CompletableFuture<Rating> rating;
 		try {
 			rating = rater.rate(shorten(question), getTopics());
@@ -359,7 +388,7 @@ public class Faq {
 		}
 		return rating.thenCompose(result -> write(shorten(question), new Rating(result.topics, checkLanguage(question, result.language)), writer)).exceptionally(e -> {
 			log.warn("using the local search for !ask: {}", e.getMessage());
-			return local;
+			return answer(input);
 		});
 	}
 
@@ -379,7 +408,7 @@ public class Faq {
 		if(entry == null || writer == null || !entry.translations.isEmpty())
 			return CompletableFuture.completedFuture(original);
 		Text source = entry.original;
-		String facts = (withoutEmoji(source.question) + "\n" + source.answer + source.more).trim();
+		String facts = (withoutEmoji(source.question) + "\n" + String.join("", source.versions) + source.more).trim();
 		CompletableFuture<String> text;
 		try {
 			text = writer.write(question, facts);
@@ -417,7 +446,7 @@ public class Faq {
 		Entry entry = entries.get(topic);
 		Text text = entry.translations.getOrDefault(language, entry.original);
 		boolean hasMore = !text.more.isEmpty();
-		return new Reply(topic, text.question, format((isLong && hasMore ? text.more : text.answer).toString())
+		return new Reply(topic, text.question, format(isLong && hasMore ? text.more.toString() : text.pick(random))
 				+ listMore(entry, hasMore && !isLong, language), false);
 	}
 

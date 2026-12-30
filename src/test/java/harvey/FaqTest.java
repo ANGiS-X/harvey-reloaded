@@ -27,7 +27,7 @@ class FaqTest {
 				"wallets: brauche ich eine wallet", "wallets: is there a wallet for windows", "nft: kann ich meine bilder als nft verkaufen", "nft: do nfts exist on signum",
 				"exchanges: how to sell my signa for usd", "exchanges: warum ist bitmart weg", "exchanges: kann ich signa mit euro kaufen",
 				"swap: where can i trade tokens", "swap: was ist trt wert", "special: tell me the story of burstcoin", "special: was sind die vorteile von signum",
-				"new: i just joined the server, what is going on here", "new: wofür ist harvey da", "oldcoins: where did my litecoins go", "oldcoins: bekomme ich meine doge zurück",
+				"new: i just joined the server, what is going on here", "new: wofür ist harvey da",
 				"deposit: send coins to the bot", "deposit: wie lade ich mein konto auf", "waiting: deposit pending for hours", "waiting: wann kommt meine einzahlung an",
 				"memo: i put the wrong text in the memo", "memo: einzahlung ohne memo gemacht", "withdraw: how can i get my signa out of harvey", "withdraw: ich will alles abheben",
 				"fees: is there a fee for withdrawing", "fees: kostet tippen was", "tip: how to tip multiple people", "tip: wie schicke ich einem freund signa",
@@ -118,7 +118,7 @@ class FaqTest {
 	@Test
 	void topicsAboutMoneyAreNeverRewritten() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String topic : "deposit waiting memo withdraw fees safe oldcoins help binance wallets".split(" ")) {
+		for (String topic : "deposit waiting memo withdraw fees safe help binance wallets".split(" ")) {
 			Faq.Reply reply = included.reply("hm", rater(Map.of(topic, 1.0), "de"),
 					(question, facts) -> { throw new AssertionError(topic); }).join();
 			assertFalse(reply.generated());
@@ -232,7 +232,7 @@ class FaqTest {
 				"build: gibt es ein javascript sdk", "binance: when binance", "binance: wann kommen wir endlich auf binance", "binance: wen binance sir",
 				"mining: wie kann ich minen", "mining: can i mine with my old hard drives", "wallets: welche wallets gibt es", "wallets: is there an app for my iphone",
 				"nft: was ist mit nfts", "exchanges: an welchen exchanges gibt es signa", "exchanges: wie kann ich signa traden", "swap: wie swappe ich token",
-				"special: was macht signum so speziell", "new: neu hier?", "new: hi, i'm new here", "new: was kann harvey eigentlich", "oldcoins: wo sind meine doge geblieben",
+				"special: was macht signum so speziell", "new: neu hier?", "new: hi, i'm new here", "new: was kann harvey eigentlich",
 				"deposit: how can i deposit some signa?", "waiting: wo bleibt meine einzahlung", "waiting: my deposit has not arrived yet", "memo: forgott my memo",
 				"withdraw: how to withdrawl my coins", "fees: wie hoch ist die gebühr", "tip: how do i send a tip to a friend", "rain: wie mache ich regen",
 				"balance: how much signa do i have", "staking: lohnt sich staken", "safe: ist mein geld hier sicher", "help: der bot funktioniert nicht",
@@ -244,8 +244,8 @@ class FaqTest {
 				"wallets: is phoenix still supported", "wallets: how do i create a signum account", "nft: where can i sell my art as an nft",
 				"exchanges: where can i buy signa", "exchanges: auf welcher börse kann man signa kaufen", "exchanges: what happened with bittrex",
 				"swap: ich möchte signa in trt umtauschen", "special: why should i use signum instead of ethereum", "special: ist signum umweltfreundlich",
-				"new: what is this bot good for", "new: bin ganz neu, was muss ich tun", "oldcoins: i had some dogecoin here, where did it go",
-				"oldcoins: kann ich mein altes ltc guthaben noch auszahlen", "deposit: wie bekomme ich signa auf mein harvey konto",
+				"new: what is this bot good for", "new: bin ganz neu, was muss ich tun",
+				"deposit: wie bekomme ich signa auf mein harvey konto",
 				"waiting: sent 50 signa an hour ago and still nothing", "waiting: wie viele bestätigungen braucht eine einzahlung", "memo: i did not include the message with my payment",
 				"withdraw: wie bekomme ich mein geld wieder raus", "withdraw: i want to move everything to my own wallet", "fees: does tipping cost anything",
 				"tip: wie kann ich jemandem was spendieren", "rain: how can i give coins to the whole channel", "balance: zeig mir mein guthaben",
@@ -258,8 +258,8 @@ class FaqTest {
 				"wallets: where can i download the xt wallet", "nft: kann man auf signum nfts kaufen", "nft: how to create an nft",
 				"exchanges: is signa on azbit", "exchanges: wo kann ich meine signa verkaufen", "exchanges: why did poloniex delist signa",
 				"swap: how to get trt", "swap: was ist signumswap", "special: how is signum different from bitcoin", "special: seit wann gibt es signum",
-				"new: kannst du mir harvey erklären", "new: total newbie here, what are the first steps", "oldcoins: my bnb balance disappeared",
-				"oldcoins: was ist mit den alten doge guthaben passiert", "deposit: how to load my balance", "deposit: an welche adresse muss ich einzahlen",
+				"new: kannst du mir harvey erklären", "new: total newbie here, what are the first steps",
+				"deposit: how to load my balance", "deposit: an welche adresse muss ich einzahlen",
 				"waiting: why does the deposit take so long", "waiting: meine einzahlung ist noch nicht da", "memo: habe die nachricht bei der überweisung vergessen",
 				"memo: do i get a refund if the memo was wrong", "withdraw: signa auszahlen auf meine wallet", "withdraw: how can i cash out",
 				"fees: was kostet eine auszahlung", "tip: i want to reward a nice person", "rain: how does a drop work", "balance: where can i see my past transactions",
@@ -283,7 +283,7 @@ class FaqTest {
 	@Test
 	void everyAnswerFitsIntoAMessage() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance oldcoins safe help"
+		for (String topic : "new special ideas tokenomics aliases wallets exchanges binance swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
 				.split(" ")) {
 			assertEquals(topic, included.findTopic(topic));
 			assertTrue(included.answer(topic).length() < 4000, topic);

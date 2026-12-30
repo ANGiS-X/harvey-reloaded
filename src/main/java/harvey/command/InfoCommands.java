@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import harvey.AskLimit;
 import harvey.Chain;
 import harvey.Faq;
+import harvey.Jokes;
 import harvey.Message;
 import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
@@ -26,10 +27,14 @@ public class InfoCommands {
 	 * @param writer writes the answers, null if it is not configured
 	 */
 	public static List<Command> create(PlatformInfo platform, WalletService wallet, SwapInfo swap, StakingInfo staking,
-			Faq faq, Faq.Rater rater, Faq.Writer writer, AskLimit askLimit) {
+			Faq faq, Faq.Rater rater, Faq.Writer writer, AskLimit askLimit, Jokes jokes) {
 		List<Command> commands = new ArrayList<>(List.of(
 				Command.of(new Help("!ask [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false),
 						(request, reply) -> ask(request, reply, faq, rater, writer, askLimit), "ask"),
+				Command.of(new Help("!joke [LANGUAGE]", "tells a joke about Signum, also in other languages: "
+						+ String.join(", ", Jokes.LANGUAGES), false),
+						(request, reply) -> reply.here(Message.text(jokes.tell(request.args().isEmpty() ? "" : request.args().get(0)))),
+						"joke"),
 				Command.of(new Help("!swap", "token prices, and where to swap", true),
 						(request, reply) -> show(request, reply, "Token prices", swap::answer), "swap"),
 				Command.of(new Help("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true),

@@ -2,6 +2,7 @@ package harvey;
 
 import java.io.FileInputStream;
 import java.nio.file.Path;
+import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -107,13 +108,14 @@ public class Main {
 		Clef clef = Clef.create(conf);
 		TextModel textModel = TextModel.create(conf);
 		AskLimit askLimit = new AskLimit(Integer.parseInt(conf.getProperty("ai.maxPerUser", "20").trim()), Instant::now);
+		Jokes jokes = new Jokes(new SecureRandom());
 
 		PlatformInfo platform = new PlatformInfo("Discord", jda.getSelfUser().getName() + "#" + jda.getSelfUser().getDiscriminator(),
 				conf.getProperty("inviteLink"), false, "Please allow direct messages from members of this server, then try again.");
 		List<Command> commands = new ArrayList<>(WalletCommands.create(platform, wallet));
 		commands.addAll(TippingCommands.create(tipping, wallet, drops, discord, System::currentTimeMillis));
 		commands.addAll(InfoCommands.create(platform, wallet, swapInfo, stakingInfo, loadFaq(conf, withdrawFee, "<@" + admin + ">"),
-				clef, textModel, askLimit));
+				clef, textModel, askLimit, jokes));
 		commands.addAll(AdminCommands.create(adminService, wallet, () -> System.exit(0), discord::getUserName));
 		discord.start(new Commands(commands), drops, tipping, wallet,
 				errors);
@@ -126,7 +128,7 @@ public class Main {
 			String telegramAdmin = conf.getProperty("t.admin", "").trim();
 			telegramCommands.addAll(InfoCommands.create(telegramInfo, wallet, swapInfo, stakingInfo,
 					loadFaq(conf, withdrawFee, telegramAdmin.isEmpty() ? "the operator of this bot" : telegramAdmin),
-					clef, textModel, askLimit));
+					clef, textModel, askLimit, jokes));
 			telegram.start(new Commands(telegramCommands), drops, errors);
 			monitor.addCheck("Telegram connection", 10, telegram::findConnectionProblem);
 		}

@@ -12,7 +12,7 @@ cp config-sample.properties config.properties   # and fill it in
 java -jar build/libs/harvey.jar
 ```
 
-`config.properties` and the database `db/` are read from the current folder. `./gradlew test` runs the tests.
+`config.properties` and the database `db` are read from the current folder. `./gradlew test` runs the tests.
 
 ### Try a branch with the staging bot
 
@@ -43,6 +43,7 @@ tip - reply to a message with /tip 10 TRT
 drop - for the first who click, like /drop 100 TRT 5
 history - your latest transactions
 ask - questions about Signum and Harvey
+joke - a joke about Signum, like /joke de
 swap - token prices
 staking - what staking brings
 fees - withdrawal fees
@@ -109,7 +110,7 @@ Each update backs up the database first. The last 10 backups are in `/var/backup
 
 | Path | Content |
 |---|---|
-| `/var/lib/harvey` | `config.properties` and `db/`, only readable for Harvey and root |
+| `/var/lib/harvey` | `config.properties` and `db_prod`, only readable for Harvey and root |
 | `/opt/harvey` | the installed versions |
 | `/etc/harvey/github-token` | the GitHub token, if one is needed. Replace its content when the token has expired |
 | `/etc/harvey/harvey.env` | optional, for example `JAVA_TOOL_OPTIONS=-Xmx512m` |

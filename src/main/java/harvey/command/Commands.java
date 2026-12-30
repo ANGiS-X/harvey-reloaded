@@ -15,7 +15,7 @@ import harvey.Message;
 public class Commands {
 
 	/** The order in the help, all others follow */
-	private static final List<String> ORDER = List.of("deposit", "bal", "tip", "rain", "drop", "withdraw", "ask", "history",
+	private static final List<String> ORDER = List.of("deposit", "bal", "tip", "rain", "drop", "withdraw", "ask", "joke", "history",
 			"swap", "staking", "fees", "invite", "terms", "help");
 
 	private final List<Command> commands;

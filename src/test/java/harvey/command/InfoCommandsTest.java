@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.Random;
 import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +20,7 @@ import harvey.AskLimit;
 import harvey.Database;
 import harvey.FakeChain;
 import harvey.Faq;
+import harvey.Jokes;
 import harvey.Message;
 import harvey.chain.StakingInfo;
 import harvey.chain.SwapInfo;
@@ -48,7 +50,7 @@ class InfoCommandsTest {
 		PlatformInfo platform = new PlatformInfo("Discord", "Harvey#1234", inviteLink, false, "hint");
 		Properties conf = new Properties();
 		return new Commands(InfoCommands.create(platform, wallet, new SwapInfo(conf), new StakingInfo(conf), faq, rater, null,
-				new AskLimit(questions, () -> Instant.EPOCH)));
+				new AskLimit(questions, () -> Instant.EPOCH), new Jokes(new Random(1))));
 	}
 
 	private Message ask(Commands commands, String text) throws Exception {
@@ -81,6 +83,16 @@ class InfoCommandsTest {
 	void invitesOnlyWithALink() throws Exception {
 		assertFalse(create(null, null, 5).getNames().contains("invite"));
 		assertTrue(ask(create("https://x.io/i", null, 5), "invite").text().contains("https://x.io/i"));
+	}
+
+	@Test
+	void tellsJokes() throws Exception {
+		Commands commands = create(null, null, 5);
+		// the same random numbers draw the same jokes
+		Jokes expected = new Jokes(new Random(1));
+		assertEquals(Message.text(expected.tell("en")), ask(commands, "joke"));
+		assertEquals(Message.text(expected.tell("de")), ask(commands, "joke de"));
+		assertEquals(Message.text(expected.tell("en")), ask(commands, "joke klingon"));
 	}
 
 	@Test

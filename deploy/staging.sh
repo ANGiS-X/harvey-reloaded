@@ -9,7 +9,7 @@ usage() {
 	       deploy/staging.sh rm BRANCH
 
 	Creates or updates a worktree with the last commit of the branch, builds and starts it.
-	Uses config.staging.properties and a copy of db/ from the main folder. Ctrl+C stops it.
+	Uses config.properties and a copy of db/ from the main folder. Ctrl+C stops it.
 
 	  --fresh-db   replace the database of the worktree with a new copy of db/
 	  --no-start   only prepare and build it
@@ -27,25 +27,12 @@ setting() {
 }
 
 check_config() {
-	local key value node prefix nodes
+	local value node prefix nodes
 	[[ -f $CONFIG ]] || die "$CONFIG is missing"
 	[[ $(setting "$CONFIG" SIGNUM.testnet) == true ]] || die "SIGNUM.testnet must be true in $CONFIG"
 	value=$(setting "$CONFIG" dbpath)
 	[[ -z $value || $value == db ]] || die "remove dbpath from $CONFIG, staging must only use its own copy"
 	[[ -n $(setting "$CONFIG" token) ]] || die "token is not set in $CONFIG"
-
-	if [[ -f $MAIN/config.properties ]]; then
-		for key in token t.token; do
-			value=$(setting "$CONFIG" "$key")
-			[[ -z $value || $value != "$(setting "$MAIN/config.properties" "$key")" ]] \
-				|| die "$key is the same as in config.properties, staging needs its own bot"
-		done
-		for key in SIGNUM.passphrase SIGNUM_TESTNET.passphrase; do
-			value=$(setting "$CONFIG" "$key")
-			[[ -z $value || $value != "$(setting "$MAIN/config.properties" "$key")" ]] \
-				|| say "WARNING: $key is the same as in config.properties, better use one only for tests"
-		done
-	fi
 
 	# with a mainnet node it would be real money, whatever SIGNUM.testnet says
 	IFS=';' read -ra nodes <<<"$(setting "$CONFIG" SIGNUM.node);$(setting "$CONFIG" SIGNUM_TESTNET.node)"
@@ -119,7 +106,7 @@ git check-ref-format --branch "$BRANCH" >/dev/null 2>&1 || die "$BRANCH is not t
 SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MAIN=$(dirname "$(git -C "$SELF" rev-parse --path-format=absolute --git-common-dir)")
 STAGING=${HARVEY_STAGING:-$MAIN-staging}
-CONFIG=$MAIN/config.staging.properties
+CONFIG=$MAIN/config.properties
 TREE=$STAGING/${BRANCH//\//-}
 
 # held until Harvey stops, because all worktrees share one bot

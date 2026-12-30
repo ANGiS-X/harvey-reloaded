@@ -2,6 +2,7 @@ package harvey;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -111,6 +112,7 @@ public class DiscordBot extends ListenerAdapter {
 	/** null if it is not configured */
 	TextModel textModel;
 	AskLimit askLimit;
+	Jokes jokes;
 
 	public DiscordBot () throws Exception {
 		// Make sure we will use EN
@@ -155,6 +157,7 @@ public class DiscordBot extends ListenerAdapter {
 		clef = Clef.create(conf);
 		textModel = TextModel.create(conf);
 		askLimit = new AskLimit(Integer.parseInt(conf.getProperty("ai.maxPerUser", "20").trim()), Instant::now);
+		jokes = new Jokes(new SecureRandom());
 		// markets = Markets.getInstance();
 		TelegramBotInterface tbot = null; // TelegramBot.initBot(conf, db, null);
 
@@ -289,6 +292,8 @@ public class DiscordBot extends ListenerAdapter {
 								+ " balance is sent, !fees apply", false);
 				// builder.addField("!market [TICKER]", "current market prices", true);
 				builder.addField("!ask [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false);
+				builder.addField("!joke [LANGUAGE]", "tells a joke about Signum, also in other languages: "
+						+ String.join(", ", Jokes.LANGUAGES), false);
 				builder.addField("!history", "your latest 10 tips, deposits and withdrawals as a DM", true);
 				builder.addField("!swap", "token prices, and where to swap", true);
 				builder.addField("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true);
@@ -518,6 +523,9 @@ public class DiscordBot extends ListenerAdapter {
 					log.error("!ask failed", e);
 					return null;
 				});
+			}
+			else if(content.equals("!joke") || content.startsWith("!joke ")) {
+				event.getChannel().sendMessage(jokes.answer(content)).queue();
 			}
 			else if(content.startsWith("!staking")) {
 				EmbedBuilder builder = new EmbedBuilder();

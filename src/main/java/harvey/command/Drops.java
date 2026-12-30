@@ -146,6 +146,6 @@ public class Drops {
 	}
 
 	private Message describe(Drop drop) {
-		return Message.of("Drop!", drop.describe(wallet::formatAmount)).withFooter("Check your !balance or call for !help.");
+		return Message.of("🎁 Drop!", drop.describe(wallet::formatAmount)).withFooter("Check your !balance or call for !help.");
 	}
 }

@@ -68,7 +68,7 @@ class InfoCommandsTest {
 	void showsTheFeesOfEachCoin() throws Exception {
 		Message fees = ask(create(null, null, 5), "fees");
 		assertTrue(fees.text().contains("0.5% withdrawal fee"), fees.text());
-		assertEquals(List.of(new Message.Field("TRT", "0.01 TRT", false)), fees.fields());
+		assertTrue(fees.text().contains("\n• **TRT:** 0.01 TRT"), fees.text());
 	}
 
 	@Test
@@ -96,9 +96,18 @@ class InfoCommandsTest {
 	}
 
 	@Test
+	void theHelpFitsIntoDiscord() throws Exception {
+		Message help = ask(create("https://x.io/i", null, 5), "help here");
+		for (Message.Field field : help.fields())
+			assertTrue(field.text().length() <= 1024, field.name());
+	}
+
+	@Test
 	void answersQuestions() throws Exception {
 		Commands commands = create(null, this::rate, 5);
-		assertEquals(faq.reply("tip", null, null).join().text(), ask(commands, "ask how do i tip <@111> please").text());
+		Message answer = ask(commands, "ask how do i tip <@111> please");
+		assertEquals(faq.reply("tip", null, null).join().text(), answer.text());
+		assertEquals("💸 How do I tip someone?", answer.title());
 		assertEquals("how do i tip someone please", rated);
 	}
 
@@ -109,6 +118,6 @@ class InfoCommandsTest {
 		rated = null;
 		Message answer = ask(commands, "ask how do i tip");
 		assertEquals(null, rated);
-		assertEquals("Daily limit", answer.fields().get(0).name());
+		assertEquals("⏳ Daily limit", answer.fields().get(0).name());
 	}
 }

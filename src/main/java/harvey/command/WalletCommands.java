@@ -4,6 +4,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import harvey.Chain;
 import harvey.Message;
@@ -26,11 +27,10 @@ public class WalletCommands {
 	public static List<Command> create(PlatformInfo platform, WalletService wallet) {
 		WalletCommands commands = new WalletCommands(platform, wallet);
 		return List.of(
-				Command.of(new Help("!deposit [TICKER]", "gives you deposit instructions", true), commands::deposit, "deposit"),
-				Command.of(new Help("!bal[ance] [here]", "shows your balances", true), commands::showBalance, "bal", "balance"),
-				Command.of(new Help("!withdraw ADDRESS AMOUNT [TICKER]", "withdraw to the given address,"
-						+ " if the amount is zero your entire balance is sent, !fees apply", false), commands::withdraw, "withdraw"),
-				Command.of(new Help("!history", "your latest 10 tips, deposits and withdrawals as a DM", true),
+				Command.of(new Help("!deposit [TICKER]", "how to add coins"), commands::deposit, "deposit"),
+				Command.of(new Help("!bal [here]", "your balance"), commands::showBalance, "bal", "balance"),
+				Command.of(new Help("!withdraw ADDRESS AMOUNT [TICKER]", "to your own wallet, everything with the amount 0"), commands::withdraw, "withdraw"),
+				Command.of(new Help("!history", "your latest 10 transactions"),
 						commands::showHistory, "history"));
 	}
 
@@ -60,12 +60,10 @@ public class WalletCommands {
 	private void showBalance(Request request, Reply reply) throws Exception {
 		List<Balance> balances = wallet.getBalances(request.user());
 		Message message = balances.isEmpty()
-				? Message.text(request.mention() + " you don't have any balance right now")
-						.withFooter("Use !help to get info on how to !deposit coins.")
-				: Message.text(request.mention() + " your balance")
-						.withFooter("Use !help to get info on how to tip or withdraw your coins.");
-		for (Balance balance : balances)
-			message = message.withField(balance.chain().getTickerDisplay(), describe(balance), false);
+				? Message.text(request.mention() + " you don't have any balance right now").withFooter("Use !deposit to add coins.")
+				: Message.of("💰 Your balance", request.mention() + "\n"
+						+ balances.stream().map(WalletCommands::describe).collect(Collectors.joining("\n")))
+						.withFooter("Use !help to see how to tip or withdraw.");
 
 		if(Commands.isHere(request))
 			reply.here(message);
@@ -75,7 +73,8 @@ public class WalletCommands {
 
 	private static String describe(Balance balance) {
 		Chain chain = balance.chain();
-		String text = "**" + (chain.getSymbol() != null ? chain.getSymbol() + " " : "") + chain.format(balance.amount()) + "**";
+		String text = "**" + chain.getTickerDisplay() + ":** " + (chain.getSymbol() != null ? chain.getSymbol() + " " : "")
+				+ chain.format(balance.amount());
 		if(chain.getUSDPrice() > 0)
 			text += " (~" + new DecimalFormat("#0.0000", DecimalFormatSymbols.getInstance(Locale.ENGLISH))
 					.format(chain.getUSDPrice() * balance.amount()) + " USD)";
@@ -86,7 +85,7 @@ public class WalletCommands {
 
 	private void showHistory(Request request, Reply reply) throws Exception {
 		List<String> lines = wallet.getHistory(request.user(), 10);
-		sendPrivately(request, reply, Message.of("Your latest transactions",
+		sendPrivately(request, reply, Message.of("🕘 Your latest transactions",
 				lines.isEmpty() ? "Nothing yet, use !help to get info on how to !deposit coins." : String.join("\n", lines)),
 				" check the DM I just sent you.");
 	}

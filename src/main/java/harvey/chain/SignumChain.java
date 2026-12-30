@@ -248,14 +248,14 @@ public class SignumChain extends TimerTask implements Chain {
 		}
 		log.info("show deposit, user: {}, ticker: {}, displayTicker: {}, address: {}", user, ticker, displayTicker, address);
 
-		String title = "Deposit instructions";
+		String title = "📥 Deposit instructions";
 		String msg = "Please deposit " + (testnet ? "TESTNET" : "") + " **" + displayTicker + "** to\n`" + address.getFullAddress() + "`"
-				+ "\nWith the **following memo message** (either encrypted or plain text)\n`" + depositAddress + "`";
+				+ "\n\nWith this **memo message** (plain text or encrypted)\n`" + depositAddress + "`";
 		String footer = "If you forget the message your deposit will not be routed to your account, "
 				+ "your deposit will be available after " + nconfs + " confirmations.";
 		if(ticker.equals(TICKER_SIGNUM)) {
 			String fee = SignumValue.fromNQT(UnmatchedDeposits.FEE).toUnformattedString() + " SIGNA";
-			msg += "\nThe **minimum is " + format(minDeposit) + " " + displayTicker + "**.";
+			msg += "\n\nThe **minimum is " + format(minDeposit) + " " + displayTicker + "**.";
 			footer = "Smaller deposits, or without the correct message, are sent back minus " + fee
 					+ ". Your deposit will be available after " + nconfs + " confirmations.";
 		}
@@ -656,7 +656,7 @@ public class SignumChain extends TimerTask implements Chain {
 
 						if(confirmed || !pendingTxs.contains(txid)) {
 							// report we got the deposit
-							String title = "Deposit " + (confirmed ? "confirmed!" : "detected");
+							String title = confirmed ? "✅ Deposit confirmed" : "⏳ Deposit detected";
 							String desc = "Your deposit of **" + SignumValue.fromNQT(amount * (token==null ? 1 : token.factor)).toUnformattedString()
 									+ " " + tickerDisplay + "** " + (confirmed ? "was confirmed." :
 											"was detected, it will be available after " + nconfs + " confirmations.");

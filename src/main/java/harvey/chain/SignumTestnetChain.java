@@ -176,9 +176,9 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 		}
 		log.info("show deposit, user: {}, ticker: {}, displayTicker: {}, address: {}", user, ticker, displayTicker, address);
 
-		String title = "Deposit instructions";
+		String title = "📥 Deposit instructions";
 		String msg = "Please deposit TESTNET **" + displayTicker + "** to\n`TS-" + address.getRawAddress() + "`"
-				+ "\nWith the **following memo message** (either encrypted or plain text)\n`" + depositAddress + "`";
+				+ "\n\nWith this **memo message** (plain text or encrypted)\n`" + depositAddress + "`";
 		String footer = "If you forget the message your deposit will not be routed to your account, "
 				+ "your deposit will be available after " + nconfs + " confirmations.";
 		return Message.of(title, msg).withFooter(footer);
@@ -464,7 +464,7 @@ public class SignumTestnetChain extends TimerTask implements Chain {
 
 						if(confirmed || !pendingTxs.contains(txid)) {
 							// report we got the deposit
-							String title = "Deposit " + (confirmed ? "confirmed!" : "detected");
+							String title = confirmed ? "✅ Deposit confirmed" : "⏳ Deposit detected";
 							String desc = "Your deposit of **" + SignumValue.fromNQT(amount * (token==null ? 1 : token.factor)).toUnformattedString()
 									+ " " + tickerDisplay + "** " + (confirmed ? "was confirmed." :
 											"was detected, it will be available after " + nconfs + " confirmations.");

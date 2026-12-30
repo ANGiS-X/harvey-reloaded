@@ -29,23 +29,22 @@ public class InfoCommands {
 	public static List<Command> create(PlatformInfo platform, WalletService wallet, SwapInfo swap, StakingInfo staking,
 			Faq faq, Faq.Rater rater, Faq.Writer writer, AskLimit askLimit, Jokes jokes) {
 		List<Command> commands = new ArrayList<>(List.of(
-				Command.of(new Help("!ask [QUESTION]", "ask me anything about Signum and Harvey, in your own words", false),
+				Command.of(new Help("!ask [QUESTION]", "anything about Signum and me, in your own words"),
 						(request, reply) -> ask(request, reply, faq, rater, writer, askLimit), "ask"),
-				Command.of(new Help("!joke [LANGUAGE]", "tells a joke about Signum, also in other languages: "
-						+ String.join(", ", Jokes.LANGUAGES), false),
+				Command.of(new Help("!joke [LANGUAGE]", "a joke about Signum, `!joke de` tells it in German. I know " + Jokes.LANGUAGES.size() + " languages"),
 						(request, reply) -> reply.here(Message.text(jokes.tell(request.args().isEmpty() ? "" : request.args().get(0)))),
 						"joke"),
-				Command.of(new Help("!swap", "token prices, and where to swap", true),
-						(request, reply) -> show(request, reply, "Token prices", swap::answer), "swap"),
-				Command.of(new Help("!staking [AMOUNT] [TICKER]", "what staking tokens brings", true),
-						(request, reply) -> show(request, reply, "Staking", staking::answer), "staking"),
-				Command.of(new Help("!fees", "displays the withdraw fees", true),
+				Command.of(new Help("!swap", "token prices, and where to swap"),
+						(request, reply) -> show(request, reply, "📈 Token prices", swap::answer), "swap"),
+				Command.of(new Help("!staking [AMOUNT] [TICKER]", "what staking brings"),
+						(request, reply) -> show(request, reply, "🌾 Staking", staking::answer), "staking"),
+				Command.of(new Help("!fees", "what a withdrawal costs"),
 						(request, reply) -> showFees(request, reply, wallet), "fees"),
-				Command.of(new Help("!terms", "my terms and conditions", true),
+				Command.of(new Help("!terms", "my terms and conditions"),
 						(request, reply) -> reply.here(getTerms(platform, rater != null)), "terms")));
 		if(platform.inviteLink() != null)
-			commands.add(Command.of(new Help("!invite", "check how to invite me to your server", true),
-					(request, reply) -> reply.here(Message.of("Invite me to your server",
+			commands.add(Command.of(new Help("!invite", "get me on your own server"),
+					(request, reply) -> reply.here(Message.of("👋 Invite me to your server",
 							"[Click or tap here](" + platform.inviteLink() + "). If that doesn't work, please try this instead: "
 							+ platform.inviteLink()).withFooter("You need to be a server administrator to add me.")), "invite"));
 		return commands;
@@ -59,30 +58,24 @@ public class InfoCommands {
 	}
 
 	private static void showFees(Request request, Reply reply, WalletService wallet) {
-		Message message = Message.of("Fees", request.mention() + " there is a " + wallet.getWithdrawFeePercent()
-				+ "% withdrawal fee plus network (gas) fees as follows");
+		StringBuilder text = new StringBuilder("• **Tips and deposits:** free\n• **Withdrawals:** " + wallet.getWithdrawFeePercent()
+				+ "% withdrawal fee, plus the network fee\n\n**Network fee for each coin**");
 		for (Chain chain : wallet.getChains())
-			message = message.withField(chain.getTickerDisplay(), chain.getFeeText(), false);
-		reply.here(message.withFooter("Above fees apply on withdraws, all other operations are feeless."));
+			text.append("\n• **").append(chain.getTickerDisplay()).append(":** ").append(chain.getFeeText());
+		reply.here(Message.of("🧾 Fees", text.toString()));
 	}
 
 	private static Message getTerms(PlatformInfo platform, boolean usesAi) {
-		return Message.of("My terms and conditions",
-				"All operations I provide are **for fun only**."
-				+ " Your balance is meant to be actively used for sending and"
-				+ " receiving tips and not for long term storage of coins."
-				+ " Consider adding Two-Factor authentication for your " + platform.name() + " account"
-				+ " to be extra safe."
-				+ " All operations are final and cannot be reverted."
-				+ " Be **extra careful with impersonators asking for a deposit**."
-				+ (usesAi ? " Your questions to `!ask` are sent to Cloudflare to find and write the answer, without your name." : "")
-				+ " I never send you a deposit message if you don't ask."
-				+ " Always check my nick "
-				+ "(" + platform.botName() + ")"
-				+ " and my BOT badge.")
-				.withFooter("Only keep here a balance that will not hurt you in case"
-						+ " there is a hack or any other catastrophic event."
-						+ " I might not be able to refund you in case something goes terribly wrong.");
+		return Message.of("📜 My terms and conditions",
+				"Everything I do is **for fun only**.\n\n"
+				+ "• **Small amounts:** your balance is for sending and receiving tips, not for storing coins\n"
+				+ "• **Final:** nothing can be reverted\n"
+				+ "• **Extra safe:** consider Two-Factor authentication for your " + platform.name() + " account\n"
+				+ (usesAi ? "• **Privacy:** your questions to `!ask` are sent to Cloudflare to find and write the answer, without your name\n" : "")
+				+ "\n⚠️ **Beware of impersonators asking for a deposit.** I never send you a deposit message if you don't ask."
+				+ " Always check my name (" + platform.botName() + ") and my BOT badge.")
+				.withFooter("Only keep a balance here that will not hurt you if there is a hack or any other catastrophic event."
+						+ " I might not be able to refund you if something goes terribly wrong.");
 	}
 
 	private static void ask(Request request, Reply reply, Faq faq, Faq.Rater rater, Faq.Writer writer, AskLimit askLimit) {
@@ -94,9 +87,9 @@ public class InfoCommands {
 		faq.reply(question, limit.allowed() ? rater : null, writer).thenAccept(answer -> {
 			if(!question.isEmpty() && answer.topic() == null)
 				log.info("no clear FAQ answer for: {}", question.replaceAll("\\s+", " "));
-			Message message = Message.of("Questions and answers", answer.text());
+			Message message = Message.of(answer.title(), answer.text());
 			if(limit.note() != null)
-				message = message.withField("Daily limit", limit.note(), false);
+				message = message.withField("⏳ Daily limit", limit.note(), false);
 			if(answer.generated())
 				message = message.withFooter("Written by AI, the original is in !ask " + answer.topic());
 			reply.here(message);

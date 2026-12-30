@@ -75,7 +75,7 @@ class TippingCommandsTest {
 	@Test
 	void tipsTheMentionedUsers() throws Exception {
 		assertEquals("<@1> has tipped **30 TRT** <@2> <@3>", handle("tip 30 trt @a @b", "2", "3"));
-		assertEquals("New tip!", reply.here.get(0).title());
+		assertEquals("💸 New tip!", reply.here.get(0).title());
 		assertEquals(40, db.getBalance("1", "TRT"));
 	}
 
@@ -106,7 +106,7 @@ class TippingCommandsTest {
 		assertEquals(List.of("9 200"), searches);
 		assertEquals(50, db.getBalance("2", "TRT"));
 		assertEquals("<@1> checking past 200 messages...", reply.here.get(0).text());
-		assertEquals("It is raining TRT!", reply.here.get(1).title());
+		assertEquals("🌧️ It is raining TRT!", reply.here.get(1).title());
 		assertEquals("<@2> <@3> ", reply.here.get(2).text());
 	}
 

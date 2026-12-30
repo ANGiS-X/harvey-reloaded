@@ -102,7 +102,7 @@ class SignumWithdrawalsTest {
 		withdraw();
 		assertPaid();
 		assertArrayEquals(tx, node.received.get(0));
-		assertEquals(Arrays.asList("alice: Withdraw has been broadcast!"), messages);
+		assertEquals(Arrays.asList("alice: 📤 Withdrawal sent"), messages);
 
 		node.confirmations = SignumWithdrawals.FINAL_CONFIRMATIONS;
 		withdrawals.process();
@@ -130,7 +130,7 @@ class SignumWithdrawalsTest {
 		node.accepts = other.accepts = false;
 		withdraw();
 		assertPaid();
-		assertEquals(Arrays.asList("alice: Withdraw is being processed"), messages);
+		assertEquals(Arrays.asList("alice: ⏳ Withdrawal is being processed"), messages);
 
 		node.accepts = true;
 		withdrawals.process();
@@ -162,7 +162,7 @@ class SignumWithdrawalsTest {
 		withdrawals.process();
 		withdrawals.process();
 		assertRefunded();
-		assertEquals("alice: Withdraw refunded", messages.get(1));
+		assertEquals("alice: ↩️ Withdrawal refunded", messages.get(1));
 		assertEquals(2, messages.size());
 	}
 

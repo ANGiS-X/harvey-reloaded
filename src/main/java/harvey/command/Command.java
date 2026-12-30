@@ -6,7 +6,7 @@ import java.util.List;
 public interface Command {
 
 	/** @param syntax arguments in brackets are optional */
-	record Help(String syntax, String text, boolean inline) {
+	record Help(String syntax, String text) {
 	}
 
 	interface Action {

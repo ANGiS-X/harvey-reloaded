@@ -86,12 +86,12 @@ class SignumWithdrawals {
 
 		// from here on the withdrawal is stored and must not be reported as failed
 		if(broadcast(txid, signedTx)) {
-			messenger.send(user, Message.of("Withdraw has been broadcast!",
+			messenger.send(user, Message.of("📤 Withdrawal sent",
 					"Transaction ID of your withdrawal:\n`" + txid + "`")
 					.withFooter("Check your balance with the !bal command."));
 		}
 		else {
-			messenger.send(user, Message.of("Withdraw is being processed",
+			messenger.send(user, Message.of("⏳ Withdrawal is being processed",
 					"The network did not accept your withdrawal yet, I will keep trying."
 					+ " Transaction ID:\n`" + txid + "`")
 					.withFooter("If it does not go through within a few hours you get an automatic refund."));
@@ -173,7 +173,7 @@ class SignumWithdrawals {
 		if(answers > 0 && gone == answers) {
 			if(db.refundWithdrawal(withdrawal.txid)) {
 				log.warn("withdrawal {} of user {} expired and was refunded", withdrawal.txid, withdrawal.user);
-				messenger.send(withdrawal.user, Message.of("Withdraw refunded",
+				messenger.send(withdrawal.user, Message.of("↩️ Withdrawal refunded",
 						"The network did not accept your withdrawal, so I put the amount back into your balance."
 						+ " Transaction ID:\n`" + withdrawal.txid + "`")
 						.withFooter("Check your balance with the !bal command."));

@@ -13,7 +13,7 @@ class SignumTestnetChainTest {
 		Properties conf = new Properties();
 		conf.setProperty("SIGNUM.passphrase", passphrase);
 		conf.setProperty("SIGNUM_TESTNET.passphrase", testnetPassphrase);
-		new SignumTestnetChain(new SignumChain(conf, null, null, null), conf, null, null, null);
+		new SignumTestnetChain(new SignumChain(conf, null, null, null, text -> {}), conf, null, null, null);
 	}
 
 	@Test

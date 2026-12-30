@@ -15,7 +15,15 @@ public interface Chain {
 
 	public long getMaxTip();
 	
-	public void showDepositMessage(String user, String[] args);
+	/** @return what the user has to do for a deposit */
+	public default Message getDepositMessage(String user) throws Exception {
+		throw new Exception(getTickerDisplay() + " is not available");
+	}
+
+	/** Only for the disabled chains, all others use {@link #getDepositMessage} */
+	public default void showDepositMessage(String user, String[] args) {
+		throw new UnsupportedOperationException();
+	}
 
 	public long getBalance(String user);
 	

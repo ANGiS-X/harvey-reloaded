@@ -28,9 +28,9 @@ import org.slf4j.LoggerFactory;
  * count more (IDF), and similar words count too, which covers typos and different endings.
  * All of this runs locally, without any service. A {@link Rater} can be used instead of it.
  */
-class Faq {
+public class Faq {
 
-	interface Rater {
+	public interface Rater {
 		/**
 		 * @param topics what each topic is about
 		 * @return failed if there is no rating
@@ -38,7 +38,7 @@ class Faq {
 		CompletableFuture<Rating> rate(String question, Map<String, String> topics);
 	}
 
-	interface Writer {
+	public interface Writer {
 		/** @return an answer to the question that is based on the facts, in the language of the question */
 		CompletableFuture<String> write(String question, String facts);
 	}
@@ -47,14 +47,14 @@ class Faq {
 	 * @param topics the probability of each topic, and of {@link Faq#NONE}
 	 * @param language of the question, like "de"
 	 */
-	record Rating(Map<String, Double> topics, String language) {
+	public record Rating(Map<String, Double> topics, String language) {
 	}
 
 	/**
 	 * @param topic null if there is no clear one
 	 * @param generated true if a {@link Writer} has written the text
 	 */
-	record Reply(String topic, String text, boolean generated) {
+	public record Reply(String topic, String text, boolean generated) {
 		Reply(String topic, String text) {
 			this(topic, text, false);
 		}
@@ -128,7 +128,7 @@ class Faq {
 	private final double unknownWeight;
 
 	/** @param file null for the included questions */
-	static Faq load(String file, Map<String, String> values) throws IOException {
+	public static Faq load(String file, Map<String, String> values) throws IOException {
 		if(file != null)
 			return new Faq(Files.readString(Path.of(file)), values);
 		try (InputStream input = Faq.class.getResourceAsStream("/faq.md")) {
@@ -305,20 +305,13 @@ class Faq {
 		return suggest(search(input).stream().map(Match::entry).toList());
 	}
 
-	/**
-	 * @param message the raw content, because the displayed one contains the names of mentioned users
-	 * @return the question without the command, and without names and IDs
-	 */
-	static String getQuestion(String message) {
-		return withoutMentions(message.trim().replaceFirst("^(!bot\\s+)?!ask", "")).trim();
-	}
-
-	static String withoutMentions(String text) {
+	/** @return the text without names and IDs */
+	public static String withoutMentions(String text) {
 		return text.replaceAll("<[@#][^>]*>", "someone");
 	}
 
 	/** @return false for a topic or the list of topics, which need no rating */
-	boolean isFreeQuestion(String input) {
+	public boolean isFreeQuestion(String input) {
 		String question = input.trim().toLowerCase(Locale.ENGLISH);
 		return !question.isEmpty() && !entries.containsKey(question);
 	}
@@ -335,7 +328,7 @@ class Faq {
 	 * @param writer writes the answer to a free question, null for the text of the file. That is also used if the writer
 	 *               fails, or if its answer contains something that is not in the file
 	 */
-	CompletableFuture<Reply> reply(String input, Rater rater, Writer writer) {
+	public CompletableFuture<Reply> reply(String input, Rater rater, Writer writer) {
 		Reply local = new Reply(findTopic(input), answer(input));
 		String question = input.trim();
 		if(rater == null || !isFreeQuestion(input))

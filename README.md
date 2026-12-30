@@ -14,6 +14,18 @@ java -jar build/libs/harvey.jar
 
 `config.properties` and the database `db/` are read from the current folder. `./gradlew test` runs the tests.
 
+### Try a branch with the staging bot
+
+`deploy/staging.sh` runs any branch in a worktree of its own, next to this folder in `harvey-reloaded-staging/`:
+
+```bash
+deploy/staging.sh feat/joke              # create or update the worktree, build and start it
+deploy/staging.sh --fresh-db feat/joke   # with a new copy of the database
+deploy/staging.sh rm feat/joke           # remove the worktree and its database
+```
+
+It needs `config.staging.properties` with its own bot token and testnet nodes, and copies the database from `db/`. It uses the last commit of the branch, not your uncommitted changes. It refuses to start with a mainnet node.
+
 ## Telegram
 
 Harvey can also run on Telegram, next to Discord and with the same wallet. Users have separate balances on both.

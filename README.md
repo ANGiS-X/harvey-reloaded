@@ -152,7 +152,7 @@ Put the language before the topic or `auto`. The language selects the answer. Ha
 
 ### How automatic selection works
 
-Use **Reply** on a text message such as “Two more hard drives for my mining pool” and send `/joke auto`. Harvey picks a mining joke. Text after `auto` takes precedence over the quoted message. Harvey reads no earlier chat history. Each distinct matching keyword scores one point. If the text is unavailable or no keyword matches, Harvey draws a regular joke. All matching runs locally. A roast keyword can select a community roast, but only `/roastme` or `!roastme` can trigger a personal one.
+Use **Reply** on a text message such as “Two more hard drives for my mining pool” and send `/joke auto`. Harvey picks a mining joke. Text after `auto` takes precedence over the quoted message. Harvey reads no earlier chat history. Each distinct match counts once. SIGNA scores one point, other single words score two and multi-word phrases score three. Storage sizes such as 10TB, 2x18TB, 18TB+ and 1PB count as mining keywords. If the text is unavailable or no keyword matches, Harvey draws a regular joke. All matching runs locally. A roast keyword can select a community roast, but only `/roastme` or `!roastme` can trigger a personal one.
 
 ### Repeat protection
 

@@ -61,6 +61,19 @@ class JokesTest {
 
 	@Test
 	void autoUsesWholeWordsAndPrefersExplicitContext() {
+		assertEquals("smart", jokes.classify("SIGNA Smart Contract"));
+		assertEquals("smart", jokes.classify("price smart contract"));
+		assertEquals("blockchain", jokes.classify("SIGNA Blockchain"));
+		assertEquals("blockchain", jokes.classify("SIGNA Transaktion"));
+		assertEquals("harvey", jokes.classify("Harvey verteilt SIGNA"));
+		assertEquals("trading", jokes.classify("SIGNA"));
+		assertEquals("mining", jokes.classify("10TB"));
+		assertEquals("mining", jokes.classify("Just bought two 18TB drives"));
+		for(String text : List.of("2x18TB", "2X18tb+", "18TB+", "2×18TB", "4x1PB+ drives", "18 TB+"))
+			assertEquals("mining", jokes.classify(text), text);
+		assertEquals("", jokes.classify("abc2x18TB 18TB+code 2x18TBx"));
+		assertEquals("mining", jokes.classify("1.5PB"));
+		assertEquals("", jokes.classify("abc10TB 20TBx"));
 		assertEquals("mining", jokes.classify("Harvey, HDD pool PoC+"));
 		assertEquals("smart", jokes.classify("Wie läuft der SC?"));
 		assertEquals("smart", jokes.classify("sc"));

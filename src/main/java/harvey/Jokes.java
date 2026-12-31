@@ -142,12 +142,17 @@ public class Jokes {
 		return left + Pattern.quote(term) + right;
 	}
 
+	// Keep capacities separate from product codes, including forms like 2x18TB and 18TB+.
+	private static final Pattern CAPACITY = Pattern.compile(
+			"(?<![\\p{L}\\p{M}\\p{N}+])((?:\\d++x)?\\d++) ?(tb|pb)\\b(?:\\+(?= |$))?");
+
 	String classify(String text) {
-		String normalized = normalize(text);
+		String normalized = CAPACITY.matcher(normalize(text)).replaceAll("$1 $2");
 		String best = "";
 		long high = 0;
 		for(var entry : keywords.entrySet()) {
-			long score = entry.getValue().matcher(normalized).results().map(match -> match.group()).distinct().count();
+			long score = entry.getValue().matcher(normalized).results().map(match -> match.group()).distinct()
+					.mapToInt(term -> term.equals("signa") ? 1 : term.contains(" ") ? 3 : 2).sum();
 			if(score > high) {
 				best = entry.getKey();
 				high = score;
@@ -160,20 +165,29 @@ public class Jokes {
 		return choose("", args, replyText);
 	}
 
+	int topicIndex(List<String> args) {
+		if(args.isEmpty()) return 0;
+		String first = args.getFirst().toLowerCase(Locale.ROOT);
+		return keywords.containsKey(first) || first.equals("auto") || first.equals("help") || first.equals("roastme") ? 0 : 1;
+	}
+
+	String autoTopic(List<String> args, int index, String replyText) {
+		return classify(index + 1 == args.size() ? replyText : String.join(" ", args.subList(index + 1, args.size())));
+	}
+
 	public String choose(String room, List<String> args, String replyText) {
 		if(args.isEmpty())
 			return pick(room, DEFAULT_LANGUAGE, "");
 		String first = args.get(0).toLowerCase(Locale.ROOT);
 		if(first.equals("help"))
 			return HELP;
-		int index = keywords.containsKey(first) || first.equals("auto") ? 0 : 1;
+		int index = topicIndex(args);
 		String language = getLanguage(index == 0 ? "" : first);
 		if(index == args.size())
 			return pick(room, language, "");
 		String topic = args.get(index).toLowerCase(Locale.ROOT);
 		if(topic.equals("auto")) {
-			String context = index + 1 == args.size() ? replyText : String.join(" ", args.subList(index + 1, args.size()));
-			topic = classify(context);
+			topic = autoTopic(args, index, replyText);
 			if(topic.isEmpty())
 				return pick(room, language, "");
 		}

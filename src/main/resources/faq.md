@@ -585,8 +585,8 @@ Two ways to share with many:
 
 ## jokes: 🎭 Jokes and roasts
 = getting a Signum joke, choosing a language or topic, automatic joke selection and voluntary personal roasts
-? joke, jokes, how do I get a joke, tell me a joke, joke help, how does joke auto work, which languages are supported, joke languages, roastme, how can I get roasted, community roast
-? Witz, Witze, erzähl mir einen Witz, wie funktioniert joke auto, welche Sprachen gibt es, welche Sprachen werden unterstützt, wie kann ich mich rösten lassen
+? joke, jokes, how do I get a joke, tell me a joke, joke help, supported jokes, roastme, how can I get roasted
+? Witz, Witze, erzähl mir einen Witz, wie kann ich mich rösten lassen
 Try `!joke` for a random joke in English or `!joke de mining` for a German mining joke. See `!joke help` for topics.
 
 Reply to a message with `!joke auto` to match its topic. For example, “Necesito más discos duros” plus `!joke de auto` gets a German mining joke. No match? You get a random regular joke.

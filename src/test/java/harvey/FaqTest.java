@@ -1,5 +1,6 @@
 package harvey;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -289,10 +291,29 @@ class FaqTest {
 	void findsJokeInstructionsInBothLanguages() throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		for(String question : new String[] { "tell me a joke", "How do I get a joke?", "How does joke auto work?",
-				"Which languages are supported?", "How can I get roasted?", "Erzähl mir einen Witz",
-				"Wie funktioniert joke auto?", "Welche Sprachen werden unterstützt?" })
+				"Which joke languages are supported?", "How can I get roasted?", "Erzähl mir einen Witz",
+				"Wie funktioniert joke auto?", "Welche Sprachen unterstützt joke?" })
 			assertEquals("jokes", included.findTopic(question), question);
 		assertTrue(included.answer("jokes").text().contains("!roastme"));
+	}
+
+	@Test
+	void jokeExamplesDoNotDivertUnrelatedQuestions() throws Exception {
+		Faq included = Faq.load(null, VALUES);
+		for(String question : List.of("auto payment", "auto translate", "auto sync", "auto login", "languages",
+				"Welche Sprachen werden unterstützt?", "wie funktioniert auto", "what programming languages are supported"))
+			assertNull(included.findTopic(question), question);
+		assertAll(
+				() -> assertEquals("help", included.findTopic("why does auto not work")),
+				() -> assertEquals("help", included.findTopic("wallet support")),
+				() -> assertEquals("help", included.findTopic("what languages does smartc support")),
+				() -> assertEquals("help", included.findTopic("which languages are supported")),
+				() -> assertEquals("wallets", included.findTopic("supported wallets")),
+				() -> assertEquals("tokenomics", included.findTopic("auto token")),
+				() -> assertNull(included.findTopic("where is the community")),
+				() -> assertNull(included.findTopic("wo ist die community")),
+				() -> assertNull(included.findTopic("welche Coins werden unterstützt")),
+				() -> assertEquals("tokenomics", included.findTopic("welche Token werden unterstützt")));
 	}
 
 	@Test

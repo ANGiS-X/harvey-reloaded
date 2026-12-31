@@ -187,11 +187,16 @@ public class Jokes {
 	}
 
 	public String roastMe(String room, List<String> args) {
+		return roastMe(room, args, "");
+	}
+
+	public String roastMe(String room, List<String> args, String mention) {
 		String tag = args.isEmpty() ? "en" : args.get(0);
 		if(args.size() > 1 || !tag.matches("[a-zA-Z]+([-_][a-zA-Z]+)?")
 				|| (getLanguage(tag).equals("en") && !tag.matches("(?i)en([-_][a-z]+)?")))
 			return "Use `!roastme` or `!roastme de` without a target.";
-		return pick(room, getLanguage(tag), "roastme");
+		String roast = pick(room, getLanguage(tag), "roastme");
+		return mention.isEmpty() ? roast : mention + " " + roast;
 	}
 
 	private static List<String> load(String language) {

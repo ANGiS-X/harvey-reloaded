@@ -46,7 +46,7 @@ class TelegramMarkup {
 		markup = Pattern.compile("`(?<code>[^`]+)`"
 				+ "|\\[(?<label>[^\\]]+)\\]\\((?<url>https?://[^\\s)]+)\\)"
 				+ "|\\*\\*(?<bold>\\S|\\S.*?\\S)\\*\\*"
-				+ "|<@!?(?<user>[\\w.]+)>"
+				+ "|<@!?(?<user>[\\w.]+|t\\.-\\d+)>"
 				+ "|<t:(?<time>\\d{1,11}):(?<style>\\w)>"
 				+ "|<(?<link>https?://[^\\s>]+)>"
 				+ "|(?<command>" + command + ")");
@@ -81,6 +81,9 @@ class TelegramMarkup {
 	}
 
 	private String mention(String user) {
+		// An anonymous admin's sender ID belongs to the group, not a Telegram user.
+		if(user.startsWith(MessageRouter.TELEGRAM_PREFIX + "-"))
+			return "someone";
 		if(!user.startsWith(MessageRouter.TELEGRAM_PREFIX))
 			return "a Discord user";
 		String name = names.apply(user);

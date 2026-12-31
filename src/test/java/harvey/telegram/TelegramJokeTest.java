@@ -20,6 +20,28 @@ import harvey.command.PlatformInfo;
 
 class TelegramJokeTest {
 	@Test
+	void anonymousAdminCanRequestARoastWithoutAnAccountOrGroupMention() throws Exception {
+		var db = new Database("mem:anonymousRoast");
+		var api = new FakeApi();
+		try(var sender = Executors.newSingleThreadScheduledExecutor()) {
+			var messenger = new TelegramMessenger(api, new TelegramMarkup(Set.of("roastme"), id -> null), sender);
+			var commands = new Commands(InfoCommands.jokeCommands(new Jokes(new Random(42))));
+			var handler = new TelegramUpdates(db, api, messenger, commands, null, new TipReceivers(db, api::getUsername),
+					"HarveyBot", "555", (where, error) -> { throw new AssertionError(where, error); },
+					() -> Instant.ofEpochSecond(1462015105));
+			var message = Updates.message(-100123, Updates.user(1087968824, "GroupAnonymousBot", true), "/roastme de");
+			message.setSenderChat(message.getChat());
+			var update = new Update();
+			update.setUpdateId(1);
+			update.setMessage(message);
+			handler.handle(update);
+			sender.submit(() -> {}).get(5, TimeUnit.SECONDS);
+			assertEquals(1, api.sent.size());
+			assertTrue(api.sent.getFirst().startsWith("-100123 >7: someone "), api.sent.toString());
+		}
+	}
+
+	@Test
 	void replySelectsSameJokeAsExplicitTopic() throws Exception {
 		var db = new Database("mem:telegramJokes");
 		var api = new FakeApi();

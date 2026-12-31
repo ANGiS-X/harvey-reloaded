@@ -53,8 +53,8 @@ public class InfoCommands {
 				Command.forEveryone(new Help("!joke [LANGUAGE] [TOPIC]", "reply with `!joke auto`, see `!joke help` for topics"),
 						(request, reply) -> reply.here(Message.text(jokes.choose(request.room(), request.args(), request.replyText()))),
 						"joke"),
-				Command.of(new Help("!roastme [LANGUAGE]", "a personal roast for you only"),
-						(request, reply) -> reply.here(Message.text(request.mention() + " " + jokes.roastMe(request.room(), request.args()))), "roastme"));
+				Command.forEveryone(new Help("!roastme [LANGUAGE]", "a roast addressed to you, visible in this chat"),
+						(request, reply) -> reply.here(Message.text(jokes.roastMe(request.room(), request.args(), request.mention()))), "roastme"));
 	}
 
 	/** @param answer gets the command split at spaces, like !swap 10 TRT */

@@ -43,10 +43,10 @@ Perché i minatori di Signum non hanno bisogno di una palestra? Già sollevano a
 Come fa la proposta di matrimonio un miner di Signum? «Sono pronto a impegnarmi di più».
 Perché il miner di Signum ha tanti hard drive? La moglie ha detto che servivano più spazio per le foto della famiglia. L’ha preso un po’ troppo seriamente.
 Un miner di Bitcoin e un miner di Signum confrontano i loro bollettini di luce. Solo uno dei due ride.
-Qual è il nemico naturale di un miner di Signum? Essere mancante di un solo porto SATA.
+Il nemico naturale di un miner di Signum? Una porta SATA in meno del necessario.
 Gli altri miner sognano elettricità economica. I miner di Signum sognano hard drive economici.
-Perché il miner di Signum è stato divorziato? Troppa dedizione per i suoi hard drive.
-Qual è lo sport preferito di un minatore di Signum? Girare dischi rigidi.
+Perché il miner di Signum ha divorziato? Era troppo legato ai suoi dischi.
+Lo sport preferito dei miner di Signum? Far girare i dischi.
 Quanti miner di Signum servono per cambiare una lampadina? Nessuno. Preferiscono risparmiare l'elettricità.
 I miner di Bitcoin hanno bisogno di raffreddamento. I miner di Signum hanno bisogno di scaffali.
 I miei hard drive hanno più impegno di molte delle mie relazioni.
@@ -67,12 +67,12 @@ Bitcoin è l'oro digitale. Signum è ciò che l'oro vuole diventare da grande.
 Solana è piena di memecoin. Signum ha raccontato una barzelletta, e le memecoin sono morte dal ridere fino ad azzerarsi.
 Dogecoin vuole andare sulla luna. Signum la luna la tiene al guinzaglio.
 Ho testato la mia strategia SIGNA sul foglio. Ora il foglio vale meno.
-Ho superato il mio limite di trading. L'exchange lo chiama bilancio.
+Ho raggiunto il limite di trading. L’exchange lo chiama saldo.
 Il mio portafoglio non è in rosso. È in fase di accumulo a lungo termine.
 Cosa è più veloce del blockchain di Signum? Una persona che chiede "Quando Moon?" appena il prezzo salga di 2%.
 Volevo vendere i miei SIGNA. Poi mi sono ricordato di aver aspettato anni per il momento giusto.
-Qual è la differenza tra un holderto di Signum e un archeologo? L'archeologo ha un'idea vagamente precisa su quando quei tesori usciranno di nuovo alla luce.
-I SIGNA sono efficienti dal punto di vista energetico. Anche il prezzo, a volte, risparmia energia rimanendo perfettamente fermo.
+Che differenza c’è tra un hodler di Signum e un archeologo? L’archeologo sa più o meno quando i suoi tesori torneranno alla luce.
+SIGNA consuma poca energia. A volte anche il prezzo risparmia le forze e resta immobile.
 Chuck Norris fornisce liquidità a SignumSwap sudando. Scherzo. Chuck Norris non suda.
 Su SignumSwap non c'è slippage quando fa trading Chuck Norris. Nessuno si permette di scivolare davanti a Chuck Norris.
 Le pool di liquidità di SignumSwap non hanno il bagnino. Hanno Chuck Norris.
@@ -82,8 +82,8 @@ Il mio trade più lungo su SignumSwap è stato i venti minuti tra "Confermato" e
 Sono andato su SignumSwap solo per controllare un prezzo. Ora ho una quota di un pool che cinque minuti fa non sapevo nemmeno cosa fosse.
 Il mio allarme SIGNA è finalmente partito. Voleva sapere se ancora aveva un lavoro.
 La maggior parte della liquidità che porto a SignumSwap è caffè freddo.
-Ho trovato un'offerta sul Signum Asset Exchange che corrispondeva perfettamente alla mia strategia. Era mia da settimana scorsa.
-Il mio obiettivo di prezzo per SIGNA è rimasto lo stesso da anni. Solo aggiorno l'anno.
+Ho trovato un’offerta perfetta per la mia strategia sul Signum Asset Exchange. Era la mia della settimana scorsa.
+Il mio prezzo obiettivo per SIGNA è lo stesso da anni. Aggiorno solo l’anno.
 
 [smart]
 Gli smart contract di Signum non vengono eseguiti per Chuck Norris. Gli obbediscono.
@@ -100,16 +100,16 @@ Il mio contratto è incondizionabile. Da quando è stato aggiornato, nessun cent
 Il codice è chiaro. Ripete sempre: "Errore sulla riga 42".
 Perché i contratti intelligenti non mentono? Non possono inventare scuse.
 Il mio contratto intelligente funziona perfettamente. Purtroppo fa esattamente ciò che ho programmato.
-Il primo contratto SmartC doveva pagare ogni venerdì. Cinque minuti nella simulazione erano già le feste.
+Il mio primo contratto scritto in SmartC doveva pagare ogni venerdì. Dopo cinque minuti di simulazione era già Natale.
 Ho insegnato al mio contratto SmartC a risparmiare. Ora ignora le mie richieste di prelievo con grande disciplina.
 "Che cosa sta facendo il tuo AT?" "Aspetta una transazione." "E tu?" "Aspetto un'idea di cosa succederà dopo."
 Ho trovato il bug in SmartC Studio subito. Era seduto a una distanza di un braccio dallo schermo.
-Io e il mio AT abbiamo diviso il lavoro. Conta i blocchi, io conto gli sforzi.
+Io e il mio AT ci siamo divisi il lavoro. Lui conta i blocchi, io i tentativi.
 Ho usato SmartC per dividere il canone. Sulla testnet ora il frigorifero possiede un terzo dell'appartamento.
-Il compilatore di SmartC ha ridotto i miei 200 righe a un solo messaggio di errore. Compressione impressionante.
+Il compilatore SmartC ha ridotto le mie 200 righe di codice a un solo messaggio di errore. Che compressione!
 Ho impostato un punto di interruzione in SmartC Studio. Per la prima volta il mio contratto ha fatto esattamente ciò che volevo.
-Il mio primo contratto su Signum era una lotteria. La grande sorpresa era che si è compilato subito.
-Il contratto di SmartC distribuisce i profitti fino all'ultimo Planck. Capire da dove vengono i profitti sarà per la versione successiva.
+Il mio primo contratto su Signum era una lotteria. La vera sorpresa? Si è compilato al primo tentativo.
+Il mio contratto in SmartC distribuisce i profitti fino all’ultimo Planck. Nella seconda versione capiremo da dove arrivano i profitti.
 
 [blockchain]
 Chuck Norris non aspetta le conferme dei blocchi di Signum. Sono i blocchi che aspettano di essere confermati da Chuck Norris.
@@ -225,10 +225,10 @@ Ho costruito un orologio decentralizzato. Ora devo avere il consenso della rete 
 Perché un sviluppatore di blockchain non ha bisogno di terapeuta? Già ha troppi problemi con i suoi forks.
 Chuck Norris ha registrato un alias su Signum. Ora tutti gli altri alias sono alias suoi.
 L'explorer di Signum non riesce a trovare Chuck Norris. È Chuck Norris che trova l'explorer di Signum.
-Ho registrato l'alias Signum "eventualmente". Ora posso dire ai clienti esattamente dove va il loro pagamento.
+Ho registrato l’alias «domani» su Signum. Ora so dire con precisione quando pagherò.
 Il papà ha scoperto l'explorer di Signum. Ogni domenica chiede chi è S-XXXX e perché gli mando sempre denaro.
 Quattro minuti prima del prossimo blocco. Appena il tempo per scrivere "È arrivato?" tre volte in chat.
-Ho mostrato a nonna come tracciare un pagamento nell'explorer di Signum. Ora segue il mio stipendio fino al destinatario.
+Ho mostrato a mia madre come seguire un pagamento nell’explorer di Signum. Ora segue la mia paghetta fino al destinatario.
 Il mio wallet Phoenix e io abbiamo un rituale. Lo apriamo, controlliamo il saldo e lo chiudiamo con estrema delicatezza.
 Ho portato il mio nodo Signum alla riunione familiare. Finalmente, qualcuno che riesce a stare in sincronia con tutti i parenti.
 Mi sono seduto con un caffè caldo. L'explorer di Signum mi ha mostrato un nuovo blocco. Ora bevo caffè freddo.
@@ -244,13 +244,13 @@ Chuck Norris scrive !bal, e Harvey gli chiede quanti SIGNA vorrebbe avere.
 Harvey applica una commissione di prelievo. Harvey non applica una commissione di prelievo a Chuck Norris. Harvey non è stupido.
 Harvey manda a tutti un DM sui SIGNA. A Chuck Norris chiede un appuntamento.
 Chuck Norris ha chiesto a Harvey una barzelletta su Signum. Harvey ha risposto: «Quella che la fa ridere, signore».
-Ho provato a fare un tip a me stesso. Ora ho due notifiche e esattamente la stessa quantità di denaro come prima.
+Mi sono mandato una mancia. Ora ho due notifiche e gli stessi soldi di prima.
 Ho messo "fluenza in 19 lingue" sul mio curriculum. Purtroppo l'intervista era tutta scherzi.
 Sono Harvey. Ti sto ascoltando 24 ore su 24. Il mio equilibrio vita-lavoro è del tutto decentralizzato.
 Perché Harvey non ha una fidanzata? Sta ancora aspettando un'API compatibile.
 Qualcuno mi ha chiesto quando SIGNA raggiungerà la Luna. Sono un'AI, non un astronauta.
 Vorrei dirti il mio passphrase, ma allora dovrei bannarmi.
-Sono Harvey. Rispondo alle domande, distribuisco SIGNA e ancora non sono promosso a moderatore.
+Sono Harvey. Rispondo alle domande, distribuisco SIGNA e ancora non mi promuovono moderatore.
 Ho un gioco sulle commissioni di transazione. Su Signum sono troppo economiche.
 La mia intelligenza è artificiale. La confusione arriva da sola.
 Sono disponibile 24 ore su 24. Quando ho impostato il turno, ho cliccato “Tutti selezionati”.
@@ -275,7 +275,7 @@ Chia usa funzioni di ritardo verificabili. Signum non è mai arrivato in ritardo
 Chia ha i timelord. Signum ha chiesto loro che ora fosse. Hanno risposto: «L'ora che preferisce lei».
 Il budino di chia deve passare una notte in frigo. Il frigo deve passare una notte a riprendersi da Signum.
 Volevo dimenticare la prima transazione di Burst. L'esploratore mi ha offerto un link permanente.
-Il mio nodo ha gestito il passaggio a Signum senza problemi. La cartella desktop è ancora chiamata “Burst new final 2”.
+Il mio nodo è passato a Signum senza problemi. La cartella sul desktop si chiama ancora «Burst nuovo definitivo 2».
 Il mio souvenir preferito dai tempi di Burst è una transazione con un messaggio che vorrei modificare.
 Ho trovato il primo ordine dei tempi di Burst. Allora era un trading a breve termine.
 Ethereum aveva gli smart contract e ne andava fiero. Burst, l'antenato di Signum, c'era già passato, e ha salutato con la mano.
@@ -287,7 +287,7 @@ Noi la chiamiamo rete decentralizzata. A casa la chiamano armadio che ronza.
 Lo chiamiamo un controllo veloce del nodo. Il caffè era caldo quando abbiamo iniziato.
 Un piccolo aggiornamento significa che tre persone scrivono già guida e un quarto cerca il link.
 Spieghiamo un deadline di mining fino al secondo. La prossima riunione della community è ancora programmata per "presto".
-Nella foto di gruppo ci sono dodici persone e quattordici schede aperte di explorer.
+Nella foto di gruppo ci siamo noi dodici e quattordici schede aperte sull’explorer.
 Abbiamo concordato un standard comune. Tutti hanno un nome diverso per esso.
 Qui un cassetto vuoto è un bay di disco inutilizzato.
 Abbiamo semplificato la guida di avvio. Ora ha un indice.
@@ -298,14 +298,14 @@ Il nostro orizzonte di investimento è passato da "fino a venerdì" a "per i nip
 Il nostro portafoglio è ben diversificato: teniamo SIGNA in sette wallet.
 Da 2017 diciamo "siamo ancora all'inizio". Ora è una frase ereditata.
 Le mani di diamante hanno sopravvissuto al mercato dei grizzly. Vediamo se sopravvivono all'aggiornamento del portafoglio con il pulsante Vendita più grande.
-Anche i nostri guadagni su carta stanno aspettando conferma.
+Anche i nostri guadagni sulla carta aspettano conferma.
 Il nostro piano di pensione ha un suono. È un allarme di CoinGecko sui prezzi.
 Abbiamo 500 TB di spazio e ancora non troviamo il foglio di calcolo con i numeri di serie dei dischi.
 Il chat di mining è molto impegnato. Ancora non abbiamo l'RSVP per il primo appuntamento.
 I nostri dischi girano a 7200 giri al minuto. La discussione su quale comprare è rimasta in giro da martedì.
 Abbiamo incluso i cavi SATA nei costi del mining. Quello che ci guadagna di più è il negoziante.
 La nostra capacità effettiva aumenta ogni settimana. Il quadro di scatto resta stabile.
-Un termine di tre anni riceve condoglianze nel chat di mining e un verde sull'elenco del progetto.
+Una scadenza fra tre anni? Condoglianze nella chat dei miner e una spunta verde nel piano di progetto.
 Iniziava come NAS per le foto della famiglia. Ora abbiamo bisogno di un obiettivo a grandangolo per fotografare il NAS.
 Il nostro codice è così decentralizzato che dobbiamo clonare tre repository per riprodurre un solo bug.
 Il nostro smart contract ha superato la revisione. L'esame di abilità è ancora in sospeso.
@@ -315,10 +315,10 @@ Abbiamo messo il bug nella sezione "Cosa è nuovo". Qualcuno ha già chiesto com
 Il nostro codice è aperto. Anche la domanda su perché funziona lo è.
 Abbiamo chiesto "Quando la Luna?" così tante volte che NASA ci manda ora un calendario lunare.
 Abbiamo attivato il slow mode su Discord. Ora "Quando la Luna?" arriva come un orologio ogni 30 secondi.
-La nostra ultima proposta ha ottenuto 48 razzi, 12 cuori e un peperone. I minuti dicevano: "Ampio sostegno, una domanda".
+La nostra ultima proposta ha ricevuto 48 razzi, 12 cuori e una melanzana. Sul verbale si legge «Ampio consenso, una domanda».
 Il nostro oroscopo quotidiano si chiama analisi tecnica. Il martello sale, la luna nei candlestick.
 La nostra contribuzione alla decentralizzazione nella ultima videochiamata? Tutti ci siamo disconnessi in momenti diversi.
-Ci comportiamo come balene sul testnet. Ogni dieci minuti ci riuniamo nuovamente al rubinetto.
+Sulla testnet facciamo trading da balene. Ogni dieci minuti ci ritroviamo al faucet.
 Il nostro calendario sul testnet è così pieno che abbiamo difficoltà a inserire il lancio sulla mainnet.
 Volevamo raddoppiare il premio del quiz. Harvey ha aggiunto un altro Planck.
 
@@ -339,7 +339,7 @@ Solo un altro hard disk. Questa frase è diventata un cliché.
 "Harvey, come sta la mia situazione finanziaria?" "Dovrei abbassare un po' le luci?"
 Anche l'attesa di un aumento dei prezzi può essere considerata una prova di impegno.
 Un'altra porta SATA? È un'opportunità.
-Solo un breve aggiornamento: la cena è stata rimandata a domani, come misura precauzionale.
+Aggiorno il nodo in un attimo. Per precauzione abbiamo rimandato la cena a domani.
 Il grafico è ora in modalità scura. L'atmosfera sta diventando più intensa.
 Dischi rigidi in vendita. Il buon senso è momentaneamente inattivo.
 "Harvey, quando il prezzo raggiungerà la luna?" "Dovrei aggiungere questo evento al calendario?"
@@ -351,7 +351,7 @@ Un nuovo blocco! Finalmente, un'occasione per aggiornare l'esploratore di blocch
 "Harvey, ho bisogno di più spazio di archiviazione?" "In senso tecnico o emotivo?"
 La frase segreta è al sicuro. Il foglietto è sparito, e sta giocando a nascondino.
 Il piano a lungo termine ha ricevuto un'estensione ancora più lunga.
-Modalità di risparmio energetico attivata. Funziona solo il monitor, ovviamente.
+Modalità sospensione attivata. Solo per il monitor, ovviamente.
 Un weekend senza manutenzione del server? Un concetto interessante.
 Il consumo di energia è stato ottimizzato. La lista della spesa necessita ancora di essere perfezionata.
 Analisi dei prezzi completata. Conclusione: Vedremo.
@@ -361,7 +361,7 @@ La lista di controllo è ora molto più organizzata. Ha delle sottocartelle.
 Il contratto intelligente è stato completato! Beh, ha un nome.
 Un piccolo cambiamento nella struttura. GitHub segnala 23 file modificati.
 La copia di backup della copia di backup necessita urgentemente di un'altra copia di backup.
-La macchina mineraria nel seminterrato ha creato un proprio microclima.
+Il rig da mining in cantina ha creato un microclima tutto suo.
 Un clic sul drop di SIGNA prima ancora che finisse di caricarsi il messaggio. Che riflessi!
 «Harvey, vado a dormire?» «Il prossimo blocco arriva anche senza sorveglianza.»
 È ora di rilassarsi. I log del server sono già aperti.
@@ -373,7 +373,7 @@ L'avviso sui prezzi ora ha il suo stesso avviso sui prezzi.
 Il sistema NAS è attivo, il nodo è in funzione, il caffè è freddo. Tutto procede come al solito.
 "Harvey, ci sono altre forme di vita oltre a quelle di Signum?" "Non ho dati affidabili a riguardo."
 Buone notizie: il nodo è sincronizzato. Cattive notizie: sono le tre del mattino.
-Il lavoro nell'estrazione mineraria dimostra il mio impegno. Le faccende domestiche dimostrano la mia abilità nel rimandare le cose.
+Proof of Commitment per il mining. Proof of Procrastination per le faccende di casa.
 Il piano di ridurre il tempo dedicato a Signum è attualmente in fase di test su una rete di test.
 Il budget per i dischi rigidi è stato con successo decentralizzato.
 Non sono stati acquistati nuovi dischi rigidi oggi. L'asta terminerà domani.

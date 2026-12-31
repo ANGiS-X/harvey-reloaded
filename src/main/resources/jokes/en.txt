@@ -225,7 +225,7 @@ I built a decentralized alarm clock. Now I need network consensus before I can g
 Why doesn’t a blockchain developer need a therapist? He’s already got enough issues with his own forks.
 Chuck Norris registered an alias on Signum. All other aliases are now aliases of him.
 The Signum explorer can't find Chuck Norris. Chuck Norris finds the Signum explorer.
-I registered the Signum alias “eventually.” Now I can tell people exactly where their payment is going.
+I registered the alias “tomorrow” on Signum. Now I can say exactly when I’ll pay.
 Dad discovered the Signum explorer. Every Sunday he asks who S-XXXX is and why I keep sending them money.
 Four minutes until the next block. Just enough time to type “Did it arrive?” three times in chat.
 I showed Mum how to trace a payment in the Signum explorer. Now she follows my allowance all the way to the recipient.
@@ -345,7 +345,7 @@ Hard drives on sale. Common sense is currently offline.
 “Harvey, when moon?” “Should I make that a recurring calendar event?”
 A small mining project accidentally turned into a data center.
 The hard drive was practically free. The server chassis, less so.
-No checking prices today. I’ll start today tomorrow.
+No checking prices today. I’ll start as soon as today is tomorrow.
 Cable management complete. Please don’t open the case.
 A new block! Finally, an excuse to refresh the block explorer.
 “Harvey, do I need more storage?” “Technically or emotionally?”

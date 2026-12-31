@@ -43,9 +43,9 @@ Mengapa penambang Signum tidak memerlukan pusat kebugaran? Mereka sudah cukup me
 Apa kata penambang Signum saat melamar? “Aku siap meningkatkan komitmenku.”
 Mengapa miner Signum punya begitu banyak hard drive? Istrinya bilang butuh lebih banyak ruang untuk foto keluarga. Dia terlalu serius.
 Seorang miner Bitcoin dan miner Signum membandingkan tagihan listrik. Hanya satu dari mereka tertawa.
-Siapa musuh alami miner Signum? Tidak cukup satu port SATA.
+Musuh alami penambang Signum? Kurang satu port SATA.
 Miner lainnya bermimpi listrik murah. Miner Signum bermimpi hard drive murah.
-Mengapa miner Signum cerai? Terlalu komitmen terhadap hard drive-nya.
+Kenapa penambang Signum bercerai? Terlalu setia pada hard disk.
 Olahraga apa yang paling disukai oleh para penambang Signum? Memutar hard drive dengan cepat.
 Berapa miner Signum yang dibutuhkan untuk mengganti lampu? Tidak ada. Mereka lebih suka hemat listrik.
 Miner Bitcoin butuh pendinginan. Miner Signum butuh rak.
@@ -100,16 +100,16 @@ Kontrak saya ketat. Sejak update terakhir, tidak ada sen pun yang hilang.
 Kode ini jelas-jelas. Terus-menerus bilang "Error di baris 42."
 Mengapa kontrak cerdas tidak berbohong? Karena mereka tidak bisa membuat alasan sendiri.
 Kontrak cerdas saya bekerja sempurna. Sayangnya, ia melakukan persis apa yang saya programkan.
-Kontrak SmartC pertama saya seharusnya bayar setiap Jumat. Dalam lima menit simulasi, jadi Natal.
-Saya ajari kontrak SmartC saya untuk menyimpan uang. Sekarang ia abaikan permintaan penarikan dengan disiplin luar biasa.
-"Apa yang sedang dilakukan ATmu?" "Menunggu transaksi." "Dan kamu?" "Menunggu ide apa yang akan terjadi selanjutnya."
+Kontrak pertamaku di SmartC seharusnya membayar setiap Jumat. Baru lima menit simulasi, sudah Natal.
+Kuajari kontrak SmartC milikku berhemat. Sekarang kontrak itu rajin sekali mengabaikan permintaan penarikanku.
+“AT-mu sedang apa?” “Menunggu transaksi.” “Kalau kamu?” “Menunggu ide untuk langkah berikutnya.”
 Saya temukan bug di SmartC Studio langsung. Ia duduk sejauh satu lengan dari layar.
 Saya dan AT membagi tugas. Dia menghitung blok, saya menghitung upaya.
 Saya pakai SmartC untuk bagi sewa. Di testnet sekarang lemari es milik sepertiga apartemen.
 Kompilator SmartC mengurangi 200 baris saya menjadi satu pesan error. Kompresi yang luar biasa.
 Saya pasang breakpoint di SmartC Studio. Kali pertama kontrak saya benar-benar lakukan sesuatu yang saya inginkan.
-Kontrak Signum pertama saya adalah undian. Kejutan terbesar adalah bahwa ia berhasil dikompilasi langsung pertama kali.
-Kontrak SmartC saya membagi keuntungan hingga ke satuan Planck. Mengetahui sumber keuntungan itu akan ditangani di versi dua.
+Kontrak pertamaku di Signum berupa undian. Kejutan terbesarnya? Langsung berhasil dikompilasi.
+Kontrak SmartC milikku membagi laba sampai Planck terakhir. Dari mana labanya? Itu urusan versi kedua.
 
 [blockchain]
 Chuck Norris nggak nungguin konfirmasi blok Signum. Blok-bloknya yang nunggu dikonfirmasi Chuck Norris.
@@ -225,12 +225,12 @@ Saya bikin jam alarm terdesentralisasi. Sekarang harus konsensus jaringan sebelu
 Mengapa pengembang blockchain tidak butuh terapis? Karena sudah punya cukup masalah dengan cabang-cabangnya sendiri.
 Chuck Norris daftar alias di Signum. Sekarang semua alias lain jadi aliasnya dia.
 Explorer Signum nggak bisa nemuin Chuck Norris. Chuck Norris yang nemuin explorer Signum.
-Saya daftarkan alias Signum "eventually". Sekarang bisa bilang orang tepat ke mana uang mereka dikirim.
+Aku mendaftarkan alias “besok” di Signum. Sekarang aku tahu persis kapan harus membayar.
 Ayah menemukan explorer Signum. Setiap hari Minggu dia tanya siapa S-XXXX dan kenapa saya terus kirim uang ke mereka.
 Empat menit sampai blok berikutnya. Cukup waktu untuk ketik "Apakah sudah tiba?" tiga kali di chat.
-Aku ajarkan Ibu cara melacak pembayaran di explorer Signum. Sekarang dia mengikuti alokasi ku sampai ke penerima.
+Aku menunjukkan cara melacak pembayaran di penjelajah blok Signum kepada Ibu. Sekarang uang sakuku dilacak sampai ke penerimanya.
 Wallet Phoenix ku dan aku punya ritual. Aku buka, cek saldo, lalu tutup dengan lembut.
-Aku bawa node Signum ke pertemuan keluarga. Akhirnya, orang yang bisa selalu sinkron dengan semua kerabat.
+Kubawa node Signum ke acara keluarga. Akhirnya ada yang bisa sinkron dengan semua kerabat.
 Aku duduk dengan kopi panas. Explorer Signum menunjukkan blok baru. Sekarang aku minum kopi es.
 
 [harvey]
@@ -244,7 +244,7 @@ Chuck Norris ketik !bal, terus Harvey nanya dia maunya punya berapa SIGNA.
 Harvey narik biaya withdraw. Harvey nggak narik biaya dari Chuck Norris. Harvey nggak bego.
 Harvey kirim DM soal SIGNA ke semua orang. Kalau ke Chuck Norris, dia minta janji ketemu dulu.
 Chuck Norris minta lelucon Signum ke Harvey. Harvey jawab: "Apa aja yang menurut Bapak lucu."
-Aku coba memberi tip ke diriku sendiri. Sekarang aku punya dua notifikasi dan jumlah uang sama seperti sebelumnya.
+Aku memberi tip ke diriku sendiri. Dua notifikasi masuk, saldoku tetap sama.
 Aku tulis "menguasai 19 bahasa" di CV. Untungnya wawancara itu semua lucu.
 Aku Harvey. Aku selalu siap untukmu 24 jam sehari. Keseimbangan hidupku sepenuhnya terdistribusi.
 Mengapa Harvey tidak punya pacar? Ia masih menunggu API yang kompatibel.
@@ -275,7 +275,7 @@ Chia pakai verifiable delay function. Signum seumur hidup nggak pernah telat.
 Chia punya timelord. Signum nanya ke mereka jam berapa. Jawabnya: "Terserah Bos aja."
 Puding chia perlu semalam di kulkas. Kulkasnya perlu semalam buat pulih dari Signum.
 Aku mau lupa transaksi pertama di Burst. Explorer kasih link permanen.
-Node aku ngurusin pindah ke Signum dengan baik. Folder desktopnya masih "Burst new final 2".
+Node-ku lancar pindah ke Signum. Folder di desktop masih bernama “Burst baru final 2”.
 Souvenir favoritku dari era Burst adalah transaksi dengan pesan yang aku mau ubah.
 Aku temukan pesanan pertama dari era Burst. Kala itu cuma transaksi jangka pendek.
 Ethereum bangga punya smart contract. Leluhur Signum, Burst, udah duluan di situ, sambil dadah-dadah.
@@ -287,7 +287,7 @@ Kami menyebutnya jaringan terdesentralisasi. Keluarga kami menyebutnya lemari be
 Kita sebut ini cek node cepat. Kopi masih panas saat kita mulai.
 Perubahan kecil artinya tiga orang sudah nulis panduan, dan keempatnya masih cari tautan.
 Kita bisa jelaskan deadline mining sampai detik. Pertemuan komunitas berikutnya masih dijadwalkan "segera".
-Foto kelompok kita ada dua belas orang dan empat belas tab explorer terbuka.
+Foto grup kami menampilkan dua belas orang dan empat belas tab penjelajah blok yang terbuka.
 Kita sepakat standar bersama. Tapi semua orang punya nama yang berbeda untuknya.
 Di sini, rak kosong sama dengan bayangan drive yang tidak digunakan.
 Kita sederhanakan panduan mulai pakai. Sekarang ada daftar isi.
@@ -295,17 +295,17 @@ Kami sangat terdesentralisasi sehingga tidak ada yang ingat di mana tepatnya kam
 Kamu bisa lihat kita di pameran dengan kalimat “Boleh lihat belakang NAS itu?”
 Kita selalu terbuka untuk setiap tamu baru, dan setiap pertanyaan punya enam jawaban.
 Horizon investasi kita berubah dari “sampai Jumat” jadi “untuk cucu-cucu” hanya sepuluh detik setelah beli.
-Portofolio kita sangat beragam. Kita miliki SIGNA di tujuh dompet.
+Portofolio kami sangat beragam. Kami menyimpan SIGNA di tujuh dompet.
 Kita selalu bilang “Masih dini” sejak 2017. Kalimat itu kini jadi warisan.
 Tangan berlian kami selamat melewati pasar bear. Coba lihat apakah mereka masih bertahan dengan update dompet yang punya tombol Jual lebih besar.
-Bahkan keuntungan kertas kami masih menunggu konfirmasi.
+Bahkan keuntungan kami di atas kertas masih menunggu konfirmasi.
 Rencana pensiunan kami punya ringtone. Itu alarm harga dari CoinGecko.
 Kita punya 500 TB penyimpanan, tapi masih nggak nemu spreadsheet yang punya nomor seri drive.
 Obrolan mining itu banyak komitmen. Kita masih menunggu RSVP pertama ke pertemuan.
 Drive kami berputar 7.200 RPM. Debat pilih mana yang beli sudah berputar-putar sejak Selasa.
 Begitu biaya kabel SATA ikut dihitung, ketahuan siapa yang paling untung dari mining: penjual kabel.
 Kapasitas efektif kami tumbuh setiap minggu. Box fuse tetap stabil.
-Batas waktu tiga tahun mendapat doa di chat mining dan tanda centang hijau di rencana proyek.
+Deadline tiga tahun? Di grup penambang dapat ucapan belasungkawa, di rencana proyek dapat centang hijau.
 Awalnya cuma NAS untuk foto keluarga. Sekarang butuh lensa lebar untuk foto NAS.
 Kode kami sangat terdistribusi, jadi harus clone tiga repositori untuk menangkap satu bug.
 Smart contract kami lulus review. Ujian IQ masih belum selesai.
@@ -318,7 +318,7 @@ Kita nyalakan mode lambat di Discord. Sekarang "Kapan Bulan?" tiba tepat setiap 
 Proposal terakhir kita dapat 48 roket, 12 hati, dan satu terung. Catatan rapatnya: "Dukungan luas, satu pertanyaan."
 Horoskop harian kita disebut analisis teknis. Hammer naik, bulan di candlestick.
 Kontribusi kita terhadap dekentralisasi dalam panggilan video terakhir? Semuanya putus koneksi pada waktu yang berbeda.
-Kita trading seperti ikan besar di testnet. Setiap sepuluh menit kembali bertemu di faucet.
+Di testnet kami bertransaksi seperti paus. Tiap sepuluh menit kami bertemu lagi di faucet.
 Jadwal testnet kita begitu sibuk, hampir tidak bisa menempatkan peluncuran mainnet.
 Kita ingin menggandakan jumlah hadiah quiz. Harvey menambahkan satu Planck lagi.
 
@@ -339,7 +339,7 @@ Hanya satu hard drive lagi. Kalimat ini sudah menjadi lelucon yang umum.
 "Harvey, bagaimana tampilan portofolio saya?" "Haruskah saya meredupkan lampu sedikit?"
 Menunggu harga naik juga merupakan bukti komitmen.
 Port SATA tambahan? Itu adalah kesempatan.
-Hanya pembaruan singkat. Makan malam telah dijadwalkan ulang untuk besok sebagai tindakan pencegahan.
+Cuma mau memperbarui node sebentar. Untuk berjaga-jaga, makan malam ditunda sampai besok.
 Grafik ini sekarang dalam mode gelap. Suasana juga mulai berubah.
 Hard drive yang dijual. Akal sehat saat ini tidak berfungsi.
 "Harvey, kapan harga akan mencapai titik tertinggi?" "Haruskah saya jadwalkan hal ini sebagai kejadian rutin?"
@@ -347,11 +347,11 @@ Sebuah proyek pertambangan kecil secara tidak sengaja berubah menjadi pusat data
 Hard drive hampir tidak ada biaya. Casing server, tetapi ada biaya.
 Hari ini, saya tidak akan mengecek harga. Saya akan mulai besok.
 Pengelolaan kabel sudah selesai. Mohon jangan membuka casing.
-Blok baru! Akhirnya, alasan untuk memperbarui alat pencari blok.
+Blok baru! Akhirnya ada alasan untuk memuat ulang halaman penjelajah blok.
 "Harvey, apakah saya membutuhkan lebih banyak ruang penyimpanan?" "Secara teknis atau secara emosional?"
 Kata sandi tersebut aman. Kertas kecil itu sedang bermain petak umpet.
 Rencana jangka panjang ini kini diperpanjang untuk jangka waktu yang lebih lama.
-Mode tidur telah diaktifkan. Hanya monitor yang berfungsi, tentu saja.
+Mode tidur aktif. Tentu saja hanya monitornya yang tidur.
 Akhir pekan tanpa pemeliharaan server? Konsep yang menarik.
 Konsumsi daya telah dioptimalkan. Daftar belanja masih perlu diperbaiki.
 Analisis harga telah selesai. Kesimpulan: Kita lihat saja nanti.
@@ -361,7 +361,7 @@ Daftar pantauan sekarang jauh lebih rapi. Ada subfolder.
 Kontrak pintar telah selesai! Baiklah, kontrak ini memiliki nama.
 Hanya perubahan kecil pada tata letak. GitHub melaporkan bahwa ada 23 file yang telah diubah.
 Cadangan dari cadangan itu sendiri membutuhkan cadangan yang mendesak.
-Mesin pertambangan di ruang bawah tanah telah menciptakan iklim mikro yang unik.
+Rig penambangan di ruang bawah tanah sudah punya iklim mikro sendiri.
 Pesan belum selesai dimuat, tombol drop SIGNA sudah diklik. Luar biasa!
 “Harvey, aku tidur saja?” “Blok berikutnya tetap datang tanpa dijaga.”
 Saatnya untuk bersantai. Log server sudah terbuka.
@@ -373,7 +373,7 @@ Fitur peringatan harga sekarang memiliki fitur peringatan harga sendiri.
 Sistem NAS sedang berfungsi, node sedang berjalan, dan kopi sudah dingin. Seperti biasa.
 "Harvey, apakah ada kehidupan di luar Signum?" "Saya tidak memiliki data yang dapat diandalkan tentang hal itu."
 Berita baik: Node tersebut sudah sinkron. Berita buruk: Sudah pukul tiga pagi.
-Pekerjaan pertambangan menunjukkan komitmen saya. Pekerjaan rumah tangga menunjukkan kemampuan saya untuk menunda-nunda.
+Proof of Commitment saat menambang. Proof of Procrastination saat beres-beres rumah.
 Rencana untuk mengurangi waktu penggunaan Signum saat ini sedang diuji coba pada jaringan pengujian.
 Anggaran untuk hard drive telah berhasil dideentralisasi.
 Tidak ada hard drive baru yang dibeli hari ini. Lelang akan berakhir besok.

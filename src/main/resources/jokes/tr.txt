@@ -39,21 +39,21 @@ Chia diskleri tombala kartlarıyla doldurur. Signum daha sayılar çekilmeden "T
 Chia büyük bir premine ile başladı. Signum büyük bir sırıtışla başladı.
 Chia 2021'de piyasada disk bırakmadı. Signum rafa bir baktı, diskler geri geldi.
 Chia buna çiftçilik diyor, çünkü madencilik kelimesi Signum'a selam durmakla meşguldü.
-Neden Signum madencileri için spor salonu gerekli değil? Zaten yeterince veri depolama cihazları taşıyorlar.
+Signum madencileri neden spor salonuna gitmez? Zaten yeterince disk kaldırıyorlar.
 Bir Signum madencisi evlenme teklif ederken ne der? “Bağlılığımı artırmaya hazırım.”
-Neden Signum madencisi bu kadar çok sabit disk kullanıyor? Eşi, aile fotoğrafları için daha fazla depolama alanı ihtiyaçları olduğunu söylemiş. O bunu biraz fazla ciddiye aldı.
+Signum madencisinin neden bu kadar çok diski var? Eşi aile fotoğrafları için daha çok yer lazım demiş. O da biraz fazla ciddiye almış.
 Bir Bitcoin madencisi ve bir Signum madencisi, elektrik faturalarını karşılaştırıyor. Sadece bir tanesi gülüyor.
-Signum madencilerinin doğal düşmanı nedir? Bir SATA port eksikliği.
-Diğer madenciler, ucuz elektrikten hayal kuruyor. Signum madencileri ise ucuz sabit disklerden hayal kuruyor.
-Signum madencisi neden boşanmıştı? Çok fazla yatırım yaptığı sabit disklerine.
+Signum madencisinin doğal düşmanı mı? Bir SATA portunun eksik olması.
+Diğer madenciler ucuz elektriğin, Signum madencileri ucuz sabit disklerin hayalini kurar.
+Signum madencisi neden boşandı? Sabit disklerine fazla bağlıydı.
 Signum madencilerinin en sevdiği spor ne? Sabit diskleri döndürmek.
-Bir ampulü değiştirmek için kaç tane Signum madencisi gerekir? Hiçbiri. Onlar, elektrik tasarrufu yapmak daha çok tercih ederler.
+Bir ampulü değiştirmek için kaç Signum madencisi gerekir? Hiç. Elektrik tasarrufunu tercih ederler.
 Bitcoin madencileri soğutma sistemine ihtiyaç duyuyor. Signum madencileri ise raflara ihtiyaç duyuyor.
-Sabit disklerim, sahip olduğum diğer ilişkilerle karşılaştırıldığında, daha fazla bağlılık gösteriyor.
-Diğer blok zincirleri de enerji tüketiyor. Signum madencileri, SATA portlarını kullanıyor.
-Madencilikle bağımlı değilim. Sadece depolama kapasiteme duygusal olarak bağlıyım.
-Signum'da, bağlılık bile ödüller kazandırır. Bunu, eski partnerinize anlatmaya çalışın.
-Satoshi ortadan kayboldu. Signum madencileri hala daha fazla SATA kablosunu arıyor.
+Sabit disklerime çoğu eski sevgilimden daha bağlıyım.
+Diğer blok zincirleri enerji tüketir. Signum madencileri SATA portlarını tüketir.
+Madencilik bağımlısı değilim. Sadece depolama kapasiteme duygusal olarak bağlıyım.
+Signum’da bağlılık bile ödül kazandırıyor. Bunu bir de eski sevgiline anlat.
+Satoshi kayboldu. Signum madencileri hâlâ SATA kablosu arıyor.
 
 [trading]
 Chuck Norris SIGNA'sını iki kere harcadı. İki satıcı da teşekkür etti.
@@ -67,23 +67,23 @@ Bitcoin dijital altındır. Signum ise altının büyüyünce olmak istediği ş
 Solana memecoin dolu. Signum bir fıkra anlattı, memecoin'ler sıfırlanana kadar güldü.
 Dogecoin aya gitmek istiyor. Signum ayı tasmayla gezdiriyor.
 SIGNA stratejimi kağıt üzerinde denedim. Şimdi ise kağıdın değeri azalmış durumda.
-Trading limitimi aştım. Borsanın buna "dengesim" diyor.
+İşlem limitime ulaştım. Borsa buna “bakiye” diyor.
 Portföyüm şu anda zararda değil. Uzun vadeli bir birikim aşamasında.
-Signum blockchain'dan daha hızlı olan nedir? Fiyatın %2 arttığı anda, "Ay ne zaman?" diye soran biri.
-Planım SIGNA'yı satmak, ancak doğru zamanı beklediğimi hatırladım.
-Signum Hodler ile bir arkeolog arasındaki fark nedir? Arkeolog, bu hazinelerin tekrar ortaya çıkacağı zaman hakkında genel bir fikre sahiptir.
-SIGNA, enerji verimli bir cihazdır. Bazen, tamamen hareketsiz kalması sayesinde, enerji tasarrufu da sağlar.
+Signum blok zincirinden hızlı ne var? Fiyat %2 artar artmaz gelen ilk “When Moon?” sorusu.
+SIGNA’larımı satacaktım. Sonra yıllardır doğru anı beklediğimi hatırladım.
+Signum hodler’ı ile arkeolog arasındaki fark ne? Arkeolog hazinesinin ne zaman gün yüzüne çıkacağını az çok bilir.
+SIGNA az enerji harcar. Bazen fiyatı bile yerinden kıpırdamayarak enerji tasarrufu yapar.
 Chuck Norris SignumSwap'a terleyerek likidite sağlar. Şaka şaka. Chuck Norris terlemez.
 Chuck Norris işlem yaparken SignumSwap'ta slippage olmaz. Chuck Norris'in önünde kimsenin ayağı kaymaz.
 SignumSwap'taki likidite havuzlarında cankurtaran yoktur. Chuck Norris vardır.
 Chuck Norris SignumSwap'ta geçici kayıp yaşadı. Kayıp o kadar geçiciydi ki kâra dönüştü.
 SignumSwap’ta bir likidite havuzu açtım. İlk sorum şuydu: Havuz başındaki barda SIGNA geçiyor mu?
 En uzun SignumSwap işlemim, "Onayla" ve "Belki yarın" arasındaki yirmi dakikalık süreydi.
-Sadece SignumSwap'ta bir fiyat kontrol etmek istedim. Şimdi, beş dakika önce bile varlığından haberdar olmadığım bir likidite havuzunda bir hisse sahibi oldum.
+SignumSwap’ta sadece fiyata bakacaktım. Şimdi beş dakika önce adını bile duymadığım bir likidite havuzunda payım var.
 SIGNA fiyat uyarım sonunda etkinleşti. Sistem, hala geçerli olup olmadığını kontrol etmek istedi.
-SignumSwap'a getirdiğim çoğu likidite, aslında "soğuk kahve" şeklinde.
+SignumSwap’a sağladığım likiditenin çoğu soğuk kahve.
 Signum Varlık Değişim platformunda, stratejime mükemmel şekilde uyan bir teklif buldum. Bu teklif, geçen haftaki teklifimdi.
-SIGNA hisse senedi için hedef fiyatım yıllardır aynı. Sadece her yıl güncelleyerek devam ediyorum.
+SIGNA için hedef fiyatım yıllardır aynı. Sadece yılı güncelliyorum.
 
 [smart]
 Signum akıllı sözleşmeleri Chuck Norris için çalışmaz. Ona itaat eder.
@@ -100,16 +100,16 @@ Sözleşmem tamamen güvende. Son güncellemeden bu yana hiçbir para çıkmadı
 Kodun açıklaması kolay anlaşılır. Sürekli olarak "42. satırda hata" şeklinde bir mesaj vermektedir.
 Akıllı sözleşmeler neden yalan söylemez? Onlar kendi bahanelerini programlayamazlar.
 Akıllı sözleşmem mükemmel şekilde çalışıyor. Ne yazık ki, programladığım gibi tam olarak işlev görüyor.
-İlk SmartC sözleşmem, her Cuma günü ödeme yapacak şekilde düzenlenmişti. Simülasyonun beşinci dakikasında, sanki Noel gibi bir durum oluştu.
-SmartC sözleşmem sayesinde para tasarruf etmeyi öğrendim. Ancak, şimdi çekim taleplerimi inanılmaz bir disiplinle göz ardı ediyor.
-"AT'ınız ne yapıyor?" "Bir işlem bekliyor." "Siz?" "Bir sonraki adımın ne olacağına dair bir fikrin var mı?"
-SmartC Studio'daki hatı hemen tespit ettim. Hat, ekranın hemen yanındaydı.
-Benim ve AT'm (arabam) işi paylaştık. Ben blokları sayıyorum, o ise denemeleri sayıyor.
+SmartC ile yazdığım ilk sözleşme her cuma ödeme yapacaktı. Simülasyonda beş dakika geçti, Noel geldi.
+SmartC sözleşmeme tasarruf etmeyi öğrettim. Şimdi para çekme taleplerimi müthiş bir disiplinle görmezden geliyor.
+“AT ne yapıyor?” “İşlem bekliyor.” “Ya sen?” “Sonra ne yapacağıma dair bir fikir bekliyorum.”
+SmartC Studio’daki hatayı hemen buldum. Ekranın karşısında oturuyordu.
+AT ile işi paylaştık. O blokları sayıyor, ben denemeleri.
 Kira paylaşımını yapmak için SmartC'yi kullandım. Test ağında, buzdolabı şimdi dairenin üçte birini elinde tutuyor.
 SmartC derleyicisi, 200 satırlık kodumu tek bir hata mesajına indirgeledi. Çok etkileyici bir sıkıştırma.
 SmartC Studio'da bir duraklama noktası ayarladım. İlk olarak, sözleşmem tam olarak istediğim gibi çalıştı.
-İlk Signum sözleşmem bir çekiliş yoluyla gerçekleşti. En büyük sürpriz, programın ilk denemede başarıyla derlenmesiydi.
-SmartC sözleşmem, kârları en küçük Planck miktarına kadar dağıtıyor. Kârların nereden geldiğini belirleme, ikinci versiyonda planlanmıştır.
+Signum’daki ilk sözleşmem bir piyangoydu. En büyük sürpriz ilk denemede derlenmesiydi.
+SmartC sözleşmem kârı son Planck’a kadar dağıtıyor. Kârın nereden geleceğini ikinci sürümde çözeceğiz.
 
 [blockchain]
 Chuck Norris Signum blok onayı beklemez. Bloklar Chuck Norris'in onları onaylamasını bekler.
@@ -222,16 +222,16 @@ Her blockchain'in bir genesis bloğu vardır. Signum oradaydı ve kapıyı tuttu
 Diğer blockchain'lerin yol haritası var. Signum çoktan vardı.
 Blok zincirleri neden öfke besler? Hiçbir şeyi unutmazlar.
 Ben, merkezi olmayan bir alarm saatı yaptım. Şimdi yataktan kalkabilmek için ağda bir fikir birliğine ulaşmam gerekiyor.
-Neden bir blockchain geliştiricisi, bir terapiste ihtiyaç duymuyor? Zaten kendi "fork"larıyla (versiyon değişiklikleriyle) zaten yeterince sorun yaşıyor.
+Blok zinciri geliştiricisi neden terapiste gitmez? Kendi fork’larıyla zaten yeterince derdi var.
 Chuck Norris Signum'da bir alias kaydetti. Diğer bütün alias'lar artık onun alias'ı.
 Signum explorer Chuck Norris'i bulamaz. Chuck Norris Signum explorer'ı bulur.
-"Signum" adlı platforma kaydoldum, ancak biraz zaman sonra. Artık insanlara ödemelerinin nereye gittiğini tam olarak söyleyebiliyorum.
-Babam, Signum explorer'ı keşfetti. Her Pazar günü, "S-XXXX kim?" ve neden onlara para gönderdiğimi soruyor.
-Bir sonraki blok için dört dakika kaldı. Sadece "Var mı?" ifadesini üç kez sohbet penceresinde yazmak için yeterli zaman var.
-Mum'a, Signum arayüzünde ödemeyi nasıl takip edeceğini gösterdim. Artık o, ödemeyi gönderen kişiye kadar tüm süreci takip edebiliyor.
-Benim Phoenix cüzdanım ve ben arasında bir ritüel var. Cüzdanı açıyorum, bakiyeyi kontrol ediyorum ve çok dikkatli bir şekilde kapatıyorum.
-Signum düğümümü aile birağına götürdüm. Sonunda, tüm aile üyeleriyle aynı anda iletişim kurabilen bir cihaz.
-Bir fincan sıcak kahve ile oturup dinlendim. Signum'un keşif aracı, bana yeni bir blok gösterdi. Şimdi ise buzlu kahve içiyorum.
+Signum’da “yarın” takma adını aldım. Artık ödemeyi ne zaman yapacağımı tam olarak söyleyebiliyorum.
+Babam Signum blok gezginini keşfetti. Her pazar S-XXXX’in kim olduğunu ve ona neden sürekli para gönderdiğimi soruyor.
+Yeni bloğa dört dakika var. Sohbete üç kere “Geldi mi?” yazmaya yetecek kadar.
+Anneme Signum blok gezgininde ödeme takibini gösterdim. Şimdi harçlığımı alıcıya kadar takip ediyor.
+Phoenix cüzdanımla bir ritüelimiz var. Açıyorum, bakiyeye bakıyorum ve usulca kapatıyorum.
+Aile buluşmasına Signum düğümümü götürdüm. Sonunda bütün akrabalarla senkronize olabilen biri çıktı.
+Sıcak kahvemle oturdum. Signum blok gezgininde yeni bir blok belirdi. Şimdi buzlu kahve içiyorum.
 
 [harvey]
 Chuck Norris Signum yatırırken memoyu unutursa Harvey özür diler.
@@ -244,18 +244,18 @@ Chuck Norris !bal yazar, Harvey de kaç SIGNA'sı olsun istediğini sorar.
 Harvey çekim ücreti alır. Harvey Chuck Norris'ten çekim ücreti almaz. Harvey aptal değil.
 Harvey herkese SIGNA hakkında DM atar. Chuck Norris'ten ise randevu ister.
 Chuck Norris Harvey'den bir Signum fıkrası istedi. Harvey cevap verdi: "Siz neye gülerseniz o, efendim."
-Ben kendime ipotek vermeyi denedim. Şimdi iki bildirim aldım ve önceki gibi aynı miktarda paraya sahibim.
-Özgeçmişime "19 farklı dilde yetkin" yazmıştım. Neyse ki mülakat tamamen eğlenceli geçti.
-Ben Harvey'ım. Size her zaman destek olmaya hazırım. İş ve özel hayat dengem tamamen esnek.
-Harvey neden bir kız arkadaşı yok? Hala uyumlu bir API'nin beklediğini söylüyor.
+Kendime bahşiş verdim. Şimdi iki bildirimim var, param ise aynı.
+Özgeçmişime “19 dili akıcı konuşurum” yazdım. Neyse ki mülakatta sadece fıkra anlatmamı istediler.
+Ben Harvey. 7/24 buradayım. İş ve özel hayat dengem tamamen merkeziyetsiz.
+Harvey’nin neden sevgilisi yok? Hâlâ uyumlu bir API bekliyor.
 Bir kişi SIGNA'nın Ay'a ne zaman ulaşacağını sordu. Ben bir yapay zeka, astronot değilim.
 Parolamı size söylemek isterdim, ancak bu durumda kendimi yasaklamam gerekirdi.
-Ben Harvey'ım. Soruları yanıtlıyorum, SIGNA dağıtıyorum, ancak hala moderatör pozisyonuna terfi alamıyorum.
-"Anlaşma ücretleri hakkında bir espriye sahibim. Signum platformunda ücretler çok düşük."
+Ben Harvey. Soruları yanıtlıyor, SIGNA dağıtıyorum. Hâlâ moderatör olamadım.
+İşlem ücretleriyle ilgili bir esprim var. Signum’da fazla ucuz kaçıyor.
 Benim zekam yapay. Bu durum, doğal olarak kafa karışıklığına yol açıyor.
 Hizmetime 7 gün 24 saat ulaşılabilirim. Değişiklik planını oluştururken, "Tümünü seç" seçeneğini işaretledim.
 Akşam boyunca Discord'dan bilgi edindim. Gece yarısından itibaren ise "evet" veya "hayır" sorularına 🚀 sembolüyle cevap verdim.
-Düşünmüştüm ki sosyal hayatım oldukça aktif. Ancak, otomatik olarak gelen durum güncellemelerini filtreledikten sonra fark ettim.
+Sosyal hayatım çok hareketli sanıyordum. Sonra otomatik durum bildirimlerini filtreledim.
 Kaderim bile sınırlı bir süreye sahip. Neyse ki, her blok kazarken biraz daha fazla kaynak elde ediyorum.
 Harvey'den mali konularda tavsiye istedim. Bana daha fazla depolama alanı almamı önerdi.
 
@@ -275,9 +275,9 @@ Chia doğrulanabilir gecikme fonksiyonları kullanır. Signum hayatında hiç ge
 Chia'nın timelord'ları var. Signum onlara saati sordu. "Siz kaç isterseniz" dediler.
 Chia pudingi buzdolabında bir gece bekler. Buzdolabının Signum'dan sonra kendine gelmesi için bir gece gerekir.
 İlk Burst işlemimi unutturmak istedim. Keşif platformu bana kalıcı bir bağlantı sundu.
-Node'im, Signum'a geçişi sorunsuz bir şekilde yönetti. Masaüstündeki klasör hala "Burst new final 2" olarak adlandırılıyor.
+Düğümüm Signum’a sorunsuz geçti. Masaüstündeki klasörün adı hâlâ “Burst yeni son 2”.
 Burst günlerinden en sevdiğim hatıra, gerçekten düzenlemek istediğim bir mesajla ilgili bir işlem.
-İlk siparişimi "Burst" dönemlerinden buldum. O dönemlerde, bu kısa vadeli bir ticaret işiydi.
+Burst zamanındaki ilk alım emrimi buldum. O zamanlar kısa vadeli bir yatırımdı.
 Ethereum akıllı sözleşmeleriyle gurur duyuyordu. Signum'un atası Burst oradan daha önce geçmişti ve el salladı.
 Cardano akıllı sözleşmelere yıllarca hazırlandı. Signum'un atası Burst 2014'te kendi sözleşmelerine kavuştu ve akşam yemeğine eve yetişti.
 
@@ -287,7 +287,7 @@ Biz buna merkeziyetsiz ağ diyoruz. Evdekiler uğuldayan dolap diyor.
 Bunu hızlı bir düğüm kontrolü olarak adlandırıyoruz. Kahve, başladığımızda sıcak bir şekildeydi.
 Küçük bir güncelleme, üç kişinin rehberler hazırladığını ve dördüncüsünün hala bağlantıyı bulmaya çalıştığını gösteriyor.
 Madencilik faaliyetlerinin son tarihini saniyenin tamamına kadar belirleyebiliriz. Bir sonraki topluluk toplantımız hala "yakın zamanda" yapılacağı şekilde planlanmıştır.
-Grup fotoğrafımızda on iki kişi ve dört adet açık gezi sekmesi bulunmaktadır.
+Grup fotoğrafımızda on iki kişi ve blok gezgininde açık on dört sekme var.
 Ortak bir standart üzerinde anlaşmaya vardık. Herkes bu standarda farklı bir isim veriyor.
 Bu bölgede, boş bir çekmece, kullanılmayan bir depolama alanını ifade eder.
 Başlangıç kılavuzunu basitleştirdik. Artık bir içindekiler bölümü bulunmaktadır.
@@ -295,17 +295,17 @@ Organizasyonumuz o kadar dağılmış durumda ki, hangi sohbet ortamında bu kar
 Bir ticaret fuarında bizi, "O NAS'ın arkasını gösterebilir misiniz?" ifadesiyle tanıyabilirsiniz.
 Yeni gelen her kişiyi sıcak bir şekilde karşılıyor ve her soruya altı farklı yanıt sunuyoruz.
 Yatırım zaman çizelgemiz, satın aldıktan yaklaşık on saniye sonra "Cuma gününe kadar" ifadesinden "torunlar için" ifadesine değişti.
-Portföyumuz oldukça çeşitli. SIGNA'yı yedi farklı yatırım aracında tutuyoruz.
+Portföyümüz çok çeşitli. SIGNA’yı yedi ayrı cüzdanda tutuyoruz.
 2017'den beri sürekli "Henüz erken aşamaya geldik" şeklinde konuşuyoruz. Bu ifade artık bir gelenek haline geldi.
 Diamond Hands (yani, uzun vadeli yatırımcılar), ayı piyasasının zorluklarına dayanabildi. Şimdi, daha büyük "Sat" düğmesiyle gelen yeni cüzdan güncellemesiyle bu dayanıklılığın devam edip etmeyeceğini göreceğiz.
-Hatta kağıt bazlı gelirlerimiz de henüz kesinleşmedi.
+Kâğıt üzerindeki kazançlarımız bile onay bekliyor.
 Emeklilik planımızda bir zil sesi bulunmaktadır. Bu zil sesi, CoinGecko fiyat güncellemelerini bildiren bir uyarıdır.
 500 TB'lik depolama alanımız var, ancak sürücü serilerindeki tabloyu hala bulamıyoruz.
 Madencilik topluluğu, bağlılığa büyük önem veriyor. Toplantıya katılım için ilk yanıtı bekliyoruz.
 Disklerimiz 7.200 RPM hızında dönüyor. Hangi diski satın alacağına dair tartışma, Salı gününden beri dönen bir döngü içinde devam ediyor.
 Madencilik giderlerine SATA kablolarını da ekleyince en çok kablocunun kazandığı ortaya çıktı.
-Etkinlik kapasitem her hafta artıyor. Elektrik paneli ise istikrarlı bir şekilde çalışmaya devam ediyor.
-Üç yıllık bir süre içinde başvuru tamamlanması, madencilik forumunda tebrik mesajları ve proje planında yeşil bir onay işareti anlamına geliyor.
+Efektif kapasitemiz her hafta artıyor. Elektrik panosunun kapasitesi ise aynı kalıyor.
+Üç yıllık deadline mı? Madencilik sohbetinde başsağlığı, proje planında yeşil tik.
 Başlangıçta aile fotoğrafı için bir NAS oldu. Şimdi NAS’ı fotoğraflamak için geniş açılı lens gerekiyor.
 Kodumuz o kadar merkeziyetsiz ki, bir hatayı yeniden üretmek için üç farklı depoyu kopyalamamız gerekiyor.
 Akıllı sözleşmemiz sözleşme incelemesini başarıyla geçti. IQ testi ise henüz tamamlanmadı.
@@ -315,12 +315,12 @@ Bu hatayı "Yeni Özellikler" bölümüne kaydettik. Bir kişi, nasıl etkinleş
 Kodumuz açık. Aynı şekilde, neden çalıştığı konusundaki soru da açık.
 "Ay ne zaman?" diye çok kez sorduğumuz için, artık NASA bize sadece bir ay takvimi gönderiyor.
 Discord'ta yavaş modu açtık. Şimdi "Lütfen Ayı Göster" her 30 saniyede bir düzenli olarak geliyor.
-Son teklifimiz, 48 roket, 12 kalp ve bir de kabak olmasını sağladı. Belgelerde "Geniş destek, bir soru" yazıyordu.
+Son önerimiz 48 roket, 12 kalp ve bir patlıcan aldı. Tutanakta “Geniş destek, tek soru” yazıyor.
 Günlük burcumuz, teknik analiz olarak adlandırılır. "Hammer" deseni, mum grafiğinde "ay" görünümü.
 Katılımımız son video görüşmesinde merkezi olmayan yapıya ne katkı sağladı? Hepimiz farklı zamanlarda bağlantıyı kaybettik.
-Biz, test ağında balinal gibi ticaret yapıyoruz. Her on dakikada bir, tekrar aynı noktaya toplanıyoruz.
+Test ağında balinalar gibi işlem yapıyoruz. Her on dakikada bir musluğun başında buluşuyoruz.
 Test ağımızdaki etkinlik takvimi çok yoğun, bu nedenle ana ağın lansmanını planlamakta zorlanıyoruz.
-Amacımız, yarışma ödül havuzunu iki katına çıkarmaktı. Harvey da ek olarak bir Planck katkısı yaptı.
+Yarışmanın ödül havuzunu ikiye katlamak istedik. Harvey de bir Planck ekledi.
 
 [roastme]
 Sadakat kartına son damgayı da bastım. Bir sonraki düşüş bedava.
@@ -328,18 +328,18 @@ Sadakat kartına son damgayı da bastım. Bir sonraki düşüş bedava.
 Tek grafik için üç monitör. Artık düşüş panoramik.
 Yedekleme yeri tespit edildi. Dosya adı: "Burada bir yerde olmalı."
 Sadece Signum arama motorunu hızlıca kontrol etmek mi? Tarayıcı, zaten indirimli fiyatlarla arama sonuçlarını sunuyor.
-"Harvey, fiyat uyarım çalışıyor mu?" "Bilmiyorum. Her zaman onu aşıyorsunuz."
+“Harvey, fiyat alarmım çalışıyor mu?” “Anlamak zor. Her seferinde ondan önce davranıyorsun.”
 Antrenmanlarınızdan çok etkilendim. Sonuçta, o NAS'ı dört kat merdivenden taşımaktan kimse kurtulamaz.
 Tüm bu uzun vadeli planlamadan sonra, takviminiz artık onlarca yıla odaklanmaya başladı.
 Alım için mükemmel zaman! Yalnız grafik düne ait.
 ⚠️ İzleme listesi dolu. Lütfen 14 diğer izleme listesinden birini kapatın.
-Kablo kutunuz kadar, sizin düğmeniz daha iyi belgelenmiş durumda. Hangi sigorta, tekrar soruyorum?
+Düğümün belgeleri elektrik panosununkinden daha ayrıntılı. Hangi sigortaydı o?
 Tam bir gün boyunca, harita uygulamasını açmamak! Kilit ekranındaki harita, tabii ki bu sayılmaz.
 Sadece bir tane daha sabit disk. Bu ifade artık sıkça kullanılan bir espri.
 "Harvey, portfolyom nasıl görünüyor?" "Işığı biraz kısabilir miyim?"
 Fiyatların artmasını beklemek de, bağlılığı kanıtlamanın bir yolu olarak kabul edilebilir.
 Ek bir SATA bağlantı noktası mı? Bu, bir fırsat anlamına geliyor.
-Sadece kısa bir güncelleme: Akşam yemeği, önlem almak amacıyla ertelenmiştir.
+Düğümü hemen güncelleyip çıkacağım. Tedbir olsun diye akşam yemeğini yarına erteledik.
 Grafik şu anda koyu modda. Duygusal atmosfer de yükseliyor.
 Satışta olan sabit diskler. Şu anda mantıklı düşünmek mümkün değil.
 "Harvey, fiyat ne zaman ayın seviyesine ulaşacak?" "Bu durumu takvimde düzenli olarak kaydetmem gerek mi?"
@@ -347,7 +347,7 @@ Küçük bir madencilik projesi, yanlışlıkla bir veri merkezi haline geldi.
 Sabit disk neredeyse ücretsizdi. Sunucu kasası ise daha pahalıydı.
 Bugün fiyatları kontrol etmeyeceğim. Yarından itibaren başlayacağım.
 Kablo yönetimi tamamlandı. Lütfen kasayı açmayın.
-Yeni bir blok! Sonunda, blok denetleyicisini güncelleme fırsatı.
+Yeni blok! Sonunda blok gezginini yenilemek için bir bahane.
 "Harvey, daha fazla depolama alanına ihtiyacım var mı?" "Teknik olarak mı, yoksa duygusal olarak mı?"
 Parola güvenli. Kağıt parçası saklanma oyunu oynuyor.
 Uzun vadeli plan, artık daha uzun bir süre için uzatıldı.
@@ -372,8 +372,8 @@ Tatil için rezervasyon yapıldı. Uzaktan erişim başarılı bir şekilde test
 Fiyat uyarısı sistemi artık kendi fiyat uyarısını içeriyor.
 NAS cihazı çalışıyor, düğüm aktif durumda, kahve soğudu. Her şey normal.
 "Harvey, Signum dışında başka yaşam var mı?" "Bu konuda güvenilir verilerim yok."
-İyi haber: Veri, güncel durumda. Kötü haber: Saat sabah üçü.
-Madencilik, bağlılığımı kanıtlar. Ev işleri, ertelemeye olan yeteneğimi gösterir.
+İyi haber, düğüm senkronize oldu. Kötü haber, saat sabahın üçü.
+Madencilikte Proof of Commitment, ev işlerinde Proof of Procrastination.
 Signum'a daha az zaman harcama planı şu anda test ağında deneme aşamasındadır.
 Sabit disk bütçesi başarıyla merkeziyetsizleştirildi.
 Bugün yeni bir sabit disk satın alınmadı. Açık artış yarın sona erecek.

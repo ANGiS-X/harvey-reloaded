@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Reuse Harvey's classes and resources without loading its wallet and network libraries.
+    implementation(project(':')) { transitive = false }
+    implementation 'com.google.code.gson:gson:2.8.6'
+    runtimeOnly 'org.slf4j:slf4j-simple:1.7.29'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.register('simulate', JavaExec) {
+    group = 'application'
+    description = 'Run the local Harvey chat simulator'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'harvey.Simulator'
+}

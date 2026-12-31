@@ -1,0 +1,7 @@
+mining = đào coin, khai thác, thợ đào, máy đào, ổ cứng, đĩa cứng, dung lượng, nhóm đào
+trading = giá, mua, bán, sàn giao dịch, biểu đồ, thị trường
+smart = hợp đồng, hợp đồng thông minh, trình biên dịch, gỡ lỗi
+blockchain = chuỗi khối, nút mạng, khối, giao dịch, ví, đồng bộ
+harvey = tiền boa, tiền thưởng, rút tiền, tặng tiền
+insider = thời burst, cộng đồng signum
+roast = cà khịa cộng đồng, châm chọc chúng tôi

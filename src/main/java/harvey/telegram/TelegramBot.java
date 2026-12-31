@@ -21,7 +21,7 @@ import harvey.command.PlatformInfo;
 public class TelegramBot {
 
 	/** Written with a slash in messages. All others, like !rain, are only on Discord */
-	private static final Set<String> COMMANDS = Set.of("deposit", "bal", "balance", "tip", "drop", "withdraw", "ask", "joke", "history",
+	private static final Set<String> COMMANDS = Set.of("deposit", "bal", "balance", "tip", "drop", "withdraw", "ask", "joke", "roastme", "history",
 			"swap", "staking", "fees", "terms", "help");
 
 	private static final Logger log = LoggerFactory.getLogger(TelegramBot.class);

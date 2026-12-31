@@ -1,58 +1,93 @@
-Chuck Norris nu așteaptă confirmările blocurilor Signum. Blocurile așteaptă să le confirme Chuck Norris.
-Chuck Norris a trimis odată o tranzacție Signum cu comision zero. Rețeaua l-a plătit pe el.
+[mining]
 Minerii Signum își angajează spațiul pe disc. Chuck Norris dă o lovitură circulară de picior, iar discul își face singur ploturile.
-Chuck Norris nu are nevoie de passphrase. Contului său Signum îi e prea frică să lase pe altcineva să intre.
-Signum consumă puțină energie pentru că Chuck Norris i-a spus curentului să stea pe loc.
 Chuck Norris minează Signum pe o dischetă. Și câștigă blocul.
 Chuck Norris a plotat odată un hard disk pentru Signum doar uitându-se fix la el.
-Signum are un timp de bloc de patru minute. Atât îi trebuie rețelei ca să-și revină după Chuck Norris.
-Chuck Norris nu are o adresă Signum. Signum are o adresă Chuck Norris.
-Când Chuck Norris uită memo-ul la un depozit Signum, Harvey își cere scuze.
-Chuck Norris poate retrage mai mulți SIGNA decât a depus. Harvey îi zice bacșiș.
-Contractele inteligente Signum nu se execută pentru Chuck Norris. I se supun.
-Chuck Norris a găsit un bug într-un contract inteligent Signum. Bugul s-a reparat singur, din respect.
-Un fork a încercat odată să despice lanțul Signum. Chuck Norris s-a uitat la el, și furculița s-a făcut lingură.
-Chuck Norris nu citește whitepaperul Signum. Whitepaperul îl citește pe Chuck Norris și ia notițe.
-Chuck Norris știe ultima cifră din orice passphrase Signum. Chiar și din cele făcute din cuvinte.
 Când Chuck Norris intră într-un mining pool Signum, pool-ul îl plătește ca să se oprească.
 Chuck Norris angajează un singur SIGNA pentru minat. Ceilalți mineri se angajează să fugă.
 Hard diskurile lui Chuck Norris nu se învârt. Stau pe loc, iar blockchainul Signum se învârte în jurul lor.
 Chuck Norris și-a șters odată fișierele plot de Signum. Nonce-urile s-au întors singure.
 În mineritul Signum nu există deadline pe care Chuck Norris să nu-l bată. Deadline-urile au un Chuck Norris.
 Chuck Norris a obținut un deadline Signum de minus trei secunde. Blocul se minase deja de frică.
-Chuck Norris rulează un nod Signum pe ceasul de mână. Ceasul e cu limbi.
-Un nod Signum nu cade niciodată cât timp e conectat Chuck Norris. N-ar îndrăzni.
-Chuck Norris a sincronizat tot blockchainul Signum clipind de două ori.
-Chuck Norris nu se sincronizează cu blockchainul Signum. Blockchainul Signum se sincronizează cu Chuck Norris.
-Chuck Norris semnează tranzacțiile Signum cu pumnul. Semnătura e mereu validă.
+Hard diskul lui Chuck Norris e plin. Signum i-a dat oricum spațiu în plus.
+Chuck Norris minează Signum cu un stick USB. Îl bagă corect din prima.
+Signum folosește Proof of Commitment. Dovada e Chuck Norris.
+Chuck Norris minează Signum cu un SSD: Șut Săritor Devastator.
+Hard diskurile altora se strică. Discurile Signum ale lui Chuck Norris își dau demisia cu preaviz de două săptămâni.
+Chuck Norris își defragmentează ploturile Signum strigând „Alinierea!”.
+Rigul de minat Signum al lui Chuck Norris nu face zgomot. Nici cei care stau lângă el.
+Chuck Norris a minat odată un bloc Signum din greșeală, deschizând o conservă.
+Chuck Norris a câștigat zece blocuri Signum la rând. Apoi a băgat hard diskul în priză.
+Tranzacțiile Signum așteaptă în mempool. Tranzacțiile lui Chuck Norris stau la bar și sunt servite primele.
+Bitcoin are nevoie de curentul unei țări întregi. Signum are nevoie de o priză și de o privire serioasă.
+Bitcoin are mineri. Signum are mineri care încă își pot plăti factura la curent.
+Minerii de Bitcoin au nevoie de răcire. Signum e deja cool.
+Bitcoin își măsoară puterea în hashuri pe secundă. Signum și-o măsoară în bitcoini pe mic dejun.
+Bitcoin încălzește case întregi. Signum doar ridică o sprânceană și se face cald.
+Dificultatea Bitcoin se ajustează la fiecare două săptămâni. Lui Bitcoin totul i se pare dificil. Lui Signum nu.
+Un ASIC de Bitcoin nu e bun la nimic altceva decât la minat. Un hard disk de Signum iese la pensie și devine album foto.
+Bitcoin folosește Proof of Work. Signum s-a uitat la muncă, și munca s-a făcut singură.
+Ca să faci staking singur pe Ethereum îți trebuie 32 ETH. Ca să minezi Signum îți trebuie hard diskul uitat în sertar.
+Chia mănâncă SSD-uri când face ploturi. Signum mănâncă Chia la micul dejun, cu iaurt.
+Ploturile Chia au nevoie de mult spațiu temporar. Ploturile Signum au nevoie de mult curaj temporar.
+Chia cultivă. Signum vânează.
+Fermierii Chia își așteaptă luni întregi primul câștig. Signum face cu ochiul, și fermierii câștigă o îmbrățișare.
+Chia are nevoie de timp și spațiu pentru consens. Timpul și spațiul au nevoie de voie de la Signum.
+Fermierii Chia și-au uzat SSD-urile. SSD-urile Signum au uzat departamentul de garanții.
+Chia își reface ploturile de pe hard diskuri. Hard diskurile întreabă pe ascuns dacă se pot muta la Signum.
+Un fermier Chia și un miner Signum intră într-un bar. Fermierul Chia încă își plotează comanda.
+Chia umple hard diskurile cu cartonașe de bingo. Signum strigă „Bingo!” înainte să fie extrase numerele.
+Chia a pornit cu un premine mare. Signum a pornit cu un zâmbet mare.
+În 2021, Chia a făcut hard diskurile de negăsit. Signum s-a uitat la raft, și hard diskurile au apărut din nou.
+Chia îi zice farming pentru că vorba mining era deja ocupată să-i dea onorul lui Signum.
+De ce nu merg minerii Signum la sală? Ridică deja destule discuri.
+Ce spune un miner Signum când cere pe cineva în căsătorie? „Sunt gata să mă implic și mai mult.”
+De ce are un miner Signum atâtea hard diskuri? Soția i-a spus că le trebuie mai mult loc pentru pozele de familie. A luat-o foarte în serios.
+Un miner de Bitcoin și un miner de Signum compară facturile pentru electricitate. Doar unul dintre ei zâmbește.
+Dușmanul natural al unui miner Signum? Un port SATA în minus.
+Alți mineri visează la curent ieftin. Minerii Signum visează la hard diskuri ieftine.
+De ce a divorțat minerul Signum? Era prea atașat de hard diskuri.
+Sportul preferat al minerilor Signum? Învârtitul discurilor.
+De câți mineri Signum e nevoie ca să schimbi un bec? De niciunul. Preferă să economisească energie.
+Minerii Bitcoin au nevoie de răcire. Minerii Signum au nevoie de rafturi.
+Mă implic mai mult în relația cu hard diskurile decât în majoritatea relațiilor mele.
+Alte blockchain-uri consumă energie. Minerii Signum consumă porturi SATA.
+Nu sunt dependent de minat. M-am atașat de terabaiții mei.
+La Signum, până și angajamentul se răsplătește. Încearcă să-i explici asta fostei.
+Satoshi a dispărut. Minerii Signum tot mai caută cabluri SATA.
+
+[trading]
 Chuck Norris a cheltuit de două ori aceiași SIGNA. Ambii vânzători au spus mulțumesc.
-Nimeni n-a făcut vreodată double spending pe Signum. Chuck Norris a făcut o dată, iar matematica s-a adaptat.
-Chuck Norris a trimis odată SIGNA la o adresă greșită. Adresa s-a schimbat.
-Chuck Norris a ars un token Signum. Focul a cerut mai întâi voie.
-Chuck Norris poate emite un token Signum cu cantitate negativă. Și tot își dorește toată lumea unul.
-Când Chuck Norris trimite un mesaj criptat pe Signum, criptarea e acolo ca să protejeze mesajul de el.
-Chuck Norris citește mesajele criptate Signum înainte să fie scrise.
-Chuck Norris și-a înregistrat un alias pe Signum. Acum toate celelalte aliasuri sunt aliasuri ale lui.
-Soldul Signum al lui Chuck Norris nu e stocat pe blockchain. Blockchainul e stocat în soldul lui.
-Harvey i-a dat odată lui Chuck Norris un pont despre SIGNA. Pontul era: fugi.
-Când Chuck Norris scrie !rain, chiar plouă cu SIGNA. Luați o umbrelă de oțel.
-Când Chuck Norris pornește un !drop, SIGNA nu cad. Podeaua urcă să-i prindă.
-Chuck Norris nu scrie niciodată !withdraw. SIGNA ies singuri, cu mâinile sus.
-Chuck Norris scrie !bal, iar Harvey îl întreabă câți SIGNA ar dori să aibă.
-Harvey percepe un comision de retragere. Harvey nu-i percepe lui Chuck Norris comision de retragere. Harvey nu e prost.
-Harvey le trimite tuturor un DM despre SIGNA. Lui Chuck Norris îi cere o programare.
-Chuck Norris i-a cerut lui Harvey o glumă despre Signum. Harvey a răspuns: „Care vi se pare dumneavoastră amuzantă, domnule.”
 Chuck Norris nu verifică prețul SIGNA. Prețul SIGNA verifică în ce dispoziție e Chuck Norris.
 Chuck Norris nu cumpără SIGNA la scădere. Scăderea, când îl vede, face cale întoarsă.
 Când Chuck Norris face trading, SIGNA nu are niveluri de rezistență. Rezistența e inutilă.
 Chuck Norris a tras o linie pe graficul SIGNA. Prețul a urmat-o, cerându-și scuze pentru întârziere.
-Chuck Norris își pune tokenurile Signum la staking cu țăruși. Vampirii au părăsit orașul.
+Chuck Norris nu face HODL la SIGNA. SIGNA se țin strâns de Chuck Norris.
+Chuck Norris are mâini de diamant. Diamantele sunt făcute din SIGNA comprimați.
+Bitcoin e aurul digital. Signum e ce vrea aurul să devină când o să fie mare.
+Solana e plină de memecoinuri. Signum a spus o glumă, iar memecoinurile au râs până au ajuns la zero.
+Dogecoin vrea să ajungă pe lună. Signum ține luna în lesă.
+Am testat strategia mea SIGNA pe hârtie. Acum, valoarea hârtiei a scăzut.
+Mi-am atins limita de tranzacționare. Platforma îi spune „sold”.
+Portofoliul meu nu este în pierdere. Este într-o fază de acumulare pe termen lung.
+Ce e mai rapid decât blockchain-ul Signum? Primul „When Moon?” când prețul urcă cu 2%.
+Voiam să vând SIGNA. Apoi mi-am amintit că aștept de ani de zile momentul potrivit.
+Care e diferența dintre un hodler Signum și un arheolog? Arheologul cam știe când vor ieși comorile lui la lumină.
+SIGNA consumă puțină energie. Uneori până și prețul face economie și stă pe loc.
 Chuck Norris aduce lichiditate pe SignumSwap transpirând. Glumeam. Chuck Norris nu transpiră.
 Pe SignumSwap nu există slippage când tranzacționează Chuck Norris. Nimeni nu îndrăznește să alunece în fața lui Chuck Norris.
 Pool-urile de lichiditate de pe SignumSwap n-au salvamar. Îl au pe Chuck Norris.
 Chuck Norris a suferit o pierdere nepermanentă pe SignumSwap. Era atât de nepermanentă, încât era câștig.
-Chuck Norris a luat SIGNA de la un faucet. De atunci, faucetul picură de frică.
-Chuck Norris folosește testnetul Signum ca mainnet. De atunci, pentru el, TSIGNA au valoare reală.
+Am deschis un pool de lichiditate pe SignumSwap. Prima întrebare a fost dacă la barul de lângă piscină se poate plăti în SIGNA.
+Cea mai lungă tranzacție pe SignumSwap? Cele douăzeci de minute dintre „Confirm” și „Poate mâine”.
+Voiam doar să verific un preț pe SignumSwap. Acum dețin o parte dintr-un pool de care acum cinci minute nici nu auzisem.
+În sfârșit a sunat alerta de preț pentru SIGNA. Voia să știe dacă mai are de lucru.
+Cea mai mare parte din lichiditatea pe care o aduc pe SignumSwap e cafea rece.
+Pe Signum Asset Exchange am găsit oferta de cumpărare perfectă pentru strategia mea. Era a mea, de săptămâna trecută.
+Ținta mea de preț pentru SIGNA a rămas aceeași de ani de zile. Pur și simplu actualizez anul.
+
+[smart]
+Contractele inteligente Signum nu se execută pentru Chuck Norris. I se supun.
+Chuck Norris a găsit un bug într-un contract inteligent Signum. Bugul s-a reparat singur, din respect.
 Chuck Norris testează direct în producție pe Signum. Producția speră să treacă testul.
 Chuck Norris a scris un contract inteligent Signum într-o singură linie. Linia era numele lui.
 SmartC compilează codul lui Chuck Norris fără avertismente. Cel avertizat e compilatorul.
@@ -60,6 +95,42 @@ Contractele Signum ale lui Chuck Norris nu rămân niciodată fără sold. Răm�
 Un contract inteligent Signum doarme până la următorul bloc. Chuck Norris așteaptă. Cu un ochi deschis.
 Chuck Norris poate împărți la zero într-un contract Signum. Rezultatul e SIGNA.
 Chuck Norris a creat o buclă infinită pe Signum. S-a terminat într-un singur bloc.
+Dezvoltatorii Ethereum numără fiecare gwei. Dezvoltatorii Signum numără până la trei și contractul e gata.
+Contractul meu e etanș. De la ultima actualizare nu s-a mai scurs niciun ban.
+Codul vorbește de la sine. Repetă întruna „Eroare la linia 42”.
+De ce nu mint contractele inteligente? Nu știu să-și programeze scuze.
+Contractul meu inteligent funcționează perfect. Din păcate, face exact ce l-am programat să facă.
+Primul meu contract scris în SmartC trebuia să facă plăți în fiecare vineri. După cinci minute de simulare era deja Crăciunul.
+Mi-am învățat contractul scris în SmartC să economisească. Acum îmi ignoră cererile de retragere cu o disciplină de fier.
+„Ce face AT-ul tău?” „Așteaptă o tranzacție.” „Și tu?” „Aștept să-mi vină o idee pentru ce urmează.”
+Am găsit imediat problema în SmartC Studio. Stătea pe scaun în fața monitorului.
+Eu și AT-ul meu ne-am împărțit treaba. El numără blocurile, eu încercările.
+Am folosit SmartC pentru a împărți chiria. În rețeaua de testare, frigiderul deține acum o treime din apartament.
+Compilatorul SmartC a redus codul meu de 200 de linii la un singur mesaj de eroare. O compresie remarcabilă.
+Am setat un punct de întrerupere în SmartC Studio. De data aceasta, codul meu a funcționat exact așa cum doream.
+Primul meu contract pe Signum a fost o loterie. Surpriza cea mare? S-a compilat din prima.
+Contractul meu scris în SmartC împarte profitul până la ultimul Planck. De unde vine profitul stabilim în versiunea a doua.
+
+[blockchain]
+Chuck Norris nu așteaptă confirmările blocurilor Signum. Blocurile așteaptă să le confirme Chuck Norris.
+Chuck Norris a trimis odată o tranzacție Signum cu comision zero. Rețeaua l-a plătit pe el.
+Chuck Norris nu are nevoie de passphrase. Contului său Signum îi e prea frică să lase pe altcineva să intre.
+Signum consumă puțină energie pentru că Chuck Norris i-a spus curentului să stea pe loc.
+Signum are un timp de bloc de patru minute. Atât îi trebuie rețelei ca să-și revină după Chuck Norris.
+Chuck Norris nu are o adresă Signum. Signum are o adresă Chuck Norris.
+Un fork a încercat odată să despice lanțul Signum. Chuck Norris s-a uitat la el, și furculița s-a făcut lingură.
+Chuck Norris rulează un nod Signum pe ceasul de mână. Ceasul e cu limbi.
+Un nod Signum nu cade niciodată cât timp e conectat Chuck Norris. N-ar îndrăzni.
+Chuck Norris a sincronizat tot blockchainul Signum clipind de două ori.
+Chuck Norris nu se sincronizează cu blockchainul Signum. Blockchainul Signum se sincronizează cu Chuck Norris.
+Chuck Norris semnează tranzacțiile Signum cu pumnul. Semnătura e mereu validă.
+Nimeni n-a făcut vreodată double spending pe Signum. Chuck Norris a făcut o dată, iar matematica s-a adaptat.
+Chuck Norris a trimis odată SIGNA la o adresă greșită. Adresa s-a schimbat.
+Chuck Norris a ars un token Signum. Focul a cerut mai întâi voie.
+Chuck Norris poate emite un token Signum cu cantitate negativă. Și tot își dorește toată lumea unul.
+Când Chuck Norris trimite un mesaj criptat pe Signum, criptarea e acolo ca să protejeze mesajul de el.
+Chuck Norris citește mesajele criptate Signum înainte să fie scrise.
+Soldul Signum al lui Chuck Norris nu e stocat pe blockchain. Blockchainul e stocat în soldul lui.
 Blocul genesis Signum nu are bloc anterior. Îl are pe Chuck Norris.
 Blocul numărul unu din Signum a venit după blocul zero pentru că Chuck Norris a zis „următorul”.
 Blocurile Signum sunt legate în lanț ca să nu poată fugi niciunul de Chuck Norris.
@@ -73,58 +144,30 @@ Portofelul Signum al lui Chuck Norris nu are ecran de blocare. Are un semn de av
 Calculatoarele cuantice nu pot sparge conturile Signum. Chuck Norris le-a spus să nu o facă.
 Niște escroci de phishing i-au trimis odată lui Chuck Norris un portofel Signum fals. A doua zi, toți SIGNA lor erau în el.
 Cineva i-a cerut lui Chuck Norris passphrase-ul Signum într-un DM. Acel cineva are acum un nume de utilizator foarte scurt: „Au”.
-Hard diskul lui Chuck Norris e plin. Signum i-a dat oricum spațiu în plus.
-Chuck Norris minează Signum cu un stick USB. Îl bagă corect din prima.
-Signum folosește Proof of Commitment. Dovada e Chuck Norris.
-Chuck Norris minează Signum cu un SSD: Șut Săritor Devastator.
-Hard diskurile altora se strică. Discurile Signum ale lui Chuck Norris își dau demisia cu preaviz de două săptămâni.
-Chuck Norris își defragmentează ploturile Signum strigând „Alinierea!”.
-Rigul de minat Signum al lui Chuck Norris nu face zgomot. Nici cei care stau lângă el.
-Chuck Norris a minat odată un bloc Signum din greșeală, deschizând o conservă.
-Chuck Norris a câștigat zece blocuri Signum la rând. Apoi a băgat hard diskul în priză.
-Explorerul Signum nu-l poate găsi pe Chuck Norris. Chuck Norris găsește explorerul Signum.
-Tranzacțiile Signum așteaptă în mempool. Tranzacțiile lui Chuck Norris stau la bar și sunt servite primele.
 Chuck Norris a trimis o tranzacție Signum de pe un telefon fără baterie.
 Chuck Norris a trimis SIGNA prin porumbel călător. Au ajuns în blocul anterior.
 Chuck Norris și-a plătit cafeaua în SIGNA. Cafeaua i-a dat restul în admirație.
 Chuck Norris poate plăti cu SIGNA în orice magazin, chiar și în cele închise.
 NFT-urile Signum sunt unice. Chuck Norris are câte două din fiecare.
 Chuck Norris a dat click dreapta pe un NFT Signum. Proprietatea s-a transferat.
-Chuck Norris nu face HODL la SIGNA. SIGNA se țin strâns de Chuck Norris.
-Chuck Norris are mâini de diamant. Diamantele sunt făcute din SIGNA comprimați.
 Chuck Norris a fost pe lună și a lăsat acolo un nod Signum. Are cel mai bun ping dintre toate.
-Dezvoltatorii Signum nu scriu teste unitare. Îl întreabă pe Chuck Norris dacă e mulțumit.
-Documentației Signum îi lipsește o pagină. Explică ce se întâmplă dacă îi dai lui Chuck Norris un bacșiș prea mic.
-Chuck Norris a închis toate issue-urile Signum deschise pe GitHub. Cu o ușă.
 Signum a avut odată o perioadă de inactivitate. Se numea „Chuck Norris trage un pui de somn, vă rugăm să faceți liniște”.
 Signum nu e descentralizat datorită nodurilor sale. Chuck Norris e pur și simplu peste tot.
-Bitcoin are nevoie de curentul unei țări întregi. Signum are nevoie de o priză și de o privire serioasă.
 Bitcoin se înjumătățește la fiecare patru ani. Odată a stat în fața lui Signum și s-a înjumătățit pe loc.
-Bitcoin are mineri. Signum are mineri care încă își pot plăti factura la curent.
-Bitcoin e aurul digital. Signum e ce vrea aurul să devină când o să fie mare.
 Satoshi Nakamoto nu se ascunde de presă. Se ascunde de Signum.
 Bitcoin are nevoie de zece minute pentru un bloc. Între timp, Signum a minat două și a făcut cafea.
-Minerii de Bitcoin au nevoie de răcire. Signum e deja cool.
 Lightning Network de la Bitcoin a fost construit ca să fie rapid. Signum a prins fulgerul și și-a încărcat telefonul cu el.
-Bitcoin își măsoară puterea în hashuri pe secundă. Signum și-o măsoară în bitcoini pe mic dejun.
-Bitcoin încălzește case întregi. Signum doar ridică o sprânceană și se face cald.
-Dificultatea Bitcoin se ajustează la fiecare două săptămâni. Lui Bitcoin totul i se pare dificil. Lui Signum nu.
-Un ASIC de Bitcoin nu e bun la nimic altceva decât la minat. Un hard disk de Signum iese la pensie și devine album foto.
-Bitcoin folosește Proof of Work. Signum s-a uitat la muncă, și munca s-a făcut singură.
 Maximaliștii Bitcoin spun că există o singură monedă. O spun în șoaptă când Signum e în cameră.
 Pizza Bitcoin a costat 10.000 BTC. Signum a primit pizza gratis, cu extra cașcaval.
 Ethereum taxează gas. Signum merge pe respect.
 Taxele de gas de pe Ethereum au crescut iar. Signum tocmai trecuse pe acolo.
 Ethereum a făcut odată Merge ca să economisească energie. Signum s-a născut fără să aibă nevoie de dietă.
-Ethereum avea contracte inteligente și era mândru de ele. Burst, strămoșul lui Signum, trecuse deja pe acolo și i-a făcut cu mâna.
 Ethereum are nevoie de un layer 2. Signum e atât de puternic, încât layer-ul lui 1 încă se încălzește.
 Ethereum are nevoie de rollup-uri ca să se descurce. Signum doar își suflecă mânecile.
-Ca să faci staking singur pe Ethereum îți trebuie 32 ETH. Ca să minezi Signum îți trebuie hard diskul uitat în sertar.
 Ethereum i-a cerut lui Signum un împrumut ca să plătească gas-ul. Cererea de împrumut a rămas fără gas.
 Ethereum a trecut la proof-of-stake și acum bate țăruși. Signum folosește țărușii ca scobitori.
 Pe Ethereum, o tranzacție eșuată tot costă gas. Pe Signum, tranzacțiilor le e frică să eșueze.
 Vitalik scrie postări lungi despre roadmap-ul Ethereum. Signum n-are nevoie de hartă. Drumul se ia după Signum.
-Dezvoltatorii Ethereum numără fiecare gwei. Dezvoltatorii Signum numără până la trei și contractul e gata.
 Ethereum are războaie de gas. A apărut Signum și s-a făcut pace.
 Ethereum are o bombă de dificultate. Signum a dezamorsat-o cu o scobitoare.
 Un portofel Ethereum întreabă: „Vrei să plătești acest comision?” Un portofel Signum întreabă: „Doar atât?”
@@ -137,29 +180,9 @@ Solana folosește Proof of History. Signum nu dovedește istoria. Signum o face.
 Solana are un ceas integrat în lanț. Se tot uită la el să vadă dacă vine Signum.
 Solana a încercat odată să-l întreacă la fugă pe Signum. Încă își trage sufletul.
 Solana s-a oprit și a pornit din nou. Signum nu are buton de oprire. L-a mâncat.
-Solana e plină de memecoinuri. Signum a spus o glumă, iar memecoinurile au râs până au ajuns la zero.
 Solana doarme cu lumina aprinsă. Din cauza lui Signum.
-Chia mănâncă SSD-uri când face ploturi. Signum mănâncă Chia la micul dejun, cu iaurt.
-Ploturile Chia au nevoie de mult spațiu temporar. Ploturile Signum au nevoie de mult curaj temporar.
-Lui Chia i se spune moneda verde. S-a făcut verde de invidie când l-a văzut pe Signum.
-Chia cultivă. Signum vânează.
-Chia e o sămânță. Signum e motivul pentru care rămâne sub pământ.
-Chia a descoperit proof of space. Burst, strămoșul lui Signum, stătea deja acolo din 2014 și a zis: „Ocupat!”
-Fermierii Chia își așteaptă luni întregi primul câștig. Signum face cu ochiul, și fermierii câștigă o îmbrățișare.
-Chia are nevoie de timp și spațiu pentru consens. Timpul și spațiul au nevoie de voie de la Signum.
-Chia folosește funcții de întârziere verificabile. Signum n-a întârziat în viața lui.
-Fermierii Chia și-au uzat SSD-urile. SSD-urile Signum au uzat departamentul de garanții.
-Chia are timelorzi. Signum i-a întrebat cât e ceasul. Au răspuns: „Cât doriți dumneavoastră.”
-Chia își reface ploturile de pe hard diskuri. Hard diskurile întreabă pe ascuns dacă se pot muta la Signum.
-Un fermier Chia și un miner Signum intră într-un bar. Fermierul Chia încă își plotează comanda.
-Chia umple hard diskurile cu cartonașe de bingo. Signum strigă „Bingo!” înainte să fie extrase numerele.
-Chia a pornit cu un premine mare. Signum a pornit cu un zâmbet mare.
-În 2021, Chia a făcut hard diskurile de negăsit. Signum s-a uitat la raft, și hard diskurile au apărut din nou.
-Budinca de chia trebuie să stea o noapte în frigider. Frigiderul are nevoie de o noapte ca să-și revină după Signum.
-Chia îi zice farming pentru că vorba mining era deja ocupată să-i dea onorul lui Signum.
 Cardano e evaluat de egali. Signum nu are egal.
 Cardano publică o lucrare înainte de fiecare pas. Signum face pasul, și lucrarea se scrie singură.
-Cardano a pregătit ani de zile contractele inteligente. Burst, strămoșul lui Signum, le avea pe ale lui din 2014 și a ajuns acasă la cină.
 Oamenii de știință de la Cardano au demonstrat că Signum e de neînvins. Demonstrația are un singur rând: „Evident.”
 Erele Cardano poartă nume de poeți. Toți au scris poezii triste după ce l-au cunoscut pe Signum.
 Cardano are un plan să-l învingă pe Signum. Planul e în peer review până la noi ordine.
@@ -174,7 +197,6 @@ Polkadot are puncte. Signum pune punct.
 Polkadot a construit punți către alte lanțuri. Signum merge pe apă.
 Rețeaua-canar a Polkadot se numește Kusama. Canarul a încetat să cânte când a trecut Signum în zbor.
 Dogecoin are un câine pe siglă. Câinele se așază când Signum zice „Șezi”.
-Dogecoin vrea să ajungă pe lună. Signum ține luna în lesă.
 Dogecoin zice „much wow”. A învățat asta când l-a văzut pe Signum.
 Dogecoin a început ca o glumă. Signum știe poanta.
 Litecoin e argintul față de aurul Bitcoin. Signum e seiful, iar seiful mușcă.
@@ -198,3 +220,163 @@ Hedera are un hashgraph. A făcut graficul șanselor sale contra lui Signum: lin
 Bitcoin, Ethereum și Solana intră într-un bar. Barul e Signum.
 Toate blockchainurile au un bloc genesis. Signum era acolo și le ținea ușa.
 Alte blockchainuri au un roadmap. Signum a ajuns deja.
+De ce poartă pică blockchain-urile? Nu uită niciodată nimic.
+Am construit un ceas deșteptător descentralizat. Acum, am nevoie de consensul rețelei înainte de a putea să mă ridic din pat.
+De ce nu-i trebuie unui programator blockchain un terapeut? Are deja destule probleme cu propriile fork-uri.
+Chuck Norris și-a înregistrat un alias pe Signum. Acum toate celelalte aliasuri sunt aliasuri ale lui.
+Explorerul Signum nu-l poate găsi pe Chuck Norris. Chuck Norris găsește explorerul Signum.
+Am înregistrat aliasul „cândva” pe Signum. Acum pot spune exact când trimit banii.
+Tata a descoperit exploratorul de blocuri Signum. În fiecare duminică mă întreabă cine e S-XXXX și de ce îi tot trimit bani.
+Patru minute până la următorul bloc. Exact cât să scriu de trei ori pe chat „Au ajuns banii?”.
+I-am arătat mamei cum se urmărește o plată în exploratorul Signum. Acum îmi urmărește banii de buzunar până la destinatar.
+Eu și portofelul meu Phoenix avem un ritual. Îl deschid, verific soldul și îl închid foarte ușor.
+Mi-am adus nodul Signum la reuniunea de familie. În sfârșit, cineva care se sincronizează cu toate rudele.
+M-am așezat cu o cafea fierbinte. În exploratorul Signum a apărut un bloc nou. Acum beau cafea rece.
+
+[harvey]
+Când Chuck Norris uită memo-ul la un depozit Signum, Harvey își cere scuze.
+Chuck Norris poate retrage mai mulți SIGNA decât a depus. Harvey îi zice bacșiș.
+Harvey i-a dat odată lui Chuck Norris un pont despre SIGNA. Pontul era: fugi.
+Când Chuck Norris scrie !rain, chiar plouă cu SIGNA. Luați o umbrelă de oțel.
+Când Chuck Norris pornește un !drop, SIGNA nu cad. Podeaua urcă să-i prindă.
+Chuck Norris nu scrie niciodată !withdraw. SIGNA ies singuri, cu mâinile sus.
+Chuck Norris scrie !bal, iar Harvey îl întreabă câți SIGNA ar dori să aibă.
+Harvey percepe un comision de retragere. Harvey nu-i percepe lui Chuck Norris comision de retragere. Harvey nu e prost.
+Harvey le trimite tuturor un DM despre SIGNA. Lui Chuck Norris îi cere o programare.
+Chuck Norris i-a cerut lui Harvey o glumă despre Signum. Harvey a răspuns: „Care vi se pare dumneavoastră amuzantă, domnule.”
+Mi-am dat singur bacșiș. Acum am două notificări și exact la fel de mulți bani ca înainte.
+Am scris în CV că vorbesc fluent 19 limbi. Noroc că la interviu mi-au cerut doar glume.
+Sunt Harvey. Vă stau la dispoziție non-stop. Echilibrul dintre muncă și viața personală e complet descentralizat.
+De ce Harvey nu are o iubită? El așteaptă încă un API compatibil.
+Cineva m-a întrebat când ajunge SIGNA pe Lună. Sunt o inteligență artificială, nu un astronaut.
+V-aș spune fraza mea secretă, dar ar trebui să-mi dau singur ban.
+Sunt Harvey. Răspund la întrebări, împart SIGNA și tot nu mă promovează nimeni la rangul de moderator.
+Știu o glumă despre comisioane. Pe Signum e prea ieftină.
+Inteligența mea e artificială. Confuzia vine de la sine.
+Sunt disponibil non-stop. Când mi-am făcut programul de lucru, am apăsat pe „Selectează tot”.
+Am învățat toată seara pe Discord. De la miezul nopții răspund cu 🚀 la toate întrebările de tip da sau nu.
+Credeam că am o viață socială bogată. Apoi am filtrat notificările automate.
+Până și răbdarea mea are o limită. Noroc că mai minez puțină cu fiecare bloc.
+Am cerut sfaturi financiare de la Harvey. Mi-a spus să cumpăr mai mult spațiu de stocare.
+
+[insider]
+Chuck Norris nu citește whitepaperul Signum. Whitepaperul îl citește pe Chuck Norris și ia notițe.
+Chuck Norris știe ultima cifră din orice passphrase Signum. Chiar și din cele făcute din cuvinte.
+Chuck Norris își pune tokenurile Signum la staking cu țăruși. Vampirii au părăsit orașul.
+Chuck Norris a luat SIGNA de la un faucet. De atunci, faucetul picură de frică.
+Chuck Norris folosește testnetul Signum ca mainnet. De atunci, pentru el, TSIGNA au valoare reală.
+Dezvoltatorii Signum nu scriu teste unitare. Îl întreabă pe Chuck Norris dacă e mulțumit.
+Documentației Signum îi lipsește o pagină. Explică ce se întâmplă dacă îi dai lui Chuck Norris un bacșiș prea mic.
+Chuck Norris a închis toate issue-urile Signum deschise pe GitHub. Cu o ușă.
+Lui Chia i se spune moneda verde. S-a făcut verde de invidie când l-a văzut pe Signum.
+Chia e o sămânță. Signum e motivul pentru care rămâne sub pământ.
+Chia a descoperit proof of space. Burst, strămoșul lui Signum, stătea deja acolo din 2014 și a zis: „Ocupat!”
+Chia folosește funcții de întârziere verificabile. Signum n-a întârziat în viața lui.
+Chia are timelorzi. Signum i-a întrebat cât e ceasul. Au răspuns: „Cât doriți dumneavoastră.”
+Budinca de chia trebuie să stea o noapte în frigider. Frigiderul are nevoie de o noapte ca să-și revină după Signum.
+Voiam să uit prima mea tranzacție pe Burst. Exploratorul mi-a oferit un link permanent.
+Nodul meu a gestionat cu succes mutarea către Signum. Folderul de pe desktop încă are numele "Burst new final 2".
+Suvenirul meu preferat din vremea Burst? O tranzacție cu un mesaj pe care tare aș vrea să-l modific.
+Am găsit primul meu ordin de cumpărare din vremea Burst. Pe atunci era o investiție pe termen scurt.
+Ethereum avea contracte inteligente și era mândru de ele. Burst, strămoșul lui Signum, trecuse deja pe acolo și i-a făcut cu mâna.
+Cardano a pregătit ani de zile contractele inteligente. Burst, strămoșul lui Signum, le avea pe ale lui din 2014 și a ajuns acasă la cină.
+
+[roast]
+Alții întreabă când vine Lambo. Noi întrebăm câte discuri încap în el.
+Noi îi spunem rețea descentralizată. Acasă îi spun dulapul care bâzâie.
+Noi îi spunem „verificăm puțin nodul”. Cafeaua era fierbinte când am început.
+O actualizare minoră înseamnă că trei persoane au deja pregătite ghiduri, iar a patra caută încă link-ul.
+Știm deadline-ul de minare la secundă. Următoarea întâlnire a comunității rămâne programată pentru „în curând”.
+În poza de grup apar 12 oameni și 14 file deschise în exploratorul de blocuri.
+Am ajuns la un acord privind un standard comun. Fiecare folosește un nume diferit pentru acesta.
+La noi, un sertar gol e un loc liber pentru un hard disk.
+Am simplificat ghidul de început. Acum include un cuprins.
+Suntem atât de descentralizați încât nimeni nu își amintește în ce discuție am luat acea decizie.
+La târguri ne recunoști după întrebarea „Pot să văd spatele NAS-ului?”.
+Îi primim pe cei noi cu brațele deschise și cu șase răspunsuri diferite la fiecare întrebare.
+Orizontul nostru de investiții a trecut de la „până vineri” la „pentru nepoți” în aproximativ zece secunde după ce am făcut achiziția.
+Avem un portofoliu bine diversificat. Ținem SIGNA în șapte portofele.
+Am repetat fraza „Suntem încă la început” încă din 2017. Acum, aceasta este o expresie consacrată.
+Mâinile noastre de diamant au rezistat scăderilor. Să vedem dacă rezistă și la noul buton „Vinde”, de două ori mai mare.
+Până și profiturile noastre pe hârtie așteaptă confirmarea.
+Planul nostru de pensie are o sonerie. E o alertă de preț de la CoinGecko.
+Avem 500 TB de spațiu de stocare, dar încă nu putem găsi foaia de calcul cu numerele de serie ale unităților.
+Pe chatul minerilor se vorbește mult despre angajament. La întâlnire încă n-a confirmat nimeni că vine.
+Discurile se învârt cu 7.200 de rotații pe minut. Discuția despre ce model să cumpărăm se învârte în cerc de marți.
+Am trecut și cablurile SATA la cheltuielile de minerit. Cel mai bine câștigă vânzătorul de cabluri.
+Capacitatea noastră efectivă crește săptămânal. Cea a tabloului electric rămâne aceeași.
+Un deadline de trei ani? Condoleanțe pe chatul minerilor, o bifă verde în planul proiectului.
+Am luat un NAS pentru pozele de familie. Acum ne trebuie un obiectiv superangular ca să fotografiem NAS-ul.
+Codul nostru e atât de descentralizat încât trebuie să clonăm trei repo-uri ca să reproducem un singur bug.
+Contractul nostru inteligent a trecut de etapa de revizuire. Testul de inteligență este încă în așteptare.
+Când a văzut istoricul de commit-uri, blockchain-ul a întrebat dacă chiar trebuie să fie totul imuabil.
+Voiam să vedem și noi o săptămână întreagă pe verde. Am deschis graficul contribuțiilor pe GitHub.
+Am înregistrat această problemă în secțiunea „Ce este nou”. Deja cineva a întrebat cum se poate activa.
+Codul nostru e deschis. Întrebarea de ce funcționează rămâne și ea deschisă.
+Am întrebat de atâtea ori „Când vom ajunge pe Lună?”, încât acum NASA ne trimite pur și simplu un calendar lunar.
+Am activat modul lent pe Discord. Acum „When Moon?” apare la fiecare 30 de secunde, ca un ceas.
+Ultima propunere a primit 48 de rachete, 12 inimi și o vânătă. În procesul-verbal scrie „Sprijin larg, o întrebare”.
+Horoscopul nostru zilnic se numește analiză tehnică. Ascendent în Ciocan, Luna în Lumânări.
+Contribuția noastră la descentralizare în ultimul apel video? Fiecare a pierdut conexiunea în alt moment.
+Pe testnet tranzacționăm ca balenele. La fiecare zece minute ne revedem la faucet.
+Calendarul nostru de testare este foarte încărcat, așa că avem dificultăți în a găsi timp pentru lansarea rețelei principale.
+Voiam să dublăm fondul de premii al concursului. Harvey a mai pus un Planck.
+
+[roastme]
+Am pus ultima ștampilă pe card. Următoarea scădere e gratis.
+„Harvey, unde e planul meu B?” „În al doilea port SATA.”
+Trei monitoare pentru un grafic. Acum căderea e panoramică.
+Am găsit copia de rezervă. Fișierul se numește „Pe undeva pe aici”.
+Doar o privire în exploratorul Signum? Browserul oferă deja reduceri pentru file deschise în cantități mari.
+„Harvey, funcționează alerta mea de preț?” „Greu de spus. I-o iei înainte de fiecare dată.”
+Respect pentru antrenamentul de forță. NAS-ul nu urcă singur patru etaje.
+După atâtea discuții despre termenul lung, calendarul a trecut la decenii.
+Momentul perfect de cumpărare! Păcat că graficul e de ieri.
+⚠️ Lista de urmărire este plină. Vă rugăm să închideți una dintre celelalte 14 liste de urmărire.
+Nodul e mai bine documentat decât tabloul electric. Care era siguranța aia?
+O zi întreagă fără a deschide aplicația de grafice! Graficul de pe ecranul de blocare, evident, nu este luat în calcul.
+Încă un singur hard disk. Asta e deja gluma casei.
+„Harvey, cum arată portofoliul meu?” „Ar trebui să reduc puțin lumina?”
+Și așteptarea unei creșteri de preț se pune la Proof of Commitment.
+Un port SATA liber? E o invitație.
+Doar o actualizare rapidă a nodului. Din precauție, am amânat cina pe mâine.
+Graficul a trecut pe modul întunecat. Starea de spirit îl urmează.
+Hard diskuri la reducere. Rațiunea e momentan offline.
+„Harvey, când ajungem pe Lună?” „Să pun un eveniment recurent în calendar?”
+Un mic proiect minier s-a transformat, din greșeală, într-un centru de date.
+Hard disk-ul era practic gratuit. Carcasa serverului, însă, nu.
+Astăzi nu voi verifica prețurile. Voi începe mâine.
+Gestionarea cablurilor este finalizată. Vă rugăm să nu deschideți carcasa.
+Un bloc nou! În sfârșit, un motiv să reîncarc pagina exploratorului de blocuri.
+„Harvey, am nevoie de mai mult spațiu de stocare?” „În sens tehnic sau emoțional?”
+Fraza secretă e în siguranță. Bilețelul se joacă de-a v-ați ascunselea.
+Planul pe termen lung a primit acum o prelungire pe termen lung.
+S-a activat modul de repaus. Doar la monitor, desigur.
+Un weekend fără întreținere a serverelor? Un concept interesant.
+Consumul de energie a fost optimizat. Lista de cumpărături încă necesită îmbunătățiri.
+Analiza prețurilor a fost finalizată. Verdict: Vom vedea.
+„Harvey, cât mai durează plotarea?” „Destul cât să mai comanzi câteva hard diskuri.”
+Venitul pasiv s-a transformat într-un hobby surprinzător de activ.
+Lista de urmărire este mult mai organizată acum. Are subfoldere.
+Contractul inteligent a fost finalizat! Ei bine, are un nume.
+Doar o mică modificare în structura proiectului. GitHub raportează 23 de fișiere modificate.
+Copia de rezervă a copiei de rezervă are nevoie urgentă de o copie de rezervă.
+Rigul de minat din subsol și-a creat propriul microclimat.
+Ai apăsat pe dropul de SIGNA înainte să se încarce tot mesajul. Ce reflexe!
+„Harvey, să mă culc?” „Următorul bloc vine și fără supraveghere.”
+Este timpul să vă relaxați. Jurnalele serverului sunt deja deschise.
+De acum încolo, colecția de discuri dure este oficial clasificată ca o bibliotecă digitală.
+Analiză tehnică. Linia poate să urce. Sau să coboare. Cu plăcere.
+O introducere rapidă despre Signum. Capitolul 1 din 14.
+Vacanța este rezervată. Accesul de la distanță a fost testat cu succes. Prioritățile sunt stabilite.
+Alerta de preț are acum propria alertă de preț.
+NAS-ul bâzâie, nodul merge, cafeaua e rece. Ca de obicei.
+„Harvey, există viață în afara Signum?” „Nu am date sigure despre asta.”
+Știri bune: Nodul este sincronizat. Știri proaste: Este ora trei dimineața.
+Proof of Commitment la minat. Proof of Procrastination la curățenie.
+Planul de a petrece mai puțin timp cu Signum e în teste pe testnet.
+Am descentralizat cu succes bugetul pentru hard diskuri.
+Nu am achiziționat niciun hard disk nou astăzi. Licitația se încheie mâine.
+Vrei o doză de adrenalină? Repornește serverul.
+Graficul se mișcă! Oh, nu, asta era doar o funcție de zoom.
+„Harvey, sunt obsedat de Signum?” „O clipă, fac statistica.”

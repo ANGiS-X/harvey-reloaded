@@ -1,0 +1,7 @@
+mining = festplatte, festplatten, speicherplatz, miner, schürfen, miningpool, festplattenspeicher
+trading = kurs, kurse, kursen, kaufen, verkaufen, preis, preise, börse, handeln, kursanstieg, kursverlust, handel
+smart = vertrag, verträge, verträgen, kompilieren, quellcode, fehlersuche
+blockchain = knoten, netzwerkknoten, transaktion, transaktionen, blöcke, blockhöhe, synchronisieren, synchronisiert, bestätigungen
+harvey = trinkgeld, trinkgelder, auszahlung, auszahlen, trinkgeldbot
+insider = burstzeiten, burst zeiten, signum gemeinschaft
+roast = röste uns, community rösten, gruppenroast

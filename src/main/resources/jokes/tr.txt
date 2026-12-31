@@ -1,58 +1,93 @@
-Chuck Norris Signum blok onayı beklemez. Bloklar Chuck Norris'in onları onaylamasını bekler.
-Chuck Norris bir keresinde sıfır ücretle Signum işlemi gönderdi. Ağ ona para ödedi.
+[mining]
 Signum madencileri disk alanı taahhüt eder. Chuck Norris bir döner tekme taahhüt eder, disk de kendi kendini plotlar.
-Chuck Norris'in passphrase'e ihtiyacı yok. Signum hesabı başkasını içeri almaya korkuyor.
-Signum enerji tasarrufludur, çünkü Chuck Norris elektriğe olduğu yerde kalmasını söyledi.
 Chuck Norris disketle Signum kazar. Ve bloğu kazanır.
 Chuck Norris bir keresinde bir Signum diskini sadece bakarak plotladı.
-Signum'da blok süresi dört dakikadır. Ağın Chuck Norris'ten sonra kendine gelmesi o kadar sürüyor.
-Chuck Norris'in Signum adresi yoktur. Signum'un bir Chuck Norris adresi vardır.
-Chuck Norris Signum yatırırken memoyu unutursa Harvey özür diler.
-Chuck Norris yatırdığından fazla SIGNA çekebilir. Harvey buna bahşiş diyor.
-Signum akıllı sözleşmeleri Chuck Norris için çalışmaz. Ona itaat eder.
-Chuck Norris bir Signum akıllı sözleşmesinde bug buldu. Bug saygısından kendi kendini düzeltti.
-Bir fork bir keresinde Signum zincirini bölmeye çalıştı. Chuck Norris ona bir baktı, çatal kaşığa dönüştü.
-Chuck Norris Signum whitepaper'ını okumaz. Whitepaper Chuck Norris'i okur ve not alır.
-Chuck Norris her Signum passphrase'inin son rakamını bilir. Kelimelerden oluşanların bile.
 Chuck Norris bir Signum madencilik havuzuna katılınca havuz dursun diye ona para öder.
 Chuck Norris madencilik için bir SIGNA taahhüt eder. Diğer madenciler kaçmayı taahhüt eder.
 Chuck Norris'in diskleri dönmez. Onlar sabit durur, Signum blockchain'i etraflarında döner.
 Chuck Norris bir keresinde Signum plot dosyalarını sildi. Nonce'lar kendiliğinden geri döndü.
 Signum madenciliğinde Chuck Norris'in geçemeyeceği deadline yoktur. Deadline'ların bir Chuck Norris'i vardır.
 Chuck Norris eksi üç saniyelik bir Signum deadline'ı buldu. Blok korkudan çoktan kazılmıştı.
-Chuck Norris kol saatinde Signum node'u çalıştırır. Saat de akrepli yelkovanlı.
-Chuck Norris bağlıyken bir Signum node'u asla çevrimdışı olmaz. Cesaret edemez.
-Chuck Norris iki kere göz kırparak tüm Signum blockchain'ini senkronize etti.
-Chuck Norris Signum blockchain'iyle senkronize olmaz. Signum blockchain'i Chuck Norris'le senkronize olur.
-Chuck Norris Signum işlemlerini yumruğuyla imzalar. İmza her zaman geçerlidir.
+Chuck Norris'in diski dolu. Signum yine de ona fazladan alan verdi.
+Chuck Norris USB bellekle Signum kazar. Belleği de ilk seferde doğru takar.
+Signum, Proof of Commitment kullanır. Kanıtı da Chuck Norris'tir.
+Chuck Norris Signum'u SSD ile kazar: Süper Sert Döner tekme.
+Başkalarının diskleri bozulur. Chuck Norris'in Signum diskleri iki hafta önceden haber verip istifa eder.
+Chuck Norris Signum plot'larını "Hizaya geç!" diye bağırarak birleştirir.
+Chuck Norris'in Signum madencilik rig'i hiç ses çıkarmaz. Yanında duranlar da.
+Chuck Norris bir keresinde konserve açarken yanlışlıkla bir Signum bloğu kazdı.
+Chuck Norris arka arkaya on Signum bloğu kazandı. Sonra diski taktı.
+Signum işlemleri mempool'da bekler. Chuck Norris'in işlemleri barda oturur ve önce onlara servis yapılır.
+Bitcoin'e koca bir ülkenin elektriği lazım. Signum'a bir priz ve ciddi bir bakış yeter.
+Bitcoin'in madencileri var. Signum'un hâlâ elektrik faturasını ödeyebilen madencileri var.
+Bitcoin madencilerine soğutma lazım. Signum zaten cool.
+Bitcoin gücünü saniyedeki hash ile ölçer. Signum onu kahvaltıda yediği Bitcoin ile ölçer.
+Bitcoin koca evleri ısıtır. Signum sadece bir kaşını kaldırır, ortalık ısınır.
+Bitcoin'in zorluğu iki haftada bir ayarlanır. Bitcoin her şeyde zorlanıyor. Signum zorlanmıyor.
+Bitcoin ASIC'i madencilikten başka işe yaramaz. Signum diski emekli olunca fotoğraf albümü olur.
+Bitcoin Proof of Work kullanır. Signum işe bir baktı, iş kendi kendini yaptı.
+Ethereum'da kendin stake etmek için 32 ETH lazım. Signum kazmak için çekmecede unuttuğun disk yeter.
+Chia plotlarken SSD yer. Signum kahvaltıda Chia yer, yoğurtla.
+Chia plot'ları bol geçici alan ister. Signum plot'ları bol geçici cesaret ister.
+Chia çiftçilik yapar. Signum avlanır.
+Chia çiftçileri ilk kazanç için aylarca bekler. Signum göz kırpar, çiftçiler bir sarılma kazanır.
+Chia'ya konsensüs için zaman ve alan lazım. Zaman ve alana Signum'un izni lazım.
+Chia çiftçileri SSD'lerini eskitti. Signum'un SSD'leri garanti departmanını eskitti.
+Chia disklerini yeniden plotlar. Diskler gizlice Signum'a taşınabilir miyiz diye soruyor.
+Bir Chia çiftçisiyle bir Signum madencisi bara girer. Chia çiftçisi hâlâ siparişini plotluyor.
+Chia diskleri tombala kartlarıyla doldurur. Signum daha sayılar çekilmeden "Tombala!" diye bağırır.
+Chia büyük bir premine ile başladı. Signum büyük bir sırıtışla başladı.
+Chia 2021'de piyasada disk bırakmadı. Signum rafa bir baktı, diskler geri geldi.
+Chia buna çiftçilik diyor, çünkü madencilik kelimesi Signum'a selam durmakla meşguldü.
+Signum madencileri neden spor salonuna gitmez? Zaten yeterince disk kaldırıyorlar.
+Bir Signum madencisi evlenme teklif ederken ne der? “Bağlılığımı artırmaya hazırım.”
+Signum madencisinin neden bu kadar çok diski var? Eşi aile fotoğrafları için daha çok yer lazım demiş. O da biraz fazla ciddiye almış.
+Bir Bitcoin madencisi ve bir Signum madencisi, elektrik faturalarını karşılaştırıyor. Sadece bir tanesi gülüyor.
+Signum madencisinin doğal düşmanı mı? Bir SATA portunun eksik olması.
+Diğer madenciler ucuz elektriğin, Signum madencileri ucuz sabit disklerin hayalini kurar.
+Signum madencisi neden boşandı? Sabit disklerine fazla bağlıydı.
+Signum madencilerinin en sevdiği spor ne? Sabit diskleri döndürmek.
+Bir ampulü değiştirmek için kaç Signum madencisi gerekir? Hiç. Elektrik tasarrufunu tercih ederler.
+Bitcoin madencileri soğutma sistemine ihtiyaç duyuyor. Signum madencileri ise raflara ihtiyaç duyuyor.
+Sabit disklerime çoğu eski sevgilimden daha bağlıyım.
+Diğer blok zincirleri enerji tüketir. Signum madencileri SATA portlarını tüketir.
+Madencilik bağımlısı değilim. Sadece depolama kapasiteme duygusal olarak bağlıyım.
+Signum’da bağlılık bile ödül kazandırıyor. Bunu bir de eski sevgiline anlat.
+Satoshi kayboldu. Signum madencileri hâlâ SATA kablosu arıyor.
+
+[trading]
 Chuck Norris SIGNA'sını iki kere harcadı. İki satıcı da teşekkür etti.
-Signum'da kimse çifte harcama yapamadı. Chuck Norris bir kere yaptı, matematik ona göre ayarlandı.
-Chuck Norris bir keresinde yanlış adrese SIGNA gönderdi. Adres değişti.
-Chuck Norris bir Signum token'ı yaktı. Ateş önce izin istedi.
-Chuck Norris arzı eksi olan bir Signum token'ı basabilir. Yine de herkes bir tane ister.
-Chuck Norris Signum'da şifreli mesaj gönderdiğinde şifreleme mesajı ondan korumak içindir.
-Chuck Norris şifreli Signum mesajlarını daha yazılmadan okuyabilir.
-Chuck Norris Signum'da bir alias kaydetti. Diğer bütün alias'lar artık onun alias'ı.
-Chuck Norris'in Signum bakiyesi blockchain'de durmaz. Blockchain onun bakiyesinde durur.
-Harvey bir keresinde Chuck Norris'e bir SIGNA tüyosu verdi. Tüyo şuydu: kaç.
-Chuck Norris !rain yazınca gerçekten SIGNA yağar. Çelikten bir şemsiye alın.
-Chuck Norris !drop başlatınca SIGNA düşmez. Zemin yukarı çıkıp onu yakalar.
-Chuck Norris asla !withdraw yazmaz. SIGNA elleri havada kendiliğinden dışarı çıkar.
-Chuck Norris !bal yazar, Harvey de kaç SIGNA'sı olsun istediğini sorar.
-Harvey çekim ücreti alır. Harvey Chuck Norris'ten çekim ücreti almaz. Harvey aptal değil.
-Harvey herkese SIGNA hakkında DM atar. Chuck Norris'ten ise randevu ister.
-Chuck Norris Harvey'den bir Signum fıkrası istedi. Harvey cevap verdi: "Siz neye gülerseniz o, efendim."
 Chuck Norris SIGNA fiyatına bakmaz. SIGNA fiyatı modunu Chuck Norris'e sorar.
 Chuck Norris SIGNA'da dipten almaz. Dip onu görünce geri döner.
 Chuck Norris işlem yaparken SIGNA'da direnç seviyesi yoktur. Direnmek faydasız.
 Chuck Norris SIGNA grafiğine bir çizgi çekti. Fiyat geciktiği için özür dileyerek onu takip etti.
-Chuck Norris Signum token'larını stake ediyor. Vampirler şehri terk etti.
+Chuck Norris SIGNA'yı HODL'lamaz. SIGNA Chuck Norris'e tutunur.
+Chuck Norris'in elmas elleri var. Elmaslar sıkıştırılmış SIGNA'dan.
+Bitcoin dijital altındır. Signum ise altının büyüyünce olmak istediği şeydir.
+Solana memecoin dolu. Signum bir fıkra anlattı, memecoin'ler sıfırlanana kadar güldü.
+Dogecoin aya gitmek istiyor. Signum ayı tasmayla gezdiriyor.
+SIGNA stratejimi kağıt üzerinde denedim. Şimdi ise kağıdın değeri azalmış durumda.
+İşlem limitime ulaştım. Borsa buna “bakiye” diyor.
+Portföyüm şu anda zararda değil. Uzun vadeli bir birikim aşamasında.
+Signum blok zincirinden hızlı ne var? Fiyat %2 artar artmaz gelen ilk “When Moon?” sorusu.
+SIGNA’larımı satacaktım. Sonra yıllardır doğru anı beklediğimi hatırladım.
+Signum hodler’ı ile arkeolog arasındaki fark ne? Arkeolog hazinesinin ne zaman gün yüzüne çıkacağını az çok bilir.
+SIGNA az enerji harcar. Bazen fiyatı bile yerinden kıpırdamayarak enerji tasarrufu yapar.
 Chuck Norris SignumSwap'a terleyerek likidite sağlar. Şaka şaka. Chuck Norris terlemez.
 Chuck Norris işlem yaparken SignumSwap'ta slippage olmaz. Chuck Norris'in önünde kimsenin ayağı kaymaz.
 SignumSwap'taki likidite havuzlarında cankurtaran yoktur. Chuck Norris vardır.
 Chuck Norris SignumSwap'ta geçici kayıp yaşadı. Kayıp o kadar geçiciydi ki kâra dönüştü.
-Chuck Norris bir faucet'ten SIGNA aldı. Musluk o günden beri korkudan damlatıyor.
-Chuck Norris Signum testnet'ini mainnet olarak kullanır. O günden beri TSIGNA onun için gerçekten değerli.
+SignumSwap’ta bir likidite havuzu açtım. İlk sorum şuydu: Havuz başındaki barda SIGNA geçiyor mu?
+En uzun SignumSwap işlemim, "Onayla" ve "Belki yarın" arasındaki yirmi dakikalık süreydi.
+SignumSwap’ta sadece fiyata bakacaktım. Şimdi beş dakika önce adını bile duymadığım bir likidite havuzunda payım var.
+SIGNA fiyat uyarım sonunda etkinleşti. Sistem, hala geçerli olup olmadığını kontrol etmek istedi.
+SignumSwap’a sağladığım likiditenin çoğu soğuk kahve.
+Signum Varlık Değişim platformunda, stratejime mükemmel şekilde uyan bir teklif buldum. Bu teklif, geçen haftaki teklifimdi.
+SIGNA için hedef fiyatım yıllardır aynı. Sadece yılı güncelliyorum.
+
+[smart]
+Signum akıllı sözleşmeleri Chuck Norris için çalışmaz. Ona itaat eder.
+Chuck Norris bir Signum akıllı sözleşmesinde bug buldu. Bug saygısından kendi kendini düzeltti.
 Chuck Norris Signum'da canlıda test yapar. Canlı ortam testi geçmeyi umar.
 Chuck Norris tek satırlık bir Signum akıllı sözleşmesi yazdı. O satır kendi adıydı.
 SmartC, Chuck Norris'in kodunu uyarısız derler. Uyarılmış olan derleyicinin kendisidir.
@@ -60,6 +95,42 @@ Chuck Norris'in Signum sözleşmelerinde bakiye tükenmez. Düşman tükenir.
 Signum akıllı sözleşmesi bir sonraki bloğa kadar uyur. Chuck Norris bekler. Bir gözü açık.
 Chuck Norris bir Signum sözleşmesinde sıfıra bölebilir. Sonuç SIGNA çıkar.
 Chuck Norris Signum'da sonsuz döngü yarattı. Döngü tek blokta bitti.
+Ethereum geliştiricileri her gwei'yi sayar. Signum geliştiricileri üçe kadar sayar, sözleşme hazırdır.
+Sözleşmem tamamen güvende. Son güncellemeden bu yana hiçbir para çıkmadı.
+Kodun açıklaması kolay anlaşılır. Sürekli olarak "42. satırda hata" şeklinde bir mesaj vermektedir.
+Akıllı sözleşmeler neden yalan söylemez? Onlar kendi bahanelerini programlayamazlar.
+Akıllı sözleşmem mükemmel şekilde çalışıyor. Ne yazık ki, programladığım gibi tam olarak işlev görüyor.
+SmartC ile yazdığım ilk sözleşme her cuma ödeme yapacaktı. Simülasyonda beş dakika geçti, Noel geldi.
+SmartC sözleşmeme tasarruf etmeyi öğrettim. Şimdi para çekme taleplerimi müthiş bir disiplinle görmezden geliyor.
+“AT ne yapıyor?” “İşlem bekliyor.” “Ya sen?” “Sonra ne yapacağıma dair bir fikir bekliyorum.”
+SmartC Studio’daki hatayı hemen buldum. Ekranın karşısında oturuyordu.
+AT ile işi paylaştık. O blokları sayıyor, ben denemeleri.
+Kira paylaşımını yapmak için SmartC'yi kullandım. Test ağında, buzdolabı şimdi dairenin üçte birini elinde tutuyor.
+SmartC derleyicisi, 200 satırlık kodumu tek bir hata mesajına indirgeledi. Çok etkileyici bir sıkıştırma.
+SmartC Studio'da bir duraklama noktası ayarladım. İlk olarak, sözleşmem tam olarak istediğim gibi çalıştı.
+Signum’daki ilk sözleşmem bir piyangoydu. En büyük sürpriz ilk denemede derlenmesiydi.
+SmartC sözleşmem kârı son Planck’a kadar dağıtıyor. Kârın nereden geleceğini ikinci sürümde çözeceğiz.
+
+[blockchain]
+Chuck Norris Signum blok onayı beklemez. Bloklar Chuck Norris'in onları onaylamasını bekler.
+Chuck Norris bir keresinde sıfır ücretle Signum işlemi gönderdi. Ağ ona para ödedi.
+Chuck Norris'in passphrase'e ihtiyacı yok. Signum hesabı başkasını içeri almaya korkuyor.
+Signum enerji tasarrufludur, çünkü Chuck Norris elektriğe olduğu yerde kalmasını söyledi.
+Signum'da blok süresi dört dakikadır. Ağın Chuck Norris'ten sonra kendine gelmesi o kadar sürüyor.
+Chuck Norris'in Signum adresi yoktur. Signum'un bir Chuck Norris adresi vardır.
+Bir fork bir keresinde Signum zincirini bölmeye çalıştı. Chuck Norris ona bir baktı, çatal kaşığa dönüştü.
+Chuck Norris kol saatinde Signum node'u çalıştırır. Saat de akrepli yelkovanlı.
+Chuck Norris bağlıyken bir Signum node'u asla çevrimdışı olmaz. Cesaret edemez.
+Chuck Norris iki kere göz kırparak tüm Signum blockchain'ini senkronize etti.
+Chuck Norris Signum blockchain'iyle senkronize olmaz. Signum blockchain'i Chuck Norris'le senkronize olur.
+Chuck Norris Signum işlemlerini yumruğuyla imzalar. İmza her zaman geçerlidir.
+Signum'da kimse çifte harcama yapamadı. Chuck Norris bir kere yaptı, matematik ona göre ayarlandı.
+Chuck Norris bir keresinde yanlış adrese SIGNA gönderdi. Adres değişti.
+Chuck Norris bir Signum token'ı yaktı. Ateş önce izin istedi.
+Chuck Norris arzı eksi olan bir Signum token'ı basabilir. Yine de herkes bir tane ister.
+Chuck Norris Signum'da şifreli mesaj gönderdiğinde şifreleme mesajı ondan korumak içindir.
+Chuck Norris şifreli Signum mesajlarını daha yazılmadan okuyabilir.
+Chuck Norris'in Signum bakiyesi blockchain'de durmaz. Blockchain onun bakiyesinde durur.
 Signum'un genesis bloğunun önceki bloğu yoktur. Chuck Norris'i vardır.
 Signum'da bir numaralı blok sıfırıncı bloktan sonra geldi, çünkü Chuck Norris "sıradaki" dedi.
 Signum blokları hiçbiri Chuck Norris'ten kaçamasın diye birbirine zincirlenmiştir.
@@ -73,58 +144,30 @@ Chuck Norris'in Signum cüzdanında ekran kilidi yoktur. Uyarı levhası vardır
 Kuantum bilgisayarlar Signum hesaplarını kıramaz. Chuck Norris onlara yasakladı.
 Oltacılar bir keresinde Chuck Norris'e sahte bir Signum cüzdanı gönderdi. Ertesi gün bütün SIGNA'ları onun içindeydi.
 Birisi Chuck Norris'e DM'den Signum passphrase'ini sordu. O kişinin artık çok kısa bir kullanıcı adı var: "Ah".
-Chuck Norris'in diski dolu. Signum yine de ona fazladan alan verdi.
-Chuck Norris USB bellekle Signum kazar. Belleği de ilk seferde doğru takar.
-Signum, Proof of Commitment kullanır. Kanıtı da Chuck Norris'tir.
-Chuck Norris Signum'u SSD ile kazar: Süper Sert Döner tekme.
-Başkalarının diskleri bozulur. Chuck Norris'in Signum diskleri iki hafta önceden haber verip istifa eder.
-Chuck Norris Signum plot'larını "Hizaya geç!" diye bağırarak birleştirir.
-Chuck Norris'in Signum madencilik rig'i hiç ses çıkarmaz. Yanında duranlar da.
-Chuck Norris bir keresinde konserve açarken yanlışlıkla bir Signum bloğu kazdı.
-Chuck Norris arka arkaya on Signum bloğu kazandı. Sonra diski taktı.
-Signum explorer Chuck Norris'i bulamaz. Chuck Norris Signum explorer'ı bulur.
-Signum işlemleri mempool'da bekler. Chuck Norris'in işlemleri barda oturur ve önce onlara servis yapılır.
 Chuck Norris bataryası olmayan bir telefondan Signum işlemi gönderdi.
 Chuck Norris posta güverciniyle SIGNA gönderdi. Güvercin bir önceki blokta vardı.
 Chuck Norris kahvesini SIGNA ile ödedi. Kahve de para üstünü hayranlık olarak verdi.
 Chuck Norris her dükkânda SIGNA ile ödeyebilir, kapalı olanlarda bile.
 Signum NFT'leri eşsizdir. Chuck Norris'te her birinden iki tane var.
 Chuck Norris bir Signum NFT'sine sağ tıkladı. Mülkiyet ona geçti.
-Chuck Norris SIGNA'yı HODL'lamaz. SIGNA Chuck Norris'e tutunur.
-Chuck Norris'in elmas elleri var. Elmaslar sıkıştırılmış SIGNA'dan.
 Chuck Norris aya gitti ve orada bir Signum node'u bıraktı. En iyi ping onda.
-Signum geliştiricileri unit test yazmaz. Chuck Norris'e memnun olup olmadığını sorarlar.
-Signum dokümantasyonunda bir sayfa eksik. O sayfa Chuck Norris'e az bahşiş verirsen ne olacağını anlatıyor.
-Chuck Norris GitHub'daki tüm açık Signum issue'larını kapattı. Kapıyı çarparak.
 Signum bir keresinde kesinti yaşadı. Adı şuydu: "Chuck Norris kestiriyor, lütfen sessiz olun".
 Signum node'ları sayesinde merkeziyetsiz değil. Chuck Norris zaten her yerde.
-Bitcoin'e koca bir ülkenin elektriği lazım. Signum'a bir priz ve ciddi bir bakış yeter.
 Bitcoin dört yılda bir yarılanır. Bir keresinde Signum'un karşısına çıktı, oracıkta yarıya indi.
-Bitcoin'in madencileri var. Signum'un hâlâ elektrik faturasını ödeyebilen madencileri var.
-Bitcoin dijital altındır. Signum ise altının büyüyünce olmak istediği şeydir.
 Satoshi Nakamoto basından saklanmıyor. Signum'dan saklanıyor.
 Bitcoin bir blok için on dakika harcar. O sürede Signum iki blok kazıp kahve demlemiştir.
-Bitcoin madencilerine soğutma lazım. Signum zaten cool.
 Bitcoin'in Lightning Network'ü hızlı olsun diye yapıldı. Signum yıldırımı yakalayıp telefonunu şarj etti.
-Bitcoin gücünü saniyedeki hash ile ölçer. Signum onu kahvaltıda yediği Bitcoin ile ölçer.
-Bitcoin koca evleri ısıtır. Signum sadece bir kaşını kaldırır, ortalık ısınır.
-Bitcoin'in zorluğu iki haftada bir ayarlanır. Bitcoin her şeyde zorlanıyor. Signum zorlanmıyor.
-Bitcoin ASIC'i madencilikten başka işe yaramaz. Signum diski emekli olunca fotoğraf albümü olur.
-Bitcoin Proof of Work kullanır. Signum işe bir baktı, iş kendi kendini yaptı.
 Bitcoin maksimalistleri tek bir coin olduğunu söyler. Signum odadayken bunu fısıldayarak söylerler.
 Bitcoin pizzası 10.000 BTC tuttu. Signum pizzayı bedavaya aldı, üstelik bol peynirli.
 Ethereum gas alır. Signum saygıyla çalışır.
 Ethereum'da gas ücretleri yine arttı. Signum az önce yanından geçmişti.
 Ethereum enerji tasarrufu için bir kere Merge yaptı. Signum diyete ihtiyaç duymadan doğdu.
-Ethereum akıllı sözleşmeleriyle gurur duyuyordu. Signum'un atası Burst oradan daha önce geçmişti ve el salladı.
 Ethereum'a layer 2 lazım. Signum o kadar güçlü ki layer 1 daha ısınma hareketi yapıyor.
 Ethereum'un yol alması için rollup lazım. Signum'un kolları sıvaması yeter.
-Ethereum'da kendin stake etmek için 32 ETH lazım. Signum kazmak için çekmecede unuttuğun disk yeter.
 Ethereum gas parası için Signum'dan borç istedi. Borç talebinin gas'ı yetmedi.
 Ethereum stake sistemine geçti. Signum "steak"ini iyi pişmiş sever.
 Ethereum'da başarısız işlem de gas yakar. Signum'da işlemler başarısız olmaya korkar.
 Vitalik, Ethereum'un yol haritası hakkında uzun yazılar yazar. Signum'a harita lazım değil. Yol Signum'u takip eder.
-Ethereum geliştiricileri her gwei'yi sayar. Signum geliştiricileri üçe kadar sayar, sözleşme hazırdır.
 Ethereum'da gas savaşları olur. Signum geldi, barış oldu.
 Ethereum'da bir zorluk bombası vardı. Signum onu kürdanla etkisiz hale getirdi.
 Ethereum cüzdanı sorar: "Bu ücreti ödemek istiyor musun?" Signum cüzdanı sorar: "Hepsi bu mu?"
@@ -137,29 +180,9 @@ Solana Proof of History kullanır. Signum tarihi kanıtlamaz. Signum tarih yazar
 Solana'nın zincirinde yerleşik bir saat var. Sürekli Signum geliyor mu diye bakıyor.
 Solana bir keresinde Signum'u geçmeye çalıştı. Hâlâ soluklanıyor.
 Solana kendini kapatıp açtı. Signum'da kapatma düğmesi yok. Onu yedi.
-Solana memecoin dolu. Signum bir fıkra anlattı, memecoin'ler sıfırlanana kadar güldü.
 Solana ışık açık uyuyor. Signum yüzünden.
-Chia plotlarken SSD yer. Signum kahvaltıda Chia yer, yoğurtla.
-Chia plot'ları bol geçici alan ister. Signum plot'ları bol geçici cesaret ister.
-Chia'ya yeşil para derler. Signum'u görünce yüzü yemyeşil oldu.
-Chia çiftçilik yapar. Signum avlanır.
-Chia bir tohumdur. Onun yer altında kalmasının sebebi Signum'dur.
-Chia proof of space'i keşfetti. Signum'un atası Burst 2014'ten beri orada oturuyordu ve "Burası dolu" dedi.
-Chia çiftçileri ilk kazanç için aylarca bekler. Signum göz kırpar, çiftçiler bir sarılma kazanır.
-Chia'ya konsensüs için zaman ve alan lazım. Zaman ve alana Signum'un izni lazım.
-Chia doğrulanabilir gecikme fonksiyonları kullanır. Signum hayatında hiç geç kalmadı.
-Chia çiftçileri SSD'lerini eskitti. Signum'un SSD'leri garanti departmanını eskitti.
-Chia'nın timelord'ları var. Signum onlara saati sordu. "Siz kaç isterseniz" dediler.
-Chia disklerini yeniden plotlar. Diskler gizlice Signum'a taşınabilir miyiz diye soruyor.
-Bir Chia çiftçisiyle bir Signum madencisi bara girer. Chia çiftçisi hâlâ siparişini plotluyor.
-Chia diskleri tombala kartlarıyla doldurur. Signum daha sayılar çekilmeden "Tombala!" diye bağırır.
-Chia büyük bir premine ile başladı. Signum büyük bir sırıtışla başladı.
-Chia 2021'de piyasada disk bırakmadı. Signum rafa bir baktı, diskler geri geldi.
-Chia pudingi buzdolabında bir gece bekler. Buzdolabının Signum'dan sonra kendine gelmesi için bir gece gerekir.
-Chia buna çiftçilik diyor, çünkü madencilik kelimesi Signum'a selam durmakla meşguldü.
 Cardano hakemli incelemeden geçer. Signum'u inceleyecek dengi yoktur.
 Cardano her adımdan önce makale yayımlar. Signum adımı atar, makale kendini yazar.
-Cardano akıllı sözleşmelere yıllarca hazırlandı. Signum'un atası Burst 2014'te kendi sözleşmelerine kavuştu ve akşam yemeğine eve yetişti.
 Cardano'nun bilim insanları Signum'un yenilemeyeceğini kanıtladı. Kanıt tek satır: "Belli."
 Cardano'nun dönemleri adını şairlerden alır. Hepsi Signum'la tanışınca hüzünlü şiirler yazdı.
 Cardano Signum'u yenmeyi planlıyor. Plan ikinci bir duyuruya kadar hakem incelemesinde.
@@ -174,7 +197,6 @@ Polkadot'un noktaları var. Son noktayı Signum koyar.
 Polkadot diğer zincirlere köprüler kurdu. Signum suyun üstünde yürür.
 Polkadot'un kanarya ağının adı Kusama. Signum yanından uçunca kanarya ötmeyi bıraktı.
 Dogecoin'in logosunda bir köpek var. Signum "Otur" deyince köpek oturur.
-Dogecoin aya gitmek istiyor. Signum ayı tasmayla gezdiriyor.
 Dogecoin "much wow" der. Bunu Signum'u görünce öğrendi.
 Dogecoin şaka olarak başladı. Şakanın sonunu Signum biliyor.
 Litecoin, Bitcoin'in altınına karşı gümüştür. Signum kasadır, kasa da ısırır.
@@ -198,3 +220,163 @@ Hedera'nın hashgraph'ı var. Signum'a karşı şansının grafiğini çizdi, d�
 Bitcoin, Ethereum ve Solana bir bara girer. Bar Signum'dur.
 Her blockchain'in bir genesis bloğu vardır. Signum oradaydı ve kapıyı tuttu.
 Diğer blockchain'lerin yol haritası var. Signum çoktan vardı.
+Blok zincirleri neden öfke besler? Hiçbir şeyi unutmazlar.
+Ben, merkezi olmayan bir alarm saatı yaptım. Şimdi yataktan kalkabilmek için ağda bir fikir birliğine ulaşmam gerekiyor.
+Blok zinciri geliştiricisi neden terapiste gitmez? Kendi fork’larıyla zaten yeterince derdi var.
+Chuck Norris Signum'da bir alias kaydetti. Diğer bütün alias'lar artık onun alias'ı.
+Signum explorer Chuck Norris'i bulamaz. Chuck Norris Signum explorer'ı bulur.
+Signum’da “yarın” takma adını aldım. Artık ödemeyi ne zaman yapacağımı tam olarak söyleyebiliyorum.
+Babam Signum blok gezginini keşfetti. Her pazar S-XXXX’in kim olduğunu ve ona neden sürekli para gönderdiğimi soruyor.
+Yeni bloğa dört dakika var. Sohbete üç kere “Geldi mi?” yazmaya yetecek kadar.
+Anneme Signum blok gezgininde ödeme takibini gösterdim. Şimdi harçlığımı alıcıya kadar takip ediyor.
+Phoenix cüzdanımla bir ritüelimiz var. Açıyorum, bakiyeye bakıyorum ve usulca kapatıyorum.
+Aile buluşmasına Signum düğümümü götürdüm. Sonunda bütün akrabalarla senkronize olabilen biri çıktı.
+Sıcak kahvemle oturdum. Signum blok gezgininde yeni bir blok belirdi. Şimdi buzlu kahve içiyorum.
+
+[harvey]
+Chuck Norris Signum yatırırken memoyu unutursa Harvey özür diler.
+Chuck Norris yatırdığından fazla SIGNA çekebilir. Harvey buna bahşiş diyor.
+Harvey bir keresinde Chuck Norris'e bir SIGNA tüyosu verdi. Tüyo şuydu: kaç.
+Chuck Norris !rain yazınca gerçekten SIGNA yağar. Çelikten bir şemsiye alın.
+Chuck Norris !drop başlatınca SIGNA düşmez. Zemin yukarı çıkıp onu yakalar.
+Chuck Norris asla !withdraw yazmaz. SIGNA elleri havada kendiliğinden dışarı çıkar.
+Chuck Norris !bal yazar, Harvey de kaç SIGNA'sı olsun istediğini sorar.
+Harvey çekim ücreti alır. Harvey Chuck Norris'ten çekim ücreti almaz. Harvey aptal değil.
+Harvey herkese SIGNA hakkında DM atar. Chuck Norris'ten ise randevu ister.
+Chuck Norris Harvey'den bir Signum fıkrası istedi. Harvey cevap verdi: "Siz neye gülerseniz o, efendim."
+Kendime bahşiş verdim. Şimdi iki bildirimim var, param ise aynı.
+Özgeçmişime “19 dili akıcı konuşurum” yazdım. Neyse ki mülakatta sadece fıkra anlatmamı istediler.
+Ben Harvey. 7/24 buradayım. İş ve özel hayat dengem tamamen merkeziyetsiz.
+Harvey’nin neden sevgilisi yok? Hâlâ uyumlu bir API bekliyor.
+Bir kişi SIGNA'nın Ay'a ne zaman ulaşacağını sordu. Ben bir yapay zeka, astronot değilim.
+Parolamı size söylemek isterdim, ancak bu durumda kendimi yasaklamam gerekirdi.
+Ben Harvey. Soruları yanıtlıyor, SIGNA dağıtıyorum. Hâlâ moderatör olamadım.
+İşlem ücretleriyle ilgili bir esprim var. Signum’da fazla ucuz kaçıyor.
+Benim zekam yapay. Bu durum, doğal olarak kafa karışıklığına yol açıyor.
+Hizmetime 7 gün 24 saat ulaşılabilirim. Değişiklik planını oluştururken, "Tümünü seç" seçeneğini işaretledim.
+Akşam boyunca Discord'dan bilgi edindim. Gece yarısından itibaren ise "evet" veya "hayır" sorularına 🚀 sembolüyle cevap verdim.
+Sosyal hayatım çok hareketli sanıyordum. Sonra otomatik durum bildirimlerini filtreledim.
+Kaderim bile sınırlı bir süreye sahip. Neyse ki, her blok kazarken biraz daha fazla kaynak elde ediyorum.
+Harvey'den mali konularda tavsiye istedim. Bana daha fazla depolama alanı almamı önerdi.
+
+[insider]
+Chuck Norris Signum whitepaper'ını okumaz. Whitepaper Chuck Norris'i okur ve not alır.
+Chuck Norris her Signum passphrase'inin son rakamını bilir. Kelimelerden oluşanların bile.
+Chuck Norris Signum token'larını stake ediyor. Vampirler şehri terk etti.
+Chuck Norris bir faucet'ten SIGNA aldı. Musluk o günden beri korkudan damlatıyor.
+Chuck Norris Signum testnet'ini mainnet olarak kullanır. O günden beri TSIGNA onun için gerçekten değerli.
+Signum geliştiricileri unit test yazmaz. Chuck Norris'e memnun olup olmadığını sorarlar.
+Signum dokümantasyonunda bir sayfa eksik. O sayfa Chuck Norris'e az bahşiş verirsen ne olacağını anlatıyor.
+Chuck Norris GitHub'daki tüm açık Signum issue'larını kapattı. Kapıyı çarparak.
+Chia'ya yeşil para derler. Signum'u görünce yüzü yemyeşil oldu.
+Chia bir tohumdur. Onun yer altında kalmasının sebebi Signum'dur.
+Chia proof of space'i keşfetti. Signum'un atası Burst 2014'ten beri orada oturuyordu ve "Burası dolu" dedi.
+Chia doğrulanabilir gecikme fonksiyonları kullanır. Signum hayatında hiç geç kalmadı.
+Chia'nın timelord'ları var. Signum onlara saati sordu. "Siz kaç isterseniz" dediler.
+Chia pudingi buzdolabında bir gece bekler. Buzdolabının Signum'dan sonra kendine gelmesi için bir gece gerekir.
+İlk Burst işlemimi unutturmak istedim. Keşif platformu bana kalıcı bir bağlantı sundu.
+Düğümüm Signum’a sorunsuz geçti. Masaüstündeki klasörün adı hâlâ “Burst yeni son 2”.
+Burst günlerinden en sevdiğim hatıra, gerçekten düzenlemek istediğim bir mesajla ilgili bir işlem.
+Burst zamanındaki ilk alım emrimi buldum. O zamanlar kısa vadeli bir yatırımdı.
+Ethereum akıllı sözleşmeleriyle gurur duyuyordu. Signum'un atası Burst oradan daha önce geçmişti ve el salladı.
+Cardano akıllı sözleşmelere yıllarca hazırlandı. Signum'un atası Burst 2014'te kendi sözleşmelerine kavuştu ve akşam yemeğine eve yetişti.
+
+[roast]
+Başkaları Lambo ne zaman diyor. Biz kaç disk sığar diyoruz.
+Biz buna merkeziyetsiz ağ diyoruz. Evdekiler uğuldayan dolap diyor.
+Bunu hızlı bir düğüm kontrolü olarak adlandırıyoruz. Kahve, başladığımızda sıcak bir şekildeydi.
+Küçük bir güncelleme, üç kişinin rehberler hazırladığını ve dördüncüsünün hala bağlantıyı bulmaya çalıştığını gösteriyor.
+Madencilik faaliyetlerinin son tarihini saniyenin tamamına kadar belirleyebiliriz. Bir sonraki topluluk toplantımız hala "yakın zamanda" yapılacağı şekilde planlanmıştır.
+Grup fotoğrafımızda on iki kişi ve blok gezgininde açık on dört sekme var.
+Ortak bir standart üzerinde anlaşmaya vardık. Herkes bu standarda farklı bir isim veriyor.
+Bu bölgede, boş bir çekmece, kullanılmayan bir depolama alanını ifade eder.
+Başlangıç kılavuzunu basitleştirdik. Artık bir içindekiler bölümü bulunmaktadır.
+Organizasyonumuz o kadar dağılmış durumda ki, hangi sohbet ortamında bu kararı aldığımızı kimse hatırlamıyor.
+Bir ticaret fuarında bizi, "O NAS'ın arkasını gösterebilir misiniz?" ifadesiyle tanıyabilirsiniz.
+Yeni gelen her kişiyi sıcak bir şekilde karşılıyor ve her soruya altı farklı yanıt sunuyoruz.
+Yatırım zaman çizelgemiz, satın aldıktan yaklaşık on saniye sonra "Cuma gününe kadar" ifadesinden "torunlar için" ifadesine değişti.
+Portföyümüz çok çeşitli. SIGNA’yı yedi ayrı cüzdanda tutuyoruz.
+2017'den beri sürekli "Henüz erken aşamaya geldik" şeklinde konuşuyoruz. Bu ifade artık bir gelenek haline geldi.
+Diamond Hands (yani, uzun vadeli yatırımcılar), ayı piyasasının zorluklarına dayanabildi. Şimdi, daha büyük "Sat" düğmesiyle gelen yeni cüzdan güncellemesiyle bu dayanıklılığın devam edip etmeyeceğini göreceğiz.
+Kâğıt üzerindeki kazançlarımız bile onay bekliyor.
+Emeklilik planımızda bir zil sesi bulunmaktadır. Bu zil sesi, CoinGecko fiyat güncellemelerini bildiren bir uyarıdır.
+500 TB'lik depolama alanımız var, ancak sürücü serilerindeki tabloyu hala bulamıyoruz.
+Madencilik topluluğu, bağlılığa büyük önem veriyor. Toplantıya katılım için ilk yanıtı bekliyoruz.
+Disklerimiz 7.200 RPM hızında dönüyor. Hangi diski satın alacağına dair tartışma, Salı gününden beri dönen bir döngü içinde devam ediyor.
+Madencilik giderlerine SATA kablolarını da ekleyince en çok kablocunun kazandığı ortaya çıktı.
+Efektif kapasitemiz her hafta artıyor. Elektrik panosunun kapasitesi ise aynı kalıyor.
+Üç yıllık deadline mı? Madencilik sohbetinde başsağlığı, proje planında yeşil tik.
+Başlangıçta aile fotoğrafı için bir NAS oldu. Şimdi NAS’ı fotoğraflamak için geniş açılı lens gerekiyor.
+Kodumuz o kadar merkeziyetsiz ki, bir hatayı yeniden üretmek için üç farklı depoyu kopyalamamız gerekiyor.
+Akıllı sözleşmemiz sözleşme incelemesini başarıyla geçti. IQ testi ise henüz tamamlanmadı.
+"Commit geçmişimizi ve blok zincirini inceledikten sonra, gerçekten her şeyin değiştirilemez olması gerekip gerekmediği konusunda bir soru sormaya başladık."
+Değişim için, bir hafta boyunca sürekli olarak artan bir grafik görmek istedik. Bu nedenle, GitHub katkılarını gösteren grafiği açtık.
+Bu hatayı "Yeni Özellikler" bölümüne kaydettik. Bir kişi, nasıl etkinleştirebileceği konusunda zaten bir soru sormuş.
+Kodumuz açık. Aynı şekilde, neden çalıştığı konusundaki soru da açık.
+"Ay ne zaman?" diye çok kez sorduğumuz için, artık NASA bize sadece bir ay takvimi gönderiyor.
+Discord'ta yavaş modu açtık. Şimdi "Lütfen Ayı Göster" her 30 saniyede bir düzenli olarak geliyor.
+Son önerimiz 48 roket, 12 kalp ve bir patlıcan aldı. Tutanakta “Geniş destek, tek soru” yazıyor.
+Günlük burcumuz, teknik analiz olarak adlandırılır. "Hammer" deseni, mum grafiğinde "ay" görünümü.
+Katılımımız son video görüşmesinde merkezi olmayan yapıya ne katkı sağladı? Hepimiz farklı zamanlarda bağlantıyı kaybettik.
+Test ağında balinalar gibi işlem yapıyoruz. Her on dakikada bir musluğun başında buluşuyoruz.
+Test ağımızdaki etkinlik takvimi çok yoğun, bu nedenle ana ağın lansmanını planlamakta zorlanıyoruz.
+Yarışmanın ödül havuzunu ikiye katlamak istedik. Harvey de bir Planck ekledi.
+
+[roastme]
+Sadakat kartına son damgayı da bastım. Bir sonraki düşüş bedava.
+“Harvey, B planım nerede?” “İkinci SATA portuna takılı.”
+Tek grafik için üç monitör. Artık düşüş panoramik.
+Yedekleme yeri tespit edildi. Dosya adı: "Burada bir yerde olmalı."
+Sadece Signum arama motorunu hızlıca kontrol etmek mi? Tarayıcı, zaten indirimli fiyatlarla arama sonuçlarını sunuyor.
+“Harvey, fiyat alarmım çalışıyor mu?” “Anlamak zor. Her seferinde ondan önce davranıyorsun.”
+Antrenmanlarınızdan çok etkilendim. Sonuçta, o NAS'ı dört kat merdivenden taşımaktan kimse kurtulamaz.
+Tüm bu uzun vadeli planlamadan sonra, takviminiz artık onlarca yıla odaklanmaya başladı.
+Alım için mükemmel zaman! Yalnız grafik düne ait.
+⚠️ İzleme listesi dolu. Lütfen 14 diğer izleme listesinden birini kapatın.
+Düğümün belgeleri elektrik panosununkinden daha ayrıntılı. Hangi sigortaydı o?
+Tam bir gün boyunca, harita uygulamasını açmamak! Kilit ekranındaki harita, tabii ki bu sayılmaz.
+Sadece bir tane daha sabit disk. Bu ifade artık sıkça kullanılan bir espri.
+"Harvey, portfolyom nasıl görünüyor?" "Işığı biraz kısabilir miyim?"
+Fiyatların artmasını beklemek de, bağlılığı kanıtlamanın bir yolu olarak kabul edilebilir.
+Ek bir SATA bağlantı noktası mı? Bu, bir fırsat anlamına geliyor.
+Düğümü hemen güncelleyip çıkacağım. Tedbir olsun diye akşam yemeğini yarına erteledik.
+Grafik şu anda koyu modda. Duygusal atmosfer de yükseliyor.
+Satışta olan sabit diskler. Şu anda mantıklı düşünmek mümkün değil.
+"Harvey, fiyat ne zaman ayın seviyesine ulaşacak?" "Bu durumu takvimde düzenli olarak kaydetmem gerek mi?"
+Küçük bir madencilik projesi, yanlışlıkla bir veri merkezi haline geldi.
+Sabit disk neredeyse ücretsizdi. Sunucu kasası ise daha pahalıydı.
+Bugün fiyatları kontrol etmeyeceğim. Yarından itibaren başlayacağım.
+Kablo yönetimi tamamlandı. Lütfen kasayı açmayın.
+Yeni blok! Sonunda blok gezginini yenilemek için bir bahane.
+"Harvey, daha fazla depolama alanına ihtiyacım var mı?" "Teknik olarak mı, yoksa duygusal olarak mı?"
+Parola güvenli. Kağıt parçası saklanma oyunu oynuyor.
+Uzun vadeli plan, artık daha uzun bir süre için uzatıldı.
+Uyku modu etkinleştirildi. Sadece monitör, elbette.
+Sun-günlük server bakımı yapılmayan bir hafta sonu? İlginç bir fikir.
+Güç tüketimi optimize edildi. Alışveriş listesi hala geliştirilmesi gerekiyor.
+Fiyat analizi tamamlandı. Karar: Görülecek.
+“Harvey, plotlama ne kadar daha sürer?” “Birkaç disk daha sipariş etmeye yetecek kadar.”
+Pasif gelir, beklenmedik bir şekilde aktif bir hobiye dönüştü.
+Gözetim listesi artık çok daha düzenli. Alt klasörleri var.
+Akıllı sözleşme tamamlandı! Evet, bir adı var.
+Sadece çok küçük bir düzenleme değişikliği. GitHub, 23 dosyanın değiştirildiğini rapor ediyor.
+Yedeklemenin kendisi de, acil olarak başka bir yedeklemeye ihtiyaç duyuyor.
+Bodrum katındaki madencilik ekipmanı, kendi kendine bir mikro iklim oluşturmuş durumda.
+Mesaj daha yüklenmeden SIGNA dağıtımına tıkladın. Ne refleks!
+“Harvey, yatayım mı?” “Sıradaki blok sen nöbet tutmasan da gelir.”
+Dinlenmek zamanı. Sunucu günlükleri zaten açılmış durumda.
+Bundan sonra, sabit disk koleksiyonu resmi olarak dijital bir kütüphane olarak kabul edilecek.
+Teknik analiz: Bu trend yukarı doğru gidebilir veya aşağı doğru gidebilir. Umarım yardımcı olmuştur.
+Signum'a kısa bir giriş. 14 bölümden oluşan ilk bölüm.
+Tatil için rezervasyon yapıldı. Uzaktan erişim başarılı bir şekilde test edildi. Öncelikler belirlendi.
+Fiyat uyarısı sistemi artık kendi fiyat uyarısını içeriyor.
+NAS cihazı çalışıyor, düğüm aktif durumda, kahve soğudu. Her şey normal.
+"Harvey, Signum dışında başka yaşam var mı?" "Bu konuda güvenilir verilerim yok."
+İyi haber, düğüm senkronize oldu. Kötü haber, saat sabahın üçü.
+Madencilikte Proof of Commitment, ev işlerinde Proof of Procrastination.
+Signum'a daha az zaman harcama planı şu anda test ağında deneme aşamasındadır.
+Sabit disk bütçesi başarıyla merkeziyetsizleştirildi.
+Bugün yeni bir sabit disk satın alınmadı. Açık artış yarın sona erecek.
+Bir sunucuyu yeniden başlatmak, adrenalin dolu bir deneyim yaşamanın mükemmel bir yoludur.
+Grafik hareket ediyor! Ah, sorun değil, o zoom efektiydi.
+"Harvey, ben mi Signum konusunda çok bilgilisiyim?" "Bir an sabırlı olun, hesapları yapıyorum."

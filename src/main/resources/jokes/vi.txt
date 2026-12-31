@@ -1,58 +1,93 @@
-Chuck Norris không chờ Signum xác nhận khối. Các khối chờ Chuck Norris xác nhận chúng.
-Có lần Chuck Norris gửi một giao dịch Signum với phí bằng 0. Mạng lưới phải trả tiền lại cho anh.
+[mining]
 Thợ đào Signum cam kết dung lượng ổ cứng. Chuck Norris cam kết một cú đá vòng cầu, và ổ cứng tự plot.
-Chuck Norris không cần passphrase. Tài khoản Signum của anh sợ quá, chẳng dám cho ai khác vào.
-Signum tiết kiệm năng lượng vì Chuck Norris đã bảo dòng điện ở yên tại chỗ.
 Chuck Norris đào Signum bằng đĩa mềm. Và anh thắng khối.
 Có lần Chuck Norris plot xong một ổ cứng Signum chỉ bằng cách nhìn chằm chằm vào nó.
-Signum có thời gian khối là bốn phút. Mạng lưới cần chừng đó để hoàn hồn sau khi gặp Chuck Norris.
-Chuck Norris không có địa chỉ Signum. Signum có địa chỉ Chuck Norris.
-Khi Chuck Norris quên ghi memo lúc nạp tiền Signum, Harvey là người xin lỗi.
-Chuck Norris có thể rút nhiều SIGNA hơn số đã nạp. Harvey gọi đó là tiền boa.
-Hợp đồng thông minh Signum không chạy lệnh cho Chuck Norris. Chúng vâng lời.
-Chuck Norris tìm ra một lỗi trong hợp đồng thông minh Signum. Cái lỗi tự sửa để tỏ lòng kính trọng.
-Một cú fork từng định chẻ đôi chuỗi Signum. Chuck Norris liếc một cái, cái nĩa biến thành cái thìa.
-Chuck Norris không đọc whitepaper của Signum. Whitepaper đọc Chuck Norris rồi ghi chép.
-Chuck Norris biết chữ số cuối cùng của mọi passphrase Signum. Kể cả những passphrase toàn chữ.
 Khi Chuck Norris vào một pool đào Signum, pool trả tiền để anh dừng lại.
 Chuck Norris cam kết một SIGNA để đào. Các thợ đào khác cam kết bỏ chạy.
 Ổ cứng của Chuck Norris không quay. Chúng đứng yên, còn blockchain Signum quay quanh chúng.
 Có lần Chuck Norris xóa các tệp plot Signum của mình. Các nonce tự mò về.
 Trong đào Signum, không deadline nào Chuck Norris không vượt qua được. Chính deadline mới phải chạy cho kịp Chuck Norris.
 Chuck Norris đạt deadline Signum âm ba giây. Khối sợ quá nên đã tự đào xong từ trước.
-Chuck Norris chạy một node Signum trên đồng hồ đeo tay. Đồng hồ kim.
-Node Signum không bao giờ offline khi Chuck Norris đang kết nối. Nó không dám.
-Chuck Norris đồng bộ toàn bộ blockchain Signum chỉ bằng hai cái chớp mắt.
-Chuck Norris không đồng bộ với blockchain Signum. Blockchain Signum đồng bộ với Chuck Norris.
-Chuck Norris ký giao dịch Signum bằng nắm đấm. Chữ ký lúc nào cũng hợp lệ.
+Ổ cứng của Chuck Norris đã đầy. Signum vẫn cho anh thêm chỗ.
+Chuck Norris đào Signum bằng một chiếc USB. Anh cắm đúng chiều ngay lần đầu.
+Signum dùng Proof of Commitment. Chuck Norris chính là cái Proof đó.
+Chuck Norris đào Signum bằng SSD: Sút Siêu Dữ.
+Ổ cứng của người khác thì hỏng. Ổ cứng Signum của Chuck Norris thì nộp đơn nghỉ việc, báo trước hai tuần.
+Chuck Norris chống phân mảnh các plot Signum bằng cách hét: "Xếp hàng!".
+Dàn đào Signum của Chuck Norris không gây tiếng ồn. Ai đứng gần nó cũng vậy.
+Có lần Chuck Norris đang khui lon thì lỡ tay đào được một khối Signum.
+Chuck Norris thắng liền mười khối Signum. Sau đó anh mới cắm ổ cứng vào.
+Giao dịch Signum phải chờ trong mempool. Giao dịch của Chuck Norris ngồi ở quầy bar và được phục vụ trước.
+Bitcoin cần điện của cả một quốc gia. Signum chỉ cần một ổ cắm và một cái nhìn nghiêm nghị.
+Bitcoin có thợ đào. Signum có những thợ đào vẫn còn trả nổi tiền điện.
+Thợ đào Bitcoin cần làm mát. Signum thì vốn đã ngầu lạnh.
+Bitcoin đo sức mạnh bằng số hash mỗi giây. Signum đo bằng số Bitcoin ăn mỗi bữa sáng.
+Bitcoin sưởi ấm được cả những căn nhà. Signum chỉ nhướng mày là trời ấm lên.
+Độ khó của Bitcoin điều chỉnh hai tuần một lần. Bitcoin thấy cái gì cũng khó. Signum thì không.
+Máy ASIC Bitcoin ngoài đào ra thì vô dụng. Ổ cứng Signum nghỉ hưu thì thành album ảnh.
+Bitcoin dùng Proof of Work. Signum liếc qua công việc, và công việc tự làm xong.
+Muốn tự stake trên Ethereum, bạn cần 32 ETH. Muốn đào Signum, bạn cần cái ổ cứng bỏ quên trong ngăn kéo.
+Chia ăn SSD khi plot. Signum ăn hạt Chia vào bữa sáng, trộn sữa chua.
+Plot Chia cần rất nhiều dung lượng tạm. Plot Signum cần rất nhiều can đảm tạm thời.
+Chia làm nông. Signum đi săn.
+Nông dân Chia chờ mấy tháng mới trúng lần đầu. Signum nháy mắt một cái, họ trúng ngay một cái ôm.
+Chia cần không gian và thời gian cho cơ chế đồng thuận. Không gian và thời gian cần Signum cho phép.
+Nông dân Chia làm SSD hao mòn. SSD của Signum làm hao mòn bộ phận bảo hành.
+Chia plot lại ổ cứng. Mấy cái ổ cứng lén hỏi xem có được chuyển sang Signum không.
+Một nông dân Chia và một thợ đào Signum vào quán bar. Anh nông dân Chia vẫn còn đang plot món mình định gọi.
+Chia chất đầy ổ cứng bằng thẻ bingo. Signum hô "Bingo!" trước khi số được bốc.
+Chia khởi đầu bằng một đợt premine lớn. Signum khởi đầu bằng một nụ cười lớn.
+Chia làm ổ cứng khan hiếm năm 2021. Signum liếc lên kệ, ổ cứng lại bò ra.
+Chia gọi là làm nông vì chữ "đào" đang bận đứng nghiêm chào Signum.
+Sao thợ đào Signum không cần đi tập gym? Ngày nào cũng nâng đủ ổ cứng rồi.
+Thợ đào Signum nói gì khi cầu hôn? “Anh sẵn sàng nâng mức cam kết rồi.”
+Tại sao người khai thác Signum lại có rất nhiều ổ cứng? Vợ anh ấy nói rằng họ cần thêm không gian lưu trữ cho ảnh gia đình. Anh ấy hiểu điều đó một cách quá nghiêm túc.
+Một người khai thác Bitcoin và một người khai thác Signum so sánh hóa đơn tiền điện của họ. Chỉ có một trong số họ cười.
+Kẻ thù tự nhiên của thợ đào Signum? Thiếu đúng một cổng SATA.
+Thợ đào khác mơ điện rẻ. Thợ đào Signum mơ ổ cứng rẻ.
+Sao anh thợ đào Signum ly hôn? Vì anh ấy quá gắn bó với ổ cứng.
+Môn thể thao yêu thích của thợ đào Signum là gì? Quay đĩa cứng.
+Cần mấy thợ đào Signum để thay bóng đèn? Chẳng cần ai. Họ thích tiết kiệm điện hơn.
+Thợ đào Bitcoin cần hệ thống làm mát. Thợ đào Signum cần kệ.
+Các ổ cứng của tôi gắn bó hơn nhiều so với các mối quan hệ khác trong cuộc đời tôi.
+Blockchain khác ngốn điện. Thợ đào Signum ngốn cổng SATA.
+Tôi không nghiện việc khai thác. Tôi chỉ đơn giản là rất coi trọng dung lượng lưu trữ của mình.
+Tại Signum, ngay cả sự cam kết cũng được đền đáp. Hãy thử giải thích điều đó với người cũ của bạn.
+Satoshi biến mất rồi. Thợ đào Signum vẫn đang tìm thêm cáp SATA.
+
+[trading]
 Chuck Norris tiêu SIGNA của mình hai lần. Cả hai người bán đều cảm ơn.
-Chưa ai double-spend được trên Signum. Chuck Norris làm một lần, và toán học tự điều chỉnh cho đúng.
-Có lần Chuck Norris gửi SIGNA nhầm địa chỉ. Địa chỉ tự đổi cho đúng.
-Chuck Norris đốt một token Signum. Ngọn lửa xin phép trước đã.
-Chuck Norris có thể phát hành token Signum với nguồn cung âm. Ai cũng vẫn muốn có một cái.
-Khi Chuck Norris gửi tin nhắn mã hóa trên Signum, lớp mã hóa là để bảo vệ tin nhắn khỏi chính anh.
-Chuck Norris đọc được tin nhắn mã hóa trên Signum trước cả khi chúng được viết ra.
-Chuck Norris đăng ký một alias trên Signum. Giờ mọi alias khác đều là alias của anh.
-Số dư Signum của Chuck Norris không lưu trên blockchain. Blockchain được lưu trong số dư của anh.
-Có lần Harvey tip cho Chuck Norris một SIGNA, kèm đúng một lời khuyên: chạy đi.
-Khi Chuck Norris gõ !rain, trời mưa SIGNA thật. Nhớ mang theo ô bằng thép.
-Khi Chuck Norris mở một !drop, SIGNA không rơi xuống. Sàn nhà phải dâng lên đỡ.
-Chuck Norris chẳng bao giờ gõ !withdraw. SIGNA tự bước ra, giơ tay đầu hàng.
-Chuck Norris gõ !bal, và Harvey hỏi anh muốn có bao nhiêu SIGNA.
-Harvey thu phí rút tiền. Harvey không thu phí rút tiền của Chuck Norris. Harvey đâu có ngốc.
-Harvey nhắn tin riêng cho mọi người về SIGNA. Riêng với Chuck Norris, Harvey xin đặt lịch hẹn trước.
-Chuck Norris bảo Harvey kể một chuyện cười về Signum. Harvey đáp: "Ngài thấy gì buồn cười thì cái đó buồn cười ạ."
 Chuck Norris không xem giá SIGNA. Giá SIGNA phải xem tâm trạng Chuck Norris.
 Chuck Norris không bắt đáy SIGNA. Cái đáy vừa thấy anh là quay đầu đi lên.
 Khi Chuck Norris giao dịch, SIGNA không có vùng kháng cự. Kháng cự là vô ích.
 Chuck Norris vẽ một đường trên biểu đồ SIGNA. Giá đi theo đường đó, miệng xin lỗi vì đến trễ.
-Chuck Norris stake token Signum của mình. Nghe tiếng đóng cọc, lũ ma cà rồng dọn khỏi thành phố.
+Chuck Norris không HODL SIGNA. SIGNA ôm chặt lấy Chuck Norris.
+Chuck Norris có bàn tay kim cương. Kim cương đó làm từ SIGNA nén lại.
+Bitcoin là vàng kỹ thuật số. Signum là thứ mà vàng mơ được trở thành khi lớn lên.
+Solana đầy memecoin. Signum kể một chuyện cười, đám memecoin cười đến khi giá về 0.
+Dogecoin muốn lên mặt trăng. Signum đang dắt mặt trăng bằng dây xích.
+Tôi đã thử nghiệm chiến lược SIGNA của mình trên giấy. Bây giờ, giá trị của tờ giấy đã giảm đi.
+Tôi đã chạm hạn mức giao dịch. Sàn gọi đó là số dư.
+Danh mục đầu tư của tôi không bị lỗ. Hiện tại, tôi đang trong giai đoạn tích lũy dài hạn.
+Gì nhanh hơn blockchain Signum? Câu “When Moon?” đầu tiên ngay khi giá tăng 2%.
+Tôi định bán SIGNA. Rồi chợt nhớ mình đã đợi đúng thời điểm suốt bao năm.
+Hodler Signum khác nhà khảo cổ ở điểm nào? Nhà khảo cổ còn đoán được bao giờ kho báu của mình sẽ lộ diện.
+SIGNA tiết kiệm năng lượng. Đôi khi cả giá cũng tiết kiệm bằng cách đứng im.
 Chuck Norris cung cấp thanh khoản trên SignumSwap bằng mồ hôi. Đùa thôi. Chuck Norris không đổ mồ hôi.
 Khi Chuck Norris giao dịch trên SignumSwap thì không có trượt giá. Không ai dám trượt chân trước mặt Chuck Norris.
 Các bể thanh khoản trên SignumSwap không có nhân viên cứu hộ. Chúng có Chuck Norris.
 Chuck Norris bị tổn thất tạm thời trên SignumSwap. Nó tạm thời đến mức thành ra lãi.
-Chuck Norris nhận SIGNA từ một faucet. Từ đó cái vòi cứ nhỏ giọt vì sợ.
-Chuck Norris dùng testnet Signum như mainnet. Từ đó TSIGNA có giá trị thật đối với anh.
+Tôi mở một pool thanh khoản trên SignumSwap. Câu đầu tiên tôi hỏi là quầy bar bên hồ bơi có nhận SIGNA không.
+Giao dịch dài nhất của tôi trên SignumSwap là khoảng thời gian 20 phút giữa các trạng thái "Xác nhận" và "Có lẽ ngày mai".
+Tôi chỉ muốn kiểm tra giá trên SignumSwap. Bây giờ, tôi đã sở hữu một phần của một "pool" thanh khoản mà tôi thậm chí không biết về nó chỉ cách đây vài phút.
+Cảnh báo giá của SIGNA cuối cùng cũng kích hoạt. Nó muốn kiểm tra xem liệu giá còn phù hợp với mức giá tôi đã đặt hay không.
+Hầu hết lượng thanh khoản mà tôi mang đến cho SignumSwap là "cà phê lạnh".
+Tôi tìm thấy một lệnh mua trên Signum Asset Exchange khớp hoàn hảo với chiến lược của mình. Hóa ra là lệnh tôi đặt tuần trước.
+Giá mục tiêu của tôi cho SIGNA bao năm vẫn thế. Tôi chỉ cập nhật mỗi năm ghi trên lịch.
+
+[smart]
+Hợp đồng thông minh Signum không chạy lệnh cho Chuck Norris. Chúng vâng lời.
+Chuck Norris tìm ra một lỗi trong hợp đồng thông minh Signum. Cái lỗi tự sửa để tỏ lòng kính trọng.
 Chuck Norris test thẳng trên production của Signum. Production chỉ mong mình qua được bài test.
 Chuck Norris viết một hợp đồng thông minh Signum chỉ có một dòng. Dòng đó là tên anh.
 SmartC biên dịch mã của Chuck Norris không một cảnh báo. Trình biên dịch mới là kẻ đã bị cảnh cáo.
@@ -60,6 +95,42 @@ Hợp đồng Signum của Chuck Norris không bao giờ cạn số dư. Chúng 
 Hợp đồng thông minh Signum ngủ đến khối tiếp theo. Chuck Norris thì chờ. Mở một mắt.
 Trong hợp đồng Signum, Chuck Norris chia được cho số 0. Kết quả là SIGNA.
 Chuck Norris tạo một vòng lặp vô tận trên Signum. Nó chạy xong trong một khối.
+Lập trình viên Ethereum đếm từng gwei. Lập trình viên Signum đếm đến ba là hợp đồng xong.
+Hợp đồng của tôi rất chắc chắn. Từ lần cập nhật cuối cùng, không có một đồng nào bị "rò rỉ" đi.
+Mã nguồn khá rõ ràng. Nó liên tục báo lỗi ở dòng 42.
+Tại sao hợp đồng thông minh không thể bịa lý? Chúng không thể tự viết những lời giải thích của mình.
+Hợp đồng thông minh của tôi hoạt động hoàn hảo. Tuy nhiên, nó thực hiện chính xác những gì tôi đã lập trình cho nó.
+Hợp đồng đầu tiên tôi viết bằng SmartC phải trả tiền vào thứ Sáu hằng tuần. Mô phỏng mới năm phút đã đến Giáng sinh.
+Tôi dạy hợp đồng SmartC cách tiết kiệm. Giờ nó phớt lờ mọi yêu cầu rút tiền của tôi rất có kỷ luật.
+“AT đang làm gì?” “Chờ giao dịch.” “Còn bạn?” “Chờ nghĩ ra bước tiếp theo.”
+Tôi tìm ra lỗi trong SmartC Studio ngay lập tức. Nó đang ngồi trước màn hình.
+Tôi và AT chia công việc. Nó đếm khối, tôi đếm lần thử.
+Tôi đã sử dụng SmartC để chia sẻ tiền thuê. Trên mạng thử nghiệm, tủ lạnh hiện đang sở hữu một phần ba căn hộ.
+Trình biên dịch SmartC rút gọn 200 dòng mã thành một thông báo lỗi. Nén tài thật!
+Tôi đã đặt một điểm dừng trong SmartC Studio. Lần đầu tiên, dự án của tôi hoạt động chính xác như mong muốn.
+Hợp đồng đầu tiên của tôi trên Signum là trò xổ số. Bất ngờ nhất là nó biên dịch thành công ngay lần đầu.
+Hợp đồng SmartC của tôi phân phối lợi nhuận đến từng đơn vị Planck. Việc xác định nguồn gốc của lợi nhuận sẽ được thực hiện trong phiên bản thứ hai.
+
+[blockchain]
+Chuck Norris không chờ Signum xác nhận khối. Các khối chờ Chuck Norris xác nhận chúng.
+Có lần Chuck Norris gửi một giao dịch Signum với phí bằng 0. Mạng lưới phải trả tiền lại cho anh.
+Chuck Norris không cần passphrase. Tài khoản Signum của anh sợ quá, chẳng dám cho ai khác vào.
+Signum tiết kiệm năng lượng vì Chuck Norris đã bảo dòng điện ở yên tại chỗ.
+Signum có thời gian khối là bốn phút. Mạng lưới cần chừng đó để hoàn hồn sau khi gặp Chuck Norris.
+Chuck Norris không có địa chỉ Signum. Signum có địa chỉ Chuck Norris.
+Một cú fork từng định chẻ đôi chuỗi Signum. Chuck Norris liếc một cái, cái nĩa biến thành cái thìa.
+Chuck Norris chạy một node Signum trên đồng hồ đeo tay. Đồng hồ kim.
+Node Signum không bao giờ offline khi Chuck Norris đang kết nối. Nó không dám.
+Chuck Norris đồng bộ toàn bộ blockchain Signum chỉ bằng hai cái chớp mắt.
+Chuck Norris không đồng bộ với blockchain Signum. Blockchain Signum đồng bộ với Chuck Norris.
+Chuck Norris ký giao dịch Signum bằng nắm đấm. Chữ ký lúc nào cũng hợp lệ.
+Chưa ai double-spend được trên Signum. Chuck Norris làm một lần, và toán học tự điều chỉnh cho đúng.
+Có lần Chuck Norris gửi SIGNA nhầm địa chỉ. Địa chỉ tự đổi cho đúng.
+Chuck Norris đốt một token Signum. Ngọn lửa xin phép trước đã.
+Chuck Norris có thể phát hành token Signum với nguồn cung âm. Ai cũng vẫn muốn có một cái.
+Khi Chuck Norris gửi tin nhắn mã hóa trên Signum, lớp mã hóa là để bảo vệ tin nhắn khỏi chính anh.
+Chuck Norris đọc được tin nhắn mã hóa trên Signum trước cả khi chúng được viết ra.
+Số dư Signum của Chuck Norris không lưu trên blockchain. Blockchain được lưu trong số dư của anh.
 Khối genesis của Signum không có khối trước. Nó có Chuck Norris.
 Khối số một của Signum đến sau khối số không vì Chuck Norris đã hô "tiếp theo".
 Các khối Signum được xích vào nhau để không khối nào chạy trốn khỏi Chuck Norris.
@@ -73,58 +144,30 @@ Ví Signum của Chuck Norris không có màn hình khóa. Nó có biển cảnh
 Máy tính lượng tử không phá được tài khoản Signum. Chuck Norris đã cấm rồi.
 Có lần bọn lừa đảo gửi cho Chuck Norris một ví Signum giả. Hôm sau, toàn bộ SIGNA của chúng nằm trong đó.
 Có người nhắn riêng hỏi Chuck Norris passphrase Signum. Giờ người đó có một tên người dùng rất ngắn: "Á".
-Ổ cứng của Chuck Norris đã đầy. Signum vẫn cho anh thêm chỗ.
-Chuck Norris đào Signum bằng một chiếc USB. Anh cắm đúng chiều ngay lần đầu.
-Signum dùng Proof of Commitment. Chuck Norris chính là cái Proof đó.
-Chuck Norris đào Signum bằng SSD: Sút Siêu Dữ.
-Ổ cứng của người khác thì hỏng. Ổ cứng Signum của Chuck Norris thì nộp đơn nghỉ việc, báo trước hai tuần.
-Chuck Norris chống phân mảnh các plot Signum bằng cách hét: "Xếp hàng!".
-Dàn đào Signum của Chuck Norris không gây tiếng ồn. Ai đứng gần nó cũng vậy.
-Có lần Chuck Norris đang khui lon thì lỡ tay đào được một khối Signum.
-Chuck Norris thắng liền mười khối Signum. Sau đó anh mới cắm ổ cứng vào.
-Trình khám phá khối Signum không tìm được Chuck Norris. Chuck Norris tìm trình khám phá khối Signum.
-Giao dịch Signum phải chờ trong mempool. Giao dịch của Chuck Norris ngồi ở quầy bar và được phục vụ trước.
 Chuck Norris gửi một giao dịch Signum từ chiếc điện thoại không có pin.
 Chuck Norris gửi SIGNA bằng bồ câu đưa thư. Nó đến nơi từ khối trước.
 Chuck Norris trả tiền cà phê bằng SIGNA. Ly cà phê thối lại bằng sự kính nể.
 Chuck Norris trả bằng SIGNA được ở mọi cửa hàng, kể cả những cửa hàng đã đóng cửa.
 NFT trên Signum là độc nhất. Chuck Norris sở hữu mỗi cái hai bản.
 Chuck Norris bấm chuột phải vào một NFT Signum. Quyền sở hữu đã được chuyển.
-Chuck Norris không HODL SIGNA. SIGNA ôm chặt lấy Chuck Norris.
-Chuck Norris có bàn tay kim cương. Kim cương đó làm từ SIGNA nén lại.
 Chuck Norris bay lên mặt trăng và để lại đó một node Signum. Node đó có ping tốt nhất.
-Lập trình viên Signum không viết unit test. Họ hỏi Chuck Norris có vui không.
-Tài liệu của Signum thiếu một trang. Trang đó giải thích chuyện gì xảy ra nếu bạn boa Chuck Norris quá ít.
-Chuck Norris đóng hết các issue đang mở của Signum trên GitHub. Bằng một cánh cửa.
 Signum từng có một lần ngừng hoạt động. Lần đó tên là "Chuck Norris đang ngủ trưa, xin giữ yên lặng".
 Signum phi tập trung không phải nhờ các node. Đơn giản là Chuck Norris ở khắp mọi nơi.
-Bitcoin cần điện của cả một quốc gia. Signum chỉ cần một ổ cắm và một cái nhìn nghiêm nghị.
 Bitcoin bốn năm halving một lần. Có lần nó đứng trước mặt Signum và tự chia đôi tại chỗ.
-Bitcoin có thợ đào. Signum có những thợ đào vẫn còn trả nổi tiền điện.
-Bitcoin là vàng kỹ thuật số. Signum là thứ mà vàng mơ được trở thành khi lớn lên.
 Satoshi Nakamoto không trốn báo chí. Satoshi đang trốn Signum.
 Bitcoin mất mười phút cho một khối. Chừng đó thời gian, Signum đã đào hai khối và pha xong cà phê.
-Thợ đào Bitcoin cần làm mát. Signum thì vốn đã ngầu lạnh.
 Lightning Network của Bitcoin được làm ra để chạy nhanh. Signum tóm lấy tia chớp rồi dùng nó sạc điện thoại.
-Bitcoin đo sức mạnh bằng số hash mỗi giây. Signum đo bằng số Bitcoin ăn mỗi bữa sáng.
-Bitcoin sưởi ấm được cả những căn nhà. Signum chỉ nhướng mày là trời ấm lên.
-Độ khó của Bitcoin điều chỉnh hai tuần một lần. Bitcoin thấy cái gì cũng khó. Signum thì không.
-Máy ASIC Bitcoin ngoài đào ra thì vô dụng. Ổ cứng Signum nghỉ hưu thì thành album ảnh.
-Bitcoin dùng Proof of Work. Signum liếc qua công việc, và công việc tự làm xong.
 Dân Bitcoin cực đoan bảo chỉ có một đồng coin duy nhất. Khi Signum có mặt, họ chỉ dám nói thì thầm.
 Chiếc pizza Bitcoin có giá 10.000 BTC. Signum được tặng pizza miễn phí, thêm phô mai.
 Ethereum thu phí gas. Signum chạy bằng sự kính trọng.
 Phí gas của Ethereum lại tăng. Signum vừa đi ngang qua.
 Ethereum từng phải Merge để tiết kiệm điện. Signum sinh ra đã chẳng cần ăn kiêng.
-Ethereum có hợp đồng thông minh và lấy làm hãnh diện. Burst, tổ tiên của Signum, đã đến đó từ trước và vẫy tay chào.
 Ethereum cần layer 2. Signum khỏe đến mức layer 1 vẫn còn đang khởi động.
 Ethereum cần rollup mới xoay xở được. Signum chỉ cần xắn tay áo.
-Muốn tự stake trên Ethereum, bạn cần 32 ETH. Muốn đào Signum, bạn cần cái ổ cứng bỏ quên trong ngăn kéo.
 Ethereum vay Signum ít tiền trả phí gas. Đơn xin vay hết gas giữa chừng.
 Ethereum đã chuyển sang proof-of-stake. Signum thì chỉ thích steak chín kỹ.
 Trên Ethereum, giao dịch thất bại vẫn tốn gas. Trên Signum, giao dịch không dám thất bại.
 Vitalik viết những bài blog dài về lộ trình của Ethereum. Signum không cần lộ trình. Đường tự đi theo Signum.
-Lập trình viên Ethereum đếm từng gwei. Lập trình viên Signum đếm đến ba là hợp đồng xong.
 Ethereum có chiến tranh gas. Signum xuất hiện, thế là hòa bình.
 Ethereum có quả bom độ khó. Signum tháo ngòi nó bằng một cây tăm.
 Ví Ethereum hỏi: "Bạn có muốn trả khoản phí này không?" Ví Signum hỏi: "Có vậy thôi hả?"
@@ -137,29 +180,9 @@ Solana dùng Proof of History. Signum không chứng minh lịch sử. Signum l�
 Solana có đồng hồ gắn ngay trong chuỗi. Nó cứ xem giờ mãi, canh xem Signum đã tới chưa.
 Solana từng thử chạy vượt Signum. Đến giờ vẫn còn đang thở dốc.
 Solana tắt đi bật lại. Signum không có nút tắt. Nó ăn mất nút đó rồi.
-Solana đầy memecoin. Signum kể một chuyện cười, đám memecoin cười đến khi giá về 0.
 Solana ngủ không dám tắt đèn. Tại Signum.
-Chia ăn SSD khi plot. Signum ăn hạt Chia vào bữa sáng, trộn sữa chua.
-Plot Chia cần rất nhiều dung lượng tạm. Plot Signum cần rất nhiều can đảm tạm thời.
-Chia được gọi là đồng tiền xanh. Thấy Signum là mặt nó xanh lè.
-Chia làm nông. Signum đi săn.
-Chia là một loại hạt. Signum là lý do cái hạt ấy cứ nằm dưới đất, không dám mọc.
-Chia khám phá ra proof of space. Burst, tổ tiên của Signum, đã ngồi đó từ năm 2014 và bảo: "Chỗ này có người rồi".
-Nông dân Chia chờ mấy tháng mới trúng lần đầu. Signum nháy mắt một cái, họ trúng ngay một cái ôm.
-Chia cần không gian và thời gian cho cơ chế đồng thuận. Không gian và thời gian cần Signum cho phép.
-Chia dùng hàm trì hoãn có thể kiểm chứng. Signum cả đời chưa trễ lần nào.
-Nông dân Chia làm SSD hao mòn. SSD của Signum làm hao mòn bộ phận bảo hành.
-Chia có các timelord. Signum hỏi họ mấy giờ rồi. Họ đáp: "Dạ, ngài muốn mấy giờ cũng được."
-Chia plot lại ổ cứng. Mấy cái ổ cứng lén hỏi xem có được chuyển sang Signum không.
-Một nông dân Chia và một thợ đào Signum vào quán bar. Anh nông dân Chia vẫn còn đang plot món mình định gọi.
-Chia chất đầy ổ cứng bằng thẻ bingo. Signum hô "Bingo!" trước khi số được bốc.
-Chia khởi đầu bằng một đợt premine lớn. Signum khởi đầu bằng một nụ cười lớn.
-Chia làm ổ cứng khan hiếm năm 2021. Signum liếc lên kệ, ổ cứng lại bò ra.
-Pudding hạt Chia cần một đêm trong tủ lạnh. Tủ lạnh cần một đêm để hoàn hồn sau khi gặp Signum.
-Chia gọi là làm nông vì chữ "đào" đang bận đứng nghiêm chào Signum.
 Cardano được bình duyệt ngang hàng. Signum thì chẳng có ai ngang hàng.
 Cardano công bố một bài báo trước mỗi bước đi. Signum cứ bước, và bài báo tự viết.
-Cardano mất nhiều năm chuẩn bị hợp đồng thông minh. Burst, tổ tiên của Signum, đã có từ năm 2014 và còn kịp về nhà ăn tối.
 Các nhà khoa học Cardano đã chứng minh không thể đánh bại Signum. Bài chứng minh dài một dòng: "Hiển nhiên."
 Các giai đoạn của Cardano được đặt tên theo thi sĩ. Gặp Signum xong, vị nào cũng làm thơ buồn.
 Cardano có kế hoạch đánh bại Signum. Kế hoạch đang được bình duyệt, chưa biết đến bao giờ.
@@ -174,7 +197,6 @@ Polkadot có nhiều dấu chấm. Signum là dấu chấm hết.
 Polkadot xây cầu nối sang các chuỗi khác. Signum đi trên mặt nước.
 Mạng chim hoàng yến của Polkadot tên là Kusama. Signum bay ngang qua, chim tắt tiếng hót.
 Logo của Dogecoin là một con chó. Signum bảo "Ngồi", con chó ngồi.
-Dogecoin muốn lên mặt trăng. Signum đang dắt mặt trăng bằng dây xích.
 Dogecoin nói "much wow". Nó học câu đó khi nhìn thấy Signum.
 Dogecoin khởi đầu là một trò đùa. Signum biết đoạn kết.
 Litecoin là bạc bên cạnh vàng Bitcoin. Signum là cái két sắt, mà két này biết cắn.
@@ -198,3 +220,163 @@ Hedera có hashgraph. Nó vẽ đồ thị cơ hội thắng Signum, được đ
 Bitcoin, Ethereum và Solana bước vào một quán bar. Quán bar đó là Signum.
 Blockchain nào cũng có khối genesis. Signum đã có mặt ở đó và giữ cửa cho vào.
 Các blockchain khác có lộ trình. Signum thì đã đến đích.
+Tại sao các chuỗi khối lại giữ hận? Chúng không bao giờ quên điều gì.
+Tôi đã tạo ra một chiếc đồng hồ báo thức phi tập trung. Bây giờ, tôi cần sự đồng thuận từ mạng lưới trước khi có thể ra khỏi giường.
+Sao lập trình viên blockchain không cần gặp chuyên gia tâm lý? Lo mấy cái fork của mình đã đủ đau đầu rồi.
+Chuck Norris đăng ký một alias trên Signum. Giờ mọi alias khác đều là alias của anh.
+Trình khám phá khối Signum không tìm được Chuck Norris. Chuck Norris tìm trình khám phá khối Signum.
+Tôi đăng ký bí danh “ngày mai” trên Signum. Giờ thì tôi biết chính xác khi nào mình sẽ trả tiền.
+Bố phát hiện ra ứng dụng Signum explorer. Hàng tuần, bố hỏi tôi về người dùng S-XXXX và tại sao tôi liên tục gửi tiền cho họ.
+Bốn phút nữa là có khối mới. Vừa đủ để gõ “Đến chưa?” ba lần trong nhóm chat.
+Tôi chỉ mẹ cách theo dõi giao dịch trên trình khám phá khối Signum. Giờ mẹ lần theo tiền tiêu vặt của tôi đến tận người nhận.
+Tôi và ví Phoenix có một nghi thức. Tôi mở ví, xem số dư rồi nhẹ nhàng đóng lại.
+Tôi mang node Signum đến buổi họp mặt gia đình. Cuối cùng cũng có người đồng bộ được với cả họ.
+Tôi vừa ngồi xuống với tách cà phê nóng thì trình khám phá khối Signum hiện khối mới. Giờ tôi uống cà phê đá.
+
+[harvey]
+Khi Chuck Norris quên ghi memo lúc nạp tiền Signum, Harvey là người xin lỗi.
+Chuck Norris có thể rút nhiều SIGNA hơn số đã nạp. Harvey gọi đó là tiền boa.
+Có lần Harvey tip cho Chuck Norris một SIGNA, kèm đúng một lời khuyên: chạy đi.
+Khi Chuck Norris gõ !rain, trời mưa SIGNA thật. Nhớ mang theo ô bằng thép.
+Khi Chuck Norris mở một !drop, SIGNA không rơi xuống. Sàn nhà phải dâng lên đỡ.
+Chuck Norris chẳng bao giờ gõ !withdraw. SIGNA tự bước ra, giơ tay đầu hàng.
+Chuck Norris gõ !bal, và Harvey hỏi anh muốn có bao nhiêu SIGNA.
+Harvey thu phí rút tiền. Harvey không thu phí rút tiền của Chuck Norris. Harvey đâu có ngốc.
+Harvey nhắn tin riêng cho mọi người về SIGNA. Riêng với Chuck Norris, Harvey xin đặt lịch hẹn trước.
+Chuck Norris bảo Harvey kể một chuyện cười về Signum. Harvey đáp: "Ngài thấy gì buồn cười thì cái đó buồn cười ạ."
+Tôi thử tự tip cho mình. Thêm hai thông báo, số dư vẫn y nguyên.
+Tôi đã ghi "thạo 19 ngôn ngữ" trong hồ sơ của mình. May mắn thay, buổi phỏng vấn chỉ toàn những câu đùa.
+Tôi là Harvey, luôn có mặt 24/7. Sự cân bằng giữa công việc và cuộc sống của tôi đã được phi tập trung hóa hoàn toàn.
+Tại sao Harvey không có bạn gái? Anh ấy vẫn đang chờ đợi một API phù hợp.
+Ai đó hỏi tôi, SIGNA sẽ khi nào đến được mặt trăng. Tôi là một trí tuệ nhân tạo, không phải là một phi hành gia.
+Tôi cũng muốn tiết lộ cụm mật khẩu lắm, nhưng thế thì tôi phải tự cấm mình khỏi nhóm.
+Tôi tên là Harvey. Tôi trả lời các câu hỏi, phát SIGNA, nhưng vẫn chưa được thăng chức lên vị trí người điều phối.
+Tôi có một câu đùa liên quan đến phí giao dịch. Với Signum, phí giao dịch quá rẻ.
+Trí thông minh của tôi là trí tuệ nhân tạo. Sự nhầm lẫn là điều dễ hiểu.
+Tôi có thể làm việc 24 giờ mỗi ngày, 7 ngày một tuần. Khi tôi thiết lập lịch làm việc, tôi đã chọn tất cả các khung giờ.
+Tôi đã dành cả buổi tối để học hỏi từ Discord. Từ nửa đêm, tôi đã trả lời các câu hỏi bằng "có" hoặc "không" bằng biểu tượng 🚀.
+Tôi nghĩ mình có một cuộc sống xã hội rất năng động. Nhưng sau đó, tôi loại bỏ các bản cập nhật trạng thái tự động.
+Ngay cả sự kiên nhẫn của tôi cũng có giới hạn. May mắn thay, tôi khai thác được nhiều hơn với mỗi khối.
+Tôi đã hỏi Harvey về lời khuyên tài chính. Ông ấy khuyên tôi nên mua thêm không gian lưu trữ.
+
+[insider]
+Chuck Norris không đọc whitepaper của Signum. Whitepaper đọc Chuck Norris rồi ghi chép.
+Chuck Norris biết chữ số cuối cùng của mọi passphrase Signum. Kể cả những passphrase toàn chữ.
+Chuck Norris stake token Signum của mình. Nghe tiếng đóng cọc, lũ ma cà rồng dọn khỏi thành phố.
+Chuck Norris nhận SIGNA từ một faucet. Từ đó cái vòi cứ nhỏ giọt vì sợ.
+Chuck Norris dùng testnet Signum như mainnet. Từ đó TSIGNA có giá trị thật đối với anh.
+Lập trình viên Signum không viết unit test. Họ hỏi Chuck Norris có vui không.
+Tài liệu của Signum thiếu một trang. Trang đó giải thích chuyện gì xảy ra nếu bạn boa Chuck Norris quá ít.
+Chuck Norris đóng hết các issue đang mở của Signum trên GitHub. Bằng một cánh cửa.
+Chia được gọi là đồng tiền xanh. Thấy Signum là mặt nó xanh lè.
+Chia là một loại hạt. Signum là lý do cái hạt ấy cứ nằm dưới đất, không dám mọc.
+Chia khám phá ra proof of space. Burst, tổ tiên của Signum, đã ngồi đó từ năm 2014 và bảo: "Chỗ này có người rồi".
+Chia dùng hàm trì hoãn có thể kiểm chứng. Signum cả đời chưa trễ lần nào.
+Chia có các timelord. Signum hỏi họ mấy giờ rồi. Họ đáp: "Dạ, ngài muốn mấy giờ cũng được."
+Pudding hạt Chia cần một đêm trong tủ lạnh. Tủ lạnh cần một đêm để hoàn hồn sau khi gặp Signum.
+Tôi muốn quên giao dịch đầu tiên của mình trên Burst. Người dùng đã cung cấp cho tôi một liên kết vĩnh viễn.
+Node của tôi chuyển sang Signum rất suôn sẻ. Thư mục trên màn hình vẫn tên là “Burst mới bản cuối 2”.
+Một món quà lưu niệm mà tôi yêu thích từ thời kỳ Burst là một giao dịch kèm theo một thông điệp mà tôi rất muốn chỉnh sửa.
+Tôi tìm thấy lệnh mua đầu tiên từ thời Burst. Hồi ấy cứ tưởng là đầu tư ngắn hạn.
+Ethereum có hợp đồng thông minh và lấy làm hãnh diện. Burst, tổ tiên của Signum, đã đến đó từ trước và vẫy tay chào.
+Cardano mất nhiều năm chuẩn bị hợp đồng thông minh. Burst, tổ tiên của Signum, đã có từ năm 2014 và còn kịp về nhà ăn tối.
+
+[roast]
+Người ta hỏi bao giờ có Lambo. Chúng tôi hỏi xe chứa được mấy ổ cứng.
+Chúng tôi gọi đó là mạng phi tập trung. Cả nhà gọi đó là cái tủ kêu ù ù.
+Chúng tôi gọi đây là kiểm tra nhanh. Cà phê vẫn còn nóng khi chúng tôi bắt đầu.
+Một bản cập nhật nhỏ cho thấy đã có ba người đang soạn thảo hướng dẫn, và một người khác vẫn đang tìm kiếm liên kết.
+Chúng tôi có thể giải thích thời hạn khai thác đến từng giây. Cuộc họp cộng đồng tiếp theo của chúng tôi vẫn được lên lịch cho "sớm nhất có thể".
+Ảnh nhóm có 12 người và 14 tab trình khám phá khối đang mở.
+Chúng tôi đã thống nhất một tiêu chuẩn chung. Tuy nhiên, mỗi người lại có một cách gọi khác nhau.
+Ở khu vực này, một ngăn kéo trống là một ổ đĩa không sử dụng.
+Chúng tôi đã đơn giản hóa hướng dẫn bắt đầu. Bây giờ, nó có một mục lục.
+Chúng tôi hoạt động rất phân tán, nên không ai nhớ chúng tôi đã đưa ra quyết định đó trong kênh trò chuyện nào.
+Bạn có thể nhận ra chúng tôi tại một triển lãm thương mại bằng cụm từ "Tôi có thể xem phía sau thiết bị NAS đó không?".
+Chúng tôi chào đón mọi người mới với thái độ nhiệt tình và cung cấp sáu câu trả lời khác nhau cho mỗi câu hỏi.
+Thời gian đầu tư của chúng tôi đã thay đổi từ "cho đến thứ Sáu" thành "cho các cháu" chỉ sau khoảng mười giây khi chúng tôi mua.
+Danh mục đầu tư của chúng tôi rất đa dạng. SIGNA nằm trong bảy ví khác nhau.
+Chúng tôi đã liên tục nói "Chúng tôi vẫn đang ở giai đoạn đầu" kể từ năm 2017. Đây đã trở thành một cụm từ quen thuộc.
+Đôi tay kim cương của chúng tôi đã vượt qua thị trường gấu. Để xem có vượt qua nổi bản cập nhật ví với nút “Bán” to hơn không.
+Ngay cả khoản lãi trên giấy cũng đang chờ xác nhận.
+Kế hoạch nghỉ hưu của chúng tôi có một âm thanh báo động. Đó là thông báo giá từ CoinGecko.
+Chúng tôi có 500 TB dung lượng lưu trữ, nhưng vẫn chưa thể tìm thấy bảng tính chứa số serial của ổ cứng.
+Diễn đàn về khai thác mỏ rất chú trọng đến sự cam kết. Chúng tôi vẫn đang chờ phản hồi đầu tiên về buổi gặp mặt.
+Ổ cứng của chúng tôi có tốc độ quay 7.200 vòng/phút. Cuộc tranh luận về việc nên mua loại nào đã kéo dài từ ngày thứ Ba.
+Tính cả tiền cáp SATA vào chi phí đào coin mới biết người lãi nhất là chủ tiệm bán cáp.
+Khả năng hoạt động của chúng tôi ngày càng tăng lên mỗi tuần. Hệ thống bảo vệ điện vẫn hoạt động ổn định.
+Deadline ba năm? Nhóm thợ đào gửi lời chia buồn, nhóm dự án đánh dấu tích xanh.
+Ban đầu chỉ là NAS để lưu ảnh gia đình. Giờ chúng tôi cần ống kính rộng để chụp NAS.
+Mã nguồn của chúng tôi rất phân tán, do đó chúng tôi phải sao chép ba kho lưu trữ để tái tạo một lỗi.
+Hợp đồng thông minh của chúng tôi đã vượt qua quá trình xem xét. Bài kiểm tra IQ vẫn đang chờ xử lý.
+Khi xem xét lịch sử giao dịch và công nghệ blockchain, chúng tôi tự hỏi liệu tính bất biến có thực sự cần thiết cho mọi thứ hay không.
+Chúng tôi muốn chứng kiến một tuần hoạt động ổn định với nhiều đóng góp, thay vì tuần trước. Vì vậy, chúng tôi mở trang biểu đồ đóng góp trên GitHub.
+Chúng tôi đã ghi nhận lỗi này trong phần "Tin mới". Một người đã hỏi về cách kích hoạt tính năng này.
+Mã nguồn của chúng tôi là công khai. Câu hỏi vì sao nó hoạt động cũng công khai.
+Chúng tôi đã liên tục hỏi câu "Khi nào sẽ có chuyến đi lên Mặt Trăng?", đến nỗi NASA chỉ còn gửi cho chúng tôi lịch Mặt Trăng.
+Chúng tôi bật chế độ chậm trên Discord. Giờ “Khi nào Mặt Trăng?” xuất hiện đúng giờ mỗi 30 giây.
+Đề xuất mới nhất nhận được 48 tên lửa, 12 trái tim và một quả cà tím. Biên bản ghi “Đông đảo ủng hộ, một thắc mắc”.
+Dự báo hàng ngày của chúng tôi được gọi là phân tích kỹ thuật. Biểu hiện: "Hình dạng như búa", "Trăng trong biểu đồ nến".
+Đóng góp của chúng ta vào việc phân quyền trong cuộc gọi video cuối cùng? Chúng tôi đều ngắt kết nối vào những thời điểm khác nhau.
+Trên testnet, chúng tôi giao dịch như cá voi. Cứ mười phút lại gặp nhau ở faucet.
+Lịch trình kiểm thử mạng của chúng tôi rất dày đặc, khiến chúng tôi gặp khó khăn trong việc sắp xếp thời gian ra mắt mạng chính.
+Chúng tôi muốn tăng gấp đôi số tiền thưởng cho bài kiểm tra. Harvey lại góp thêm một Planck.
+
+[roastme]
+Thẻ tích điểm đã đầy. Lần bắt đáy tiếp theo miễn phí!
+“Harvey, kế hoạch B của tôi đâu?” “Đang cắm ở cổng SATA thứ hai.”
+Ba màn hình cho một biểu đồ. Giờ thì ngắm giá rơi toàn cảnh.
+Vị trí bản sao đã được xác định. Tên file: "Có lẽ nó ở đây đâu đó."
+Chỉ cần xem nhanh về trình khám phá Signum? Trình duyệt hiện đang cung cấp ưu đãi giảm giá cho các tab.
+“Harvey, cảnh báo giá của tôi có hoạt động không?” “Khó nói lắm. Lần nào bạn cũng xem giá trước khi nó kêu.”
+Tôi rất ngưỡng mộ việc bạn tập luyện sức mạnh. Bởi vì, ai đó phải mang cái NAS lên bốn tầng.
+Sau tất cả những cuộc thảo luận về lâu dài, lịch của bạn lại chuyển sang khung thời gian hàng thập kỷ.
+Điểm mua hoàn hảo! Tiếc là biểu đồ hôm qua.
+⚠️ Danh sách theo dõi đã đầy. Vui lòng đóng một trong 14 danh sách theo dõi khác.
+Tài liệu về node còn chi tiết hơn sơ đồ tủ điện. Mà cầu dao nào ấy nhỉ?
+Một ngày trọn vẹn mà không mở ứng dụng biểu đồ! Biểu đồ trên màn hình khóa hiển nhiên không được tính.
+Chỉ cần thêm một ổ cứng nữa thôi. Câu nói này đã trở thành một câu đùa quen thuộc.
+"Harvey, tình hình danh mục đầu tư của tôi thế nào?" "Bạn có muốn giảm độ sáng đèn một chút không?"
+Việc chờ đợi giá cả tăng cũng được coi là bằng chứng về sự cam kết.
+Một cổng SATA dự phòng? Đó là một cơ hội.
+Cập nhật node một lát thôi. Cho chắc ăn, bữa tối đã được dời sang ngày mai.
+Bảng biểu hiện ở chế độ tối. Không khí đang trở nên tích cực hơn.
+Ổ cứng đang được bán. Hiện tại, khả năng suy luận logic đang bị tắt.
+"Harvey, giá sẽ tăng đến mức nào?" "Bạn có muốn đưa điều này vào lịch không?"
+Một dự án khai thác mỏ nhỏ đã vô tình biến thành một trung tâm dữ liệu.
+Ổ cứng gần như miễn phí. Vỏ máy chủ, thì không miễn phí.
+Hôm nay, tôi sẽ không kiểm tra giá cả. Tôi sẽ bắt đầu vào ngày mai.
+Việc quản lý cáp đã hoàn thành. Vui lòng không mở hộp.
+Một khối mới! Cuối cùng, một lý do để cập nhật trình khám phá khối.
+"Harvey, tôi có cần thêm không gian lưu trữ không?" "Hay là cả về mặt kỹ thuật lẫn cảm xúc?"
+Mật khẩu được bảo mật. Giấy nhỏ đang "ẩn náu".
+Kế hoạch dài hạn vừa được kéo dài thêm.
+Đã bật chế độ ngủ. Tất nhiên chỉ có màn hình được ngủ.
+Một cuối tuần không có bảo trì máy chủ? Ý tưởng rất thú vị.
+Tiêu thụ điện được tối ưu hóa. Danh sách mua hàng vẫn cần được hoàn thiện.
+Phân tích giá đã hoàn thành. Kết luận: Chúng ta sẽ chờ xem.
+“Harvey, tạo plot còn lâu không?” “Đủ lâu để đặt thêm vài ổ cứng.”
+Thu nhập thụ động đã trở thành một sở thích thú vị và năng động.
+Danh sách theo dõi giờ đây đã được sắp xếp gọn gàng hơn. Nó có các thư mục con.
+Hợp đồng thông minh đã hoàn thành! Tuyệt vời, nó đã có một cái tên.
+Chỉ là một thay đổi nhỏ về bố cục. GitHub báo cáo có 23 tệp đã được thay đổi.
+Việc sao lưu bản sao lưu cần phải được sao lưu ngay lập tức.
+Dàn máy đào dưới tầng hầm đã tạo ra một vùng vi khí hậu riêng.
+Tin nhắn chưa tải xong đã bấm nhận SIGNA từ đợt drop. Nhanh thật!
+“Harvey, tôi đi ngủ nhé?” “Khối tiếp theo vẫn đến dù chẳng ai canh.”
+Đã đến lúc thư giãn. Các nhật ký của máy chủ đã được mở.
+Từ nay, bộ sưu tập ổ cứng sẽ chính thức trở thành một thư viện kỹ thuật số.
+Phân tích kỹ thuật: Đường giá có thể tăng hoặc giảm. Hy vọng điều này hữu ích.
+Giới thiệu nhanh về Signum. Chương 1 trong tổng cộng 14 chương.
+Đã đặt vé nghỉ. Kết nối từ xa đã được kiểm tra thành công. Ưu tiên đã được sắp xếp.
+Chức năng cảnh báo giá hiện có một chức năng cảnh báo giá riêng.
+NAS kêu ù ù, nút mạng vẫn chạy, cà phê đã nguội. Vẫn như mọi khi.
+"Harvey, liệu có sự sống bên ngoài Signum không?" "Tôi không có dữ liệu đáng tin cậy về vấn đề đó."
+Tin vui là node đã đồng bộ xong. Tin buồn là đã ba giờ sáng.
+Đào coin thì Proof of Commitment. Làm việc nhà thì Proof of Procrastination.
+Kế hoạch dành ít thời gian hơn cho Signum đang được thử nghiệm trên testnet.
+Ngân sách cho ổ cứng đã được phân bổ một cách hiệu quả.
+Không mua ổ cứng mới ngày hôm nay. Bán đấu giá sẽ kết thúc vào ngày mai.
+Khởi động lại một máy chủ là một cách tuyệt vời để cảm thấy phấn khích.
+Đồ thị đang di chuyển! Ồ, thôi, đó chỉ là hiệu ứng phóng to.
+"Harvey, tôi có phải là một người đam mê Signum không?" "Được rồi, tôi đang tính toán."

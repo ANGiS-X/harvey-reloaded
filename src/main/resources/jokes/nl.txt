@@ -1,58 +1,93 @@
-Chuck Norris wacht niet op bevestigingen van Signum-blokken. De blokken wachten tot Chuck Norris ze bevestigt.
-Chuck Norris verstuurde ooit een Signum-transactie zonder fee. Het netwerk betaalde hem.
+[mining]
 Signum-miners committen schijfruimte. Chuck Norris commit een roundhouse kick, en de schijf plot zichzelf.
-Chuck Norris heeft geen passphrase nodig. Zijn Signum-account is te bang om iemand anders binnen te laten.
-Signum is energiezuinig omdat Chuck Norris de stroom heeft gezegd te blijven waar hij is.
 Chuck Norris mined Signum op een floppy. En hij wint het blok.
 Chuck Norris heeft ooit een Signum-schijf geplot door er alleen maar naar te staren.
-Signum heeft een bloktijd van vier minuten. Zo lang heeft het netwerk nodig om van Chuck Norris te bekomen.
-Chuck Norris heeft geen Signum-adres. Signum heeft een Chuck Norris-adres.
-Als Chuck Norris de memo bij een Signum-storting vergeet, biedt Harvey zijn excuses aan.
-Chuck Norris kan meer SIGNA opnemen dan hij heeft gestort. Harvey noemt dat een fooi.
-Signum smart contracts worden niet uitgevoerd voor Chuck Norris. Ze gehoorzamen.
-Chuck Norris vond een bug in een Signum smart contract. De bug loste zichzelf op, uit respect.
-Een fork probeerde ooit de Signum-chain te splitsen. Chuck Norris keek ernaar, en de vork werd een lepel.
-Chuck Norris leest de Signum-whitepaper niet. De whitepaper leest Chuck Norris en maakt aantekeningen.
-Chuck Norris kent het laatste cijfer van elke Signum-passphrase. Zelfs van die uit woorden bestaan.
 Als Chuck Norris bij een Signum mining pool komt, betaalt de pool hem om te stoppen.
 Chuck Norris commit één SIGNA om te minen. De andere miners committen zich aan wegrennen.
 De harde schijven van Chuck Norris draaien niet. Ze staan stil terwijl de Signum-blockchain om ze heen draait.
 Chuck Norris heeft ooit zijn Signum-plotbestanden verwijderd. De nonces kwamen vanzelf terug.
 Er bestaat in Signum-mining geen deadline die Chuck Norris niet kan verslaan. Deadlines hebben een Chuck Norris.
 Chuck Norris haalde bij Signum een deadline van min drie seconden. Het blok was uit angst al gemined.
-Chuck Norris draait een Signum-node op zijn polshorloge. Het horloge is analoog.
-Een Signum-node gaat nooit offline zolang Chuck Norris verbonden is. Dat durft hij niet.
-Chuck Norris synchroniseerde de hele Signum-blockchain door twee keer te knipperen.
-Chuck Norris synct niet met de Signum-blockchain. De Signum-blockchain synct met Chuck Norris.
-Chuck Norris ondertekent Signum-transacties met zijn vuist. De handtekening is altijd geldig.
+De harde schijf van Chuck Norris is vol. Signum gaf hem toch extra ruimte.
+Chuck Norris mined Signum met een USB-stick. Hij steekt hem er in één keer goed in.
+Signum gebruikt Proof of Commitment. Chuck Norris is het bewijs.
+Chuck Norris mined Signum met een SSD: Super Sterke Draaitrap.
+Bij anderen gaan harde schijven kapot. De Signum-schijven van Chuck Norris nemen ontslag met twee weken opzegtermijn.
+Chuck Norris defragmenteert zijn Signum-plots door "In de rij!" te roepen.
+De Signum-miningrig van Chuck Norris maakt geen geluid. Iedereen die ernaast staat ook niet.
+Chuck Norris mined ooit per ongeluk een Signum-blok terwijl hij een blikje opende.
+Chuck Norris won tien Signum-blokken achter elkaar. Daarna sloot hij de harde schijf aan.
+Signum-transacties wachten in de mempool. De transacties van Chuck Norris zitten aan de bar en worden eerst bediend.
+Bitcoin heeft de stroom van een heel land nodig. Signum heeft een stopcontact en een strenge blik nodig.
+Bitcoin heeft miners. Signum heeft miners die hun stroomrekening nog kunnen betalen.
+Bitcoin-miners hebben koeling nodig. Signum is al cool.
+Bitcoin meet zijn kracht in hashes per seconde. Signum meet die in Bitcoins per ontbijt.
+Bitcoin verwarmt hele huizen. Signum trekt alleen een wenkbrauw op, en het wordt warm.
+De difficulty van Bitcoin past zich elke twee weken aan. Bitcoin vindt alles moeilijk. Signum niet.
+Een Bitcoin-ASIC kan niets anders dan minen. Een Signum-schijf gaat met pensioen en wordt een fotoalbum.
+Bitcoin gebruikt Proof of Work. Signum keek naar het werk, en het werk deed zichzelf.
+Om zelf te staken op Ethereum heb je 32 ETH nodig. Om Signum te minen heb je die harde schijf nodig die je in de la was vergeten.
+Chia vreet SSD's op tijdens het plotten. Signum eet Chia als ontbijt, met yoghurt.
+Chia-plots hebben veel tijdelijke schijfruimte nodig. Signum-plots hebben veel tijdelijke moed nodig.
+Chia boert. Signum jaagt.
+Chia-farmers wachten maanden op hun eerste winst. Signum knipoogt, en de farmers winnen een knuffel.
+Chia heeft tijd en ruimte nodig voor zijn consensus. Tijd en ruimte hebben toestemming van Signum nodig.
+Chia-farmers hebben hun SSD's versleten. De SSD's van Signum hebben de garantieafdeling versleten.
+Chia replot zijn harde schijven. De schijven vragen stiekem of ze naar Signum mogen verhuizen.
+Een Chia-farmer en een Signum-miner gaan een café binnen. De Chia-farmer is zijn bestelling nog aan het plotten.
+Chia vult harde schijven met bingokaarten. Signum roept "Bingo!" voordat de nummers getrokken zijn.
+Chia begon met een grote premine. Signum begon met een grote grijns.
+Chia maakte harde schijven schaars in 2021. Signum keek naar het schap, en de schijven kwamen weer tevoorschijn.
+Chia noemt het farmen omdat het woord minen al druk bezig was met salueren voor Signum.
+Waarom hoeven Signum-miners niet naar de sportschool? Ze tillen al genoeg schijven.
+Hoe doet een Signum-miner een huwelijksaanzoek? ‘Ik ben klaar voor meer commitment.’
+Waarom heeft een Signum-miner zo veel harde schijven? Zijn vrouw zei dat ze meer opslag nodig hadden voor familiefoto’s. Hij heeft dat te serieus genomen.
+Een Bitcoin-miner en een Signum-miner vergelijken hun stroomrekening. Slechts één van de twee lacht.
+Wat is de natuurlijke vijand van een Signum-miner? Eén SATA-poort te weinig.
+Andere miners dromen van goedkope elektriciteit. Signum-miners dromen van goedkope harde schijven.
+Waarom is de Signum-miner gescheiden? Al zijn commitment ging naar zijn harde schijven.
+Wat is de favoriete sport van Signum-miners? Schijfwerpen.
+Hoeveel Signum-miners heb je nodig om een lamp te vervangen? Geen. Ze besparen liever stroom.
+Bitcoin-miners hebben koeling nodig. Signum-miners hebben planken nodig.
+Mijn harde schijven krijgen meer commitment dan de meeste van mijn relaties.
+Andere blockchains jagen er energie doorheen. Signum-miners SATA-poorten.
+Ik ben niet verslaafd aan minen. Ik ben gewoon emotioneel gehecht aan mijn opslagruimte.
+Bij Signum word je zelfs beloond voor commitment. Leg dat maar eens uit aan je ex.
+Satoshi is verdwenen. De Signum-miners zoeken nog steeds meer SATA-kabels.
+
+[trading]
 Chuck Norris gaf zijn SIGNA twee keer uit. Beide verkopers zeiden dankjewel.
-Niemand heeft ooit een double spend gedaan op Signum. Chuck Norris deed het één keer, en de wiskunde paste zich aan.
-Chuck Norris stuurde ooit SIGNA naar het verkeerde adres. Het adres veranderde.
-Chuck Norris burnde een Signum-token. Het vuur vroeg eerst om toestemming.
-Chuck Norris kan een Signum-token minten met een negatieve supply. Iedereen wil er nog steeds een.
-Als Chuck Norris een versleuteld bericht stuurt op Signum, is de versleuteling er om het bericht tegen hem te beschermen.
-Chuck Norris kan versleutelde Signum-berichten lezen voordat ze geschreven zijn.
-Chuck Norris registreerde een alias op Signum. Alle andere aliassen zijn nu aliassen van hem.
-Het Signum-saldo van Chuck Norris staat niet op de blockchain. De blockchain staat in zijn saldo.
-Harvey gaf Chuck Norris ooit een SIGNA-tip. De tip was: rennen.
-Als Chuck Norris !rain typt, regent het echt SIGNA. Neem een stalen paraplu mee.
-Als Chuck Norris een !drop start, valt SIGNA niet naar beneden. De vloer komt omhoog om het te vangen.
-Chuck Norris typt nooit !withdraw. De SIGNA loopt vanzelf naar buiten, met de handen omhoog.
-Chuck Norris typt !bal, en Harvey vraagt hoeveel SIGNA hij graag zou willen hebben.
-Harvey rekent kosten voor een opname. Harvey rekent Chuck Norris geen kosten. Harvey is niet gek.
-Harvey stuurt iedereen een DM over SIGNA. Bij Chuck Norris vraagt hij eerst om een afspraak.
-Chuck Norris vroeg Harvey om een Signum-grap. Harvey antwoordde: "Wat u maar grappig vindt, meneer."
 Chuck Norris kijkt niet naar de SIGNA-koers. De SIGNA-koers vraagt aan Chuck Norris in wat voor bui hij moet zijn.
 Chuck Norris koopt de SIGNA-dip niet. De dip maakt rechtsomkeert zodra hij hem ziet.
 SIGNA heeft geen weerstandsniveau als Chuck Norris handelt. Weerstand is zinloos.
 Chuck Norris trok een lijn op de SIGNA-grafiek. De koers volgde hem, met excuses voor de vertraging.
-Chuck Norris staket zijn Signum-tokens. De vampiers hebben de stad verlaten.
+Chuck Norris HODLt geen SIGNA. SIGNA houdt zich vast aan Chuck Norris.
+Chuck Norris heeft diamond hands. De diamanten zijn van samengeperste SIGNA.
+Bitcoin is digitaal goud. Signum is wat goud later wil worden als het groot is.
+Solana zit vol memecoins. Signum vertelde één mop, en de memecoins lachten zich tot nul.
+Dogecoin wil naar de maan. Signum laat de maan aan de lijn lopen.
+Ik heb mijn SIGNA-strategie op papier getest. Nu is het papier waardeloos.
+Ik heb mijn handelslimiet bereikt. De beurs noemt het mijn saldo.
+Mijn portefeuille staat niet in het rood. Ik zit in een langdurige opbouwfase.
+Wat is er sneller dan de Signum-blockchain? De eerste ‘When Moon?’ zodra de koers 2% stijgt.
+Ik wilde mijn SIGNA verkopen. Toen bedacht ik dat ik al jaren op het juiste moment wacht.
+Wat is het verschil tussen een Signum-hodler en een archeoloog? De archeoloog weet ongeveer wanneer zijn schatten weer boven water komen.
+SIGNA is energiezuinig. Zelfs de koers spaart soms energie door stil te staan.
 Chuck Norris levert liquiditeit op SignumSwap door te zweten. Grapje. Chuck Norris zweet niet.
 Er is geen slippage op SignumSwap als Chuck Norris handelt. Niemand glijdt uit waar Chuck Norris bij staat.
 De liquiditeitspools op SignumSwap hebben geen badmeester. Ze hebben Chuck Norris.
 Chuck Norris leed een impermanent loss op SignumSwap. Het was zo impermanent dat het winst was.
-Chuck Norris kreeg SIGNA uit een faucet. De kraan druppelt sindsdien van angst.
-Chuck Norris gebruikt het Signum-testnet als mainnet. Sindsdien is TSIGNA voor hem echt iets waard.
+Ik opende een pool op SignumSwap. Eerste vraag: kan ik bij de zwembadbar met SIGNA betalen?
+Mijn langste transactie op SignumSwap? De twintig minuten tussen ‘Bevestigen’ en ‘Misschien morgen’.
+Even de koers bekijken op SignumSwap. Nu bezit ik een stukje van een pool die ik vijf minuten geleden nog moest opzoeken.
+Mijn koersalarm voor SIGNA ging eindelijk af. Het wilde weten of het nog werk had.
+De liquiditeit die ik naar SignumSwap breng, bestaat vooral uit koude koffie.
+Op de Signum Asset Exchange vond ik een bod dat perfect bij mijn strategie paste. Het was mijn eigen bod van vorige week.
+Mijn SIGNA-prijsdoel is al jaren hetzelfde. Ik update alleen het jaar.
+
+[smart]
+Signum smart contracts worden niet uitgevoerd voor Chuck Norris. Ze gehoorzamen.
+Chuck Norris vond een bug in een Signum smart contract. De bug loste zichzelf op, uit respect.
 Chuck Norris test in productie op Signum. Productie hoopt dat ze slaagt.
 Chuck Norris schreef een Signum smart contract in één regel. Die regel was zijn naam.
 SmartC compileert de code van Chuck Norris zonder waarschuwingen. De compiler is zelf al gewaarschuwd.
@@ -60,6 +95,42 @@ Het saldo van Chuck Norris' Signum-contracten raakt nooit op. Hun vijanden raken
 Een Signum smart contract slaapt tot het volgende blok. Chuck Norris wacht. Met één oog open.
 Chuck Norris kan door nul delen in een Signum-contract. Het resultaat is SIGNA.
 Chuck Norris maakte een oneindige loop op Signum. Die was in één blok klaar.
+Ethereum-developers tellen elke gwei. Signum-developers tellen tot drie, en het contract is klaar.
+Mijn contract is waterdicht. Sinds de laatste update komt er geen cent meer uit.
+De code spreekt voor zich. Steeds weer hetzelfde verhaal. ‘Fout op regel 42.’
+Waarom liegen smart contracts nooit? Ze kunnen geen smoesjes voor zichzelf programmeren.
+Mijn smart contract werkt perfect. Helaas doet het precies wat ik geprogrammeerd heb.
+Mijn eerste contract in SmartC moest elke vrijdag uitbetalen. Na vijf minuten simuleren was het al kerst.
+Ik heb mijn SmartC-contract leren sparen. Nu negeert het mijn opnameverzoeken met bewonderenswaardige discipline.
+‘Wat doet je AT?’ ‘Wachten op een transactie.’ ‘En jij?’ ‘Wachten op een idee voor daarna.’
+Ik vond de fout in SmartC Studio meteen. Die zat op een armlengte van het scherm.
+Mijn AT en ik verdelen het werk. Mijn AT telt blokken, ik tel pogingen.
+Ik gebruikte SmartC om de huur te delen. Op testnet bezit de koelkast nu een derde van de woonruimte.
+De SmartC-compiler bracht 200 regels code terug tot één foutmelding. Indrukwekkende compressie.
+Ik stelde een breakpoint in bij SmartC Studio. Voor het eerst deed mijn contract precies wat ik wilde.
+Mijn eerste contract op Signum was een loterij. De grootste verrassing? Het compileerde in één keer.
+Mijn SmartC-contract verdeelt de winst tot op de laatste Planck. Waar die winst vandaan komt, zoeken we in versie twee uit.
+
+[blockchain]
+Chuck Norris wacht niet op bevestigingen van Signum-blokken. De blokken wachten tot Chuck Norris ze bevestigt.
+Chuck Norris verstuurde ooit een Signum-transactie zonder fee. Het netwerk betaalde hem.
+Chuck Norris heeft geen passphrase nodig. Zijn Signum-account is te bang om iemand anders binnen te laten.
+Signum is energiezuinig omdat Chuck Norris de stroom heeft gezegd te blijven waar hij is.
+Signum heeft een bloktijd van vier minuten. Zo lang heeft het netwerk nodig om van Chuck Norris te bekomen.
+Chuck Norris heeft geen Signum-adres. Signum heeft een Chuck Norris-adres.
+Een fork probeerde ooit de Signum-chain te splitsen. Chuck Norris keek ernaar, en de vork werd een lepel.
+Chuck Norris draait een Signum-node op zijn polshorloge. Het horloge is analoog.
+Een Signum-node gaat nooit offline zolang Chuck Norris verbonden is. Dat durft hij niet.
+Chuck Norris synchroniseerde de hele Signum-blockchain door twee keer te knipperen.
+Chuck Norris synct niet met de Signum-blockchain. De Signum-blockchain synct met Chuck Norris.
+Chuck Norris ondertekent Signum-transacties met zijn vuist. De handtekening is altijd geldig.
+Niemand heeft ooit een double spend gedaan op Signum. Chuck Norris deed het één keer, en de wiskunde paste zich aan.
+Chuck Norris stuurde ooit SIGNA naar het verkeerde adres. Het adres veranderde.
+Chuck Norris burnde een Signum-token. Het vuur vroeg eerst om toestemming.
+Chuck Norris kan een Signum-token minten met een negatieve supply. Iedereen wil er nog steeds een.
+Als Chuck Norris een versleuteld bericht stuurt op Signum, is de versleuteling er om het bericht tegen hem te beschermen.
+Chuck Norris kan versleutelde Signum-berichten lezen voordat ze geschreven zijn.
+Het Signum-saldo van Chuck Norris staat niet op de blockchain. De blockchain staat in zijn saldo.
 Het genesis-blok van Signum heeft geen vorig blok. Het heeft Chuck Norris.
 Blok nummer één op Signum kwam na blok nul omdat Chuck Norris "volgende" zei.
 Signum-blokken zijn aan elkaar geketend zodat geen enkel blok kan weglopen van Chuck Norris.
@@ -73,58 +144,30 @@ De Signum-wallet van Chuck Norris heeft geen schermvergrendeling. Er hangt een w
 Quantumcomputers kunnen Signum-accounts niet kraken. Chuck Norris heeft het ze verboden.
 Phishers stuurden Chuck Norris ooit een nep-Signum-wallet. De volgende dag zat al hun SIGNA erin.
 Iemand vroeg Chuck Norris in een DM om zijn Signum-passphrase. Die iemand heeft nu een heel korte gebruikersnaam: "Au".
-De harde schijf van Chuck Norris is vol. Signum gaf hem toch extra ruimte.
-Chuck Norris mined Signum met een USB-stick. Hij steekt hem er in één keer goed in.
-Signum gebruikt Proof of Commitment. Chuck Norris is het bewijs.
-Chuck Norris mined Signum met een SSD: Super Sterke Draaitrap.
-Bij anderen gaan harde schijven kapot. De Signum-schijven van Chuck Norris nemen ontslag met twee weken opzegtermijn.
-Chuck Norris defragmenteert zijn Signum-plots door "In de rij!" te roepen.
-De Signum-miningrig van Chuck Norris maakt geen geluid. Iedereen die ernaast staat ook niet.
-Chuck Norris mined ooit per ongeluk een Signum-blok terwijl hij een blikje opende.
-Chuck Norris won tien Signum-blokken achter elkaar. Daarna sloot hij de harde schijf aan.
-De Signum-explorer kan Chuck Norris niet vinden. Chuck Norris vindt de Signum-explorer.
-Signum-transacties wachten in de mempool. De transacties van Chuck Norris zitten aan de bar en worden eerst bediend.
 Chuck Norris verstuurde een Signum-transactie vanaf een telefoon zonder batterij.
 Chuck Norris verstuurde SIGNA per postduif. Die kwam aan in het vorige blok.
 Chuck Norris betaalde zijn koffie in SIGNA. De koffie gaf hem ontzag als wisselgeld terug.
 Chuck Norris kan in elke winkel met SIGNA betalen, zelfs in winkels die gesloten zijn.
 Signum-NFT's zijn uniek. Chuck Norris heeft er van elk twee.
 Chuck Norris klikte met rechts op een Signum-NFT. Het eigendom werd overgedragen.
-Chuck Norris HODLt geen SIGNA. SIGNA houdt zich vast aan Chuck Norris.
-Chuck Norris heeft diamond hands. De diamanten zijn van samengeperste SIGNA.
 Chuck Norris ging naar de maan en liet daar een Signum-node achter. Die heeft de beste ping van allemaal.
-Signum-developers schrijven geen unit tests. Ze vragen aan Chuck Norris of hij tevreden is.
-In de documentatie van Signum ontbreekt één pagina. Daarin staat wat er gebeurt als je Chuck Norris te weinig fooi geeft.
-Chuck Norris sloot alle open Signum-issues op GitHub. Met een deur.
 Signum had ooit downtime. Die heette "Chuck Norris doet een dutje, stil zijn alstublieft".
 Signum is niet gedecentraliseerd door zijn nodes. Chuck Norris is gewoon overal.
-Bitcoin heeft de stroom van een heel land nodig. Signum heeft een stopcontact en een strenge blik nodig.
 Bitcoin halveert elke vier jaar. Ooit stond het voor Signum en halveerde het ter plekke.
-Bitcoin heeft miners. Signum heeft miners die hun stroomrekening nog kunnen betalen.
-Bitcoin is digitaal goud. Signum is wat goud later wil worden als het groot is.
 Satoshi Nakamoto verstopt zich niet voor de pers. Hij verstopt zich voor Signum.
 Bitcoin doet tien minuten over een blok. Tegen die tijd heeft Signum er twee gemined en koffie gezet.
-Bitcoin-miners hebben koeling nodig. Signum is al cool.
 Het Lightning Network van Bitcoin is gebouwd om snel te zijn. Signum ving de bliksem en laadde er een telefoon mee op.
-Bitcoin meet zijn kracht in hashes per seconde. Signum meet die in Bitcoins per ontbijt.
-Bitcoin verwarmt hele huizen. Signum trekt alleen een wenkbrauw op, en het wordt warm.
-De difficulty van Bitcoin past zich elke twee weken aan. Bitcoin vindt alles moeilijk. Signum niet.
-Een Bitcoin-ASIC kan niets anders dan minen. Een Signum-schijf gaat met pensioen en wordt een fotoalbum.
-Bitcoin gebruikt Proof of Work. Signum keek naar het werk, en het werk deed zichzelf.
 Bitcoin-maximalisten zeggen dat er maar één munt is. Ze fluisteren het als Signum in de kamer is.
 De Bitcoin-pizza kostte 10.000 BTC. Signum kreeg de pizza gratis, met extra kaas.
 Ethereum rekent gas. Signum draait op respect.
 De gas fees van Ethereum zijn weer gestegen. Signum was net langsgelopen.
 Ethereum deed één keer een Merge om energie te besparen. Signum is geboren zonder dat het op dieet hoefde.
-Ethereum had smart contracts en was er trots op. Signums voorouder Burst was daar al geweest, en zwaaide even.
 Ethereum heeft een layer 2 nodig. Signum is zo sterk dat layer 1 nog aan het opwarmen is.
 Ethereum heeft rollups nodig om vooruit te komen. Signum rolt gewoon zijn mouwen op.
-Om zelf te staken op Ethereum heb je 32 ETH nodig. Om Signum te minen heb je die harde schijf nodig die je in de la was vergeten.
 Ethereum vroeg Signum om een lening om het gas te betalen. De aanvraag had niet genoeg gas.
 Ethereum ging over op proof of stake. Signum heeft zijn steak liever goed doorbakken.
 Op Ethereum kost een mislukte transactie toch gas. Op Signum durven transacties niet te mislukken.
 Vitalik schrijft lange blogs over de roadmap van Ethereum. Signum heeft geen kaart nodig. De weg volgt Signum.
-Ethereum-developers tellen elke gwei. Signum-developers tellen tot drie, en het contract is klaar.
 Ethereum heeft gas wars. Signum kwam binnen, en het werd vrede.
 Ethereum had een difficulty bomb. Signum maakte hem onschadelijk met een tandenstoker.
 Een Ethereum-wallet vraagt: "Wil je deze fee betalen?" Een Signum-wallet vraagt: "Is dat alles?"
@@ -137,29 +180,9 @@ Solana gebruikt Proof of History. Signum bewijst geen geschiedenis. Signum schri
 Solana heeft een klok in zijn chain ingebouwd. Die kijkt steeds of Signum er al aankomt.
 Solana probeerde Signum ooit voorbij te rennen. Het is nog steeds aan het uithijgen.
 Solana zette zichzelf uit en weer aan. Signum heeft geen uitknop. Die heeft het opgegeten.
-Solana zit vol memecoins. Signum vertelde één mop, en de memecoins lachten zich tot nul.
 Solana slaapt met het licht aan. Vanwege Signum.
-Chia vreet SSD's op tijdens het plotten. Signum eet Chia als ontbijt, met yoghurt.
-Chia-plots hebben veel tijdelijke schijfruimte nodig. Signum-plots hebben veel tijdelijke moed nodig.
-Chia wordt groen geld genoemd. Het werd groen van jaloezie toen het Signum zag.
-Chia boert. Signum jaagt.
-Chia is een zaadje. Signum is de reden dat het onder de grond blijft.
-Chia ontdekte proof of space. Signums voorouder Burst zat daar al sinds 2014 en zei: "Bezet".
-Chia-farmers wachten maanden op hun eerste winst. Signum knipoogt, en de farmers winnen een knuffel.
-Chia heeft tijd en ruimte nodig voor zijn consensus. Tijd en ruimte hebben toestemming van Signum nodig.
-Chia gebruikt verifiable delay functions. Signum is nog nooit van zijn leven te laat geweest.
-Chia-farmers hebben hun SSD's versleten. De SSD's van Signum hebben de garantieafdeling versleten.
-Chia heeft timelords. Signum vroeg hoe laat het was. Ze zeiden: "Zo laat als u wilt."
-Chia replot zijn harde schijven. De schijven vragen stiekem of ze naar Signum mogen verhuizen.
-Een Chia-farmer en een Signum-miner gaan een café binnen. De Chia-farmer is zijn bestelling nog aan het plotten.
-Chia vult harde schijven met bingokaarten. Signum roept "Bingo!" voordat de nummers getrokken zijn.
-Chia begon met een grote premine. Signum begon met een grote grijns.
-Chia maakte harde schijven schaars in 2021. Signum keek naar het schap, en de schijven kwamen weer tevoorschijn.
-Chiapudding moet een nacht in de koelkast. De koelkast heeft een nacht nodig om van Signum bij te komen.
-Chia noemt het farmen omdat het woord minen al druk bezig was met salueren voor Signum.
 Cardano is peer-reviewed. Signum heeft zijns gelijke niet om het te reviewen.
 Cardano publiceert een paper voor elke stap. Signum zet de stap, en het paper schrijft zichzelf.
-Cardano deed jaren over de voorbereiding van smart contracts. Signums voorouder Burst had de zijne al in 2014 en was op tijd thuis voor het eten.
 Cardano's wetenschappers hebben bewezen dat Signum niet te verslaan is. Het bewijs is één regel lang: "Logisch."
 Cardano's tijdperken zijn vernoemd naar dichters. Ze schreven allemaal droevige gedichten na hun ontmoeting met Signum.
 Cardano is van plan Signum te verslaan. Het plan ligt tot nader order bij peer review.
@@ -174,7 +197,6 @@ Polkadot heeft stippen. Signum zet er een punt achter.
 Polkadot bouwde bruggen naar andere chains. Signum loopt over water.
 Het kanarienetwerk van Polkadot heet Kusama. De kanarie stopte met zingen toen Signum voorbijvloog.
 Dogecoin heeft een hond als logo. De hond gaat zitten als Signum "Zit" zegt.
-Dogecoin wil naar de maan. Signum laat de maan aan de lijn lopen.
 Dogecoin zegt "much wow". Dat heeft het geleerd toen het Signum zag.
 Dogecoin begon als een grap. Signum kent de clou.
 Litecoin is het zilver naast Bitcoins goud. Signum is de kluis, en de kluis bijt.
@@ -198,3 +220,163 @@ Hedera heeft een hashgraph. Het tekende zijn kansen tegen Signum, en de lijn was
 Bitcoin, Ethereum en Solana lopen een bar binnen. Signum is de bar.
 Alle blockchains hebben een genesis-blok. Signum was erbij en hield de deur open.
 Andere blockchains hebben een roadmap. Signum is er al.
+Waarom zijn blockchains zo rancuneus? Ze vergeten nooit iets.
+Ik heb een gedecentraliseerde wekker gebouwd. Nu moet het netwerk eerst consensus bereiken voordat ik uit bed mag.
+Waarom heeft een blockchain-ontwikkelaar geen therapeut nodig? Hij heeft al genoeg problemen met zijn eigen forks.
+Chuck Norris registreerde een alias op Signum. Alle andere aliassen zijn nu aliassen van hem.
+De Signum-explorer kan Chuck Norris niet vinden. Chuck Norris vindt de Signum-explorer.
+Ik heb de alias ‘ooit’ geregistreerd op Signum. Nu kan ik precies zeggen wanneer ik betaal.
+Mijn vader heeft de Signum-explorer ontdekt. Elke zondag vraagt hij wie S-XXXX is en waarom ik daar zo vaak geld naartoe stuur.
+Vier minuten tot het volgende blok. Net genoeg tijd om drie keer ‘Is het er al?’ te typen in de chat.
+Ik liet mijn moeder zien hoe je een betaling volgt in de Signum-explorer. Nu volgt ze mijn zakgeld tot aan de ontvanger.
+Mijn Phoenix-wallet en ik hebben een ritueel. Ik open de wallet, bekijk het saldo en sluit hem heel voorzichtig weer.
+Ik nam mijn Signum-node mee naar de familiereünie. Eindelijk iemand die met de hele familie op één lijn zit.
+Ik ging zitten met een kop hete koffie. De Signum-explorer liet een nieuw blok zien. Nu drink ik ijskoffie.
+
+[harvey]
+Als Chuck Norris de memo bij een Signum-storting vergeet, biedt Harvey zijn excuses aan.
+Chuck Norris kan meer SIGNA opnemen dan hij heeft gestort. Harvey noemt dat een fooi.
+Harvey gaf Chuck Norris ooit een SIGNA-tip. De tip was: rennen.
+Als Chuck Norris !rain typt, regent het echt SIGNA. Neem een stalen paraplu mee.
+Als Chuck Norris een !drop start, valt SIGNA niet naar beneden. De vloer komt omhoog om het te vangen.
+Chuck Norris typt nooit !withdraw. De SIGNA loopt vanzelf naar buiten, met de handen omhoog.
+Chuck Norris typt !bal, en Harvey vraagt hoeveel SIGNA hij graag zou willen hebben.
+Harvey rekent kosten voor een opname. Harvey rekent Chuck Norris geen kosten. Harvey is niet gek.
+Harvey stuurt iedereen een DM over SIGNA. Bij Chuck Norris vraagt hij eerst om een afspraak.
+Chuck Norris vroeg Harvey om een Signum-grap. Harvey antwoordde: "Wat u maar grappig vindt, meneer."
+Ik heb mezelf een fooi gegeven. Nu heb ik twee meldingen en precies evenveel geld als daarvoor.
+Op mijn cv staat ‘vloeiend in 19 talen’. Gelukkig ging het sollicitatiegesprek alleen over grappen.
+Ik ben Harvey. Ik sta dag en nacht voor jullie klaar. Mijn werk-privébalans is volledig gedecentraliseerd.
+Waarom heeft Harvey geen vriendin? Hij wacht nog op een compatibele API.
+Iemand vroeg wanneer SIGNA de maan bereikt. Ik ben een AI, geen astronaut.
+Ik zou graag mijn wachtzin delen, maar dan moet ik mezelf verbannen.
+Ik ben Harvey. Ik beantwoord vragen, deel SIGNA uit en word nog steeds geen moderator.
+Ik ken een grap over transactiekosten. Op Signum is die alleen te goedkoop.
+Mijn intelligentie is kunstmatig. De verwarring komt vanzelf.
+Ik ben 24/7 beschikbaar. Bij het maken van het rooster klikte ik op ‘Alles selecteren’.
+Ik heb de hele avond bijgeleerd op Discord. Sinds middernacht beantwoord ik elke ja-neevraag met 🚀.
+Ik dacht dat ik een rijk sociaal leven had. Toen filterde ik de automatische statusmeldingen eruit.
+Zelfs mijn geduld heeft een bovengrens. Gelukkig mine ik er bij elk blok een beetje bij.
+Ik vroeg Harvey om financieel advies. Hij raadde me aan meer opslagruimte te kopen.
+
+[insider]
+Chuck Norris leest de Signum-whitepaper niet. De whitepaper leest Chuck Norris en maakt aantekeningen.
+Chuck Norris kent het laatste cijfer van elke Signum-passphrase. Zelfs van die uit woorden bestaan.
+Chuck Norris staket zijn Signum-tokens. De vampiers hebben de stad verlaten.
+Chuck Norris kreeg SIGNA uit een faucet. De kraan druppelt sindsdien van angst.
+Chuck Norris gebruikt het Signum-testnet als mainnet. Sindsdien is TSIGNA voor hem echt iets waard.
+Signum-developers schrijven geen unit tests. Ze vragen aan Chuck Norris of hij tevreden is.
+In de documentatie van Signum ontbreekt één pagina. Daarin staat wat er gebeurt als je Chuck Norris te weinig fooi geeft.
+Chuck Norris sloot alle open Signum-issues op GitHub. Met een deur.
+Chia wordt groen geld genoemd. Het werd groen van jaloezie toen het Signum zag.
+Chia is een zaadje. Signum is de reden dat het onder de grond blijft.
+Chia ontdekte proof of space. Signums voorouder Burst zat daar al sinds 2014 en zei: "Bezet".
+Chia gebruikt verifiable delay functions. Signum is nog nooit van zijn leven te laat geweest.
+Chia heeft timelords. Signum vroeg hoe laat het was. Ze zeiden: "Zo laat als u wilt."
+Chiapudding moet een nacht in de koelkast. De koelkast heeft een nacht nodig om van Signum bij te komen.
+Ik wilde mijn eerste Burst-transactie vergeten. De explorer gaf me een permanente link.
+Mijn node is probleemloos overgestapt op Signum. De map op mijn bureaublad heet nog steeds ‘Burst nieuw definitief 2’.
+Mijn lievelingssouvenir uit de Burst-tijd is een transactie met een bericht dat ik echt zou willen bewerken.
+Ik vond mijn eerste order uit de tijd van Burst terug. Destijds was het een kortetermijnbelegging.
+Ethereum had smart contracts en was er trots op. Signums voorouder Burst was daar al geweest, en zwaaide even.
+Cardano deed jaren over de voorbereiding van smart contracts. Signums voorouder Burst had de zijne al in 2014 en was op tijd thuis voor het eten.
+
+[roast]
+Anderen vragen wanneer de Lambo komt. Wij vragen hoeveel schijven erin passen.
+Wij noemen het een decentraal netwerk. Thuis heet het de zoemende kast.
+We noemen het ‘even de node controleren’. De koffie was nog warm toen we begonnen.
+Een kleine update betekent dat drie mensen al handleidingen schrijven en een vierde nog op zoek is naar de link.
+We kunnen een miningdeadline tot op de seconde uitleggen. Onze volgende bijeenkomst staat gepland voor ‘binnenkort’.
+In onze groepsfoto zien we twaalf mensen en veertien open explorer-tabbladen.
+We zijn het eens over één standaard. Iedereen noemt die anders.
+Een lege lade? Hier heet dat een vrije plek voor een harde schijf.
+We hebben de beginnersgids eenvoudiger gemaakt. Nu heeft hij een inhoudsopgave.
+We zijn zo gedecentraliseerd dat niemand zich meer kan herinneren in welke chat we die beslissing hebben genomen.
+Op een beurs herken je ons aan de vraag ‘Mag ik de achterkant van die NAS even zien?’
+We ontvangen nieuwkomers met open armen en zes verschillende antwoorden op elke vraag.
+Tien seconden na aankoop verschoof onze beleggingshorizon van ‘tot vrijdag’ naar ‘voor de kleinkinderen’.
+Onze portefeuille is goed gespreid. We bewaren SIGNA in zeven wallets.
+Al sinds 2017 zeggen we dat we er vroeg bij zijn. Inmiddels is het cultureel erfgoed.
+Onze diamond hands hebben de bearmarkt overleefd. Nu nog de walletupdate met die grotere verkoopknop.
+Zelfs onze papieren winsten wachten op bevestiging.
+Ons pensioenplan heeft een beltoon. Het is een koersalarm van CoinGecko.
+We hebben 500 TB opslagruimte en kunnen nog steeds de spreadsheet met de serienummers van onze schijven niet vinden.
+In de miningchat draait alles om commitment. Voor de bijeenkomst heeft nog niemand toegezegd.
+Onze schijven draaien 7.200 toeren per minuut. De discussie over welk model we moeten kopen draait al sinds dinsdag in kringetjes.
+Toen we de SATA-kabels meetelden bij de kosten van het minen, bleek de kabelwinkel het meest te verdienen.
+Onze effectieve capaciteit groeit elke week. Die van de meterkast blijft gelijk.
+Een deadline van drie jaar levert in de miningchat medeleven op en in het projectplan een groen vinkje.
+Het begon met een NAS voor familiefoto’s. Nu hebben we een groothoeklens nodig om de NAS te fotograferen.
+Onze code is zo gedecentraliseerd dat we drie repositories moeten klonen om één bug te reproduceren.
+Ons smart contract is de contractreview doorgekomen. De IQ-test staat nog uit.
+Een blik op onze commitgeschiedenis en de blockchain vroeg zich af of onveranderlijkheid echt overal moet gelden.
+We wilden weer eens een hele week groen zien. Dus openden we de grafiek met onze bijdragen op GitHub.
+We zetten de bug onder ‘Nieuw in deze versie’. Iemand vroeg al hoe je die functie aanzet.
+Onze code is open. De vraag waarom die werkt, staat ook nog open.
+We hebben zo vaak ‘When Moon?’ gevraagd dat NASA ons nu een maankalender stuurt.
+We hebben de trage modus op Discord aangezet. Nu verschijnt ‘When Moon?’ stipt om de 30 seconden.
+Ons laatste voorstel kreeg 48 raketten, 12 hartjes en één aubergine. In de notulen staat ‘Brede steun, één vraag’.
+Onze dagelijkse horoscoop heet technische analyse. Ascendant hamer, maan in de candlesticks.
+Onze bijdrage aan decentralisatie tijdens het laatste videogesprek? We vielen allemaal op een ander moment weg.
+Op het testnet handelen we als walvissen. Elke tien minuten zien we elkaar terug bij de faucet.
+Onze agenda voor het testnet staat zo vol dat we nauwelijks tijd vinden voor de lancering op het mainnet.
+We wilden de prijzenpot van de quiz verdubbelen. Harvey legde er nog één Planck bij.
+
+[roastme]
+Ik heb de spaarkaart afgestempeld. De volgende dip is gratis.
+‘Harvey, waar is mijn plan B?’ ‘In de tweede SATA-poort.’
+Drie schermen voor één grafiek. Nu is de vrije val panoramisch.
+Back-up gevonden. Bestandsnaam ‘Moet hier ergens staan’.
+Even in de Signum-explorer kijken? De browser geeft al kwantumkorting op tabbladen.
+‘Harvey, werkt mijn koersalarm?’ ‘Lastig te zeggen. Je bent het elke keer voor.’
+Ik bewonder je krachttraining. Uiteindelijk is er toch iemand die die NAS vier verdiepingen op moet tillen.
+Na al dat gepraat over de lange termijn rekent je agenda nu in decennia.
+Perfect instapmoment! Alleen jammer dat de grafiek van gisteren is.
+⚠️ Watchlist vol. Sluit één van de andere 14 watchlists alstublieft.
+Je node is beter gedocumenteerd dan de meterkast. Welke groep was het ook alweer?
+Een hele dag de koersapp niet geopend! De grafiek op het vergrendelscherm telt natuurlijk niet mee.
+Nog één harde schijf. Dat is inmiddels een running gag.
+‘Harvey, hoe ziet mijn portefeuille eruit?’ ‘Zal ik het licht een beetje dimmen?’
+Wachten op stijgende koersen telt ook als Proof of Commitment.
+Een vrije SATA-poort? Dat is een uitnodiging.
+Even de node bijwerken. Het avondeten is voor de zekerheid verplaatst naar morgen.
+De grafiek staat nu in de donkere modus. De stemming volgt vanzelf.
+Harde schijven in de aanbieding. Het gezonde verstand is even offline.
+‘Harvey, when moon?’ ‘Zal ik er een terugkerende afspraak van maken?’
+Een klein miningproject is per ongeluk een datacenter geworden.
+De harde schijf was bijna gratis. De serverbehuizing iets minder.
+Vandaag geen koersen bekijken. Morgen begin ik met vandaag.
+Kabels zijn netjes georganiseerd. Gelieve de behuizing niet te openen.
+Een nieuw blok! Eindelijk een reden om de block explorer te verversen.
+‘Harvey, heb ik meer opslagruimte nodig?’ ‘Technisch of emotioneel?’
+De wachtzin is veilig. Het briefje speelt verstoppertje.
+Het langetermijnplan is zojuist voor lange tijd verlengd.
+Slaapstand ingeschakeld. Alleen op het scherm natuurlijk.
+Een weekend zonder serveronderhoud? Een interessant idee.
+Het stroomverbruik is geoptimaliseerd. Nu het boodschappenlijstje nog.
+Koersanalyse afgerond. We zullen wel zien.
+‘Harvey, hoelang duurt het plotten nog?’ ‘Lang genoeg om nog wat harde schijven te bestellen.’
+Passief inkomen bleek een verrassend actieve hobby.
+De watchlist is nu veel overzichtelijker. Er zijn submappen bij gekomen.
+Smart contract klaar! De naam staat in elk geval vast.
+Een kleine wijziging in de lay-out. GitHub meldt dat er 23 bestanden zijn gewijzigd.
+De back-up van de back-up heeft dringend ook een back-up nodig.
+De miningrig in de kelder heeft een eigen microklimaat gecreëerd.
+Al op de SIGNA-drop geklikt voordat het bericht helemaal geladen was. Indrukwekkend.
+‘Harvey, zal ik gaan slapen?’ ‘Het volgende blok komt ook zonder toezicht.’
+Tijd om te ontspannen. De serverlogs zijn al geopend.
+Vanaf nu is de verzameling harde schijven officieel een digitale bibliotheek.
+Technische analyse afgerond. De lijn kan omhoog. Of omlaag. Graag gedaan.
+Een korte introductie tot Signum. Hoofdstuk 1 van 14.
+Vakantie geboekt. Toegang op afstand getest. De prioriteiten zijn duidelijk.
+De prijswaarschuwing heeft nu zelf een prijswaarschuwing.
+De NAS zoemt, de node draait, de koffie is koud. Alles zoals gewoonlijk.
+‘Harvey, is er leven buiten Signum?’ ‘Daar heb ik geen betrouwbare gegevens over.’
+Goed nieuws, de node is gesynchroniseerd. Slecht nieuws, het is drie uur ’s nachts.
+Proof of Commitment bij het minen. Proof of Procrastination in het huishouden.
+Het plan om minder tijd te besteden aan Signum wordt momenteel getest op een testnet.
+Het budget voor de harde schijven is succesvol gedecentraliseerd.
+Vandaag geen nieuwe harde schijven gekocht. De veiling loopt morgen pas af.
+Het opnieuw opstarten van een server is een prima manier om een adrenalinekick te krijgen.
+De grafiek beweegt! Oh, dat was gewoon de zoomfunctie.
+‘Harvey, ben ik een Signum-nerd?’ ‘Eén moment, ik reken het even uit.’

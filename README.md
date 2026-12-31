@@ -43,8 +43,8 @@ tip - reply to a message with /tip 10 TRT
 drop - for the first who click, like /drop 100 TRT 5
 history - your latest transactions
 ask - questions about Signum and Harvey
-joke - a joke about Signum
-joke - a joke about Signum, like /joke de
+joke - try /joke de mining, reply with /joke auto or see /joke help
+roastme - a personal roast for yourself, like /roastme de
 swap - token prices
 staking - what staking brings
 fees - withdrawal fees
@@ -117,6 +117,54 @@ Each update backs up the database first. The last 10 backups are in `/var/backup
 | `/opt/harvey` | the installed versions |
 | `/etc/harvey/github-token` | the GitHub token, if one is needed. Replace its content when the token has expired |
 | `/etc/harvey/harvey.env` | optional, for example `JAVA_TOOL_OPTIONS=-Xmx512m` |
+
+## Jokes
+
+Use `/joke [language] [topic]` on Telegram or `!joke [language] [topic]` on Discord. English is the default. Topics are `mining`, `trading`, `smart`, `blockchain`, `harvey`, `insider` and `roast` (community jokes). Personal roasts require `/roastme` or `!roastme` and address only the caller. Everyone in the channel can see the response.
+
+### Try it in chat
+
+| Telegram | Discord | Result |
+| --- | --- | --- |
+| `/joke` | `!joke` | A random English joke from the six regular topics |
+| `/joke fr` | `!joke fr` | A random French joke |
+| `/joke de smart` | `!joke de smart` | A German smart contract joke |
+| `/joke auto` | `!joke auto` | An English joke about the message you reply to |
+| `/joke es auto SmartC compiler` | `!joke es auto SmartC compiler` | A Spanish smart contract joke based on the supplied words |
+| `/joke roast` | `!joke roast` | A joke about the community |
+| `/roastme de` | `!roastme de` | A German roast addressed to you, even when replying to someone else |
+| `/joke help` | `!joke help` | Syntax and topics |
+| `/ask jokes` | `!ask jokes` | A short guide in the bundled FAQ |
+
+### Language codes
+
+Put the language before the topic or `auto`. The language selects the answer. Harvey does not infer it from the chat.
+
+| Code | Language | Code | Language | Code | Language |
+| --- | --- | --- | --- | --- | --- |
+| `en` | English (default) | `de` | German | `es` | Spanish |
+| `fr` | French | `hi` | Hindi | `id` | Indonesian |
+| `it` | Italian | `ja` | Japanese | `ko` | Korean |
+| `nl` | Dutch | `pl` | Polish | `pt` | Portuguese |
+| `ro` | Romanian | `ru` | Russian | `tr` | Turkish |
+| `uk` | Ukrainian | `vi` | Vietnamese | `yue` | Cantonese |
+| `zh` | Chinese | | | | |
+
+### How automatic selection works
+
+Use **Reply** on a text message such as “Two more hard drives for my mining pool” and send `/joke auto`. Harvey picks a mining joke. Text after `auto` takes precedence over the quoted message. Harvey reads no earlier chat history. Each distinct match counts once. SIGNA scores one point, other single words score two and multi-word phrases score three. Storage sizes such as 10TB, 2x18TB, 18TB+ and 1PB count as mining keywords. If the text is unavailable or no keyword matches, Harvey draws a regular joke. All matching runs locally. A roast keyword can select a community roast, but only `/roastme` or `!roastme` can trigger a personal one.
+
+### Repeat protection
+
+Harvey remembers the last 30 distinct jokes per chat or channel, shared by all participants, languages and joke commands. Switching languages does not bypass the history. If every joke in the requested topic is still in the history, Harvey reuses the least recently told one from that topic. For example, the 20 insider jokes can all appear before the first one repeats.
+
+History stays in memory for up to 2,048 chats. The least recently used chat drops out when the limit is exceeded. Restarting Harvey clears all joke history.
+
+### Maintaining the joke files
+
+Harvey checks all 19 keyword lists together, regardless of the requested joke language. For example, replying to “Necesito más discos duros” with `/joke de auto` produces a German mining joke. In `src/main/resources/jokes/keywords/`, edit `common.txt` for shared terms or the language file for local expressions. Keep one line per topic and separate words or phrases with commas. The order in `common.txt` breaks ties. The longest match at a given position wins within each topic. Restart Harvey after editing the lists.
+
+In `src/main/resources/jokes`, add each joke under its main topic in every language file, in the same order as in `en.txt`. Use one line per joke and each heading once. Keep community jokes in `[roast]` and personal ones in `[roastme]`. Neither section is included in random draws. Update the section counts and total in `JokesTest` when adding jokes.
 
 ## License
 

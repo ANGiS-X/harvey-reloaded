@@ -1,0 +1,7 @@
+mining = hdd, ssd, tb, pb, poc+, plotter
+trading = signa, hodl, ath, fomo, signumswap
+smart = sc, smartc, ciyam, bytecode
+blockchain = blockchain, p2p
+harvey = harvey, tipbot, tip, drop, withdraw
+insider = burst, burstcoin, brs, poc1, poc2, chia, phoenix, signumxt
+roast = roast, roasts

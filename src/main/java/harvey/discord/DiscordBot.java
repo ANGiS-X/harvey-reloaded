@@ -108,7 +108,9 @@ public class DiscordBot extends ListenerAdapter implements ActiveUsers {
 					: event.getMessage().getMentionedMembers().stream().map(Member::getId).toList();
 			commands.handle(new Request(user, isPrivate ? room : event.getGuild().getId(), room, isPrivate, isAdmin,
 					event.getMessageId(), "discord:" + room + ":" + event.getMessageId(), command.name(), command.args(),
-					command.rawText(), mentioned, List.of()), reply);
+					command.rawText(), mentioned, List.of(),
+					command.name().equalsIgnoreCase("joke") && event.getMessage().getReferencedMessage() != null
+							? event.getMessage().getReferencedMessage().getContentRaw() : ""), reply);
 		}
 		catch (Exception e) {
 			errors.accept("command !" + command.name(), e);

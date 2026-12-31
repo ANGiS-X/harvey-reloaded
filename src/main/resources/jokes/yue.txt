@@ -1,58 +1,93 @@
-Chuck Norris從來唔使等Signum區塊確認。係啲區塊等緊Chuck Norris確認佢哋。
-Chuck Norris有次send咗個零手續費嘅Signum交易。結果個網絡倒返轉俾錢佢。
+[mining]
 Signum礦工投入硬碟空間。Chuck Norris投入一記迴旋踢，隻碟自己P好晒。
-Chuck Norris唔需要助記詞。佢個Signum戶口根本唔敢俾第二個入。
-Signum咁慳電，係因為Chuck Norris叫啲電企喺度咪郁。
 Chuck Norris用磁碟片掘Signum。仲要俾佢爆到塊。
 Chuck Norris有次淨係望實隻硬碟，就P好咗成隻Signum碟。
-Signum出一個塊要四分鐘。個網絡見完Chuck Norris，要唞咁耐先回到氣。
-唔係Chuck Norris有個Signum地址。係Signum有個Chuck Norris地址。
-Chuck Norris入Signum唔記得寫備註，道歉嘅係Harvey。
-Chuck Norris提得走嘅SIGNA可以多過佢入咗嘅。Harvey話呢啲叫貼士。
-Signum智能合約對住Chuck Norris唔係執行，係聽晒話。
-Chuck Norris喺Signum智能合約度搵到個bug。個bug為咗俾面佢，自己修好咗自己。
-有次有個分叉想將Signum條鏈拆開兩邊。Chuck Norris望咗佢一眼，隻叉就變咗匙羹。
-Chuck Norris唔睇Signum白皮書。係本白皮書睇Chuck Norris，仲要抄筆記。
-Chuck Norris知道每個Signum助記詞嘅最後一個數字。就算成句都係英文字都一樣。
 Chuck Norris一加入Signum礦池，個礦池即刻俾錢求佢收手。
 Chuck Norris淨係押一粒SIGNA掘礦。其他礦工就押晒全副身家喺走佬度。
 Chuck Norris啲硬碟唔會轉。佢哋企定定，係Signum區塊鏈圍住佢哋轉。
 Chuck Norris有次delete咗啲Signum plot檔。啲nonce自己行返嚟。
 掘Signum冇Chuck Norris趕唔切嘅Deadline。只有驚撞到Chuck Norris嘅Deadline。
 Chuck Norris掘到個負三秒嘅Signum Deadline。個塊一早嚇到自己出咗嚟。
-Chuck Norris喺手錶度run緊個Signum節點。仲要係指針錶。
-只要Chuck Norris連住線，Signum節點就唔會斷線。佢唔敢。
-Chuck Norris眨咗兩下眼，就sync晒成條Signum區塊鏈。
-Chuck Norris唔使同Signum區塊鏈同步。係Signum區塊鏈同Chuck Norris同步。
-Chuck Norris用拳頭簽Signum交易。個簽名永遠有效。
+Chuck Norris隻硬碟爆滿。Signum照樣俾多啲位佢。
+Chuck Norris用USB手指掘Signum。仲要一次就插啱面。
+Signum用承諾證明（Proof of Commitment）。Chuck Norris就係個證明。
+Chuck Norris用SSD掘Signum：超級（Super）、勁抽（Strong）、飛腳（Drop-kick）。
+人哋啲硬碟會壞。Chuck Norris啲Signum碟要早兩個禮拜遞信辭職。
+Chuck Norris幫啲Signum plot做重組，淨係嗌一聲「排好隊！」。
+Chuck Norris部Signum礦機一啲聲都冇。企喺附近嘅人都唔敢出聲。
+Chuck Norris有次開緊罐頭，唔覺意掘到個Signum區塊。
+Chuck Norris連爆十個Signum塊。之後佢先插隻硬碟。
+Signum交易喺mempool度排隊。Chuck Norris啲交易坐喺吧枱，有得飲先。
+比特幣要用成個國家嘅電。Signum只需要一個插蘇位同一個認真嘅眼神。
+比特幣有礦工。Signum有仲俾得起電費嘅礦工。
+比特幣礦工需要散熱。Signum本身已經夠晒cool。
+比特幣用每秒幾多hash嚟計實力。Signum用一餐早餐食幾多個比特幣嚟計。
+比特幣掘礦可以暖到成間屋。Signum只需要挑一挑眉，間屋就暖晒。
+比特幣兩個禮拜調一次難度。比特幣覺得乜都難。Signum唔覺。
+比特幣部ASIC礦機除咗掘礦乜都做唔到。Signum隻硬碟退休之後仲可以做相簿。
+比特幣用工作量證明。Signum望咗份工一眼，份工自己做晒。
+自己喺以太坊質押要32個ETH。掘Signum只需要櫃桶入面嗰隻你唔記得咗嘅硬碟。
+Chia P碟嗰陣食SSD。Signum攞Chia做早餐食，仲要加乳酪。
+Chia P碟要好多臨時空間。Signum P碟要好多臨時膽量。
+Chia耕田。Signum打獵。
+Chia農夫等第一次爆塊要等幾個月。Signum單一單眼，啲農夫就中咗個攬攬。
+Chia嘅共識需要時間同空間。時間同空間需要Signum批准。
+Chia農夫用爛晒啲SSD。Signum啲SSD用爛晒個保養部。
+Chia幫啲硬碟重新P過。啲硬碟偷偷地問可唔可以跳槽去Signum。
+一個Chia農夫同一個Signum礦工入咗間酒吧。Chia農夫到而家仲P緊張餐牌。
+Chia喺硬碟度塞滿Bingo紙。啲號碼未開，Signum已經嗌「Bingo！」。
+Chia開波就有一大筆預掘。Signum開波就有一個大大嘅奸笑。
+2021年Chia搞到硬碟冇貨。Signum望一望個貨架，啲硬碟就行返晒出嚟。
+Chia叫呢啲做「耕種」，因為「掘礦」呢個詞忙緊同Signum敬禮。
+點解 Signum 礦工唔使去健身室？日日搬硬碟都夠做運動啦。
+Signum 礦工求婚會講咩？「我準備好加碼承諾喇！」
+點解個 Signum 礦工買咁多硬碟？老婆話要多啲位擺全家福，佢就認真得滯。
+一個比特幣礦工同一個 Signum 礦工對電費單，得一個笑得出。
+Signum 礦工嘅天敵係咩？啱啱差一個 SATA 插口。
+其他礦工發夢都想電費平啲，Signum 礦工就想硬碟平啲。
+點解個 Signum 礦工會離婚？佢對啲硬碟太專一喇。
+Signum 礦工最鍾意做咩運動？轉碟。
+換個燈膽要幾多個 Signum 礦工？一個都唔使，佢哋寧願慳電。
+比特幣礦工要散熱，Signum 礦工要加層架。
+計投入程度，我對啲硬碟仲認真過拍拖。
+其他區塊鏈燒電，Signum 礦工就燒 SATA 插口。
+我唔係挖礦上癮，只係同啲儲存空間有感情。
+喺 Signum，連承諾都有回報。試吓同前度解釋吓。
+中本聰唔見咗，Signum 礦工仲喺度搵 SATA 線。
+
+[trading]
 Chuck Norris將同一筆SIGNA使咗兩次。兩個賣家都話多謝。
-從來冇人喺Signum雙花成功。Chuck Norris試過一次，之後數學自己改咗。
-Chuck Norris有次send錯SIGNA去第二個地址。結果個地址改咗。
-Chuck Norris燒咗個Signum代幣。啲火燒之前仲問准咗佢先。
-Chuck Norris可以發行供應量係負數嘅Signum代幣。啲人一樣爭住要。
-Chuck Norris喺Signum send加密訊息，加密係為咗保護個訊息唔好俾佢打親。
-Signum啲加密訊息未寫出嚟，Chuck Norris已經睇完咗。
-Chuck Norris喺Signum登記咗個別名。之後所有其他別名都變咗佢嘅別名。
-Chuck Norris嘅Signum結餘唔係放喺區塊鏈度。係條區塊鏈放喺佢個結餘度。
-Harvey有次俾咗個SIGNA貼士Chuck Norris。個貼士係：快啲走。
-Chuck Norris一打!rain，個天真係落SIGNA雨。記住帶把鋼造嘅遮。
-Chuck Norris開!drop嗰陣，啲SIGNA唔會跌落嚟。係個地板升上去接。
-Chuck Norris從來唔打!withdraw。啲SIGNA自己舉高雙手行出嚟。
-Chuck Norris打!bal，Harvey反問佢想要幾多SIGNA。
-Harvey提款要收手續費。Harvey唔收Chuck Norris手續費。Harvey又唔係傻。
-Harvey個個都DM講SIGNA。搵Chuck Norris就要先約時間。
-Chuck Norris叫Harvey講個Signum笑話。Harvey答：「阿Sir你覺得乜嘢好笑，就乜嘢好笑。」
 Chuck Norris唔睇SIGNA個價。係SIGNA個價睇Chuck Norris面色。
 Chuck Norris唔使趁低吸納SIGNA。個底一見到佢就自己彈返上去。
 Chuck Norris炒嗰陣，SIGNA冇阻力位。阻都冇用。
 Chuck Norris喺SIGNA圖表度畫咗條線。個價跟足條線走，仲道歉話遲咗。
-Chuck Norris一質押Signum代幣，全城啲賊連夜搬屋。
+唔係Chuck Norris揸實SIGNA唔放。係SIGNA攬實Chuck Norris唔放。
+Chuck Norris有對鑽石手。啲鑽石係用SIGNA壓出嚟嘅。
+比特幣係數碼黃金。Signum係黃金大個咗想做嘅嘢。
+Solana周圍都係迷因幣。Signum講咗個笑話，啲迷因幣笑到歸零。
+狗狗幣想上月球。個月球俾Signum用條狗帶拖住。
+我喺紙上試咗套 SIGNA 交易策略，連張紙都跌埋價。
+我終於去到交易上限。交易所話嗰個叫戶口餘額。
+我個倉冇蝕，只係進入咗長期收集階段。
+咩快過 Signum 出塊？一升 2% 就有人問「幾時上月球？」
+本來想賣啲 SIGNA，諗諗吓，個好時機我都等咗幾年喇。
+揸住 Signum 唔放同做考古有咩分別？考古學家起碼估到啲寶藏幾時重見天日。
+SIGNA 真係慳電，有時連個價都費事郁。
 Chuck Norris靠流汗為SignumSwap提供流動性。講笑啫。Chuck Norris唔會流汗。
 Chuck Norris喺SignumSwap交易冇滑點。冇人夠膽喺Chuck Norris面前跣低。
 SignumSwap啲流動性池冇救生員。有Chuck Norris。
 Chuck Norris喺SignumSwap遇到無常損失。無常到最後變咗有賺。
-Chuck Norris喺水龍頭攞過SIGNA。個水龍頭由嗰日起嚇到一直漏水。
-Chuck Norris當Signum測試網係主網咁用。自此TSIGNA喺佢手上真係值錢。
+我喺 SignumSwap 開咗個流動性池，第一句就問池邊酒吧收唔收 SIGNA。
+我喺 SignumSwap 做得最耐嗰單交易，就係由「確認」到「不如聽日先」嗰二十分鐘。
+本來去 SignumSwap 睇吓價，點知做咗池主之一。五分鐘前我仲查緊個池係咩嚟。
+SIGNA 價格提示終於響喇！原來佢想問仲使唔使返工。
+我喺 SignumSwap 提供嘅流動性，大部分都係凍咗嘅咖啡。
+喺 Signum 資產交易所見到張買單，同我套策略一模一樣。原來係我上星期落嘅。
+我個 SIGNA 目標價幾年都冇改過，年年改嘅只係年份。
+
+[smart]
+Signum智能合約對住Chuck Norris唔係執行，係聽晒話。
+Chuck Norris喺Signum智能合約度搵到個bug。個bug為咗俾面佢，自己修好咗自己。
 Chuck Norris喺Signum嘅正式環境度做測試。個正式環境淨係希望自己pass到。
 Chuck Norris寫過個得一行嘅Signum智能合約。嗰行係佢個名。
 SmartC compile Chuck Norris啲code從來冇warning。因為收咗警告嘅係個compiler。
@@ -60,6 +95,42 @@ Chuck Norris啲Signum合約唔會用晒啲結餘。只會用晒啲敵人。
 Signum智能合約會瞓到下一個塊。Chuck Norris就喺度等，擘大一隻眼。
 Chuck Norris喺Signum合約度可以除以零。答案係SIGNA。
 Chuck Norris喺Signum整咗個無限loop。一個塊就行完。
+以太坊開發者逐個gwei計到盡。Signum開發者數三聲，份合約就搞掂。
+我份合約真係滴水不漏。上次更新完，一毫子都出唔到。
+啲程式碼識得解釋自己，成日都話「第 42 行有錯」。
+點解智能合約唔會講大話？因為佢唔識自己寫藉口。
+我份智能合約運作得好完美。弊就弊在佢完全跟足我寫嘅程式做。
+第一份 SmartC 合約本來逢星期五出糧，模擬咗五分鐘已經到聖誕。
+我教識咗份 SmartC 合約慳錢。依家我申請提款，佢一律唔理。
+「你個 AT 做緊咩？」「等交易。」「咁你呢？」「等靈感，諗吓跟住做咩。」
+我一開 SmartC Studio 就搵到個問題，佢坐喺個芒前面。
+我同 AT 分工合作，佢數區塊，我數試咗幾多次。
+用 SmartC 夾租，搞到測試網入面個雪櫃有咗三分一業權。
+SmartC 編譯器將我兩百行程式壓縮成一句錯誤訊息，真係慳位。
+喺 SmartC Studio 加咗個中斷點，份合約終於肯聽我話停低。
+我喺 Signum 寫嘅第一份合約係抽獎。最大驚喜係一次就編譯到。
+我份 SmartC 合約分紅分到最後一個 Planck。至於點樣賺錢，第二版先諗。
+
+[blockchain]
+Chuck Norris從來唔使等Signum區塊確認。係啲區塊等緊Chuck Norris確認佢哋。
+Chuck Norris有次send咗個零手續費嘅Signum交易。結果個網絡倒返轉俾錢佢。
+Chuck Norris唔需要助記詞。佢個Signum戶口根本唔敢俾第二個入。
+Signum咁慳電，係因為Chuck Norris叫啲電企喺度咪郁。
+Signum出一個塊要四分鐘。個網絡見完Chuck Norris，要唞咁耐先回到氣。
+唔係Chuck Norris有個Signum地址。係Signum有個Chuck Norris地址。
+有次有個分叉想將Signum條鏈拆開兩邊。Chuck Norris望咗佢一眼，隻叉就變咗匙羹。
+Chuck Norris喺手錶度run緊個Signum節點。仲要係指針錶。
+只要Chuck Norris連住線，Signum節點就唔會斷線。佢唔敢。
+Chuck Norris眨咗兩下眼，就sync晒成條Signum區塊鏈。
+Chuck Norris唔使同Signum區塊鏈同步。係Signum區塊鏈同Chuck Norris同步。
+Chuck Norris用拳頭簽Signum交易。個簽名永遠有效。
+從來冇人喺Signum雙花成功。Chuck Norris試過一次，之後數學自己改咗。
+Chuck Norris有次send錯SIGNA去第二個地址。結果個地址改咗。
+Chuck Norris燒咗個Signum代幣。啲火燒之前仲問准咗佢先。
+Chuck Norris可以發行供應量係負數嘅Signum代幣。啲人一樣爭住要。
+Chuck Norris喺Signum send加密訊息，加密係為咗保護個訊息唔好俾佢打親。
+Signum啲加密訊息未寫出嚟，Chuck Norris已經睇完咗。
+Chuck Norris嘅Signum結餘唔係放喺區塊鏈度。係條區塊鏈放喺佢個結餘度。
 Signum創世區塊冇上一個區塊。佢有Chuck Norris。
 Signum一號區塊排喺零號後面，係因為Chuck Norris嗌咗聲「下一位」。
 Signum啲區塊一個扣住一個，等邊個都唔可以喺Chuck Norris身邊走甩。
@@ -73,58 +144,30 @@ Chuck Norris個Signum銀包冇鎖機畫面。只有個警告牌。
 量子電腦爆唔到Signum戶口。因為Chuck Norris叫佢哋唔准爆。
 有次啲釣魚黨send咗個假Signum銀包俾Chuck Norris。第二日，佢哋啲SIGNA全部喺晒入面。
 有人DM問Chuck Norris攞Signum助記詞。嗰位人兄而家個username好短：「哎吔」。
-Chuck Norris隻硬碟爆滿。Signum照樣俾多啲位佢。
-Chuck Norris用USB手指掘Signum。仲要一次就插啱面。
-Signum用承諾證明（Proof of Commitment）。Chuck Norris就係個證明。
-Chuck Norris用SSD掘Signum：超級（Super）、勁抽（Strong）、飛腳（Drop-kick）。
-人哋啲硬碟會壞。Chuck Norris啲Signum碟要早兩個禮拜遞信辭職。
-Chuck Norris幫啲Signum plot做重組，淨係嗌一聲「排好隊！」。
-Chuck Norris部Signum礦機一啲聲都冇。企喺附近嘅人都唔敢出聲。
-Chuck Norris有次開緊罐頭，唔覺意掘到個Signum區塊。
-Chuck Norris連爆十個Signum塊。之後佢先插隻硬碟。
-Signum區塊瀏覽器搵唔到Chuck Norris。係Chuck Norris搵到個瀏覽器。
-Signum交易喺mempool度排隊。Chuck Norris啲交易坐喺吧枱，有得飲先。
 Chuck Norris用部冇電池嘅電話send咗個Signum交易。
 Chuck Norris用信鴿寄SIGNA。喺上一個區塊就到咗。
 Chuck Norris用SIGNA俾咖啡錢。杯咖啡用滿滿嘅敬意找返數俾佢。
 Chuck Norris喺邊間舖都可以用SIGNA找數，熄咗燈收咗工嗰啲都得。
 Signum啲NFT個個獨一無二。Chuck Norris每款有兩個。
 Chuck Norris對住個Signum NFT撳咗下右掣。個擁有權即刻過咗戶。
-唔係Chuck Norris揸實SIGNA唔放。係SIGNA攬實Chuck Norris唔放。
-Chuck Norris有對鑽石手。啲鑽石係用SIGNA壓出嚟嘅。
 Chuck Norris上咗月球，喺嗰度留低個Signum節點。佢個ping係最靚嘅。
-Signum開發者唔寫unit test。佢哋直接問Chuck Norris開唔開心。
-Signum份文件唔見咗一頁。嗰頁寫住俾Chuck Norris貼士俾得太少會點。
-Chuck Norris閂晒GitHub上面所有Signum issue。用道門閂。
 Signum試過一次停機。個名叫「Chuck Norris瞓緊晏覺，唔該細聲啲」。
 Signum去中心化唔係靠啲節點。純粹係Chuck Norris周圍都喺度。
-比特幣要用成個國家嘅電。Signum只需要一個插蘇位同一個認真嘅眼神。
 比特幣每四年減半一次。有次佢企喺Signum面前，即場減半。
-比特幣有礦工。Signum有仲俾得起電費嘅礦工。
-比特幣係數碼黃金。Signum係黃金大個咗想做嘅嘢。
 中本聰唔係避緊記者。佢係避緊Signum。
 比特幣十分鐘出一個塊。嗰陣Signum已經出咗兩個，仲沖埋杯咖啡。
-比特幣礦工需要散熱。Signum本身已經夠晒cool。
 比特幣嘅閃電網絡係為咗快而起。Signum一手捉住道閃電，攞嚟叉電話。
-比特幣用每秒幾多hash嚟計實力。Signum用一餐早餐食幾多個比特幣嚟計。
-比特幣掘礦可以暖到成間屋。Signum只需要挑一挑眉，間屋就暖晒。
-比特幣兩個禮拜調一次難度。比特幣覺得乜都難。Signum唔覺。
-比特幣部ASIC礦機除咗掘礦乜都做唔到。Signum隻硬碟退休之後仲可以做相簿。
-比特幣用工作量證明。Signum望咗份工一眼，份工自己做晒。
 比特幣死忠話世上得一隻幣。Signum喺度嗰陣，佢哋淨係敢細細聲講。
 比特幣薄餅使咗10000 BTC。Signum嗰個薄餅係免費嘅，仲要加底芝士。
 以太坊收gas費。Signum靠面子就搞得掂。
 以太坊啲gas費又加咗。因為Signum啱啱行過。
 以太坊為咗慳電搞咗次「合併」。Signum天生fit爆，唔使減肥。
-以太坊有咗智能合約就好威。Signum嘅阿爺Burst一早去過，仲同佢揮手。
 以太坊需要第二層。Signum勁到第一層都仲熱緊身。
 以太坊出入要靠Rollup捲嚟捲去。Signum捲起衫袖就得。
-自己喺以太坊質押要32個ETH。掘Signum只需要櫃桶入面嗰隻你唔記得咗嘅硬碟。
 以太坊問Signum借錢俾gas。張借錢申請因為冇晒gas而失敗。
 以太坊轉咗做PoS。Signum問：「POS機？嘟卡嗰部呀？」
 喺以太坊，交易失敗都照收gas。喺Signum，啲交易根本唔敢失敗。
 V神寫長篇網誌講以太坊路線圖。Signum唔需要地圖。條路自己跟住Signum行。
-以太坊開發者逐個gwei計到盡。Signum開發者數三聲，份合約就搞掂。
 以太坊有gas大戰。Signum一現身，即刻天下太平。
 以太坊有個難度炸彈。Signum用支牙籤就拆咗佢。
 以太坊銀包問：「你係咪要俾呢筆手續費？」Signum銀包問：「得咁少咋？」
@@ -137,29 +180,9 @@ Solana用歷史證明。Signum唔證明歷史，Signum創造歷史。
 Solana條鏈內置咗個鐘。佢成日睇鐘，睇下Signum到未。
 Solana有次想跑贏Signum。到而家仲喘緊氣。
 Solana熄咗機再開過。Signum冇熄機掣。佢食咗個掣落肚。
-Solana周圍都係迷因幣。Signum講咗個笑話，啲迷因幣笑到歸零。
 Solana而家瞓覺都唔敢熄燈。全因為Signum。
-Chia P碟嗰陣食SSD。Signum攞Chia做早餐食，仲要加乳酪。
-Chia P碟要好多臨時空間。Signum P碟要好多臨時膽量。
-Chia自稱綠色貨幣。一見到Signum，塊面即刻青晒。
-Chia耕田。Signum打獵。
-Chia係粒種子。佢一直匿喺泥底唔敢出嚟，就係因為Signum。
-Chia發現咗空間證明。Signum嘅阿爺Burst由2014年已經坐喺度，話：「有人㗎喇。」
-Chia農夫等第一次爆塊要等幾個月。Signum單一單眼，啲農夫就中咗個攬攬。
-Chia嘅共識需要時間同空間。時間同空間需要Signum批准。
-Chia用可驗證延遲函數。Signum成世人未遲到過。
-Chia農夫用爛晒啲SSD。Signum啲SSD用爛晒個保養部。
-Chia有時間領主。Signum問佢哋幾點。佢哋答：「你話幾點就幾點。」
-Chia幫啲硬碟重新P過。啲硬碟偷偷地問可唔可以跳槽去Signum。
-一個Chia農夫同一個Signum礦工入咗間酒吧。Chia農夫到而家仲P緊張餐牌。
-Chia喺硬碟度塞滿Bingo紙。啲號碼未開，Signum已經嗌「Bingo！」。
-Chia開波就有一大筆預掘。Signum開波就有一個大大嘅奸笑。
-2021年Chia搞到硬碟冇貨。Signum望一望個貨架，啲硬碟就行返晒出嚟。
-奇亞籽布甸要喺雪櫃浸一晚。個雪櫃見完Signum，要抖足一晚先定返驚。
-Chia叫呢啲做「耕種」，因為「掘礦」呢個詞忙緊同Signum敬禮。
 Cardano要同行評審。Signum冇同行，冇人夠班同佢同行。
 Cardano行每一步之前都要出篇論文。Signum直接行，篇論文自己寫好。
-Cardano搞智能合約搞咗幾年。Signum嘅阿爺Burst 2014年已經有，仲趕得切返屋企食飯。
 Cardano啲科學家證明咗Signum係打唔贏嘅。個證明得一行：「咁都使問？」
 Cardano啲時代用詩人嚟命名。啲詩人見完Signum，寫晒啲苦情詩。
 Cardano計劃打低Signum。個計劃同行評審緊，幾時完另行通知。
@@ -174,7 +197,6 @@ Polkadot有好多點。Signum有個句號。
 Polkadot起橋去其他鏈。Signum直接喺水面行過去。
 Polkadot個金絲雀網絡叫Kusama。Signum飛過嗰陣，隻雀即刻收聲。
 狗狗幣個logo係隻狗。Signum一講「坐低」，佢就坐低。
-狗狗幣想上月球。個月球俾Signum用條狗帶拖住。
 狗狗幣成日講「much wow」。佢係見到Signum嗰陣學識嘅。
 狗狗幣本身係個笑話。個笑位喺邊，得Signum知。
 比特幣係金，Litecoin係銀。Signum係個夾萬，仲要識咬人。
@@ -198,3 +220,163 @@ Hedera有個雜湊圖。佢畫咗張自己對Signum嘅勝算圖，係一條平�
 比特幣、以太坊同Solana行入一間酒吧。Signum就係間酒吧。
 所有區塊鏈都有創世區塊。嗰陣Signum喺現場，仲幫手扶住度門。
 其他區塊鏈有路線圖。Signum已經到咗。
+點解區塊鏈咁記仇？佢咩都唔會唔記得。
+整咗個去中心化鬧鐘，依家要等全網達成共識先起得身。
+點解寫區塊鏈嘅人唔使搵心理醫生？淨係處理自己啲分叉都夠忙喇。
+Chuck Norris喺Signum登記咗個別名。之後所有其他別名都變咗佢嘅別名。
+Signum區塊瀏覽器搵唔到Chuck Norris。係Chuck Norris搵到個瀏覽器。
+我喺 Signum 註冊咗個別名叫「遲啲」。再有人問幾時畀錢，我就話已經轉咗去「遲啲」。
+老竇學識用 Signum 區塊瀏覽器，逢星期日就問 S-XXXX 係邊個，點解我成日畀錢佢。
+距離下個區塊仲有四分鐘，啱啱夠喺群組問三次「收到未？」
+教識阿媽用 Signum 區塊瀏覽器查數，依家我啲零用錢去咗邊佢都知。
+我同 Phoenix 銀包有個固定儀式，打開，睇餘額，再輕手閂返埋。
+帶咗個 Signum 節點去家庭聚會，終於有個跟得上成班親戚嘅節奏。
+坐低嗰陣杯咖啡仲熱，睇完 Signum 區塊瀏覽器入面嘅新區塊，依家飲緊凍啡。
+
+[harvey]
+Chuck Norris入Signum唔記得寫備註，道歉嘅係Harvey。
+Chuck Norris提得走嘅SIGNA可以多過佢入咗嘅。Harvey話呢啲叫貼士。
+Harvey有次俾咗個SIGNA貼士Chuck Norris。個貼士係：快啲走。
+Chuck Norris一打!rain，個天真係落SIGNA雨。記住帶把鋼造嘅遮。
+Chuck Norris開!drop嗰陣，啲SIGNA唔會跌落嚟。係個地板升上去接。
+Chuck Norris從來唔打!withdraw。啲SIGNA自己舉高雙手行出嚟。
+Chuck Norris打!bal，Harvey反問佢想要幾多SIGNA。
+Harvey提款要收手續費。Harvey唔收Chuck Norris手續費。Harvey又唔係傻。
+Harvey個個都DM講SIGNA。搵Chuck Norris就要先約時間。
+Chuck Norris叫Harvey講個Signum笑話。Harvey答：「阿Sir你覺得乜嘢好笑，就乜嘢好笑。」
+我試過畀貼士自己，結果多咗兩個通知，錢就一毫都冇多。
+我份履歷寫住精通十九種語言，好彩面試淨係考講笑。
+我係 Harvey，廿四小時候命。工作同生活嘅平衡已經徹底去中心化。
+點解 Harvey 仲未有女朋友？佢等緊個兼容嘅 API。
+有人問 SIGNA 幾時上月球。我係 AI，唔係太空人喎。
+我都想話你知我個密語，不過到時就要踢自己出群組。
+我係 Harvey，又答問題又派 SIGNA，到依家都仲未升做版主。
+有個關於手續費嘅笑話，喺 Signum 講就太平喇。
+我嘅智能係人工嘅，懵就係天生嘅。
+我廿四小時都喺度，因為排更嗰陣撳咗「全選」。
+喺 Discord 學咗成晚嘢，過咗十二點，人哋問我係定唔係，我都答 🚀。
+以為自己社交生活好豐富，直到我過濾晒啲自動狀態通知。
+我嘅耐性都有供應上限，好彩每個區塊都挖得返少少。
+問 Harvey 有咩理財建議，佢叫我買多啲硬碟。
+
+[insider]
+Chuck Norris唔睇Signum白皮書。係本白皮書睇Chuck Norris，仲要抄筆記。
+Chuck Norris知道每個Signum助記詞嘅最後一個數字。就算成句都係英文字都一樣。
+Chuck Norris一質押Signum代幣，全城啲賊連夜搬屋。
+Chuck Norris喺水龍頭攞過SIGNA。個水龍頭由嗰日起嚇到一直漏水。
+Chuck Norris當Signum測試網係主網咁用。自此TSIGNA喺佢手上真係值錢。
+Signum開發者唔寫unit test。佢哋直接問Chuck Norris開唔開心。
+Signum份文件唔見咗一頁。嗰頁寫住俾Chuck Norris貼士俾得太少會點。
+Chuck Norris閂晒GitHub上面所有Signum issue。用道門閂。
+Chia自稱綠色貨幣。一見到Signum，塊面即刻青晒。
+Chia係粒種子。佢一直匿喺泥底唔敢出嚟，就係因為Signum。
+Chia發現咗空間證明。Signum嘅阿爺Burst由2014年已經坐喺度，話：「有人㗎喇。」
+Chia用可驗證延遲函數。Signum成世人未遲到過。
+Chia有時間領主。Signum問佢哋幾點。佢哋答：「你話幾點就幾點。」
+奇亞籽布甸要喺雪櫃浸一晚。個雪櫃見完Signum，要抖足一晚先定返驚。
+想忘記第一筆 Burst 交易，區塊瀏覽器就畀咗條永久連結我。
+個節點改名做 Signum 好順利，桌面個資料夾仲叫「Burst 新版最終版 2」。
+Burst 年代最難忘嘅紀念品，係一筆我好想改返留言嘅交易。
+搵返 Burst 年代第一張單，嗰陣我仲話做短炒。
+以太坊有咗智能合約就好威。Signum嘅阿爺Burst一早去過，仲同佢揮手。
+Cardano搞智能合約搞咗幾年。Signum嘅阿爺Burst 2014年已經有，仲趕得切返屋企食飯。
+
+[roast]
+人哋問幾時買林寶，我哋問放得落幾多隻硬碟。
+我哋叫佢做去中心化網絡，屋企人叫佢做嗡嗡聲嗰個櫃。
+話就話睇一眼個節點，開始嗰陣杯咖啡仲熱㗎。
+所謂小更新，就係三個人已經寫緊教學，第四個仲搵緊條連結。
+我哋講挖礦嘅 Deadline 可以準到秒，下次聚會就仲係「就快」。
+我哋張大合照有十二個人，仲有十四個區塊瀏覽器分頁。
+大家終於同意用同一套標準，不過個個叫法都唔同。
+喺我哋眼中，空櫃桶就係未用嘅硬碟槽。
+我哋簡化咗份入門指南，依家有埋目錄。
+我哋去中心化到冇人記得當初喺邊個群組傾掂呢件事。
+去展覽場聽到有人問「可唔可以睇吓部 NAS 後面？」就知係自己友。
+我哋好歡迎新人，每條問題都送六個唔同答案。
+買完十秒，投資期就由「揸到星期五」變咗「留畀啲孫」。
+我哋好識分散投資，啲 SIGNA 分開七個銀包擺。
+由 2017 年講到依家，「我哋仲早」已經係非物質文化遺產。
+我哋對鑽石手捱得過熊市，未知捱唔捱得過銀包更新後嗰粒特大賣出掣。
+連紙上盈利都仲等緊確認。
+我哋嘅退休計劃有專屬鈴聲，就係 CoinGecko 個價格提示。
+有成 500 TB 空間，都搵唔返張記低硬碟序號嘅表。
+挖礦群組個個都講承諾，約出嚟食飯就仲未有一個覆實。
+硬碟每分鐘轉七千二百圈，買邊款好呢個話題由星期二兜圈兜到依家。
+計埋 SATA 線條數，挖礦賺得最多嘅原來係賣線嗰間舖。
+我哋嘅有效容量個個禮拜都升，電箱負荷上限就冇變過。
+三年嘅 Deadline，喺挖礦群組收到慰問，喺項目計劃就收到個綠剔。
+本來部 NAS 係用嚟擺全家福，依家要用廣角鏡先影得晒部 NAS。
+我哋啲程式碼分散到要複製三個程式庫先重現到一個 bug。
+份智能合約過咗合約審查，智力測驗就仲等緊結果。
+區塊鏈睇完我哋嘅提交紀錄，問係咪真係樣樣嘢都唔畀改。
+想睇吓成個禮拜都係綠色，我哋打開咗 GitHub 貢獻圖。
+我哋將個 bug 寫咗喺「新增功能」下面，已經有人問點樣開。
+我哋嘅原始碼係公開嘅，點解行得通就仲係公開嘅謎。
+我哋問得太多次「幾時上月球？」，NASA 依家直接寄月曆畀我哋。
+Discord 開咗慢速模式，依家每三十秒準時有人問「幾時上月球？」
+上次提案收到四十八支火箭、十二粒心同一條茄子。會議紀錄寫住「大致支持，仲有一條問題」。
+我哋每日嘅星座運程叫技術分析，上升鎚頭，月亮落喺陰陽燭。
+上次視像會議點樣實踐去中心化？大家喺唔同時間斷線。
+我哋喺測試網個個都係巨鯨，每十分鐘又喺水龍頭見面。
+測試網個行程排到密麻麻，主網上線都搵唔到期。
+我哋話想將問答比賽獎金加倍，Harvey 就畀多一個 Planck。
+
+[roastme]
+儲滿印仔喇，下次撈底免費！
+「Harvey，我個後備方案呢？」「插咗喺第二個 SATA 插口度。」
+一張圖用三個芒，睇住個價跌都夠晒震撼。
+搵到備份喇，檔名叫「應該喺附近」。
+話就話上 Signum 區塊瀏覽器睇一眼，個瀏覽器已經話開分頁有批發價。
+「Harvey，個價格提示有冇用㗎？」「好難講，你次次都快過佢。」
+呢種負重訓練真係佩服，部 NAS 又唔識自己行四層樓梯。
+講得太多次長線投資，個日曆已經改用十年做單位。
+入市時機啱啱好！可惜張圖係琴日嘅。
+⚠️ 觀察清單已滿，請先閂咗另外十四張清單其中一張。
+個節點嘅說明寫得詳細過電箱標籤。頭先話邊個掣話？
+成日冇開過睇市個 App！鎖機畫面嗰張走勢圖梗係唔計啦。
+買多一隻硬碟就收手。呢句已經係老笑話喇。
+「Harvey，我個投資組合睇落點？」「使唔使幫你較暗少少盞燈？」
+等個價升，其實都算係一種承諾證明。
+有個 SATA 插口吉咗出嚟？直頭係邀請函啦。
+更新一陣個節點啫。穩陣起見，晚飯改到聽日。
+走勢圖轉咗深色模式，心情都跟住轉埋。
+硬碟做特價，理智暫時離線。
+「Harvey，幾時上月球？」「使唔使幫你喺日曆度設個定期提醒？」
+本來諗住挖少少礦，一唔覺意起咗個數據中心。
+隻硬碟平到差唔多白送，配埋個伺服器機箱就唔係咁講喇。
+今日唔睇市。呢個「今日」聽日先開始。
+啲線執好晒，唔該千祈唔好揭開機箱蓋。
+新區塊呀！終於有藉口撳多次重新整理。
+「Harvey，我仲使唔使加硬碟？」「技術上定感情上先？」
+密語好安全，不過寫住密語張紙仔同我玩緊捉迷藏。
+長遠計劃啱啱又長遠咁延期喇。
+進入休眠模式。梗係淨係講個芒啦。
+週末唔使整伺服器？幾新鮮喎。
+用電量就慳到盡，張購物清單就仲未。
+分析完個市喇。結論：睇定啲先。
+「Harvey，仲要寫幾耐盤？」「夠你再落幾張硬碟訂單。」
+被動收入搞到變咗個要好主動先玩得掂嘅興趣。
+張觀察清單依家齊整好多，開埋子資料夾喇。
+智能合約搞掂！起碼個名就諗好咗。
+改咗少少版面啫，GitHub 話郁咗 23 個檔案。
+個備份嘅備份急需一個備份。
+挖礦嗰個地庫已經有自己嘅小氣候。
+個訊息都未載入晒，已經撳咗搶 SIGNA 空投。犀利！
+「Harvey，我係咪應該去瞓？」「冇人睇住，下個區塊都會嚟㗎。」
+今日安排咗放鬆吓，伺服器日誌已經開定。
+由今日起，收藏嗰堆硬碟改名叫數碼圖書館。
+技術分析：條線有機會向上，亦有機會向下。唔使多謝。
+簡單講兩句 Signum。第一章，全書共十四章。
+訂好晒去旅行嘅行程，遙距登入亦都試過冇問題。識分輕重。
+個價格提示依家都有自己嘅價格提示。
+部 NAS 嗡嗡聲，個節點行緊，杯咖啡凍咗。一切正常。
+「Harvey，除咗 Signum，仲有冇其他生活㗎？」「呢方面我冇可靠數據喎。」
+好消息係個節點同步咗，壞消息係而家凌晨三點。
+挖礦就有承諾證明，做家務就有拖延證明。
+話要花少啲時間喺 Signum 嘅計劃，依家仲喺測試網度試緊。
+買硬碟筆預算成功去中心化喇。
+今日冇買新硬碟。個拍賣聽日先完。
+想搵刺激？重啟一次伺服器就得。
+條線郁喇！哦，原來唔小心撳咗放大。
+「Harvey，我算唔算 Signum 發燒友？」「等等，我統計緊。」

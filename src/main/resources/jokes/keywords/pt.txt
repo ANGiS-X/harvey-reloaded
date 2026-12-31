@@ -1,0 +1,7 @@
+mining = mineração, minerador, mineradores, minerar, disco rígido, discos rígidos, espaço em disco
+trading = preço, preços, comprar, vender, cotação, gráfico, mercado, corretora
+smart = contrato, contratos, contrato inteligente, contratos inteligentes, compilador, depuração
+blockchain = cadeia de blocos, nó, nós da rede, bloco, blocos, transação, transações, carteira, sincronização
+harvey = gorjeta, gorjetas, saque, sacar
+insider = época do burst, comunidade signum
+roast = zoa a comunidade, zoe a comunidade

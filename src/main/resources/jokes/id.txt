@@ -1,58 +1,93 @@
-Chuck Norris nggak nungguin konfirmasi blok Signum. Blok-bloknya yang nunggu dikonfirmasi Chuck Norris.
-Chuck Norris pernah kirim transaksi Signum tanpa fee. Malah jaringannya yang bayar dia.
+[mining]
 Miner Signum commit ruang disk. Chuck Norris commit satu tendangan putar, terus disknya nge-plot sendiri.
-Chuck Norris nggak butuh passphrase. Akun Signum-nya terlalu takut buat ngebolehin orang lain masuk.
-Signum hemat energi karena Chuck Norris nyuruh listriknya diam di tempat.
 Chuck Norris mining Signum pakai disket. Dan dia dapat bloknya.
 Chuck Norris pernah nge-plot harddisk Signum cuma dengan melototinnya.
-Waktu blok Signum itu empat menit. Selama itulah jaringan butuh buat pulih dari Chuck Norris.
-Chuck Norris nggak punya alamat Signum. Signum yang punya alamat Chuck Norris.
-Kalau Chuck Norris lupa isi memo pas deposit Signum, Harvey yang minta maaf.
-Chuck Norris bisa withdraw SIGNA lebih banyak dari depositnya. Kata Harvey, itu tip.
-Smart contract Signum nggak dieksekusi buat Chuck Norris. Mereka nurut.
-Chuck Norris nemu bug di smart contract Signum. Bugnya benerin diri sendiri saking hormatnya.
-Sebuah fork pernah nyoba membelah chain Signum. Chuck Norris ngelirik, garpunya langsung jadi sendok.
-Chuck Norris nggak baca whitepaper Signum. Whitepaper-nya yang baca Chuck Norris sambil nyatet.
-Chuck Norris tahu angka terakhir semua passphrase Signum. Termasuk yang isinya kata-kata.
 Kalau Chuck Norris gabung mining pool Signum, pool-nya bayar dia biar berhenti.
 Chuck Norris commit satu SIGNA buat mining. Miner lain commit buat kabur.
 Harddisk Chuck Norris nggak muter. Harddisknya diam, blockchain Signum yang muterin dia.
 Chuck Norris pernah hapus file plot Signum-nya. Nonce-nya balik sendiri.
 Nggak ada deadline di mining Signum yang nggak bisa dikalahin Chuck Norris. Deadline-lah yang punya Chuck Norris.
 Chuck Norris dapat deadline Signum minus tiga detik. Bloknya udah ke-mining duluan saking takutnya.
-Chuck Norris jalanin node Signum di jam tangannya. Jam tangannya analog.
-Node Signum nggak pernah offline selama Chuck Norris terhubung. Mana berani.
-Chuck Norris sync seluruh blockchain Signum cukup dengan kedip dua kali.
-Chuck Norris nggak sync ke blockchain Signum. Blockchain Signum yang sync ke Chuck Norris.
-Chuck Norris tanda tangan transaksi Signum pakai tinju. Tanda tangannya selalu valid.
+Harddisk Chuck Norris udah penuh. Signum tetap ngasih dia ruang tambahan.
+Chuck Norris mining Signum pakai flashdisk. Sekali colok langsung pas.
+Signum pakai Proof of Commitment. Chuck Norris buktinya.
+Chuck Norris mining Signum pakai SSD: Sepakan Super Dahsyat.
+Harddisk orang lain bisa rusak. Harddisk Signum Chuck Norris ngajuin resign dua minggu sebelumnya.
+Chuck Norris defrag plot Signum-nya dengan teriak "Baris!".
+Rig mining Signum Chuck Norris nggak ada suaranya. Orang di dekatnya juga nggak.
+Chuck Norris pernah nggak sengaja mining satu blok Signum pas lagi buka kaleng.
+Chuck Norris menang sepuluh blok Signum berturut-turut. Habis itu baru dia colok harddisknya.
+Transaksi Signum ngantre di mempool. Transaksi Chuck Norris duduk di bar dan dilayani duluan.
+Bitcoin butuh listrik satu negara. Signum cuma butuh colokan dan tatapan serius.
+Bitcoin punya miner. Signum punya miner yang masih sanggup bayar tagihan listrik.
+Miner Bitcoin butuh pendingin. Signum mah udah cool.
+Bitcoin ngukur kekuatannya pakai hash per detik. Signum ngukurnya pakai berapa Bitcoin per sarapan.
+Bitcoin bisa manasin satu rumah. Signum cukup angkat satu alis, langsung anget.
+Difficulty Bitcoin disesuaikan tiap dua minggu. Bitcoin ngerasa semuanya susah. Signum nggak.
+ASIC Bitcoin nggak bisa dipakai selain buat mining. Harddisk Signum pensiun terus jadi album foto.
+Bitcoin pakai Proof of Work. Signum ngelirik kerjaannya, kerjaannya kelar sendiri.
+Buat staking sendiri di Ethereum butuh 32 ETH. Buat mining Signum cukup harddisk yang kelupaan di laci.
+Chia makan SSD pas nge-plot. Signum makan Chia buat sarapan, pakai yogurt.
+Plot Chia butuh banyak ruang sementara. Plot Signum butuh banyak keberanian sementara.
+Chia bertani. Signum berburu.
+Farmer Chia nunggu menang pertama sampai berbulan-bulan. Signum ngedip, farmernya menang pelukan.
+Chia butuh ruang dan waktu buat konsensusnya. Ruang dan waktu butuh izin dari Signum.
+Farmer Chia bikin SSD mereka jebol. SSD Signum bikin bagian garansi yang jebol.
+Chia nge-plot ulang harddisknya. Harddisknya diam-diam nanya boleh pindah ke Signum nggak.
+Farmer Chia dan miner Signum masuk warung. Farmer Chia-nya masih nge-plot pesanannya.
+Chia ngisi harddisk pakai kartu bingo. Signum teriak "Bingo!" sebelum angkanya diundi.
+Chia mulai dengan premine gede. Signum mulai dengan nyengir gede.
+Chia bikin harddisk langka di 2021. Signum ngelirik raknya, harddisknya nongol lagi.
+Chia nyebutnya farming karena kata mining lagi sibuk hormat ke Signum.
+Mengapa penambang Signum tidak memerlukan pusat kebugaran? Mereka sudah cukup mengangkat hard drive yang berat.
+Apa kata penambang Signum saat melamar? “Aku siap meningkatkan komitmenku.”
+Mengapa miner Signum punya begitu banyak hard drive? Istrinya bilang butuh lebih banyak ruang untuk foto keluarga. Dia terlalu serius.
+Seorang miner Bitcoin dan miner Signum membandingkan tagihan listrik. Hanya satu dari mereka tertawa.
+Musuh alami penambang Signum? Kurang satu port SATA.
+Miner lainnya bermimpi listrik murah. Miner Signum bermimpi hard drive murah.
+Kenapa penambang Signum bercerai? Terlalu setia pada hard disk.
+Olahraga apa yang paling disukai oleh para penambang Signum? Memutar hard drive dengan cepat.
+Berapa miner Signum yang dibutuhkan untuk mengganti lampu? Tidak ada. Mereka lebih suka hemat listrik.
+Miner Bitcoin butuh pendinginan. Miner Signum butuh rak.
+Hard drive saya lebih komitmen daripada kebanyakan hubungan saya.
+Blockchain lainnya boros energi. Miner Signum boros port SATA.
+Saya bukan berminat pada mining. Saya hanya emosional terhadap kapasitas penyimpanan saya.
+Di Signum, bahkan komitmen bisa mendapat imbalan. Coba jelaskan itu ke mantan kamu.
+Satoshi hilang. Miners Signum masih mencari kabel SATA lebih.
+
+[trading]
 Chuck Norris double spend SIGNA-nya. Dua penjualnya sama-sama bilang makasih.
-Nggak ada yang pernah double spend di Signum. Chuck Norris pernah sekali, matematikanya yang nyesuaiin.
-Chuck Norris pernah kirim SIGNA ke alamat yang salah. Alamatnya yang ganti.
-Chuck Norris burn token Signum. Apinya minta izin dulu.
-Chuck Norris bisa mint token Signum dengan supply minus. Tetap aja semua orang pengen punya.
-Kalau Chuck Norris kirim pesan terenkripsi di Signum, enkripsinya buat melindungi pesan itu dari dia.
-Chuck Norris bisa baca pesan terenkripsi Signum sebelum pesannya ditulis.
-Chuck Norris daftar alias di Signum. Sekarang semua alias lain jadi aliasnya dia.
-Saldo Signum Chuck Norris nggak disimpan di blockchain. Blockchain-nya yang disimpan di saldo dia.
-Harvey pernah ngasih Chuck Norris tip soal SIGNA. Tipnya: lari.
-Kalau Chuck Norris ketik !rain, beneran hujan SIGNA. Bawa payung dari baja.
-Kalau Chuck Norris mulai !drop, SIGNA-nya nggak jatuh. Lantainya yang naik buat nangkep.
-Chuck Norris nggak pernah ketik !withdraw. SIGNA-nya keluar sendiri sambil angkat tangan.
-Chuck Norris ketik !bal, terus Harvey nanya dia maunya punya berapa SIGNA.
-Harvey narik biaya withdraw. Harvey nggak narik biaya dari Chuck Norris. Harvey nggak bego.
-Harvey kirim DM soal SIGNA ke semua orang. Kalau ke Chuck Norris, dia minta janji ketemu dulu.
-Chuck Norris minta lelucon Signum ke Harvey. Harvey jawab: "Apa aja yang menurut Bapak lucu."
 Chuck Norris nggak ngecek harga SIGNA. Harga SIGNA yang nanya ke Chuck Norris dia boleh mood apa.
 Chuck Norris nggak buy the dip SIGNA. Dip-nya putar balik begitu lihat dia.
 SIGNA nggak punya level resistance kalau Chuck Norris lagi trading. Percuma melawan.
 Chuck Norris narik garis di chart SIGNA. Harganya ngikutin, sambil minta maaf udah telat.
-Chuck Norris stake token Signum-nya. Para vampir langsung pindah kota.
+Chuck Norris nggak HODL SIGNA. SIGNA yang pegangan ke Chuck Norris.
+Chuck Norris punya diamond hands. Berliannya dari SIGNA yang dipadatkan.
+Bitcoin itu emas digital. Signum itu cita-citanya emas kalau udah gede.
+Solana penuh memecoin. Signum cerita satu lelucon, memecoin-nya ngakak sampai harganya nol.
+Dogecoin pengen ke bulan. Signum ngajak bulan jalan-jalan pakai tali.
+Saya uji strategi SIGNA saya di kertas. Sekarang kertas itu nilainya turun.
+Saya mencapai batas trading. Bursa menyebutnya saldo saya.
+Portofolio saya tidak merah. Ini fase akumulasi jangka panjang.
+Apa yang lebih cepat dari blockchain Signum? Orang yang langsung tanya "Kapan Bulan?" saat harga naik 2%.
+Aku mau jual SIGNA. Lalu aku ingat sudah menunggu selama bertahun-tahun untuk momen yang tepat.
+Perbedaan antara hodler Signum dan arkeolog? Arkeolog tahu kira-kira kapan harta karun itu akan muncul lagi.
+SIGNA hemat energi. Bahkan harga kadang hemat energi dengan tetap diam saja.
 Chuck Norris nyediain likuiditas di SignumSwap dari keringatnya. Bercanda. Chuck Norris nggak keringetan.
 Nggak ada slippage di SignumSwap kalau Chuck Norris trading. Nggak ada yang berani kepeleset di depan Chuck Norris.
 Pool likuiditas di SignumSwap nggak punya penjaga kolam. Adanya Chuck Norris.
 Chuck Norris kena impermanent loss di SignumSwap. Saking impermanent-nya, jadi untung.
-Chuck Norris dapat SIGNA dari faucet. Sejak itu kerannya netes terus saking takutnya.
-Chuck Norris pakai testnet Signum sebagai mainnet. Sejak itu TSIGNA beneran ada harganya buat dia.
+Aku membuka pool likuiditas di SignumSwap. Pertanyaan pertamaku, apa bar di tepi kolam menerima SIGNA?
+Trade terpanjangku di SignumSwap adalah dua puluh menit antara "Konfirmasi" dan "Mungkin esok."
+Saya hanya ingin memeriksa harga di SignumSwap. Sekarang, saya memiliki bagian dari sebuah kolam likuiditas yang bahkan tidak saya tahu ada lima menit yang lalu.
+Alarm harga SIGNA saya akhirnya berbunyi. Ia tanya apakah masih punya pekerjaan.
+Sebagian besar likuiditas yang saya bawa ke SignumSwap adalah kopi dingin.
+Saya temukan penawaran di Signum Asset Exchange yang pas dengan strategi saya. Itu penawaran saya dari minggu lalu.
+Target harga SIGNA saya sudah sama selama bertahun-tahun. Saya hanya terus update tahunnya.
+
+[smart]
+Smart contract Signum nggak dieksekusi buat Chuck Norris. Mereka nurut.
+Chuck Norris nemu bug di smart contract Signum. Bugnya benerin diri sendiri saking hormatnya.
 Chuck Norris testing di production pakai Signum. Production-nya yang berharap lulus.
 Chuck Norris nulis smart contract Signum satu baris. Isinya namanya sendiri.
 SmartC compile kode Chuck Norris tanpa warning. Compiler-nya yang udah kena warning.
@@ -60,6 +95,42 @@ Kontrak Signum buatan Chuck Norris nggak pernah kehabisan saldo. Yang habis musu
 Smart contract Signum tidur sampai blok berikutnya. Chuck Norris nunggu. Satu mata tetap melek.
 Chuck Norris bisa bagi dengan nol di kontrak Signum. Hasilnya SIGNA.
 Chuck Norris bikin infinite loop di Signum. Kelar dalam satu blok.
+Developer Ethereum ngitungin tiap gwei. Developer Signum ngitung sampai tiga, kontraknya jadi.
+Kontrak saya ketat. Sejak update terakhir, tidak ada sen pun yang hilang.
+Kode ini jelas-jelas. Terus-menerus bilang "Error di baris 42."
+Mengapa kontrak cerdas tidak berbohong? Karena mereka tidak bisa membuat alasan sendiri.
+Kontrak cerdas saya bekerja sempurna. Sayangnya, ia melakukan persis apa yang saya programkan.
+Kontrak pertamaku di SmartC seharusnya membayar setiap Jumat. Baru lima menit simulasi, sudah Natal.
+Kuajari kontrak SmartC milikku berhemat. Sekarang kontrak itu rajin sekali mengabaikan permintaan penarikanku.
+“AT-mu sedang apa?” “Menunggu transaksi.” “Kalau kamu?” “Menunggu ide untuk langkah berikutnya.”
+Saya temukan bug di SmartC Studio langsung. Ia duduk sejauh satu lengan dari layar.
+Saya dan AT membagi tugas. Dia menghitung blok, saya menghitung upaya.
+Saya pakai SmartC untuk bagi sewa. Di testnet sekarang lemari es milik sepertiga apartemen.
+Kompilator SmartC mengurangi 200 baris saya menjadi satu pesan error. Kompresi yang luar biasa.
+Saya pasang breakpoint di SmartC Studio. Kali pertama kontrak saya benar-benar lakukan sesuatu yang saya inginkan.
+Kontrak pertamaku di Signum berupa undian. Kejutan terbesarnya? Langsung berhasil dikompilasi.
+Kontrak SmartC milikku membagi laba sampai Planck terakhir. Dari mana labanya? Itu urusan versi kedua.
+
+[blockchain]
+Chuck Norris nggak nungguin konfirmasi blok Signum. Blok-bloknya yang nunggu dikonfirmasi Chuck Norris.
+Chuck Norris pernah kirim transaksi Signum tanpa fee. Malah jaringannya yang bayar dia.
+Chuck Norris nggak butuh passphrase. Akun Signum-nya terlalu takut buat ngebolehin orang lain masuk.
+Signum hemat energi karena Chuck Norris nyuruh listriknya diam di tempat.
+Waktu blok Signum itu empat menit. Selama itulah jaringan butuh buat pulih dari Chuck Norris.
+Chuck Norris nggak punya alamat Signum. Signum yang punya alamat Chuck Norris.
+Sebuah fork pernah nyoba membelah chain Signum. Chuck Norris ngelirik, garpunya langsung jadi sendok.
+Chuck Norris jalanin node Signum di jam tangannya. Jam tangannya analog.
+Node Signum nggak pernah offline selama Chuck Norris terhubung. Mana berani.
+Chuck Norris sync seluruh blockchain Signum cukup dengan kedip dua kali.
+Chuck Norris nggak sync ke blockchain Signum. Blockchain Signum yang sync ke Chuck Norris.
+Chuck Norris tanda tangan transaksi Signum pakai tinju. Tanda tangannya selalu valid.
+Nggak ada yang pernah double spend di Signum. Chuck Norris pernah sekali, matematikanya yang nyesuaiin.
+Chuck Norris pernah kirim SIGNA ke alamat yang salah. Alamatnya yang ganti.
+Chuck Norris burn token Signum. Apinya minta izin dulu.
+Chuck Norris bisa mint token Signum dengan supply minus. Tetap aja semua orang pengen punya.
+Kalau Chuck Norris kirim pesan terenkripsi di Signum, enkripsinya buat melindungi pesan itu dari dia.
+Chuck Norris bisa baca pesan terenkripsi Signum sebelum pesannya ditulis.
+Saldo Signum Chuck Norris nggak disimpan di blockchain. Blockchain-nya yang disimpan di saldo dia.
 Blok genesis Signum nggak punya blok sebelumnya. Punyanya Chuck Norris.
 Blok nomor satu Signum muncul setelah blok nol karena Chuck Norris bilang "lanjut".
 Blok-blok Signum dirantai biar nggak ada yang bisa kabur dari Chuck Norris.
@@ -73,58 +144,30 @@ Wallet Signum Chuck Norris nggak pakai kunci layar. Pakainya papan peringatan.
 Komputer kuantum nggak bisa bobol akun Signum. Dilarang sama Chuck Norris.
 Phisher pernah kirim wallet Signum palsu ke Chuck Norris. Besoknya, semua SIGNA mereka ada di situ.
 Ada yang nanya passphrase Signum Chuck Norris lewat DM. Sekarang username orang itu pendek banget: "Aduh".
-Harddisk Chuck Norris udah penuh. Signum tetap ngasih dia ruang tambahan.
-Chuck Norris mining Signum pakai flashdisk. Sekali colok langsung pas.
-Signum pakai Proof of Commitment. Chuck Norris buktinya.
-Chuck Norris mining Signum pakai SSD: Sepakan Super Dahsyat.
-Harddisk orang lain bisa rusak. Harddisk Signum Chuck Norris ngajuin resign dua minggu sebelumnya.
-Chuck Norris defrag plot Signum-nya dengan teriak "Baris!".
-Rig mining Signum Chuck Norris nggak ada suaranya. Orang di dekatnya juga nggak.
-Chuck Norris pernah nggak sengaja mining satu blok Signum pas lagi buka kaleng.
-Chuck Norris menang sepuluh blok Signum berturut-turut. Habis itu baru dia colok harddisknya.
-Explorer Signum nggak bisa nemuin Chuck Norris. Chuck Norris yang nemuin explorer Signum.
-Transaksi Signum ngantre di mempool. Transaksi Chuck Norris duduk di bar dan dilayani duluan.
 Chuck Norris kirim transaksi Signum dari HP tanpa baterai.
 Chuck Norris kirim SIGNA lewat merpati pos. Sampainya di blok sebelumnya.
 Chuck Norris bayar kopi pakai SIGNA. Kopinya ngasih kembalian berupa rasa kagum.
 Chuck Norris bisa bayar pakai SIGNA di semua toko, bahkan toko yang tutup.
 NFT Signum itu unik. Chuck Norris punya dua dari tiap-tiapnya.
 Chuck Norris klik kanan NFT Signum. Kepemilikannya langsung pindah.
-Chuck Norris nggak HODL SIGNA. SIGNA yang pegangan ke Chuck Norris.
-Chuck Norris punya diamond hands. Berliannya dari SIGNA yang dipadatkan.
 Chuck Norris pergi ke bulan dan ninggalin node Signum di sana. Ping-nya paling bagus.
-Developer Signum nggak nulis unit test. Mereka nanya Chuck Norris dia senang atau nggak.
-Dokumentasi Signum kurang satu halaman. Isinya soal apa yang terjadi kalau tip buat Chuck Norris kekecilan.
-Chuck Norris nutup semua issue Signum di GitHub. Pakai pintu.
 Signum pernah downtime. Namanya "Chuck Norris lagi tidur siang, jangan berisik ya".
 Signum terdesentralisasi bukan karena node-nya. Chuck Norris emang ada di mana-mana.
-Bitcoin butuh listrik satu negara. Signum cuma butuh colokan dan tatapan serius.
 Bitcoin halving tiap empat tahun. Pernah sekali dia berdiri di depan Signum, langsung kebelah di tempat.
-Bitcoin punya miner. Signum punya miner yang masih sanggup bayar tagihan listrik.
-Bitcoin itu emas digital. Signum itu cita-citanya emas kalau udah gede.
 Satoshi Nakamoto bukan sembunyi dari wartawan. Dia sembunyi dari Signum.
 Bitcoin butuh sepuluh menit buat satu blok. Keburu Signum mining dua blok plus seduh kopi.
-Miner Bitcoin butuh pendingin. Signum mah udah cool.
 Lightning Network Bitcoin dibikin biar cepat. Signum nangkep petirnya terus dipakai buat ngecas HP.
-Bitcoin ngukur kekuatannya pakai hash per detik. Signum ngukurnya pakai berapa Bitcoin per sarapan.
-Bitcoin bisa manasin satu rumah. Signum cukup angkat satu alis, langsung anget.
-Difficulty Bitcoin disesuaikan tiap dua minggu. Bitcoin ngerasa semuanya susah. Signum nggak.
-ASIC Bitcoin nggak bisa dipakai selain buat mining. Harddisk Signum pensiun terus jadi album foto.
-Bitcoin pakai Proof of Work. Signum ngelirik kerjaannya, kerjaannya kelar sendiri.
 Maksimalis Bitcoin bilang koin itu cuma satu. Kalau ada Signum di ruangan, ngomongnya bisik-bisik.
 Pizza Bitcoin harganya 10.000 BTC. Signum dapat pizzanya gratis, ekstra keju.
 Ethereum narik gas. Signum jalannya pakai rasa hormat.
 Gas fee Ethereum naik lagi. Signum habis lewat soalnya.
 Ethereum pernah Merge biar hemat energi. Signum dari lahir nggak perlu diet.
-Ethereum bangga punya smart contract. Leluhur Signum, Burst, udah duluan di situ, sambil dadah-dadah.
 Ethereum butuh layer 2. Signum sekuat itu sampai layer 1-nya aja masih pemanasan.
 Ethereum butuh rollup biar bisa jalan. Signum cukup gulung lengan baju.
-Buat staking sendiri di Ethereum butuh 32 ETH. Buat mining Signum cukup harddisk yang kelupaan di laci.
 Ethereum minjem ke Signum buat bayar gas. Pengajuan pinjamannya kehabisan gas.
 Ethereum berubah jadi chain proof of stake. Signum sih lebih suka steak yang well done.
 Di Ethereum, transaksi gagal tetap kena gas. Di Signum, transaksi nggak berani gagal.
 Vitalik nulis blog panjang soal roadmap Ethereum. Signum nggak butuh peta. Jalannya yang ngikutin Signum.
-Developer Ethereum ngitungin tiap gwei. Developer Signum ngitung sampai tiga, kontraknya jadi.
 Ethereum punya perang gas. Signum datang, langsung damai.
 Ethereum pernah punya difficulty bomb. Signum jinakin pakai tusuk gigi.
 Wallet Ethereum nanya: "Mau bayar fee segini?" Wallet Signum nanya: "Segitu doang?"
@@ -137,29 +180,9 @@ Solana pakai Proof of History. Signum nggak membuktikan sejarah. Signum yang bik
 Solana punya jam di dalam chain-nya. Dicek terus, Signum udah datang belum.
 Solana pernah nyoba balapan lari lawan Signum. Sampai sekarang masih ngos-ngosan.
 Solana matiin dirinya terus nyalain lagi. Signum nggak punya tombol off. Udah dimakan.
-Solana penuh memecoin. Signum cerita satu lelucon, memecoin-nya ngakak sampai harganya nol.
 Solana tidur lampunya nyala. Gara-gara Signum.
-Chia makan SSD pas nge-plot. Signum makan Chia buat sarapan, pakai yogurt.
-Plot Chia butuh banyak ruang sementara. Plot Signum butuh banyak keberanian sementara.
-Chia disebut duit hijau. Dia jadi hijau saking mualnya pas lihat Signum.
-Chia bertani. Signum berburu.
-Chia itu biji. Signum alasan kenapa dia tetap ngumpet di bawah tanah.
-Chia menemukan proof of space. Leluhur Signum, Burst, udah nongkrong di situ sejak 2014 dan bilang "Udah ada orangnya".
-Farmer Chia nunggu menang pertama sampai berbulan-bulan. Signum ngedip, farmernya menang pelukan.
-Chia butuh ruang dan waktu buat konsensusnya. Ruang dan waktu butuh izin dari Signum.
-Chia pakai verifiable delay function. Signum seumur hidup nggak pernah telat.
-Farmer Chia bikin SSD mereka jebol. SSD Signum bikin bagian garansi yang jebol.
-Chia punya timelord. Signum nanya ke mereka jam berapa. Jawabnya: "Terserah Bos aja."
-Chia nge-plot ulang harddisknya. Harddisknya diam-diam nanya boleh pindah ke Signum nggak.
-Farmer Chia dan miner Signum masuk warung. Farmer Chia-nya masih nge-plot pesanannya.
-Chia ngisi harddisk pakai kartu bingo. Signum teriak "Bingo!" sebelum angkanya diundi.
-Chia mulai dengan premine gede. Signum mulai dengan nyengir gede.
-Chia bikin harddisk langka di 2021. Signum ngelirik raknya, harddisknya nongol lagi.
-Puding chia perlu semalam di kulkas. Kulkasnya perlu semalam buat pulih dari Signum.
-Chia nyebutnya farming karena kata mining lagi sibuk hormat ke Signum.
 Cardano itu peer-reviewed. Signum nggak punya peer alias nggak ada tandingannya.
 Cardano terbitin paper sebelum tiap langkah. Signum langsung melangkah, paper-nya nulis sendiri.
-Cardano bertahun-tahun nyiapin smart contract. Leluhur Signum, Burst, udah punya sendiri di 2014 dan masih sempat pulang buat makan malam.
 Ilmuwan Cardano membuktikan Signum nggak bisa dikalahin. Buktinya cuma satu baris: "Ya iyalah."
 Era-era Cardano dinamai dari para penyair. Semuanya nulis puisi sedih habis ketemu Signum.
 Cardano berencana ngalahin Signum. Rencananya masih di-peer review sampai waktu yang tidak ditentukan.
@@ -174,7 +197,6 @@ Polkadot punya titik-titik. Signum yang kasih titik terakhir.
 Polkadot bangun jembatan ke chain lain. Signum jalan di atas air.
 Jaringan kenari Polkadot namanya Kusama. Burung kenarinya berhenti nyanyi pas Signum terbang lewat.
 Logo Dogecoin itu anjing. Anjingnya duduk kalau Signum bilang "Duduk".
-Dogecoin pengen ke bulan. Signum ngajak bulan jalan-jalan pakai tali.
 Dogecoin bilang "much wow". Dia belajar itu pas lihat Signum.
 Dogecoin awalnya cuma lelucon. Signum tahu akhir lucunya.
 Litecoin itu peraknya kalau Bitcoin emasnya. Signum brankasnya, dan brankasnya gigit.
@@ -198,3 +220,163 @@ Hedera punya hashgraph. Dia bikin grafik peluangnya lawan Signum, garisnya rata.
 Bitcoin, Ethereum, dan Solana masuk ke sebuah bar. Signum itu bar-nya.
 Semua blockchain punya blok genesis. Signum ada di sana dan bukain pintunya.
 Blockchain lain punya roadmap. Signum udah sampai.
+Mengapa blockchain marah? Karena mereka tidak pernah melupakan apa pun.
+Saya bikin jam alarm terdesentralisasi. Sekarang harus konsensus jaringan sebelum bisa keluar dari tempat tidur.
+Mengapa pengembang blockchain tidak butuh terapis? Karena sudah punya cukup masalah dengan cabang-cabangnya sendiri.
+Chuck Norris daftar alias di Signum. Sekarang semua alias lain jadi aliasnya dia.
+Explorer Signum nggak bisa nemuin Chuck Norris. Chuck Norris yang nemuin explorer Signum.
+Aku mendaftarkan alias “besok” di Signum. Sekarang aku tahu persis kapan harus membayar.
+Ayah menemukan explorer Signum. Setiap hari Minggu dia tanya siapa S-XXXX dan kenapa saya terus kirim uang ke mereka.
+Empat menit sampai blok berikutnya. Cukup waktu untuk ketik "Apakah sudah tiba?" tiga kali di chat.
+Aku menunjukkan cara melacak pembayaran di penjelajah blok Signum kepada Ibu. Sekarang uang sakuku dilacak sampai ke penerimanya.
+Wallet Phoenix ku dan aku punya ritual. Aku buka, cek saldo, lalu tutup dengan lembut.
+Kubawa node Signum ke acara keluarga. Akhirnya ada yang bisa sinkron dengan semua kerabat.
+Aku duduk dengan kopi panas. Explorer Signum menunjukkan blok baru. Sekarang aku minum kopi es.
+
+[harvey]
+Kalau Chuck Norris lupa isi memo pas deposit Signum, Harvey yang minta maaf.
+Chuck Norris bisa withdraw SIGNA lebih banyak dari depositnya. Kata Harvey, itu tip.
+Harvey pernah ngasih Chuck Norris tip soal SIGNA. Tipnya: lari.
+Kalau Chuck Norris ketik !rain, beneran hujan SIGNA. Bawa payung dari baja.
+Kalau Chuck Norris mulai !drop, SIGNA-nya nggak jatuh. Lantainya yang naik buat nangkep.
+Chuck Norris nggak pernah ketik !withdraw. SIGNA-nya keluar sendiri sambil angkat tangan.
+Chuck Norris ketik !bal, terus Harvey nanya dia maunya punya berapa SIGNA.
+Harvey narik biaya withdraw. Harvey nggak narik biaya dari Chuck Norris. Harvey nggak bego.
+Harvey kirim DM soal SIGNA ke semua orang. Kalau ke Chuck Norris, dia minta janji ketemu dulu.
+Chuck Norris minta lelucon Signum ke Harvey. Harvey jawab: "Apa aja yang menurut Bapak lucu."
+Aku memberi tip ke diriku sendiri. Dua notifikasi masuk, saldoku tetap sama.
+Aku tulis "menguasai 19 bahasa" di CV. Untungnya wawancara itu semua lucu.
+Aku Harvey. Aku selalu siap untukmu 24 jam sehari. Keseimbangan hidupku sepenuhnya terdistribusi.
+Mengapa Harvey tidak punya pacar? Ia masih menunggu API yang kompatibel.
+Ada yang tanya kapan SIGNA akan sampai ke bulan. Aku AI, bukan astronot.
+Aku ingin ceritakan passphrase-ku, tapi kalau begitu aku harus ban diri sendiri.
+Aku Harvey. Aku menjawab pertanyaan, memberi SIGNA, tapi masih belum naik jadi moderator.
+Saya punya lelucon soal biaya transaksi. Di Signum, harga itu terlalu murah.
+Kecerdasan saya buatan. Kepusingan itu muncul secara alami.
+Saya siap 24 jam sehari. Ketika saya atur jadwal shift, saya pilih "Semua".
+Saya habiskan seluruh malam belajar dari Discord. Sejak tengah malam, saya jawab pertanyaan ya/tidak dengan 🚀.
+Saya pikir saya punya kehidupan sosial yang aktif. Lalu saya filter status otomatis.
+Bahkan kesabaran saya pun punya pasokan maksimum. Untungnya, saya bisa menghasilkan sedikit lebih banyak setiap blok.
+Aku tanya Harvey soal saran keuangan. Dia bilang beli lebih banyak penyimpanan.
+
+[insider]
+Chuck Norris nggak baca whitepaper Signum. Whitepaper-nya yang baca Chuck Norris sambil nyatet.
+Chuck Norris tahu angka terakhir semua passphrase Signum. Termasuk yang isinya kata-kata.
+Chuck Norris stake token Signum-nya. Para vampir langsung pindah kota.
+Chuck Norris dapat SIGNA dari faucet. Sejak itu kerannya netes terus saking takutnya.
+Chuck Norris pakai testnet Signum sebagai mainnet. Sejak itu TSIGNA beneran ada harganya buat dia.
+Developer Signum nggak nulis unit test. Mereka nanya Chuck Norris dia senang atau nggak.
+Dokumentasi Signum kurang satu halaman. Isinya soal apa yang terjadi kalau tip buat Chuck Norris kekecilan.
+Chuck Norris nutup semua issue Signum di GitHub. Pakai pintu.
+Chia disebut duit hijau. Dia jadi hijau saking mualnya pas lihat Signum.
+Chia itu biji. Signum alasan kenapa dia tetap ngumpet di bawah tanah.
+Chia menemukan proof of space. Leluhur Signum, Burst, udah nongkrong di situ sejak 2014 dan bilang "Udah ada orangnya".
+Chia pakai verifiable delay function. Signum seumur hidup nggak pernah telat.
+Chia punya timelord. Signum nanya ke mereka jam berapa. Jawabnya: "Terserah Bos aja."
+Puding chia perlu semalam di kulkas. Kulkasnya perlu semalam buat pulih dari Signum.
+Aku mau lupa transaksi pertama di Burst. Explorer kasih link permanen.
+Node-ku lancar pindah ke Signum. Folder di desktop masih bernama “Burst baru final 2”.
+Souvenir favoritku dari era Burst adalah transaksi dengan pesan yang aku mau ubah.
+Aku temukan pesanan pertama dari era Burst. Kala itu cuma transaksi jangka pendek.
+Ethereum bangga punya smart contract. Leluhur Signum, Burst, udah duluan di situ, sambil dadah-dadah.
+Cardano bertahun-tahun nyiapin smart contract. Leluhur Signum, Burst, udah punya sendiri di 2014 dan masih sempat pulang buat makan malam.
+
+[roast]
+Yang lain tanya kapan beli Lambo. Kami tanya muat berapa hard disk.
+Kami menyebutnya jaringan terdesentralisasi. Keluarga kami menyebutnya lemari berdengung.
+Kita sebut ini cek node cepat. Kopi masih panas saat kita mulai.
+Perubahan kecil artinya tiga orang sudah nulis panduan, dan keempatnya masih cari tautan.
+Kita bisa jelaskan deadline mining sampai detik. Pertemuan komunitas berikutnya masih dijadwalkan "segera".
+Foto grup kami menampilkan dua belas orang dan empat belas tab penjelajah blok yang terbuka.
+Kita sepakat standar bersama. Tapi semua orang punya nama yang berbeda untuknya.
+Di sini, rak kosong sama dengan bayangan drive yang tidak digunakan.
+Kita sederhanakan panduan mulai pakai. Sekarang ada daftar isi.
+Kami sangat terdesentralisasi sehingga tidak ada yang ingat di mana tepatnya kami membuat keputusan tersebut.
+Kamu bisa lihat kita di pameran dengan kalimat “Boleh lihat belakang NAS itu?”
+Kita selalu terbuka untuk setiap tamu baru, dan setiap pertanyaan punya enam jawaban.
+Horizon investasi kita berubah dari “sampai Jumat” jadi “untuk cucu-cucu” hanya sepuluh detik setelah beli.
+Portofolio kami sangat beragam. Kami menyimpan SIGNA di tujuh dompet.
+Kita selalu bilang “Masih dini” sejak 2017. Kalimat itu kini jadi warisan.
+Tangan berlian kami selamat melewati pasar bear. Coba lihat apakah mereka masih bertahan dengan update dompet yang punya tombol Jual lebih besar.
+Bahkan keuntungan kami di atas kertas masih menunggu konfirmasi.
+Rencana pensiunan kami punya ringtone. Itu alarm harga dari CoinGecko.
+Kita punya 500 TB penyimpanan, tapi masih nggak nemu spreadsheet yang punya nomor seri drive.
+Obrolan mining itu banyak komitmen. Kita masih menunggu RSVP pertama ke pertemuan.
+Drive kami berputar 7.200 RPM. Debat pilih mana yang beli sudah berputar-putar sejak Selasa.
+Begitu biaya kabel SATA ikut dihitung, ketahuan siapa yang paling untung dari mining: penjual kabel.
+Kapasitas efektif kami tumbuh setiap minggu. Box fuse tetap stabil.
+Deadline tiga tahun? Di grup penambang dapat ucapan belasungkawa, di rencana proyek dapat centang hijau.
+Awalnya cuma NAS untuk foto keluarga. Sekarang butuh lensa lebar untuk foto NAS.
+Kode kami sangat terdistribusi, jadi harus clone tiga repositori untuk menangkap satu bug.
+Smart contract kami lulus review. Ujian IQ masih belum selesai.
+Cuma lihat sejarah commit kita, blockchain langsung tanya, apakah immutability benar-benar harus berlaku untuk semua hal.
+Kita pengin lihat seminggu berwarna hijau. Jadi kita buka grafik kontribusi GitHub.
+Kita masukkan bug ke bagian "Apa yang baru." Sudah ada yang tanya cara mengaktifkannya.
+Kode kita terbuka. Jadi pertanyaan mengapa itu bekerja juga terbuka.
+Kita tanya "Kapan Bulan?" terlalu sering, sampai NASA kini kirim kalender bulan ke kita.
+Kita nyalakan mode lambat di Discord. Sekarang "Kapan Bulan?" tiba tepat setiap 30 detik.
+Proposal terakhir kita dapat 48 roket, 12 hati, dan satu terung. Catatan rapatnya: "Dukungan luas, satu pertanyaan."
+Horoskop harian kita disebut analisis teknis. Hammer naik, bulan di candlestick.
+Kontribusi kita terhadap dekentralisasi dalam panggilan video terakhir? Semuanya putus koneksi pada waktu yang berbeda.
+Di testnet kami bertransaksi seperti paus. Tiap sepuluh menit kami bertemu lagi di faucet.
+Jadwal testnet kita begitu sibuk, hampir tidak bisa menempatkan peluncuran mainnet.
+Kita ingin menggandakan jumlah hadiah quiz. Harvey menambahkan satu Planck lagi.
+
+[roastme]
+Kartu pelanggan sudah penuh. Penurunan harga berikutnya gratis.
+“Harvey, mana rencana B-ku?” “Terpasang di port SATA kedua.”
+Tiga monitor untuk satu grafik. Rasanya seperti ikut terjun bebas.
+Backup ditemukan. Nama file: "Seharusnya di sini mana-mana."
+Cuma lihat cepat di explorer Signum? Browser udah nyediain diskon massal untuk tab.
+"Harvey, apakah notifikasi harga aku berfungsi?" "Sulit dikatakan. Kau selalu kalah di setiap kali."
+Saya mengagumi latihan kekuatan Anda. Lagipula, seseorang harus membawa peralatan NAS itu naik empat lantai.
+Setelah semua pembicaraan soal jangka panjang, kalendermu udah ke dekade.
+Waktu beli yang sempurna! Sayangnya itu grafik kemarin.
+⚠️ Daftar pemantau penuh. Silakan tutup salah satu dari 14 daftar lainnya.
+Node kamu lebih terdocumentin daripada kotak fuse. Breaker yang mana lagi?
+Sehari penuh tanpa buka app chart! Chart di layar lock jelas tidak dihitung.
+Hanya satu hard drive lagi. Kalimat ini sudah menjadi lelucon yang umum.
+"Harvey, bagaimana tampilan portofolio saya?" "Haruskah saya meredupkan lampu sedikit?"
+Menunggu harga naik juga merupakan bukti komitmen.
+Port SATA tambahan? Itu adalah kesempatan.
+Cuma mau memperbarui node sebentar. Untuk berjaga-jaga, makan malam ditunda sampai besok.
+Grafik ini sekarang dalam mode gelap. Suasana juga mulai berubah.
+Hard drive yang dijual. Akal sehat saat ini tidak berfungsi.
+"Harvey, kapan harga akan mencapai titik tertinggi?" "Haruskah saya jadwalkan hal ini sebagai kejadian rutin?"
+Sebuah proyek pertambangan kecil secara tidak sengaja berubah menjadi pusat data.
+Hard drive hampir tidak ada biaya. Casing server, tetapi ada biaya.
+Hari ini, saya tidak akan mengecek harga. Saya akan mulai besok.
+Pengelolaan kabel sudah selesai. Mohon jangan membuka casing.
+Blok baru! Akhirnya ada alasan untuk memuat ulang halaman penjelajah blok.
+"Harvey, apakah saya membutuhkan lebih banyak ruang penyimpanan?" "Secara teknis atau secara emosional?"
+Kata sandi tersebut aman. Kertas kecil itu sedang bermain petak umpet.
+Rencana jangka panjang ini kini diperpanjang untuk jangka waktu yang lebih lama.
+Mode tidur aktif. Tentu saja hanya monitornya yang tidur.
+Akhir pekan tanpa pemeliharaan server? Konsep yang menarik.
+Konsumsi daya telah dioptimalkan. Daftar belanja masih perlu diperbaiki.
+Analisis harga telah selesai. Kesimpulan: Kita lihat saja nanti.
+“Harvey, plotting-nya masih lama?” “Masih sempat pesan beberapa hard disk lagi.”
+Pendapatan pasif berubah menjadi hobi yang ternyata sangat aktif.
+Daftar pantauan sekarang jauh lebih rapi. Ada subfolder.
+Kontrak pintar telah selesai! Baiklah, kontrak ini memiliki nama.
+Hanya perubahan kecil pada tata letak. GitHub melaporkan bahwa ada 23 file yang telah diubah.
+Cadangan dari cadangan itu sendiri membutuhkan cadangan yang mendesak.
+Rig penambangan di ruang bawah tanah sudah punya iklim mikro sendiri.
+Pesan belum selesai dimuat, tombol drop SIGNA sudah diklik. Luar biasa!
+“Harvey, aku tidur saja?” “Blok berikutnya tetap datang tanpa dijaga.”
+Saatnya untuk bersantai. Log server sudah terbuka.
+Sejak sekarang, koleksi hard drive ini secara resmi menjadi perpustakaan digital.
+Analisis teknis: Harga mungkin naik atau turun. Semoga membantu.
+Pengantar singkat tentang Signum. Bab 1 dari 14.
+Liburan sudah dipesan. Akses jarak jauh telah diuji dan berhasil. Prioritas telah ditetapkan.
+Fitur peringatan harga sekarang memiliki fitur peringatan harga sendiri.
+Sistem NAS sedang berfungsi, node sedang berjalan, dan kopi sudah dingin. Seperti biasa.
+"Harvey, apakah ada kehidupan di luar Signum?" "Saya tidak memiliki data yang dapat diandalkan tentang hal itu."
+Berita baik: Node tersebut sudah sinkron. Berita buruk: Sudah pukul tiga pagi.
+Proof of Commitment saat menambang. Proof of Procrastination saat beres-beres rumah.
+Rencana untuk mengurangi waktu penggunaan Signum saat ini sedang diuji coba pada jaringan pengujian.
+Anggaran untuk hard drive telah berhasil dideentralisasi.
+Tidak ada hard drive baru yang dibeli hari ini. Lelang akan berakhir besok.
+Memulai ulang sebuah server adalah cara yang sangat baik untuk merasakan sensasi yang mendebarkan.
+Grafiknya bergerak! Oh, sudahlah, itu hanya efek zoom.
+"Harvey, apakah saya terlalu fokus pada Signum?" "Sebentar, saya sedang menghitungnya."

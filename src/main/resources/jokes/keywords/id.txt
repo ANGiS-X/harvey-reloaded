@@ -1,0 +1,7 @@
+mining = penambangan, menambang, penambang, harddisk, cakram keras, ruang penyimpanan, kolam penambangan
+trading = harga, beli, jual, membeli, menjual, bursa, grafik, perdagangan
+smart = kontrak, kontrak pintar, kontrak cerdas, kompilator, kompilasi
+blockchain = rantai blok, simpul, blok, transaksi, dompet, sinkronisasi
+harvey = tip, saweran, penarikan, tarik dana
+insider = zaman burst, komunitas signum
+roast = roasting komunitas, ledek kami

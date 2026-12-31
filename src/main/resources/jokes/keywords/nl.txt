@@ -1,0 +1,7 @@
+mining = mijnen, mijnwerker, mijnwerkers, harde schijf, harde schijven, schijfruimte, plotten
+trading = prijs, prijzen, koers, kopen, verkopen, beurs, grafiek, handelen
+smart = contracten, slim contract, slimme contracten, compileren, foutopsporing
+blockchain = blokketen, knooppunt, knooppunten, blokken, transactie, transacties, portemonnee, synchroniseren
+harvey = fooi, fooien, uitbetaling, opnemen
+insider = burst tijdperk, signum gemeenschap
+roast = neem ons op de hak, rooster ons

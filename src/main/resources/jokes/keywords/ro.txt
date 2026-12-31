@@ -1,0 +1,7 @@
+mining = minerit, minare, miner, mineri, disc dur, discuri dure, spațiu pe disc
+trading = preț, prețuri, cumpărare, vânzare, bursă, grafic, tranzacționare
+smart = contracte, contract inteligent, contracte inteligente, compilator, depanare
+blockchain = lanț de blocuri, nod, noduri, blocuri, tranzacție, tranzacții, portofel, sincronizare
+harvey = bacșiș, bacșișuri, retragere, retrageri
+insider = vremea burst, comunitatea signum
+roast = fă mișto de noi, glume despre comunitate

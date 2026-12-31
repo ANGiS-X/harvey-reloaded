@@ -31,9 +31,6 @@ public class InfoCommands {
 		List<Command> commands = new ArrayList<>(List.of(
 				Command.forEveryone(new Help("!ask [QUESTION]", "anything about Signum and me, in your own words"),
 						(request, reply) -> ask(request, reply, faq, rater, writer, askLimit), "ask"),
-				Command.forEveryone(new Help("!joke [LANGUAGE]", "a joke about Signum, `!joke de` tells it in German. I know " + Jokes.LANGUAGES.size() + " languages"),
-						(request, reply) -> reply.here(Message.text(jokes.tell(request.args().isEmpty() ? "" : request.args().get(0)))),
-						"joke"),
 				Command.forEveryone(new Help("!swap", "token prices, and where to swap"),
 						(request, reply) -> show(request, reply, "📈 Token prices", swap::answer), "swap"),
 				Command.forEveryone(new Help("!staking [AMOUNT] [TICKER]", "what staking brings"),
@@ -42,12 +39,22 @@ public class InfoCommands {
 						(request, reply) -> showFees(request, reply, wallet), "fees"),
 				Command.forEveryone(new Help("!terms", "my terms and conditions"),
 						(request, reply) -> reply.here(getTerms(platform, rater != null)), "terms")));
+		commands.addAll(1, jokeCommands(jokes));
 		if(platform.inviteLink() != null)
 			commands.add(Command.forEveryone(new Help("!invite", "get me on your own server"),
 					(request, reply) -> reply.here(Message.of("👋 Invite me to your server",
 							"[Click or tap here](" + platform.inviteLink() + "). If that doesn't work, please try this instead: "
 							+ platform.inviteLink()).withFooter("You need to be a server administrator to add me.")), "invite"));
 		return commands;
+	}
+
+	public static List<Command> jokeCommands(Jokes jokes) {
+		return List.of(
+				Command.forEveryone(new Help("!joke [LANGUAGE] [TOPIC]", "reply with `!joke auto`, see `!joke help` for topics"),
+						(request, reply) -> reply.here(Message.text(jokes.choose(request.room(), request.args(), request.replyText()))),
+						"joke"),
+				Command.of(new Help("!roastme [LANGUAGE]", "a personal roast for you only"),
+						(request, reply) -> reply.here(Message.text(request.mention() + " " + jokes.roastMe(request.room(), request.args()))), "roastme"));
 	}
 
 	/** @param answer gets the command split at spaces, like !swap 10 TRT */

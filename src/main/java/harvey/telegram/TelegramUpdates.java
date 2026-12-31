@@ -165,7 +165,9 @@ class TelegramUpdates {
 		TipReceivers.Result found = isPrivate ? new TipReceivers.Result(List.of(), List.of()) : receivers.find(message);
 		return new Request(user, chat, chat, isPrivate, false, "t:" + chat + ":" + message.getMessageId(),
 				"t:" + chat + ":" + message.getDate() + ":" + message.getMessageId(), name,
-				rest.isEmpty() ? List.of() : List.of(rest.split("\\s+")), hideNames(message, command), found.users(), found.unclear());
+				rest.isEmpty() ? List.of() : List.of(rest.split("\\s+")), hideNames(message, command), found.users(), found.unclear(),
+				name.equals("joke") && message.getReplyToMessage() != null && message.getReplyToMessage().hasText()
+						? message.getReplyToMessage().getText() : "");
 	}
 
 	/** @return the text after the command with &lt;@0> instead of names */

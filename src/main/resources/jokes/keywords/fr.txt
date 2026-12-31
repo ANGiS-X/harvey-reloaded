@@ -1,0 +1,7 @@
+mining = minage, mineur, mineurs, miner, disque dur, disques durs, espace disque, pool de minage
+trading = prix, cours, acheter, vendre, marché, graphique, échange
+smart = contrat, contrats, contrat intelligent, contrats intelligents, compilateur, débogage
+blockchain = chaîne de blocs, nœud, nœuds, noeud, noeuds, bloc, blocs, portefeuille, synchronisation
+harvey = pourboire, pourboires, retrait, retirer, bot de pourboires
+insider = époque de burst, communauté signum
+roast = charrie la communauté, moque toi de nous

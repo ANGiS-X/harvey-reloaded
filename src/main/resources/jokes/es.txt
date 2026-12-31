@@ -1,58 +1,93 @@
-Chuck Norris no espera las confirmaciones de bloque de Signum. Los bloques esperan a que Chuck Norris los confirme.
-Chuck Norris envió una vez una transacción de Signum sin comisión. La red le pagó a él.
+[mining]
 Los mineros de Signum aportan espacio en disco. Chuck Norris aporta una patada giratoria, y el disco se plotea solo.
-Chuck Norris no necesita passphrase. Su cuenta de Signum tiene demasiado miedo como para dejar entrar a otro.
-Signum es eficiente en energía porque Chuck Norris le dijo a la electricidad que se quedara donde está.
 Chuck Norris mina Signum con un disquete. Y gana el bloque.
 Una vez Chuck Norris ploteó un disco duro para Signum solo con mirarlo fijamente.
-Signum tiene un tiempo de bloque de cuatro minutos. Es lo que tarda la red en recuperarse de Chuck Norris.
-Chuck Norris no tiene una dirección de Signum. Signum tiene una dirección de Chuck Norris.
-Cuando Chuck Norris olvida el memo de un depósito de Signum, Harvey pide disculpas.
-Chuck Norris puede retirar más SIGNA de los que depositó. Harvey lo llama propina.
-Los contratos inteligentes de Signum no se ejecutan para Chuck Norris. Obedecen.
-Chuck Norris encontró un bug en un contrato inteligente de Signum. El bug se arregló solo por respeto.
-Una vez un fork intentó partir la cadena de Signum. Chuck Norris miró ese tenedor, y el tenedor se volvió cuchara.
-Chuck Norris no lee el whitepaper de Signum. El whitepaper lee a Chuck Norris y toma apuntes.
-Chuck Norris conoce el último dígito de todas las passphrases de Signum. Incluso de las que solo tienen palabras.
 Cuando Chuck Norris entra en un pool de minería de Signum, el pool le paga para que pare.
 Chuck Norris compromete un SIGNA para minar. Los demás mineros se comprometen a salir corriendo.
 Los discos duros de Chuck Norris no giran. Se quedan quietos mientras la blockchain de Signum gira a su alrededor.
 Una vez Chuck Norris borró sus archivos de plot de Signum. Los nonces volvieron solos.
 No hay deadline en la minería de Signum que Chuck Norris no pueda batir. Los deadlines tienen un Chuck Norris.
 Chuck Norris consiguió un deadline de Signum de menos tres segundos. El bloque ya se había minado del miedo.
-Chuck Norris tiene un nodo de Signum en su reloj de pulsera. El reloj es de agujas.
-Un nodo de Signum nunca se desconecta mientras Chuck Norris está conectado. No se atrevería.
-Chuck Norris sincronizó toda la blockchain de Signum parpadeando dos veces.
-Chuck Norris no se sincroniza con la blockchain de Signum. La blockchain de Signum se sincroniza con Chuck Norris.
-Chuck Norris firma las transacciones de Signum con el puño. La firma siempre es válida.
+El disco duro de Chuck Norris está lleno. Signum le dio espacio extra de todos modos.
+Chuck Norris mina Signum con una memoria USB. La enchufa bien a la primera.
+Signum usa Proof of Commitment. Chuck Norris es la prueba.
+Chuck Norris mina Signum con un SSD: Soberano Sopapo Devastador.
+A otros se les rompen los discos duros. Los discos de Signum de Chuck Norris renuncian con quince días de preaviso.
+Chuck Norris desfragmenta sus plots de Signum gritando «¡A formar!».
+El rig de minería de Signum de Chuck Norris no hace ruido. Los que están cerca, tampoco.
+Una vez Chuck Norris minó un bloque de Signum sin querer mientras abría una lata.
+Chuck Norris ganó diez bloques de Signum seguidos. Después enchufó el disco duro.
+Las transacciones de Signum esperan en la mempool. Las de Chuck Norris se sientan en la barra y las atienden primero.
+Bitcoin necesita la electricidad de un país entero. A Signum le bastan un enchufe y una mirada seria.
+Bitcoin tiene mineros. Signum tiene mineros que todavía pueden pagar la factura de la luz.
+Los mineros de Bitcoin necesitan refrigeración. Signum ya es de lo más fresco.
+Bitcoin mide su fuerza en hashes por segundo. Signum la mide en bitcoins por desayuno.
+Bitcoin calienta casas enteras. Signum solo levanta una ceja, y ya hace calor.
+La dificultad de Bitcoin se ajusta cada dos semanas. A Bitcoin todo le parece difícil. A Signum, no.
+Un ASIC de Bitcoin no sirve para nada más que minar. Un disco duro de Signum se jubila y se convierte en álbum de fotos.
+Bitcoin usa Proof of Work. Signum miró el trabajo, y el trabajo se hizo solo.
+Para hacer staking en Ethereum por tu cuenta necesitas 32 ETH. Para minar Signum necesitas el disco duro que olvidaste en el cajón.
+Chia devora SSD mientras plotea. Signum se desayuna a Chia, con yogur.
+Los plots de Chia necesitan mucho espacio temporal. Los plots de Signum necesitan mucho valor temporal.
+Chia cultiva. Signum caza.
+Los granjeros de Chia esperan meses su primer premio. Signum guiña un ojo, y los granjeros se ganan un abrazo.
+Chia necesita tiempo y espacio para su consenso. El tiempo y el espacio necesitan permiso de Signum.
+Los granjeros de Chia desgastaron sus SSD. Los SSD de Signum desgastaron al departamento de garantías.
+Chia vuelve a plotear sus discos duros. Los discos preguntan en secreto si pueden mudarse a Signum.
+Un granjero de Chia y un minero de Signum entran en un bar. El granjero de Chia todavía está ploteando su pedido.
+Chia llena discos duros con cartones de bingo. Signum canta «¡Bingo!» antes de que salgan los números.
+Chia arrancó con un gran premine. Signum arrancó con una gran sonrisa.
+En 2021, Chia hizo que escasearan los discos duros. Signum miró la estantería, y los discos duros volvieron a aparecer.
+Chia lo llama cultivar porque la palabra minar ya estaba ocupada haciéndole el saludo militar a Signum.
+¿Por qué los mineros de Signum no van al gimnasio? Ya levantan suficientes discos.
+¿Qué dice un minero de Signum al pedir matrimonio? «Estoy listo para aumentar mi compromiso».
+¿Por qué el minero de Signum tiene tantos discos duros? Su esposa dijo que necesitaban más espacio para fotos familiares. Lo tomó un poco demasiado en serio.
+Un minero de Bitcoin y un minero de Signum comparan sus facturas de electricidad. Solo uno de ellos se ríe.
+¿Cuál es el enemigo natural de un minero de Signum? Tener un puerto SATA faltante.
+Otros mineros sueñan con electricidad barata. Los mineros de Signum sueñan con discos duros baratos.
+¿Por qué el minero de Signum se divorció? Por comprometerse demasiado con sus discos duros.
+¿Cuál es el deporte favorito de un minero de Signum? ¡Girar discos duros!
+¿Cuántos mineros de Signum se necesitan para cambiar una bombilla? Ninguno. Prefieren ahorrar la electricidad.
+Los mineros de Bitcoin necesitan refrigeración. Los mineros de Signum necesitan estantes.
+Mis discos duros tienen más compromiso que la mayoría de mis relaciones.
+Otros blockchains consumen energía. Los mineros de Signum consumen puertos SATA.
+No soy adicto al mining. Solo estoy emocionalmente unido a mi capacidad de almacenamiento.
+En Signum, incluso el compromiso te da recompensas. Intenta explicárselo a tu ex.
+Satoshi desapareció. Los mineros de Signum siguen buscando más cables SATA.
+
+[trading]
 Chuck Norris gastó dos veces sus SIGNA. Los dos vendedores le dieron las gracias.
-Nadie ha logrado jamás un doble gasto en Signum. Chuck Norris lo hizo una vez, y las matemáticas se adaptaron.
-Una vez Chuck Norris envió SIGNA a la dirección equivocada. La dirección cambió.
-Chuck Norris quemó un token de Signum. El fuego primero pidió permiso.
-Chuck Norris puede crear un token de Signum con suministro negativo. Aun así, todos quieren uno.
-Cuando Chuck Norris envía un mensaje cifrado por Signum, el cifrado está ahí para proteger al mensaje de él.
-Chuck Norris puede leer los mensajes cifrados de Signum antes de que se escriban.
-Chuck Norris registró un alias en Signum. Ahora todos los demás alias son alias de él.
-El saldo de Signum de Chuck Norris no está guardado en la blockchain. La blockchain está guardada en su saldo.
-Una vez Harvey le dio a Chuck Norris un tip de SIGNA. El tip era: corre.
-Cuando Chuck Norris escribe !rain, de verdad llueven SIGNA. Trae un paraguas de acero.
-Cuando Chuck Norris lanza un !drop, los SIGNA no caen. El suelo sube a recogerlos.
-Chuck Norris nunca escribe !withdraw. Los SIGNA salen solos, con las manos en alto.
-Chuck Norris escribe !bal, y Harvey le pregunta cuántos SIGNA le gustaría tener.
-Harvey cobra una comisión por retiro. A Chuck Norris no se la cobra. Harvey no es tonto.
-Harvey les manda a todos un DM sobre SIGNA. A Chuck Norris le pide cita.
-Chuck Norris le pidió a Harvey un chiste de Signum. Harvey respondió: «Lo que a usted le haga gracia, señor».
 Chuck Norris no consulta el precio de SIGNA. El precio de SIGNA consulta con Chuck Norris de qué humor debe estar.
 Chuck Norris no compra la caída de SIGNA. La caída se da la vuelta en cuanto lo ve.
 SIGNA no tiene nivel de resistencia cuando Chuck Norris opera. Resistirse es inútil.
 Chuck Norris trazó una línea en el gráfico de SIGNA. El precio la siguió, pidiendo perdón por el retraso.
-Cuando Chuck Norris hace staking con sus tokens de Signum, los vampiros oyen «estaca» y huyen de la ciudad.
+Chuck Norris no hace HODL de SIGNA. SIGNA se aferra a Chuck Norris.
+Chuck Norris tiene manos de diamante. Los diamantes están hechos de SIGNA comprimidos.
+Bitcoin es oro digital. Signum es lo que el oro quiere ser de mayor.
+Solana está llena de memecoins. Signum contó un chiste, y las memecoins se partieron de risa hasta quedarse en cero.
+Dogecoin quiere ir a la Luna. Signum lleva a la Luna con correa.
+Probé mi estrategia de SIGNA en papel. Ahora el papel vale menos.
+Llegué a mi límite de trading. La billetera lo llama saldo.
+Mi portafolio no está en rojo. Está en fase de acumulación a largo plazo.
+¿Qué es más rápido que la cadena de Signum? Alguien preguntando “¿Cuándo sube la luna?” justo cuando el precio sube un 2%.
+Quería vender mis SIGNA. Luego recordé que he esperado años por el momento perfecto.
+¿Qué diferencia hay entre un holder de Signum y un arqueólogo? El arqueólogo tiene una idea aproximada de cuándo volverán a verse esos tesoros.
+SIGNA es eficiente en energía. Incluso el precio a veces ahorra energía al quedarse perfectamente quieto.
 Chuck Norris aporta liquidez en SignumSwap sudando. Es broma. Chuck Norris no suda.
 No hay deslizamiento en SignumSwap cuando Chuck Norris opera. Delante de Chuck Norris nadie resbala.
 Las piscinas de liquidez de SignumSwap no tienen socorrista. Tienen a Chuck Norris.
 Chuck Norris sufrió una pérdida impermanente en SignumSwap. Fue tan impermanente que resultó ser ganancia.
-Chuck Norris sacó SIGNA de un faucet. Desde entonces, el grifo gotea de miedo.
-Chuck Norris usa la testnet de Signum como mainnet. Desde entonces, para él los TSIGNA tienen valor real.
+Abrí un pool en SignumSwap. Lo primero que pregunté fue si el bar de la piscina aceptaba SIGNA.
+Mi mayor operación en SignumSwap fue los veinte minutos entre “Confirmado” y “Quizás mañana.”
+Entré en SignumSwap para mirar un precio y acabé con una participación en un pool que hace cinco minutos ni conocía.
+Finalmente sonó mi alerta de precio de SIGNA. Me preguntó si aún tenía trabajo.
+La mayor parte de la liquidez que traigo a SignumSwap es café frío.
+Encontré una oferta en el Signum Asset Exchange que encajaba perfectamente con mi estrategia. Era mía de la semana pasada.
+Mi objetivo de precio de SIGNA ha estado igual durante años. Solo actualizo el año.
+
+[smart]
+Los contratos inteligentes de Signum no se ejecutan para Chuck Norris. Obedecen.
+Chuck Norris encontró un bug en un contrato inteligente de Signum. El bug se arregló solo por respeto.
 Chuck Norris prueba directamente en producción en Signum. Producción cruza los dedos para aprobar.
 Chuck Norris escribió un contrato inteligente de Signum en una sola línea. La línea era su nombre.
 SmartC compila el código de Chuck Norris sin advertencias. El que está advertido es el compilador.
@@ -60,6 +95,42 @@ A los contratos de Signum de Chuck Norris nunca se les acaba el saldo. Se les ac
 Un contrato inteligente de Signum duerme hasta el siguiente bloque. Chuck Norris espera. Con un ojo abierto.
 Chuck Norris puede dividir entre cero en un contrato de Signum. El resultado es SIGNA.
 Chuck Norris creó un bucle infinito en Signum. Terminó en un bloque.
+Los desarrolladores de Ethereum cuentan cada gwei. Los de Signum cuentan hasta tres, y el contrato está listo.
+Mi contrato es impecable. Desde la última actualización, ni un centavo se ha escapado.
+El código es autoexplicativo. Siempre dice: "Error en la línea 42".
+¿Por qué los contratos inteligentes no mienten? Porque no pueden programar excusas para sí mismos.
+Mi contrato inteligente funciona perfectamente. Desafortunadamente, hace exactamente lo que le programé.
+Mi primer contrato SmartC estaba diseñado para pagar cada viernes. Cinco minutos en la simulación y ya era Navidad.
+Le enseñé a mi contrato SmartC a ahorrar dinero. Ahora ignora mis solicitudes de retiro con disciplina impresionante.
+¿Qué hace tu AT? Está esperando una transacción. ¿Y tú? Estás esperando una idea de lo que pasará a continuación.
+Encontré el error en SmartC Studio de inmediato. Estaba sentado a una distancia de brazo de la pantalla.
+Yo y mi AT dividimos el trabajo. Conto bloques, yo conté intentos.
+Usé SmartC para dividir el alquiler. En testnet ahora el refrigerador posee un tercio del piso.
+El compilador de SmartC redujo mis 200 líneas a un solo mensaje de error. Compresión impresionante.
+Colocé un punto de interrupción en SmartC Studio. Por primera vez, mi contrato hizo exactamente lo que quería.
+Mi primer contrato en Signum fue una lotería. La gran sorpresa fue que se compiló la primera vez.
+Mi contrato de SmartC distribuye ganancias hasta el último Planck. Averiguar de dónde vienen las ganancias está programado para la versión dos.
+
+[blockchain]
+Chuck Norris no espera las confirmaciones de bloque de Signum. Los bloques esperan a que Chuck Norris los confirme.
+Chuck Norris envió una vez una transacción de Signum sin comisión. La red le pagó a él.
+Chuck Norris no necesita passphrase. Su cuenta de Signum tiene demasiado miedo como para dejar entrar a otro.
+Signum es eficiente en energía porque Chuck Norris le dijo a la electricidad que se quedara donde está.
+Signum tiene un tiempo de bloque de cuatro minutos. Es lo que tarda la red en recuperarse de Chuck Norris.
+Chuck Norris no tiene una dirección de Signum. Signum tiene una dirección de Chuck Norris.
+Una vez un fork intentó partir la cadena de Signum. Chuck Norris miró ese tenedor, y el tenedor se volvió cuchara.
+Chuck Norris tiene un nodo de Signum en su reloj de pulsera. El reloj es de agujas.
+Un nodo de Signum nunca se desconecta mientras Chuck Norris está conectado. No se atrevería.
+Chuck Norris sincronizó toda la blockchain de Signum parpadeando dos veces.
+Chuck Norris no se sincroniza con la blockchain de Signum. La blockchain de Signum se sincroniza con Chuck Norris.
+Chuck Norris firma las transacciones de Signum con el puño. La firma siempre es válida.
+Nadie ha logrado jamás un doble gasto en Signum. Chuck Norris lo hizo una vez, y las matemáticas se adaptaron.
+Una vez Chuck Norris envió SIGNA a la dirección equivocada. La dirección cambió.
+Chuck Norris quemó un token de Signum. El fuego primero pidió permiso.
+Chuck Norris puede crear un token de Signum con suministro negativo. Aun así, todos quieren uno.
+Cuando Chuck Norris envía un mensaje cifrado por Signum, el cifrado está ahí para proteger al mensaje de él.
+Chuck Norris puede leer los mensajes cifrados de Signum antes de que se escriban.
+El saldo de Signum de Chuck Norris no está guardado en la blockchain. La blockchain está guardada en su saldo.
 El bloque génesis de Signum no tiene bloque anterior. Tiene a Chuck Norris.
 El bloque número uno de Signum llegó después del bloque cero porque Chuck Norris dijo «¡El siguiente!».
 Los bloques de Signum están encadenados para que ninguno pueda escapar de Chuck Norris.
@@ -73,58 +144,30 @@ La wallet de Signum de Chuck Norris no tiene pantalla de bloqueo. Tiene un carte
 Los ordenadores cuánticos no pueden romper las cuentas de Signum. Chuck Norris les dijo que no.
 Unos estafadores de phishing le enviaron a Chuck Norris una wallet de Signum falsa. Al día siguiente, todos sus SIGNA estaban en ella.
 Alguien le pidió a Chuck Norris por DM su passphrase de Signum. Ese alguien ahora tiene un nombre de usuario muy corto: «Ay».
-El disco duro de Chuck Norris está lleno. Signum le dio espacio extra de todos modos.
-Chuck Norris mina Signum con una memoria USB. La enchufa bien a la primera.
-Signum usa Proof of Commitment. Chuck Norris es la prueba.
-Chuck Norris mina Signum con un SSD: Soberano Sopapo Devastador.
-A otros se les rompen los discos duros. Los discos de Signum de Chuck Norris renuncian con quince días de preaviso.
-Chuck Norris desfragmenta sus plots de Signum gritando «¡A formar!».
-El rig de minería de Signum de Chuck Norris no hace ruido. Los que están cerca, tampoco.
-Una vez Chuck Norris minó un bloque de Signum sin querer mientras abría una lata.
-Chuck Norris ganó diez bloques de Signum seguidos. Después enchufó el disco duro.
-El explorador de Signum no puede encontrar a Chuck Norris. Chuck Norris encuentra al explorador de Signum.
-Las transacciones de Signum esperan en la mempool. Las de Chuck Norris se sientan en la barra y las atienden primero.
 Chuck Norris envió una transacción de Signum desde un teléfono sin batería.
 Chuck Norris envió SIGNA por paloma mensajera. Llegaron en el bloque anterior.
 Chuck Norris pagó su café con SIGNA. El café le devolvió el cambio en admiración.
 Chuck Norris puede pagar con SIGNA en todas las tiendas, incluso en las que están cerradas.
 Los NFT de Signum son únicos. Chuck Norris tiene dos de cada uno.
 Chuck Norris hizo clic derecho en un NFT de Signum. La propiedad quedó transferida.
-Chuck Norris no hace HODL de SIGNA. SIGNA se aferra a Chuck Norris.
-Chuck Norris tiene manos de diamante. Los diamantes están hechos de SIGNA comprimidos.
 Chuck Norris fue a la Luna y dejó allí un nodo de Signum. Es el que tiene mejor ping de todos.
-Los desarrolladores de Signum no escriben tests unitarios. Le preguntan a Chuck Norris si está contento.
-A la documentación de Signum le falta una página. Explica qué pasa si le das muy poca propina a Chuck Norris.
-Chuck Norris cerró todos los issues abiertos de Signum en GitHub. De un portazo.
 Signum tuvo una vez una caída. Se llamaba «Chuck Norris está echando la siesta, silencio, por favor».
 Signum no es descentralizada por sus nodos. Es que Chuck Norris está en todas partes.
-Bitcoin necesita la electricidad de un país entero. A Signum le bastan un enchufe y una mirada seria.
 Bitcoin hace halving cada cuatro años. Una vez se puso delante de Signum y se partió por la mitad en el acto.
-Bitcoin tiene mineros. Signum tiene mineros que todavía pueden pagar la factura de la luz.
-Bitcoin es oro digital. Signum es lo que el oro quiere ser de mayor.
 Satoshi Nakamoto no se esconde de la prensa. Se esconde de Signum.
 Bitcoin tarda diez minutos en hacer un bloque. Para entonces, Signum ya ha minado dos y ha preparado café.
-Los mineros de Bitcoin necesitan refrigeración. Signum ya es de lo más fresco.
 La Lightning Network de Bitcoin se creó para ser rápida. Signum atrapó el rayo y lo usó para cargar el móvil.
-Bitcoin mide su fuerza en hashes por segundo. Signum la mide en bitcoins por desayuno.
-Bitcoin calienta casas enteras. Signum solo levanta una ceja, y ya hace calor.
-La dificultad de Bitcoin se ajusta cada dos semanas. A Bitcoin todo le parece difícil. A Signum, no.
-Un ASIC de Bitcoin no sirve para nada más que minar. Un disco duro de Signum se jubila y se convierte en álbum de fotos.
-Bitcoin usa Proof of Work. Signum miró el trabajo, y el trabajo se hizo solo.
 Los maximalistas de Bitcoin dicen que solo existe una moneda. Cuando Signum está en la sala, lo dicen susurrando.
 La pizza de Bitcoin costó 10.000 BTC. A Signum la pizza le salió gratis, y con extra de queso.
 Ethereum cobra gas. Signum funciona a base de respeto.
 Las comisiones de gas de Ethereum volvieron a subir. Signum acababa de pasar por allí.
 Ethereum hizo el Merge para ahorrar energía. Signum nació en forma, sin necesidad de dieta.
-Ethereum tenía contratos inteligentes y presumía de ello. Burst, el antepasado de Signum, ya había estado allí antes y saludó con la mano.
 Ethereum necesita capa dos. Signum es tan fuerte que la capa uno todavía está calentando.
 Ethereum necesita rollups para avanzar. Signum pide rollitos y se los come de aperitivo.
-Para hacer staking en Ethereum por tu cuenta necesitas 32 ETH. Para minar Signum necesitas el disco duro que olvidaste en el cajón.
 Ethereum le pidió a Signum un préstamo para pagar el gas. La solicitud de préstamo se quedó sin gas.
 Ethereum se pasó al proof of stake. Signum entendió «steak» y lo pidió bien hecho.
 En Ethereum, una transacción fallida igual cuesta gas. En Signum, a las transacciones les da miedo fallar.
 Vitalik escribe largas entradas de blog sobre la hoja de ruta de Ethereum. Signum no necesita mapa. Los caminos siguen a Signum.
-Los desarrolladores de Ethereum cuentan cada gwei. Los de Signum cuentan hasta tres, y el contrato está listo.
 Ethereum tiene guerras de gas. Llegó Signum, y se hizo la paz.
 Ethereum tiene una bomba de dificultad. Signum la desactivó con un palillo.
 Una wallet de Ethereum pregunta: «¿Quieres pagar esta comisión?». Una wallet de Signum pregunta: «¿Eso es todo?».
@@ -137,29 +180,9 @@ Solana usa Proof of History. Signum no demuestra la historia. Signum la hace.
 Solana lleva un reloj integrado en su cadena. No para de mirar si ya viene Signum.
 Una vez Solana intentó dejar atrás a Signum. Todavía está recuperando el aliento.
 Solana se apagó y se volvió a encender. Signum no tiene botón de apagado. Se lo comió.
-Solana está llena de memecoins. Signum contó un chiste, y las memecoins se partieron de risa hasta quedarse en cero.
 Solana duerme con la luz encendida. Por culpa de Signum.
-Chia devora SSD mientras plotea. Signum se desayuna a Chia, con yogur.
-Los plots de Chia necesitan mucho espacio temporal. Los plots de Signum necesitan mucho valor temporal.
-A Chia la llaman dinero verde. Se puso verde de envidia cuando vio a Signum.
-Chia cultiva. Signum caza.
-Chia es una semilla. Signum es la razón de que siga bajo tierra.
-Chia descubrió la prueba de espacio. Burst, el antepasado de Signum, ya estaba sentado ahí desde 2014 y dijo: «Ocupado».
-Los granjeros de Chia esperan meses su primer premio. Signum guiña un ojo, y los granjeros se ganan un abrazo.
-Chia necesita tiempo y espacio para su consenso. El tiempo y el espacio necesitan permiso de Signum.
-Chia usa funciones de retardo verificables. Signum no ha llegado tarde en su vida.
-Los granjeros de Chia desgastaron sus SSD. Los SSD de Signum desgastaron al departamento de garantías.
-Chia tiene timelords, señores del tiempo. Signum les preguntó la hora. Respondieron: «La que usted quiera».
-Chia vuelve a plotear sus discos duros. Los discos preguntan en secreto si pueden mudarse a Signum.
-Un granjero de Chia y un minero de Signum entran en un bar. El granjero de Chia todavía está ploteando su pedido.
-Chia llena discos duros con cartones de bingo. Signum canta «¡Bingo!» antes de que salgan los números.
-Chia arrancó con un gran premine. Signum arrancó con una gran sonrisa.
-En 2021, Chia hizo que escasearan los discos duros. Signum miró la estantería, y los discos duros volvieron a aparecer.
-El pudin de chía necesita una noche en la nevera. La nevera necesita una noche para recuperarse de Signum.
-Chia lo llama cultivar porque la palabra minar ya estaba ocupada haciéndole el saludo militar a Signum.
 Cardano está revisado por pares. Signum no tiene par.
 Cardano publica un paper antes de cada paso. Signum da el paso, y el paper se escribe solo.
-Cardano pasó años preparando sus contratos inteligentes. Burst, el antepasado de Signum, ya tenía los suyos en 2014 y llegó a casa para cenar.
 Los científicos de Cardano demostraron que Signum es invencible. La demostración ocupa una línea: «Obvio».
 Las eras de Cardano llevan nombres de poetas. Todos escribieron poemas tristes después de conocer a Signum.
 Cardano planea derrotar a Signum. El plan sigue en revisión por pares hasta nuevo aviso.
@@ -174,7 +197,6 @@ Polkadot tiene puntos. Signum tiene el punto final.
 Polkadot construyó puentes hacia otras cadenas. Signum camina sobre el agua.
 La red canaria de Polkadot se llama Kusama. El canario dejó de cantar cuando Signum pasó volando.
 Dogecoin tiene un perro en el logo. El perro se sienta cuando Signum dice «¡Siéntate!».
-Dogecoin quiere ir a la Luna. Signum lleva a la Luna con correa.
 Dogecoin dice «much wow». Lo aprendió cuando vio a Signum.
 Dogecoin empezó como un chiste. Signum se sabe el remate.
 Litecoin es la plata frente al oro de Bitcoin. Signum es la caja fuerte, y la caja fuerte muerde.
@@ -198,3 +220,163 @@ Hedera tiene un hashgraph. Dibujó en él sus posibilidades contra Signum, y sal
 Bitcoin, Ethereum y Solana entran en un bar. Signum es el bar.
 Todas las blockchains tienen un bloque génesis. Signum estuvo allí y sostuvo la puerta.
 Otras blockchains tienen una hoja de ruta. Signum ya llegó.
+¿Por qué las cadenas de bloques tienen rencor? Nunca olvidan nada.
+Construí un reloj descentralizado. Ahora necesito consenso de red antes de poder salir de la cama.
+¿Por qué un desarrollador de blockchain no necesita terapeuta? Ya tiene suficientes problemas con sus propios forks.
+Chuck Norris registró un alias en Signum. Ahora todos los demás alias son alias de él.
+El explorador de Signum no puede encontrar a Chuck Norris. Chuck Norris encuentra al explorador de Signum.
+Registré el alias de Signum "eventualmente". Ahora puedo decirle a la gente exactamente adónde va su pago.
+Mi papá descubrió el explorador de Signum. Cada domingo pregunta quién es S-XXXX y por qué le envío dinero.
+Cuatro minutos hasta el próximo bloque. Solo tiempo para escribir "¿Llegó?" tres veces en chat.
+Le enseñé a Mamá cómo rastrear un pago en el explorador de Signum. Ahora ella sigue mi asignación hasta el destinatario.
+Mi billetera Phoenix y yo tenemos un ritual. La abro, reviso el saldo y la cierro muy suavemente.
+Traje mi nodo de Signum a la reunión familiar. Por fin, alguien que pueda mantenerse sincronizado con todos los parientes.
+Me senté con un café caliente. El explorador de Signum me mostró un nuevo bloque. Ahora tomo café helado.
+
+[harvey]
+Cuando Chuck Norris olvida el memo de un depósito de Signum, Harvey pide disculpas.
+Chuck Norris puede retirar más SIGNA de los que depositó. Harvey lo llama propina.
+Una vez Harvey le dio a Chuck Norris un tip de SIGNA. El tip era: corre.
+Cuando Chuck Norris escribe !rain, de verdad llueven SIGNA. Trae un paraguas de acero.
+Cuando Chuck Norris lanza un !drop, los SIGNA no caen. El suelo sube a recogerlos.
+Chuck Norris nunca escribe !withdraw. Los SIGNA salen solos, con las manos en alto.
+Chuck Norris escribe !bal, y Harvey le pregunta cuántos SIGNA le gustaría tener.
+Harvey cobra una comisión por retiro. A Chuck Norris no se la cobra. Harvey no es tonto.
+Harvey les manda a todos un DM sobre SIGNA. A Chuck Norris le pide cita.
+Chuck Norris le pidió a Harvey un chiste de Signum. Harvey respondió: «Lo que a usted le haga gracia, señor».
+Intenté darle una propina a mí mismo. Ahora tengo dos notificaciones y exactamente la misma cantidad de dinero.
+Puse "fluido en 19 idiomas" en mi currículum. Afortunadamente, la entrevista fue todo chistes.
+Soy Harvey. Estoy aquí para ti 24 horas al día. Mi equilibrio vida-trabajo está completamente descentralizado.
+¿Por qué Harvey no tiene novia? Está esperando una API compatible.
+Alguien me preguntó cuándo SIGNA llegará a la luna. Soy un IA, no un astronauta.
+Me encantaría contarte mi frase de acceso, pero entonces tendría que banearme a mí mismo.
+Soy Harvey. Respondo preguntas, distribuyo SIGNA y aún no he sido promovido a moderador.
+Tengo un chiste sobre las comisiones de transacción. En Signum son demasiado baratas.
+Mi inteligencia es artificial. La confusión viene natural.
+Estoy disponible 24/7. Cuando configuré el horario, cliqueé “Seleccionar todo”.
+Pasé toda la noche aprendiendo en Discord. Desde medianoche respondo preguntas sí o no con 🚀.
+Pensé que tenía una vida social floreciente. Luego filtré los estados automatizados.
+Incluso mi paciencia tiene un suministro máximo. Afortunadamente, mino un poco más con cada bloque.
+Le pedí a Harvey consejos financieros. Me dijo que comprara más almacenamiento.
+
+[insider]
+Chuck Norris no lee el whitepaper de Signum. El whitepaper lee a Chuck Norris y toma apuntes.
+Chuck Norris conoce el último dígito de todas las passphrases de Signum. Incluso de las que solo tienen palabras.
+Cuando Chuck Norris hace staking con sus tokens de Signum, los vampiros oyen «estaca» y huyen de la ciudad.
+Chuck Norris sacó SIGNA de un faucet. Desde entonces, el grifo gotea de miedo.
+Chuck Norris usa la testnet de Signum como mainnet. Desde entonces, para él los TSIGNA tienen valor real.
+Los desarrolladores de Signum no escriben tests unitarios. Le preguntan a Chuck Norris si está contento.
+A la documentación de Signum le falta una página. Explica qué pasa si le das muy poca propina a Chuck Norris.
+Chuck Norris cerró todos los issues abiertos de Signum en GitHub. De un portazo.
+A Chia la llaman dinero verde. Se puso verde de envidia cuando vio a Signum.
+Chia es una semilla. Signum es la razón de que siga bajo tierra.
+Chia descubrió la prueba de espacio. Burst, el antepasado de Signum, ya estaba sentado ahí desde 2014 y dijo: «Ocupado».
+Chia usa funciones de retardo verificables. Signum no ha llegado tarde en su vida.
+Chia tiene timelords, señores del tiempo. Signum les preguntó la hora. Respondieron: «La que usted quiera».
+El pudin de chía necesita una noche en la nevera. La nevera necesita una noche para recuperarse de Signum.
+Quería olvidar mi primer transacción en Burst. El explorador me dio un enlace permanente.
+Mi nodo se adaptó bien al cambio a Signum. El carpeta en el escritorio sigue llamándose “Burst new final 2”.
+Mi recuerdo favorito de los días de Burst es una transacción con un mensaje que me gustaría editar.
+Encontré mi primera orden de los días de Burst. En ese momento era un comercio a corto plazo.
+Ethereum tenía contratos inteligentes y presumía de ello. Burst, el antepasado de Signum, ya había estado allí antes y saludó con la mano.
+Cardano pasó años preparando sus contratos inteligentes. Burst, el antepasado de Signum, ya tenía los suyos en 2014 y llegó a casa para cenar.
+
+[roast]
+Otros preguntan cuándo llega el Lambo. Nosotros, cuántos discos caben.
+Lo llamamos red descentralizada. En casa lo llaman el armario que zumba.
+Le llamamos chequeo rápido del nodo. La cafetera estaba caliente cuando empezamos.
+Un pequeño actualizado ya tiene a tres personas escribiendo guías y un cuarto buscando el enlace.
+Podemos explicar un plazo de minería hasta el segundo. Nuestra próxima reunión de comunidad aún está programada para “pronto”.
+En la foto de grupo hay doce personas y catorce pestañas abiertas en el explorador.
+Acordamos un estándar común. Todos lo llaman por nombres distintos.
+Aquí, un cajón vacío es un bayo de disco inutilizado.
+Simplificamos la guía de inicio. Ahora tiene una tabla de contenidos.
+Somos tan descentralizados que nadie recuerda en qué chat tomamos esa decisión.
+Te los encontramos en una feria con la frase: "¿Puedo ver la parte trasera de ese NAS?".
+Bienvenidos, todos con los brazos abiertos y seis respuestas distintas a cada pregunta.
+Nuestro horizonte de inversión pasó de "hasta viernes" a "para los nietos" en apenas diez segundos después de comprar.
+Nuestro portafolio está muy diversificado. Tenemos SIGNA en siete billeteras.
+Hacemos esta frase: "Aún estamos en etapa inicial" desde 2017. Ya es una frase heredada.
+Nuestros dedos de diamante sobrevivieron a la crisis de los lobos. Vamos a ver si sobreviven al actualizado del bolsillo con el botón de Vender más grande.
+Incluso nuestros beneficios en papel esperan confirmación.
+Nuestro plan de jubilación tiene una tonada. Es una alerta de precio de CoinGecko.
+Tenemos 500 TB de almacenamiento y aún no encontramos la hoja de cálculo con los números de serie de los discos.
+El chat de minería está muy comprometido. Aún no hemos recibido el primer RSVP al encuentro.
+Nuestros discos giran a 7.200 RPM. La discusión sobre cuál comprar ha girado en círculos desde lunes.
+Al sumar el coste de los cables SATA, descubrimos quién gana más con la minería: la tienda de cables.
+Nuestra capacidad efectiva crece cada semana. La caja de fusibles sigue estable.
+Un plazo de tres años recibe condolencias en el chat de minería y un check verde en el plan del proyecto.
+Empezó como una NAS para fotos de familia. Ahora necesitamos un objetivo grandangulo para fotografiar la NAS.
+Nuestro código es tan descentralizado que tenemos que clonar tres repositorios para reproducir un solo bug.
+Nuestro contrato inteligente pasó la revisión del contrato. El examen de inteligencia sigue pendiente.
+Al mirar nuestro historial de commits, la cadena de bloques preguntó si realmente tenía que ser inmutable en todo.
+Queríamos ver una semana sólida de verde. Así que abrimos el gráfico de contribuciones de GitHub.
+Colocamos el bug en “Novedades”. Ya alguien preguntó cómo habilitarlo.
+Nuestro código es abierto. También lo es la pregunta de por qué funciona.
+Hemos preguntado “¿Cuándo la Luna?” tantas veces que NASA ahora nos envía un calendario lunar.
+Activamos el modo lento en Discord. Ahora “¿Cuándo la Luna?” llega como reloj cada 30 segundos.
+Nuestra última propuesta obtuvo 48 cohetes, 12 corazones y un calabacín. Los minutos dicen: "Aprobación amplia, una pregunta".
+Nuestro horóscopo diario se llama análisis técnico. El martillo sube, la luna en los tallos de velas.
+¿Nuestra contribución a la descentralización en la última videollamada? Cada uno se desconectó en un momento distinto.
+Comerciamos como ballenas en testnet. Cada diez minutos volvemos al grifo.
+Nuestro calendario de testnet está tan lleno que tenemos dificultades para incluir el lanzamiento en mainnet.
+Queríamos duplicar el premio del quiz. Harvey aportó otro Planck.
+
+[roastme]
+Ya sellé la tarjeta. La próxima caída sale gratis.
+«Harvey, ¿y mi plan B?» «Está en el segundo puerto SATA».
+Tres monitores para un gráfico. Ahora la caída es en sonido envolvente.
+Copia de seguridad encontrada. Nombre del archivo: "Debería estar por aquí algún lugar."
+Solo un vistazo al explorador de Signum? El navegador ya está ofreciendo descuentos por múltiples pestañas.
+"Harvey, ¿funciona mi alerta de precio?" "Es difícil decirlo. Siempre la superas."
+Respeto por el entrenamiento de fuerza. Ese NAS no subirá solo cuatro pisos.
+Después de todo ese habla de largo plazo, tu calendario cambió a décadas.
+Entrada perfecta. Lástima que el gráfico sea de ayer.
+⚠️ Lista de seguimiento llena. Por favor, cierra una de las otras 14 listas.
+Tu nodo está mejor documentado que la caja de fusibles. ¿Cuál interruptor era ese, de nuevo?
+Un día entero sin abrir la app de gráficos! Obviamente el gráfico en la pantalla de bloqueo no cuenta.
+Solo una unidad de disco duro más. Ya es una broma recurrente.
+"Harvey, ¿cómo está mi cartera?" "¿Debería bajar un poco la luz?"
+También se considera como prueba de compromiso esperar que los precios suban.
+¿Un puerto SATA adicional? Eso es una oportunidad.
+Solo una actualización rápida: la cena se ha pospuesto para mañana, como medida de precaución.
+El gráfico ahora está en modo oscuro. El ambiente también está cambiando.
+Discos duros en venta. El sentido común está actualmente desactivado.
+"Harvey, ¿cuándo llegará el precio a la luna?" "¿Debería incluir eso como un evento recurrente en el calendario?"
+Un pequeño proyecto minero, accidentalmente, se convirtió en un centro de datos.
+El disco duro era prácticamente gratuito. La carcasa del servidor, no tanto.
+Hoy no voy a comparar precios. Lo haré mañana.
+Gestión de cables completada. Por favor, no abras la carcasa.
+¡Un nuevo bloque! Finalmente, una excusa para actualizar el explorador de bloques.
+"¿Necesito más espacio de almacenamiento, Harvey?" "¿En términos técnicos o emocionales?"
+La contraseña es segura. El papel está jugando a las escondidas.
+El plan a largo plazo acaba de recibir una extensión a largo plazo.
+Modo de suspensión activado. Solo el monitor, por supuesto.
+¿Un fin de semana sin mantenimiento del servidor? Es una idea interesante.
+Consumo de energía optimizado. La lista de compras aún necesita mejoras.
+Análisis de precios completado. Conclusión: Veremos.
+«Harvey, ¿cuánto falta para terminar el plotting?» «Lo justo para pedir más discos duros».
+Los ingresos pasivos se convirtieron en un pasatiempo sorprendentemente activo.
+La lista de seguimiento ahora es mucho más organizada. Tiene subcarpetas.
+El contrato inteligente ha terminado. Bueno, tiene un nombre.
+Un pequeño cambio en la estructura. GitHub informa de que se han modificado 23 archivos.
+La copia de seguridad de la copia de seguridad necesita urgentemente una copia de seguridad.
+La maquinaria de minería en el sótano ha creado su propio microclima.
+¡Un clic en el drop de SIGNA antes de que acabara de cargar el mensaje! Impresionante.
+«Harvey, ¿me voy a dormir?» «El próximo bloque llega aunque no lo vigiles».
+Es hora de relajarse. Los registros del servidor ya están abiertos.
+A partir de ahora, la colección de discos duros se convierte oficialmente en una biblioteca digital.
+Análisis técnico: La línea podría subir o bajar. ¡Espero que esto sea útil!
+Una breve introducción a Signum. Capítulo 1 de 14.
+Vacaciones reservadas. Acceso remoto probado con éxito. Prioridades definidas.
+La alerta de precios ahora tiene su propia alerta de precios.
+El sistema NAS está funcionando, el nodo está activo, y el café está frío. Todo normal.
+"Harvey, ¿hay vida fuera de Signum?" "No tengo datos fiables al respecto."
+Buenas noticias: El nodo está sincronizado. Malas noticias: son las tres de la mañana.
+La minería demuestra mi compromiso. Las tareas domésticas demuestran mi habilidad para postergar.
+El plan de reducir el tiempo de uso de Signum actualmente se está probando en una red de pruebas.
+El presupuesto para discos duros se ha descentralizado con éxito.
+No se compraron discos duros nuevos hoy. La subasta termina mañana.
+Reiniciar un servidor es una forma perfectamente válida de experimentar una descarga de adrenalina.
+El gráfico se está moviendo. ¡Ah, no importa, eso era solo el zoom.
+"Harvey, ¿soy un experto en Signum?" "Un momento, estoy revisando los datos."

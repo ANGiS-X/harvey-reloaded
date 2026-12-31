@@ -583,6 +583,26 @@ Two ways to share with many:
 ⚠️ Ich frage nie nach deiner Passphrase, und ich schicke dir nie eine Einzahlungsadresse, wenn du nicht danach gefragt hast.
 + withdraw, wallets
 
+## jokes: 🎭 Jokes and roasts
+= getting a Signum joke, choosing a language or topic, automatic joke selection and voluntary personal roasts
+? joke, jokes, how do I get a joke, tell me a joke, joke help, how does joke auto work, which languages are supported, joke languages, roastme, how can I get roasted, community roast
+? Witz, Witze, erzähl mir einen Witz, wie funktioniert joke auto, welche Sprachen gibt es, welche Sprachen werden unterstützt, wie kann ich mich rösten lassen
+Try `!joke` for a random joke in English or `!joke de mining` for a German mining joke. See `!joke help` for topics.
+
+Reply to a message with `!joke auto` to match its topic. For example, “Necesito más discos duros” plus `!joke de auto` gets a German mining joke. No match? You get a random regular joke.
+
+`!joke roast` pokes fun at the community. `!roastme` mentions you, even if you reply to someone else. Everyone in the chat can see it.
+
+Language codes: en, de, es, fr, hi, id, it, ja, ko, nl, pl, pt, ro, ru, tr, uk, vi, yue, zh.
+### de: 🎭 Witze und Roasts
+Mit `!joke` bekommst du einen zufälligen englischen Witz, mit `!joke de mining` einen deutschen Mining-Witz. Alle Themen findest du unter `!joke help`.
+
+Antworte mit `!joke de auto` auf eine Nachricht. Bei „Necesito más discos duros“ bekommst du einen deutschen Mining-Witz. Ohne Treffer wähle ich einen normalen Witz nach dem Zufallsprinzip.
+
+`!joke roast` nimmt die Community aufs Korn. `!roastme de` erwähnt dich, auch wenn du jemand anderem antwortest. Alle im Chat können den Roast lesen.
+
+Sprachcodes: en, de, es, fr, hi, id, it, ja, ko, nl, pl, pt, ro, ru, tr, uk, vi, yue, zh.
+
 ## help: 🆘 Something went wrong, who can help?
 = contacting the admin, errors, the bot does not work
 ? support, contact, who is the admin, i have a problem, need help, error, bug, not working, broken, stuck, bot does not react, whom do i ask

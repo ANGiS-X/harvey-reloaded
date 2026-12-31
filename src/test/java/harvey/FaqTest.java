@@ -286,6 +286,16 @@ class FaqTest {
 	}
 
 	@Test
+	void findsJokeInstructionsInBothLanguages() throws Exception {
+		Faq included = Faq.load(null, VALUES);
+		for(String question : new String[] { "tell me a joke", "How do I get a joke?", "How does joke auto work?",
+				"Which languages are supported?", "How can I get roasted?", "Erzähl mir einen Witz",
+				"Wie funktioniert joke auto?", "Welche Sprachen werden unterstützt?" })
+			assertEquals("jokes", included.findTopic(question), question);
+		assertTrue(included.answer("jokes").text().contains("!roastme"));
+	}
+
+	@Test
 	void questionsAboutAliasesHaveTheirOwnText() throws Exception {
 		Faq included = Faq.load(null, VALUES);
 		for (String question : new String[] { "aliases", "alias", "sns", "was sind aliases?", "what is an alias", "wo kann ich einen alias kaufen?",
@@ -375,7 +385,7 @@ class FaqTest {
 	@Test
 	void doesNotAnswerOtherThings() throws Exception {
 		Faq included = Faq.load(null, VALUES);
-		for (String text : new String[] { "what is the weather tomorrow", "wer wird weltmeister", "tell me a joke", "???",
+		for (String text : new String[] { "what is the weather tomorrow", "wer wird weltmeister", "how tall are giraffes", "???",
 				"wie spät ist es", "best pizza in town" })
 			assertNull(included.findTopic(text), text);
 	}
@@ -396,7 +406,7 @@ class FaqTest {
 	void everyAnswerIsEasyToRead() throws Exception {
 		for (int version = 0; version < 3; version++) {
 			Faq included = Faq.load(null, VALUES, always(version));
-			for (String topic : "new special ideas tokenomics aliases wallets exchanges binance moon lambo dead swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe help"
+			for (String topic : "new special ideas tokenomics aliases wallets exchanges binance moon lambo dead swap staking mining nft build deposit waiting memo withdraw fees tip rain balance safe jokes help"
 					.split(" ")) {
 				assertEquals(topic, included.findTopic(topic));
 				for (String language : new String[] { "en", "de" }) {

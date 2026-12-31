@@ -1,0 +1,7 @@
+mining = mining, miner, miners, plot, plots, plotting, deadline, deadlines, commitment, pool, hard drive, hard drives, hard disk, hard disks, disk space, proof of commitment
+trading = price, prices, dip, pump, dump, buy, sell, exchange, trading, chart, charts, trader, market, bull market, bear market
+smart = contract, contracts, compiler, debug, debugging, smart contract, smart contracts
+blockchain = node, nodes, fork, sync, transaction, transactions, wallet, wallets, block, blocks, confirmations
+harvey = tips, tipping, withdrawal, withdrawals, tipping bot
+insider = burst days, burst era, signum community
+roast = community roast, roast us

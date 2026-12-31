@@ -16,7 +16,12 @@ import java.util.List;
  */
 public record Request(String user, String community, String room, boolean isPrivate, boolean isAdmin, String messageId,
 		String operationPrefix, String command, List<String> args, String rawText, List<String> mentioned,
-		List<String> unclear) {
+		List<String> unclear, String replyText) {
+
+	public Request(String user, String community, String room, boolean isPrivate, boolean isAdmin, String messageId,
+			String operationPrefix, String command, List<String> args, String rawText, List<String> mentioned, List<String> unclear) {
+		this(user, community, room, isPrivate, isAdmin, messageId, operationPrefix, command, args, rawText, mentioned, unclear, "");
+	}
 
 	public String operationId(String kind) {
 		return operationPrefix + ":" + kind;
@@ -27,6 +32,6 @@ public record Request(String user, String community, String room, boolean isPriv
 	}
 
 	public Request withArgs(List<String> args) {
-		return new Request(user, community, room, isPrivate, isAdmin, messageId, operationPrefix, command, args, rawText, mentioned, unclear);
+		return new Request(user, community, room, isPrivate, isAdmin, messageId, operationPrefix, command, args, rawText, mentioned, unclear, replyText);
 	}
 }

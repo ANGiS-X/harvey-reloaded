@@ -1,0 +1,7 @@
+mining = madencilik, madenci, madenciler, sabit disk, sabit diskler, disk alanı, madencilik havuzu
+trading = fiyat, fiyatlar, fiyatı, satın almak, satmak, borsa, grafik, alım satım
+smart = sözleşme, sözleşmeler, akıllı sözleşme, akıllı sözleşmeler, derleyici, hata ayıklama
+blockchain = blok zinciri, blokzincir, düğüm, düğümler, blok, bloklar, işlem, işlemler, cüzdan, senkronizasyon
+harvey = bahşiş, bahşişler, para çekme, çekim
+insider = burst dönemi, signum topluluğu
+roast = bizi tiye al, topluluğu tiye al

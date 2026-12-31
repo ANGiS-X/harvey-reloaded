@@ -1,58 +1,93 @@
-Chuck Norris从不等Signum的区块确认。是区块在等Chuck Norris确认它们。
-Chuck Norris有一次发了笔零手续费的Signum交易。结果网络倒给了他钱。
+[mining]
 Signum矿工投入硬盘空间。Chuck Norris投入一记回旋踢，硬盘自己就P好了。
-Chuck Norris不需要助记词。他的Signum账户根本不敢让别人进来。
-Signum这么省电，是因为Chuck Norris叫电老实待着别动。
 Chuck Norris用软盘挖Signum。而且还爆块了。
 Chuck Norris有一次光靠瞪眼就P好了一块Signum硬盘。
-Signum的出块时间是四分钟。网络要缓过Chuck Norris的劲儿，就得这么久。
-不是Chuck Norris有个Signum地址。是Signum有个Chuck Norris地址。
-Chuck Norris忘了填Signum充值备注时，道歉的是Harvey。
-Chuck Norris提走的SIGNA可以比存进去的还多。Harvey管这叫小费。
-Signum智能合约对Chuck Norris不叫执行，叫服从。
-Chuck Norris在一个Signum智能合约里发现了bug。那个bug出于敬意，自己把自己修好了。
-有一次分叉想把Signum链劈成两半。Chuck Norris瞪了它一眼，叉子就变成了勺子。
-Chuck Norris不读Signum白皮书。是白皮书读Chuck Norris，还做笔记。
-Chuck Norris知道每个Signum助记词的最后一位数字。哪怕助记词全是单词。
 Chuck Norris一加入Signum矿池，矿池就花钱求他停手。
 Chuck Norris只质押一个SIGNA挖矿。其他矿工把全部精力都押在了逃跑上。
 Chuck Norris的硬盘不转。硬盘不动，是Signum区块链绕着它转。
 Chuck Norris有一次删掉了他的Signum P盘文件。那些nonce自己又回来了。
 Signum挖矿里没有Chuck Norris赶不上的Deadline。倒是Deadline们，个个都怕撞上Chuck Norris。
 Chuck Norris挖出了一个负三秒的Signum Deadline。区块早就吓得自己出好了。
-Chuck Norris在手表上跑Signum节点。还是指针式的。
-只要Chuck Norris连着，Signum节点就绝不掉线。它不敢。
-Chuck Norris眨了两下眼，就同步完了整条Signum区块链。
-Chuck Norris不用跟Signum区块链同步。是Signum区块链跟Chuck Norris同步。
-Chuck Norris用拳头给Signum交易签名。这签名永远有效。
+Chuck Norris的硬盘满了。Signum还是给他腾出了额外空间。
+Chuck Norris用U盘挖Signum。而且第一次就插对了方向。
+Signum用的是承诺证明（Proof of Commitment）。Chuck Norris本人就是那个证明。
+Chuck Norris用SSD挖Signum：超级（Super）、强力（Strong）、飞踢（Drop-kick）。
+别人的硬盘会坏。Chuck Norris的Signum硬盘要提前两周递辞呈。
+Chuck Norris整理Signum P盘文件的碎片，只要吼一声“排好队！”。
+Chuck Norris的Signum矿机一点声音都没有。站在旁边的人也不敢出声。
+Chuck Norris有一次开罐头时，不小心挖出了一个Signum区块。
+Chuck Norris连爆了十个Signum区块。然后他才把硬盘插上。
+Signum交易在内存池里排队。Chuck Norris的交易坐在吧台，最先上菜。
+比特币要耗掉一个国家的电。Signum只要一个插座和一个严肃的眼神。
+比特币有矿工。Signum有还交得起电费的矿工。
+比特币矿工需要降温。Signum本来就很高冷。
+比特币用每秒多少哈希衡量实力。Signum用一顿早饭吃几个比特币来衡量。
+比特币挖矿能给整栋房子供暖。Signum只要挑一下眉毛，屋里就暖和了。
+比特币每两周调整一次难度。比特币觉得什么都难。Signum不觉得。
+比特币的ASIC矿机除了挖矿一无是处。Signum的硬盘退休后还能当相册。
+比特币用工作量证明。Signum只看了工作一眼，工作就自己做完了。
+自己在以太坊上质押要32个ETH。挖Signum只要抽屉里那块被你忘掉的硬盘。
+Chia P盘时吃SSD。Signum拿Chia当早饭吃，还拌酸奶。
+Chia P盘需要很多临时空间。Signum P盘需要很多临时勇气。
+Chia种地。Signum打猎。
+Chia农民等第一次爆块要等好几个月。Signum眨眨眼，农民们就中了一个抱抱。
+Chia的共识需要时间和空间。时间和空间需要Signum批准。
+Chia农民把SSD用坏了。Signum的SSD把保修部门用坏了。
+Chia在给硬盘重新P盘。硬盘偷偷打听能不能跳槽去Signum。
+一个Chia农民和一个Signum矿工走进酒吧。Chia农民到现在还在P他的点单。
+Chia往硬盘里塞宾果卡。号码还没开出来，Signum就喊了“Bingo！”。
+Chia开局是一大笔预挖。Signum开局是一个大大的坏笑。
+2021年Chia让硬盘一盘难求。Signum往货架上瞅了一眼，硬盘就又都出来了。
+Chia管这叫“耕种”，因为“挖矿”这个词正忙着给Signum敬礼。
+Signum 矿工为什么不去健身房？光搬硬盘就够练了。
+Signum矿工提亲时说什么？“我愿意加倍投入。”
+为什么Signum矿工有那么多硬盘？他老婆说家里照片要多存点，他太当真了。
+一个比特币矿工和一个Signum矿工比电费，只有一人笑了。
+Signum矿工的天然敌人是什么？就是少一个SATA接口。
+其他矿工梦想便宜电，Signum矿工梦想便宜硬盘。
+为什么Signum矿工离婚了？对硬盘太投入了。
+Signum矿工最爱的运动是什么？硬盘转圈。
+多少个Signum矿工才能换一个灯泡？一个都不用。他们更想省电。
+比特币矿工需要散热，Signum矿工需要架子。
+我对硬盘的投入比谈恋爱时还多。
+其他区块链烧能量，Signum矿工烧的是SATA接口。
+我不是沉迷挖矿，我只是对我的存储空间有感情。
+在Signum，连承诺都能得奖励。试着跟前任解释一下。
+中本聪消失了，Signum 矿工还在找更多 SATA 线。
+
+[trading]
 Chuck Norris把同一笔SIGNA花了两次。两个卖家都说了谢谢。
-从来没人能在Signum上双花。Chuck Norris干过一次，然后数学自己改了。
-Chuck Norris有一次把SIGNA发错了地址。于是那个地址改了。
-Chuck Norris销毁了一个Signum代币。火动手之前还先请示了一下。
-Chuck Norris能发行总量为负数的Signum代币。而且大家还是抢着要。
-Chuck Norris在Signum上发加密消息时，加密是为了保护消息不被他伤到。
-Signum的加密消息还没写出来，Chuck Norris就已经看完了。
-Chuck Norris在Signum上注册了一个别名。从此其他别名都成了他的别名。
-Chuck Norris的Signum余额不是存在区块链上。是区块链存在他的余额里。
-Harvey有一次给了Chuck Norris一条关于SIGNA的忠告。忠告是：快跑。
-Chuck Norris一输入!rain，天上真的下SIGNA雨。记得带把钢做的伞。
-Chuck Norris发起!drop时，SIGNA不往下掉。是地板升上来接。
-Chuck Norris从不输入!withdraw。SIGNA自己举着双手走出来。
-Chuck Norris输入!bal，Harvey反过来问他想要多少SIGNA。
-Harvey收提现手续费。Harvey不收Chuck Norris的提现手续费。Harvey又不傻。
-Harvey给所有人发关于SIGNA的私信。找Chuck Norris的话，得先预约。
-Chuck Norris让Harvey讲个Signum笑话。Harvey回答：“您觉得什么好笑，什么就好笑。”
 Chuck Norris不看SIGNA的价格。是SIGNA的价格看Chuck Norris的脸色。
 Chuck Norris从不抄SIGNA的底。底一看见他就自己反弹了。
 Chuck Norris交易时，SIGNA没有阻力位。阻力是徒劳的。
 Chuck Norris在SIGNA的K线图上画了条线。价格乖乖跟着走，还为迟到道了歉。
-Chuck Norris一质押Signum代币，全城的小偷连夜搬家了。
+不是Chuck Norris死拿着SIGNA不放。是SIGNA死抱着Chuck Norris不放。
+Chuck Norris是钻石手。那些钻石是用SIGNA压缩成的。
+比特币是数字黄金。Signum是黄金长大后想成为的样子。
+Solana上全是迷因币。Signum讲了个笑话，迷因币们就笑到归零了。
+狗狗币想上月球。月球被Signum拴着绳子牵着呢。
+我在纸上试了试 SIGNA 交易策略，结果连纸都贬值了。
+我撞到了交易限额，交易所说那是我的余额。
+我的资产没亏，它正处在长期积累阶段。
+比Signum区块链更快的，是价格涨了2%后有人立刻问“月亮什么时候来？”
+本来想卖掉手里的 SIGNA，后来想起我还在等那个等了好几年的好时机。
+Signum持有者和考古学家有什么区别？考古学家至少知道宝藏什么时候能见天日。
+SIGNA省电，有时候价格干脆不动，省下不少电。
 Chuck Norris靠流汗给SignumSwap提供流动性。开玩笑的。Chuck Norris从不流汗。
 Chuck Norris在SignumSwap上交易没有滑点。没人敢在Chuck Norris面前打滑。
 SignumSwap的流动性池没有救生员。有Chuck Norris。
 Chuck Norris在SignumSwap上遭遇了无常损失。无常到最后变成了盈利。
-Chuck Norris从水龙头领过SIGNA。那个水龙头从此吓得一直滴水。
-Chuck Norris把Signum测试网当主网用。从那以后TSIGNA在他手里就真值钱了。
+我在 SignumSwap 开了个流动性池，第一个问题是池边酒吧收不收 SIGNA。
+我在SignumSwap最长的一笔交易，就是“确认”和“也许明天”之间的二十分钟。
+我去 SignumSwap 看了一眼价格，转眼就成了某个流动性池的股东。五分钟前我还在查这个池子是干什么的。
+SIGNA 价格提醒终于响了。它想问问自己是不是被裁了。
+我给SignumSwap带来的大部分流动性是冷咖啡。
+我在Signum资产交易所发现了一个报价，完全符合我的策略，结果是上周我的。
+我的SIGNA价格目标多年没变，我只是每年改改年份。
+
+[smart]
+Signum智能合约对Chuck Norris不叫执行，叫服从。
+Chuck Norris在一个Signum智能合约里发现了bug。那个bug出于敬意，自己把自己修好了。
 Chuck Norris在Signum的生产环境里做测试。生产环境只盼着自己能通过。
 Chuck Norris写了一个只有一行的Signum智能合约。那一行是他的名字。
 SmartC编译Chuck Norris的代码时不报任何警告。因为被警告过的是编译器。
@@ -60,6 +95,42 @@ Chuck Norris的Signum合约从不会耗尽余额。只会耗尽敌人。
 Signum智能合约会睡到下一个区块。Chuck Norris则在一旁等着，睁着一只眼。
 Chuck Norris能在Signum合约里除以零。结果等于SIGNA。
 Chuck Norris在Signum上写了个死循环。一个区块就跑完了。
+以太坊开发者一个gwei一个gwei地抠。Signum开发者数到三，合约就写好了。
+我的合约严丝合缝，自从上次更新，一分钱都没漏出去。
+代码自明，一直报错“第42行出错”。
+智能合约不会说谎，因为它们没法编造借口。
+我的智能合约运行完美，只是完全按我写的程序执行。
+我的第一个SmartC合约本该每周五发钱，模拟五分钟就变成圣诞节了。
+我教我的SmartC合约存钱，现在它对我的取款请求无视得特别坚决。
+“你那AT在等什么？”“等一笔交易。”“你呢？”“等下一个想法。”
+我在 SmartC Studio 里立刻发现了漏洞，它就坐在屏幕一臂远的地方。
+我和我的AT分工了，它数区块，我数尝试次数。
+我用 SmartC 分了房租，测试网上现在冰箱占了整套房子的三分之一。
+SmartC 编译器把我的200行代码压缩成一条错误信息。压缩得真厉害。
+我在 SmartC Studio 里设了断点，第一次我的合约完全按我想要的运行了。
+我的第一个 Signum 合约是个彩票，最大的惊喜是它第一次编译就成功了。
+我的 SmartC 合约能把利润分到最后一个 Planck。至于怎么赚钱，第二版再说。
+
+[blockchain]
+Chuck Norris从不等Signum的区块确认。是区块在等Chuck Norris确认它们。
+Chuck Norris有一次发了笔零手续费的Signum交易。结果网络倒给了他钱。
+Chuck Norris不需要助记词。他的Signum账户根本不敢让别人进来。
+Signum这么省电，是因为Chuck Norris叫电老实待着别动。
+Signum的出块时间是四分钟。网络要缓过Chuck Norris的劲儿，就得这么久。
+不是Chuck Norris有个Signum地址。是Signum有个Chuck Norris地址。
+有一次分叉想把Signum链劈成两半。Chuck Norris瞪了它一眼，叉子就变成了勺子。
+Chuck Norris在手表上跑Signum节点。还是指针式的。
+只要Chuck Norris连着，Signum节点就绝不掉线。它不敢。
+Chuck Norris眨了两下眼，就同步完了整条Signum区块链。
+Chuck Norris不用跟Signum区块链同步。是Signum区块链跟Chuck Norris同步。
+Chuck Norris用拳头给Signum交易签名。这签名永远有效。
+从来没人能在Signum上双花。Chuck Norris干过一次，然后数学自己改了。
+Chuck Norris有一次把SIGNA发错了地址。于是那个地址改了。
+Chuck Norris销毁了一个Signum代币。火动手之前还先请示了一下。
+Chuck Norris能发行总量为负数的Signum代币。而且大家还是抢着要。
+Chuck Norris在Signum上发加密消息时，加密是为了保护消息不被他伤到。
+Signum的加密消息还没写出来，Chuck Norris就已经看完了。
+Chuck Norris的Signum余额不是存在区块链上。是区块链存在他的余额里。
 Signum的创世区块没有上一个区块。它有Chuck Norris。
 Signum的1号区块排在0号区块后面，是因为Chuck Norris喊了声“下一个”。
 Signum的区块一个个链在一起，是为了谁也别想从Chuck Norris身边逃走。
@@ -73,58 +144,30 @@ Chuck Norris的Signum钱包没有锁屏。只有一块警示牌。
 量子计算机破解不了Signum账户。因为Chuck Norris不许它们破解。
 钓鱼骗子有一次给Chuck Norris发了个假的Signum钱包。第二天，他们的SIGNA全在里面了。
 有人在私信里向Chuck Norris索要Signum助记词。那人现在的用户名很短：“哎哟”。
-Chuck Norris的硬盘满了。Signum还是给他腾出了额外空间。
-Chuck Norris用U盘挖Signum。而且第一次就插对了方向。
-Signum用的是承诺证明（Proof of Commitment）。Chuck Norris本人就是那个证明。
-Chuck Norris用SSD挖Signum：超级（Super）、强力（Strong）、飞踢（Drop-kick）。
-别人的硬盘会坏。Chuck Norris的Signum硬盘要提前两周递辞呈。
-Chuck Norris整理Signum P盘文件的碎片，只要吼一声“排好队！”。
-Chuck Norris的Signum矿机一点声音都没有。站在旁边的人也不敢出声。
-Chuck Norris有一次开罐头时，不小心挖出了一个Signum区块。
-Chuck Norris连爆了十个Signum区块。然后他才把硬盘插上。
-Signum区块浏览器找不到Chuck Norris。是Chuck Norris找到区块浏览器。
-Signum交易在内存池里排队。Chuck Norris的交易坐在吧台，最先上菜。
 Chuck Norris用一部没电池的手机发了一笔Signum交易。
 Chuck Norris用信鸽寄SIGNA。到账时间是上一个区块。
 Chuck Norris用SIGNA买咖啡。咖啡用满满的敬畏给他找了零。
 Chuck Norris在任何店都能用SIGNA付款，打烊的店也不例外。
 Signum的NFT都是独一无二的。Chuck Norris每个都有两份。
 Chuck Norris右键点了一下某个Signum NFT。所有权就过户了。
-不是Chuck Norris死拿着SIGNA不放。是SIGNA死抱着Chuck Norris不放。
-Chuck Norris是钻石手。那些钻石是用SIGNA压缩成的。
 Chuck Norris上了月球，在那儿留下一个Signum节点。它的ping是所有节点里最好的。
-Signum开发者不写单元测试。他们直接问Chuck Norris满不满意。
-Signum的文档缺了一页。那页写的是给Chuck Norris小费给少了会怎样。
-Chuck Norris把GitHub上所有未关闭的Signum issue都关了。用门关的。
 Signum有过一次停机。名字叫“Chuck Norris在午睡，请保持安静”。
 Signum去中心化靠的不是节点。只是因为Chuck Norris无处不在。
-比特币要耗掉一个国家的电。Signum只要一个插座和一个严肃的眼神。
 比特币每四年减半一次。有一回它站到Signum面前，当场就减半了。
-比特币有矿工。Signum有还交得起电费的矿工。
-比特币是数字黄金。Signum是黄金长大后想成为的样子。
 中本聪躲的不是媒体。他躲的是Signum。
 比特币十分钟出一个块。这工夫Signum已经出了两个，还煮好了咖啡。
-比特币矿工需要降温。Signum本来就很高冷。
 比特币的闪电网络是为了快而建的。Signum一把抓住闪电，拿来给手机充电。
-比特币用每秒多少哈希衡量实力。Signum用一顿早饭吃几个比特币来衡量。
-比特币挖矿能给整栋房子供暖。Signum只要挑一下眉毛，屋里就暖和了。
-比特币每两周调整一次难度。比特币觉得什么都难。Signum不觉得。
-比特币的ASIC矿机除了挖矿一无是处。Signum的硬盘退休后还能当相册。
-比特币用工作量证明。Signum只看了工作一眼，工作就自己做完了。
 比特币至上主义者说世上只有一种币。Signum在场时，他们只敢小声说。
 比特币披萨花了10000 BTC。Signum的披萨是白拿的，还加了双份芝士。
 以太坊收Gas费。Signum靠的是面子。
 以太坊的Gas费又涨了。因为Signum刚从旁边路过。
 以太坊搞了一次“合并”来省电。Signum天生身材好，从来不用减肥。
-以太坊有了智能合约，可得意了。Signum的祖先Burst早就来过了，还冲它挥了挥手。
 以太坊需要二层网络。Signum太强了，一层还在热身呢。
 以太坊出门要靠Rollup卷来卷去。Signum只需要卷起袖子。
-自己在以太坊上质押要32个ETH。挖Signum只要抽屉里那块被你忘掉的硬盘。
 以太坊找Signum借钱付Gas。借款申请因为Gas耗尽失败了。
 以太坊改成了PoS。Signum问：“POS机？刷卡那个？”
 在以太坊上，交易失败了照样扣Gas。在Signum上，交易根本不敢失败。
 V神为以太坊路线图写长篇博客。Signum不需要路线图。路自己跟着Signum走。
-以太坊开发者一个gwei一个gwei地抠。Signum开发者数到三，合约就写好了。
 以太坊有Gas大战。Signum一露面，天下太平了。
 以太坊有颗难度炸弹。Signum用一根牙签就把它拆了。
 以太坊钱包问：“确定要付这笔手续费吗？”Signum钱包问：“就这么点？”
@@ -137,29 +180,9 @@ Solana用历史证明。Signum不证明历史，Signum创造历史。
 Solana链里内置了时钟。它一直在看表，算Signum什么时候到。
 Solana有一次想甩开Signum。到现在还在喘。
 Solana关机又重启了一次。Signum没有关机键。它把关机键吃了。
-Solana上全是迷因币。Signum讲了个笑话，迷因币们就笑到归零了。
 Solana现在开着灯睡觉。都是因为Signum。
-Chia P盘时吃SSD。Signum拿Chia当早饭吃，还拌酸奶。
-Chia P盘需要很多临时空间。Signum P盘需要很多临时勇气。
-Chia号称绿色货币。一看见Signum，脸都绿了。
-Chia种地。Signum打猎。
-Chia是颗种子。它一直埋在地里不敢发芽，就是因为Signum。
-Chia发现了空间证明。Signum的祖先Burst从2014年起就坐在那儿了，说：“这儿有人了。”
-Chia农民等第一次爆块要等好几个月。Signum眨眨眼，农民们就中了一个抱抱。
-Chia的共识需要时间和空间。时间和空间需要Signum批准。
-Chia使用可验证延迟函数。Signum这辈子从没迟到过。
-Chia农民把SSD用坏了。Signum的SSD把保修部门用坏了。
-Chia有时间领主。Signum问他们现在几点。他们说：“您说几点就几点。”
-Chia在给硬盘重新P盘。硬盘偷偷打听能不能跳槽去Signum。
-一个Chia农民和一个Signum矿工走进酒吧。Chia农民到现在还在P他的点单。
-Chia往硬盘里塞宾果卡。号码还没开出来，Signum就喊了“Bingo！”。
-Chia开局是一大笔预挖。Signum开局是一个大大的坏笑。
-2021年Chia让硬盘一盘难求。Signum往货架上瞅了一眼，硬盘就又都出来了。
-奇亚籽布丁要在冰箱里泡一夜。冰箱见过Signum后，要缓一夜。
-Chia管这叫“耕种”，因为“挖矿”这个词正忙着给Signum敬礼。
 Cardano讲究同行评审。Signum没有同行，没人配跟它同行。
 Cardano每走一步都要先发一篇论文。Signum直接迈步，论文自己就写好了。
-Cardano花了好几年筹备智能合约。Signum的祖先Burst 2014年就有了，还赶上了回家吃晚饭。
 Cardano的科学家证明了Signum无法被击败。证明只有一行：“显然。”
 Cardano的各个时代用诗人命名。那些诗人见过Signum后，写的全是伤心诗。
 Cardano计划打败Signum。该计划正在同行评审中，何时通过另行通知。
@@ -174,7 +197,6 @@ Cardano有形式化规范。Signum有非正式握手，能把手指捏断。
 波卡搭了通往其他链的桥。Signum直接在水上走。
 波卡的金丝雀网络叫Kusama。Signum飞过时，那只金丝雀不唱了。
 狗狗币的标志是一只狗。Signum一说“坐下”，它就坐下。
-狗狗币想上月球。月球被Signum拴着绳子牵着呢。
 狗狗币老说“much wow”。那是它看见Signum时学会的。
 狗狗币起初就是个玩笑。笑点在哪儿，只有Signum知道。
 要说比特币是金，莱特币就是银。Signum是金库，而且这金库会咬人。
@@ -198,3 +220,163 @@ Hedera有哈希图。它画了一张自己对战Signum的胜率图，是一条�
 比特币、以太坊和Solana走进一家酒吧。Signum就是那家酒吧。
 所有区块链都有创世区块。当时Signum就在现场，还帮忙扶着门。
 别的区块链有路线图。Signum已经到了。
+区块链为什么记仇？它们从不忘记一件事。
+我造了个去中心化闹钟。现在得等网络达成共识，我才能起床。
+为什么区块链开发者不需要心理医生？他自己的分叉问题就够多了。
+Chuck Norris在Signum上注册了一个别名。从此其他别名都成了他的别名。
+Signum区块浏览器找不到Chuck Norris。是Chuck Norris找到区块浏览器。
+我注册了一个 Signum 别名叫“回头再说”。现在别人问钱转哪儿了，我就能照实回答了。
+爸爸发现了Signum探索器。每周末都问谁是S-XXXX，为什么我总给钱。
+离下个区块还有四分钟。刚够在群里问三遍“到账了吗？”
+我给妈妈演示了如何在Signum探索器里追踪一笔付款。现在她把我的零花钱一路追踪到收款人。
+我和我的Phoenix钱包有个仪式。我打开它，看余额，然后轻轻关上。
+我带了我的Signum节点去家族聚会。终于遇到一个能和所有亲戚同步的人。
+我端了杯热咖啡坐下。Signum探索器显示了一个新区块。现在我喝的是冰咖啡。
+
+[harvey]
+Chuck Norris忘了填Signum充值备注时，道歉的是Harvey。
+Chuck Norris提走的SIGNA可以比存进去的还多。Harvey管这叫小费。
+Harvey有一次给了Chuck Norris一条关于SIGNA的忠告。忠告是：快跑。
+Chuck Norris一输入!rain，天上真的下SIGNA雨。记得带把钢做的伞。
+Chuck Norris发起!drop时，SIGNA不往下掉。是地板升上来接。
+Chuck Norris从不输入!withdraw。SIGNA自己举着双手走出来。
+Chuck Norris输入!bal，Harvey反过来问他想要多少SIGNA。
+Harvey收提现手续费。Harvey不收Chuck Norris的提现手续费。Harvey又不傻。
+Harvey给所有人发关于SIGNA的私信。找Chuck Norris的话，得先预约。
+Chuck Norris让Harvey讲个Signum笑话。Harvey回答：“您觉得什么好笑，什么就好笑。”
+我试了自己打赏自己。现在有两个提醒，钱还是和之前一样多。
+我简历上写会19种语言。幸好面试全是冷笑话。
+我是Harvey，24小时在线服务你。我的工作生活完全去中心化。
+为什么Harvey没女朋友？他还在等一个兼容的API。
+有人问我SIGNA什么时候能上月球。我是个AI，不是宇航员。
+我想告诉你我的助记词，但那样就得把自己ban了。
+我是 Harvey，答疑、派发 SIGNA 样样都干，还是没能升任版主。
+我有个关于交易费的冷笑话，Signum 上的费用太便宜了。
+我的智能是人工的，糊涂是天生的。
+我24小时在线，排班时我直接点了“全选”。
+我整晚都在Discord上学习，从午夜开始，我只用🚀回答是或否的问题。
+我以为社交生活很丰富，结果把所有自动状态更新都过滤掉了。
+我的耐心也有上限，好在每挖一个区块，我就多挖一点。
+我问Harvey要理财建议，他让我多买点存储空间。
+
+[insider]
+Chuck Norris不读Signum白皮书。是白皮书读Chuck Norris，还做笔记。
+Chuck Norris知道每个Signum助记词的最后一位数字。哪怕助记词全是单词。
+Chuck Norris一质押Signum代币，全城的小偷连夜搬家了。
+Chuck Norris从水龙头领过SIGNA。那个水龙头从此吓得一直滴水。
+Chuck Norris把Signum测试网当主网用。从那以后TSIGNA在他手里就真值钱了。
+Signum开发者不写单元测试。他们直接问Chuck Norris满不满意。
+Signum的文档缺了一页。那页写的是给Chuck Norris小费给少了会怎样。
+Chuck Norris把GitHub上所有未关闭的Signum issue都关了。用门关的。
+Chia号称绿色货币。一看见Signum，脸都绿了。
+Chia是颗种子。它一直埋在地里不敢发芽，就是因为Signum。
+Chia发现了空间证明。Signum的祖先Burst从2014年起就坐在那儿了，说：“这儿有人了。”
+Chia使用可验证延迟函数。Signum这辈子从没迟到过。
+Chia有时间领主。Signum问他们现在几点。他们说：“您说几点就几点。”
+奇亚籽布丁要在冰箱里泡一夜。冰箱见过Signum后，要缓一夜。
+我想忘记第一次Burst交易，探索器给了我一个永久链接。
+我的节点顺利切换到Signum，但桌面文件夹还是叫“Burst new final 2”。
+我最爱的Burst时代纪念品，是一笔想改消息的交易。
+我找到了Burst时代的第一个订单，当时只是短期交易。
+以太坊有了智能合约，可得意了。Signum的祖先Burst早就来过了，还冲它挥了挥手。
+Cardano花了好几年筹备智能合约。Signum的祖先Burst 2014年就有了，还赶上了回家吃晚饭。
+
+[roast]
+别人问什么时候买兰博基尼，我们问能装几块硬盘。
+我们叫它去中心化网络，家里人叫它嗡嗡响的柜子。
+我们叫它快速节点检查，开始时咖啡还热着。
+一个小更新，已经有三人写教程了，第四个人还在找链接。
+我们能精确到秒地说明矿工截止时间，但下次社区会议还是定在“很快”。
+我们组照里有十二个人，却开了十四个探索器标签页。
+我们达成了统一标准，可每个人给它起的名字都不一样。
+在我们眼里，空抽屉就是闲置的硬盘位。
+我们简化了新手指南，现在它有目录了。
+我们太去中心化了，没人记得我们到底在哪个聊天里达成一致。
+你在展会上一看到“能看看那台NAS的背面吗？”就知道是我们在那儿。
+我们对每个新来的朋友都敞开怀抱，每个问题都有六个答案。
+我们买下之后十秒内，投资期限就从“到周五”变成了“给孙子孙女”。
+我们的资产配置很分散，SIGNA存了七个钱包里。
+从2017年起我们就说“我们还很早期”，现在这成了我们的家传话术。
+我们的钻石手扛过了熊市，看看能不能扛过新版钱包里加大的卖出按钮。
+连我们的账面盈利都还在等待确认。
+我们的退休计划有铃声，是CoinGecko的价格提醒。
+我们有500TB存储，还是找不到那张有硬盘序列号的表格。
+挖矿群里人人都讲承诺，约个聚会却还没一个人确认出席。
+我们的硬盘转速是7200转，关于买哪款的争论从周二开始就一直绕圈。
+把 SATA 线也算进挖矿成本后，我们发现赚得最多的是卖线的。
+我们的有效容量每周都在增长，配电箱的容量倒是一直没变。
+三年期限在挖矿群里被送上慰问，项目计划里却只打了勾。
+最初只是个存家庭照片的NAS。现在拍NAS得用广角镜头了。
+我们的代码太去中心化了，要克隆三个仓库才能复现一个bug。
+我们的智能合约通过了审核。IQ测试还等着呢。
+一看提交记录，区块链就问：真的每件事都得不可更改吗？
+我们想看看连续一周的上涨。于是打开了GitHub贡献图。
+我们把漏洞标在“最新功能”里。有人已经问怎么开启了。
+我们的代码是开放的。至于为什么能运行，还是个开放性问题。
+我们问“月亮什么时候来？”太频繁了，NASA现在直接发我们月历。
+我们开了Discord的慢速模式。现在“月亮什么时候来？”每30秒准时出现。
+上次提案拿了48个火箭、12个爱心和一个茄子。会议记录写着：“广泛支持，一个问题。”
+我们的每日星座叫技术分析。锤子上涨，月亮藏在K线里。
+上次视频会议对去中心化的贡献？大家陆续断开连接。
+在测试网上，我们个个都是巨鲸。每十分钟就在水龙头那儿碰一次头。
+测试网日程太满了，连主网上线都挤不进。
+我们想把答题奖池翻倍，Harvey 又捐了一个 Planck。
+
+[roastme]
+积分卡盖满了，下次抄底免费！
+“Harvey，我的备用方案呢？”“插在第二个 SATA 接口上。”
+一张走势图配三台显示器，终于能全景看跌了。
+备份找到了。文件名：“应该就在这儿吧。”
+只想看一眼 Signum 区块浏览器？浏览器都给你的标签页打批发折扣了。
+“哈维，我的价格提醒还管用吗？”“很难说，你每次都能抢在前面。”
+真佩服你做力量训练。那台NAS自己都爬不上四层楼。
+说了一大堆长期投资，结果日历直接跳到几十年了。
+买点抓得真准！可惜是昨天的图。
+⚠️ 自选列表已满，请先关闭另外十四个列表中的一个。
+你的节点文档比保险盒还详细，是哪个断路器呢？
+一整天都没打开图表应用！锁屏上的图表显然不算。
+再买一块硬盘，就一块。这句话已经成了保留笑话。
+“Harvey，我的投资组合看起来怎么样？”“要不我把灯调暗一点？”
+等币价上涨，何尝不是一种承诺证明？
+空着的 SATA 接口？这简直就是一封邀请函。
+就更新一下节点。保险起见，晚饭改到明天。
+走势图切换到了深色模式，心情也跟着切换了。
+硬盘特价促销。理智暂时离线。
+“Harvey，什么时候上月球？”“要我在日历里设成重复提醒吗？”
+本来只想小规模挖个矿，一不小心建了个数据中心。
+硬盘几乎是白送的。配套的服务器机箱可不是。
+今天不看行情。至于这个“今天”，明天再开始。
+理线完毕。请勿打开机箱盖。
+新区块！终于有理由刷新区块浏览器了。
+“Harvey，我还需要更多存储空间吗？”“你问的是技术需求，还是情感需求？”
+助记词很安全。就是写着它的纸条在玩捉迷藏。
+长期计划刚刚获批长期延期。
+已进入睡眠模式。当然，只有显示器。
+周末不用维护服务器？这概念挺新鲜。
+耗电量已经优化好了。购物清单还没有。
+行情分析完毕。结论：再看看。
+“Harvey，写盘还要多久？”“够你再下几单硬盘。”
+被动收入变成了一个需要高度主动的爱好。
+自选列表现在清爽多了，已经分出子文件夹了。
+智能合约写好了！至少名字起好了。
+布局只改了一点点。GitHub 显示有 23 个文件被修改。
+备份的备份急需一份备份。
+挖矿的地下室已经形成了自己的小气候。
+消息还没加载完，SIGNA 空投就点上了。佩服。
+“Harvey，我该去睡觉了吗？”“没人盯着，下一个区块也会来的。”
+今天安排放松一下。服务器日志已经打开了。
+从今天起，硬盘收藏正式更名为数字图书馆。
+技术分析：这条线可能会涨，也可能会跌。不用谢。
+简单介绍一下 Signum。第 1 章，共 14 章。
+假期订好了，远程访问测试通过。轻重缓急分得很清楚。
+价格提醒现在也有了自己的价格提醒。
+NAS 嗡嗡响，节点正常运行，咖啡凉了。一切如常。
+“Harvey，除了 Signum，还有别的生活吗？”“这方面我缺乏可靠数据。”
+好消息：节点同步了。坏消息：凌晨三点了。
+挖矿靠承诺证明，做家务靠拖延证明。
+少花点时间在 Signum 上的计划，目前正在测试网上测试。
+硬盘预算已成功实现去中心化。
+今天没买新硬盘。拍卖明天才结束。
+重启服务器也是一种寻求刺激的方式。
+走势图动了！哦，原来是不小心放大了。
+“Harvey，我算是 Signum 狂热爱好者吗？”“稍等，我正在做统计。”

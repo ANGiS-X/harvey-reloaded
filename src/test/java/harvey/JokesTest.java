@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
@@ -29,6 +30,9 @@ class JokesTest {
 		assertTrue(jokes.roastMe(List.of("@Peter")).contains("without a target"));
 		assertTrue(jokes.roastMe(List.of("de", "<@123>")).contains("without a target"));
 		assertTrue(jokes.choose(List.of("roast", "@Peter"), "").equals(Jokes.HELP));
+		assertEquals(Jokes.HELP, jokes.choose(List.of("roastme"), ""));
+		assertEquals(Jokes.HELP, jokes.choose(List.of("de", "roastme"), ""));
+		assertEquals(jokes.roastMe(List.of("@Peter")), jokes.roastMe("room", List.of("@Peter"), "@Mia"));
 	}
 
 	@Test
@@ -88,6 +92,9 @@ class JokesTest {
 
 	@Test
 	void everyLanguageHasAllJokes() throws IOException {
+		Pattern cyrillic = Pattern.compile("\\p{IsCyrillic}");
+		Pattern devanagari = Pattern.compile("\\p{IsDevanagari}");
+		Pattern mixedHindiWord = Pattern.compile("\\p{IsDevanagari}[a-zA-Z]|[a-zA-Z]\\p{IsDevanagari}");
 		List<String> sections = List.of("[mining]", "[trading]", "[smart]", "[blockchain]", "[harvey]",
 				"[insider]", "[roast]", "[roastme]");
 		List<Integer> counts = List.of(55, 28, 24, 120, 24, 20, 39, 57);
@@ -101,6 +108,12 @@ class JokesTest {
 					assertEquals(sections.get(i), lines.get(index++), language);
 					for(int n = 0; n < counts.get(i); n++) {
 						String joke = lines.get(index++);
+						if(!language.equals("ru") && !language.equals("uk"))
+							assertTrue(!cyrillic.matcher(joke).find(), language + " unexpected Cyrillic: " + joke);
+						if(language.equals("hi")) {
+							assertTrue(devanagari.matcher(joke).find(), "Missing Devanagari: " + joke);
+							assertTrue(!mixedHindiWord.matcher(joke).find(), "Mixed scripts within a word: " + joke);
+						}
 						assertTrue(seen.add(joke.strip()), language + " duplicate: " + joke);
 						assertTrue(joke.length() < 500 && !joke.startsWith("["), joke);
 					}
@@ -111,6 +124,15 @@ class JokesTest {
 				assertEquals(367, seen.size(), language);
 			}
 		}
+	}
+
+	@Test
+	void explorerJokeKeepsTheRecipientInEveryLanguage() {
+		List<String> english = jokes.getAll("en");
+		String original = english.stream().filter(line -> line.contains("S-XXXX")).findFirst().orElseThrow();
+		int index = english.indexOf(original);
+		for(String language : Jokes.LANGUAGES)
+			assertTrue(jokes.getAll(language).get(index).contains("S-XXXX"), language);
 	}
 
 	@Test
